@@ -86,6 +86,7 @@
 | focused screen-reader rerun | pass | 41/41 |
 | Playwright timeout hardening | applied | cold-start timeout raised to 60 seconds; CI still retries once |
 | `npm run test:harness` | 2 upstream engine failures | See engine issue below |
+| final `npm run check` | pass | C5 emits pass-level warnings for Stepper and Summary List because contract prose changed after their original green records |
 
 ## Known engine issue
 
@@ -114,6 +115,7 @@
 
 ## Follow-up
 
+- Refresh Stepper and Summary List evidence properly when a future change requires a real red/green cycle; the current C5 warnings are pass-level because contract prose changed after the original green runs. Do not invent red runs to clear them.
 - Publish the repository and deployment workflow for the docs site and Storybook.
 - Add current parity and accessibility audits for the two beta components.
 - Complete 320px, RTL, long-string, and light/dark visual review with screenshots.
