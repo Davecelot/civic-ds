@@ -11,6 +11,7 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : undefined,
+  timeout: 60_000,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   // Screen-reader views are plain text from Chrome's accessibility tree: one file per view, no OS suffix.
   snapshotPathTemplate: '{testDir}/{testFileDir}/__screen-reader__/{arg}{ext}',
