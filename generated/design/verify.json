@@ -1,0 +1,11 @@
+{
+  "tool": "figma",
+  "file": "avpN9e9hH057dkfd6oB7rI",
+  "checkedAt": "2026-12-05",
+  "method": "sketchbook sync verify: the design file resolved every managed variable for every theme combination; compared with the spec for the same combination (composites skipped).",
+  "specHash": "7a47bc72e7e5cf4c",
+  "readHash": "7a47bc72e7e5cf4c",
+  "compared": 2788,
+  "skipped": 0,
+  "mismatches": []
+}
