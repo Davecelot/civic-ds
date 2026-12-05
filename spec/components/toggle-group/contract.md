@@ -1,6 +1,6 @@
 ---
 component: ToggleGroup
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Toggle]
@@ -67,7 +67,7 @@ Items are direct children of the group. Name the group with `aria-label`; icon-o
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma toggle-group`): axes Variant, Size, Orientation and Disabled; three instances of the Toggle component, the first selected, joined as in the default (`spacing` 0): no gap, and only the outer corners round. The `spacing` prop and a gap between items are not drawn, nor the shared border of the tertiary look (each item keeps its own border). A vertical group is drawn at the sample width. Single or multiple selection changes behavior, not looks, so it is not drawn.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/toggle-group/ToggleGroup.ts`, `ToggleGroupItem.ts`; parts `group`, `button`; slot `default`. Complete.
 ### Coverage

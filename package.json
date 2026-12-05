@@ -48,6 +48,7 @@
     "check": "sketchbook check",
     "check:json": "sketchbook check --json",
     "generate": "sketchbook generate",
+    "tokens:generate": "sketchbook generate",
     "tokens": "sketchbook generate",
     "build": "sketchbook generate && tsup",
     "lint": "eslint .",
@@ -65,8 +66,8 @@
     "docs:preview": "node docs-site/serve.mjs"
   },
   "dependencies": {
-    "get-east-asian-width": "1.7.0",
     "@lit/context": "1.1.6",
+    "get-east-asian-width": "1.7.0",
     "lit": "3.3.3"
   },
   "peerDependencies": {
@@ -84,6 +85,7 @@
     "@storybook/addon-a11y": "10.6.7",
     "@storybook/addon-docs": "10.6.7",
     "@storybook/web-components-vite": "10.6.7",
+    "@usesketchbook/cli": "^0.12.0",
     "axe-core": "4.14.1",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
@@ -92,15 +94,15 @@
     "globals": "17.14.0",
     "http-server": "14.1.1",
     "json-schema-to-typescript": "^15.0.4",
+    "lucide-static": "^1.88.0",
     "markdown-it": "15.0.3",
     "minisearch": "7.2.0",
     "prettier": "3.10.1",
     "storybook": "10.6.7",
     "tsup": "9.0.0",
-    "typescript-eslint": "8.73.0",
-    "vite": "8.3.8",
     "typescript": "6.0.3",
-    "@usesketchbook/cli": "^0.12.0"
+    "typescript-eslint": "8.73.0",
+    "vite": "8.3.8"
   },
   "overrides": {
     "html-encoding-sniffer": "^7.0.0",

@@ -1,6 +1,6 @@
 ---
 component: Label
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -61,7 +61,7 @@ Set `disabled` whenever the control is disabled.
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma label`): the label text with a Disabled axis (the label dims, as the styles do; `disabled` is a state of the contract). Not drawn: the gap between the label's own parts.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/label/Label.ts`, `src/components/label/Label.scss`, `src/components/label/Label.styles.ts`, `src/components/label/Label.stories.ts`, `src/components/label/index.ts`. Parts: `label`. Slots: `default`. Spec: `playwright/tests/label/label.behavior.spec.ts`.
 ### Coverage

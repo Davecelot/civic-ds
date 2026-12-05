@@ -1,6 +1,6 @@
 ---
 component: Input
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -65,7 +65,7 @@ Use `description` to explain format before typing; `errorMessage` to say what we
 
 ## Realizations
 ### Figma
-Drawn in the library. Axes, values and property names come from the API vocabulary (`sketchbook api figma input`): State, Validation and Disabled, with Label text, Value text, Placeholder text, Description text, Error text, and the Value, Placeholder, Description and Required switches.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/input/Input.ts`, `Input.scss`, `Input.styles.ts` (generated), `Input.stories.ts`, `index.ts`. Parts: `field`, `label`, `required-indicator`, `input`, `description`, `error`. Slots: none. Spec: `playwright/tests/input/input.behavior.spec.ts`.
 ### Coverage

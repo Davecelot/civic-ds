@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Slider",
   "tag": "civic-slider",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -414,22 +414,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Slider": 12
-        }
-      },
-      "coverage": [
-        "Slider: 12 variant(s), Orientation (Horizontal, Vertical) x State (Rest, Focus) x Validation (None, Error) x Disabled (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "slider.target-size",
-          "contract": "Invisible pointer target around the thumb (WCAG 2.5.8).",
-          "realization": "It has no look to draw."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Spinner",
   "tag": "civic-spinner",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -132,15 +132,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Spinner": 1
-        }
-      },
-      "coverage": [
-        "Spinner: 1 variant(s); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

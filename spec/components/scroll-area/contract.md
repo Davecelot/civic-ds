@@ -1,6 +1,6 @@
 ---
 component: Scroll Area
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -57,7 +57,7 @@ Always set `label` to what the region holds.
 
 ## Realizations
 ### Figma
-Drawn in the library: axis State (Rest, Focus): the viewport with the focus ring. Not drawn: the scrollbar thumb (the browser draws it with the `thumb` color).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/scroll-area/ScrollArea.ts, src/components/scroll-area/ScrollBar.ts. Parts: viewport, content.
 ### Coverage

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "AspectRatio",
   "tag": "civic-aspect-ratio",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -85,15 +85,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "AspectRatio": 1
-        }
-      },
-      "coverage": [
-        "AspectRatio: 1 variant(s); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

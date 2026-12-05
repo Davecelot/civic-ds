@@ -1,6 +1,6 @@
 ---
 component: Separator
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -57,7 +57,7 @@ Keep it decorative unless the boundary matters for navigation; expose at most a 
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma separator`): axis Orientation. The horizontal line is as wide as the sample (320px), the vertical one 64px high; the color and thickness are the tokens.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/separator/Separator.ts`, `src/components/separator/Separator.scss`, `src/components/separator/Separator.styles.ts`, `src/components/separator/Separator.stories.ts`, `src/components/separator/index.ts`. Parts: `line`. Slots: none. Spec: `playwright/tests/separator/separator.behavior.spec.ts`.
 ### Coverage

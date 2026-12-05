@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Separator",
   "tag": "civic-separator",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -92,15 +92,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Separator": 2
-        }
-      },
-      "coverage": [
-        "Separator: 2 variant(s), Orientation (Horizontal, Vertical); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

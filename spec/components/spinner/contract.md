@@ -1,6 +1,6 @@
 ---
 component: Spinner
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -56,7 +56,7 @@ Set `label` to what is loading ("Loading results"). Use `decorative` only when s
 
 ## Realizations
 ### Figma
-Drawn in the library as one component, with no axes and no properties (`sketchbook api figma spinner`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/spinner/Spinner.ts`, `Spinner.scss`, `Spinner.styles.ts` (generated), `Spinner.stories.ts`, `index.ts`. Parts: `label`, `icon`. Slots: none. Spec: `playwright/tests/spinner/spinner.behavior.spec.ts`.
 ### Coverage

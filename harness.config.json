@@ -11,9 +11,9 @@
     "preview": "storybook",
     "tests": "playwright",
     "design": {
-      "tool": "figma",
-      "file": "avpN9e9hH057dkfd6oB7rI",
-      "available": true
+      "tool": null,
+      "file": null,
+      "available": false
     }
   },
   "features": {

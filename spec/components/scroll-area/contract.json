@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "ScrollArea",
   "tag": "civic-scroll-area",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -215,22 +215,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "ScrollArea": 2
-        }
-      },
-      "coverage": [
-        "ScrollArea: 2 variant(s), State (Rest, Focus); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "scroll-area.thumb",
-          "contract": "Color of the scrollbar thumb.",
-          "realization": "Drawn by the browser and the operating system, not by the component."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

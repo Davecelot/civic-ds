@@ -1,6 +1,6 @@
 ---
 component: Button
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Spinner]
@@ -73,7 +73,7 @@ One `primary` per view; `tertiary` or `secondary` for alternatives; `ghost` in t
 
 ## Realizations
 ### Figma
-Drawn in the library. Axes, values and property names come from the API vocabulary (`sketchbook api figma button`): Variant, Size, State and Disabled, with Label text, Left icon and Right icon (each an icon swap plus a switch). Not drawn: the link underline on hover (Figma shares a label's text decoration across every variant) and the smaller padding when an icon is shown (auto layout cannot depend on a child's visibility).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/button/Button.ts`, `Button.scss`, `Button.styles.ts` (generated), `Button.stories.ts`, `index.ts`. Parts: `button`, `leading-icon`, `spinner`, `label`, `trailing-icon`. Slots: default, `leading-icon`, `trailing-icon`. Spec: `playwright/tests/button/button.behavior.spec.ts`.
 ### Coverage

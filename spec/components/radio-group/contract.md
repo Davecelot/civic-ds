@@ -1,6 +1,6 @@
 ---
 component: RadioGroup
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -66,7 +66,7 @@ Set `required` only when a choice must be made; preselect with `value` when a se
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma radio-group`): axes Orientation, State (Rest, Focus) and Disabled, three items with the first selected; the dot is half the control, as in the web component (it has no token of its own). Focus draws the ring on the selected item's control (the tab stop), replacing its border. Disabled dims each item, as the styles do.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/radio-group/RadioGroup.ts`, `RadioGroupItem.ts`; parts `group`, `root`, `control`, `label`; slot `default`. Complete.
 ### Coverage

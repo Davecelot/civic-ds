@@ -1,6 +1,6 @@
 ---
 component: Badge
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -67,7 +67,7 @@ Beside a heading, in a table cell, in a list item. Icons go inline with the text
 
 ## Realizations
 ### Figma
-Drawn in the library: axes Variant and State, text properties Label text and the Left icon / Label switches. The border is part of the box (transparent except for tertiary); hover on the filled variants is the fill at 90%. Not drawn: the link underline on hover (Figma shares text decoration across variants), `link-min-height`, and the link underline offset.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/badge/Badge.ts`, `src/components/badge/Badge.scss`, `src/components/badge/Badge.styles.ts`, `src/components/badge/Badge.stories.ts`, `src/components/badge/index.ts`. Parts: `badge`. Slots: `default`. Spec: `playwright/tests/badge/badge.behavior.spec.ts`.
 ### Coverage

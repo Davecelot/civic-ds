@@ -1,0 +1,618 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "Landmark and drawer: the label prop. Group: its group label. Menu button: its text. Trigger: its label prop (default \"Toggle Sidebar\").",
+      "announcements": [],
+      "aria": [
+        "panel: a native nav landmark named by label (aria-label inside the panel's own tree, so no ID reference crosses a shadow root, SB-0009)",
+        "menu: role=list; menu item: role=listitem, set on the hosts only when the author set no role (the pagination pattern); no menu or menuitem roles, since these are site links",
+        "group: role=group named by its group label through an element reference (ariaLabelledByElements, as in Tabs); where unsupported the label text is copied into aria-label; with no label (and no author aria-label or aria-labelledby) the group has no role",
+        "menu button: a native link when href is set, otherwise a native button; active sets aria-current=page on the link",
+        "trigger: a native button with aria-expanded that follows the visible state (panel shown on wide viewports, drawer open on narrow) and aria-controls through an element reference to the panel (ariaControlsElements), never an ID",
+        "drawer: a native modal dialog named by label; the rest of the page is inert while it is open; Escape and a press and release both on the backdrop close it (as in Dialog); focus moves to the first focusable element inside and returns to the trigger on close, whether Escape, the backdrop or an activated menu link closed it",
+        "viewport change: when the panel and the drawer swap while focus is inside the sidebar, focus moves to the trigger (or to the first menu button when the trigger is hidden)",
+        "a collapsed panel (wide) and a closed drawer (narrow) are removed from the accessibility tree and the tab order",
+        "trigger with collapsible=none on a wide viewport: hidden, since it controls nothing there",
+        "forced colors: the current item keeps a visible marker (Highlight) and the panel keeps its border",
+        "closing the panel from code (expanded = false) while focus is inside it moves focus to the trigger",
+        "trigger: aria-keyshortcuts=\"Control+B Meta+B\" announces the toggle shortcut"
+      ],
+      "contrast": [
+        {
+          "bg": "sidebar.bg",
+          "fg": "sidebar.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "sidebar.bg",
+          "fg": "sidebar.group-label.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "sidebar.menu-button.hover.bg",
+          "fg": "sidebar.menu-button.hover.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "sidebar.menu-button.active.bg",
+          "fg": "sidebar.menu-button.active.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "sidebar.bg",
+          "fg": "sidebar.focus-ring.color",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "sidebar.trigger.fg",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "sidebar.focus-ring.color",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; 3px solid ring in sidebar.focus-ring.color.",
+      "keyboard": {
+        "Control+B / Meta+B": "toggles the sidebar like the trigger (panel on wide viewports unless collapsible=none, drawer on narrow); ignored while typing in a text field or editable region",
+        "Enter": "follows the focused link; on the trigger, toggles the panel or opens the drawer",
+        "Escape": "closes the open drawer and returns focus to the trigger",
+        "Shift+Tab": "moves backwards; stays within the open drawer",
+        "Space": "on the trigger, toggles the panel or opens the drawer",
+        "Tab": "moves through the trigger and the links in document order; inside the open drawer it stays within the drawer"
+      },
+      "missingNameWarning": "Warns when label is set to an empty string: an unnamed drawer has no dialog name.",
+      "native": "nav, a, button, dialog",
+      "role": "navigation (panel); list and listitem (menu); group (group); button with aria-expanded (trigger); modal dialog (drawer, narrow viewports)",
+      "targetSize": "Menu buttons are at least 32px high and full width; the trigger is 32px square (WCAG 2.5.8). Menu button and group label text wraps and grows the row instead of clipping (WCAG 1.4.12, 1.4.10).",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.11",
+        "1.4.10",
+        "2.1.1",
+        "2.1.2",
+        "2.4.1",
+        "2.4.3",
+        "2.4.7",
+        "2.5.8",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Keep the list and link semantics the sidebar provides",
+          "pattern": "Menu or menuitem roles on the site links",
+          "why": "The APG reserves menu roles for application menus; site navigation is a landmark with a list of links"
+        },
+        {
+          "alternative": "Set a distinct label on the sidebar (for example \"Documentation\")",
+          "pattern": "Two navigations on a page with the same name",
+          "why": "The APG asks for a unique label per navigation landmark so they can be told apart"
+        },
+        {
+          "alternative": "Put civic-sidebar-trigger in the main content's header, inside the provider",
+          "pattern": "Placing the trigger inside the sidebar",
+          "why": "The trigger must stay reachable while the panel is collapsed or the drawer closed"
+        }
+      ],
+      "category": "organism",
+      "keywords": [
+        "sidebar",
+        "side navigation",
+        "nav",
+        "drawer",
+        "off-canvas",
+        "docs navigation",
+        "app shell"
+      ],
+      "useCases": [
+        {
+          "use": "civic-sidebar-provider with civic-sidebar, groups with a group label, menu buttons with href and active on the current page",
+          "when": "Primary navigation of an app or docs site with many pages in a few sections"
+        },
+        {
+          "use": "collapsible=offcanvas (default) and an civic-sidebar-trigger in the content header",
+          "when": "The panel may be hidden on wide screens to give the content room"
+        },
+        {
+          "use": "collapsible=none; the trigger still opens the drawer on narrow screens",
+          "when": "The panel must always stay visible on wide screens"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "root",
+        "notes": "civic-sidebar: the panel at the inline-start edge, a column of header, content and footer.",
+        "parent": null,
+        "part": "root",
+        "role": "container"
+      },
+      {
+        "name": "nav",
+        "notes": "The navigation landmark, named by label; holds every slotted part.",
+        "parent": "root",
+        "part": "nav",
+        "role": "container"
+      },
+      {
+        "name": "drawer",
+        "notes": "PROPOSAL. Narrow viewports only: the modal surface the nav sits in while open.",
+        "optional": true,
+        "parent": "root",
+        "part": "drawer",
+        "role": "container"
+      }
+    ],
+    "component": "Sidebar",
+    "content": {
+      "default": {
+        "component": "civic-sidebar-header, civic-sidebar-content, civic-sidebar-footer",
+        "multiple": true,
+        "notes": "Optional header, one content region, optional footer, in that order.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "SB-0007",
+      "SB-0009",
+      "SB-0101",
+      "SB-0109",
+      "SB-0110",
+      "SB-0115"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [
+          {
+            "name": "wrapper",
+            "notes": "Row with the panel at the inline start and the main content filling the rest.",
+            "parent": null,
+            "part": "wrapper",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "component": "civic-sidebar",
+            "multiple": true,
+            "notes": "One civic-sidebar and the page's main content, which holds the civic-sidebar-trigger.",
+            "required": true
+          }
+        },
+        "events": {
+          "civic-toggle": {
+            "bubbles": true,
+            "cancelable": false,
+            "composed": true,
+            "detail": null,
+            "native": false,
+            "note": "Fires on the provider after expanded changes, from the trigger or from code. Named and shaped like Collapsible's and Dialog's civic-toggle on purpose. Read host.expanded. Not fired for the drawer."
+          }
+        },
+        "notes": "Every civic-sidebar and civic-sidebar-trigger must be a descendant of one provider. One civic-sidebar per provider; a sidebar added later is picked up. If --civic-sidebar-breakpoint resolves empty, the provider warns once and stays wide.",
+        "props": {
+          "expanded": {
+            "default": true,
+            "note": "Wide viewports: whether the panel is shown. Unlike Collapsible's expanded, it defaults to true on purpose: the navigation is visible until someone hides it. The trigger flips it; code can set it too. The narrow-viewport drawer has its own state, which always starts closed.",
+            "reflect": true,
+            "type": "boolean"
+          }
+        },
+        "summary": "Wraps the sidebar and the main content: lays them out side by side, owns the expanded state and shares it with the sidebar and its trigger.",
+        "tag": "civic-sidebar-provider"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "header",
+            "notes": "Column with the panel's padding and gap.",
+            "parent": null,
+            "part": "header",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Any content.",
+            "required": true
+          }
+        },
+        "notes": "Optional; first child of civic-sidebar.",
+        "summary": "Region at the top of the panel that does not scroll (a product name, a search).",
+        "tag": "civic-sidebar-header"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "content",
+            "notes": "Column that fills the remaining height and scrolls on the block axis.",
+            "parent": null,
+            "part": "content",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "component": "civic-sidebar-group",
+            "multiple": true,
+            "notes": "One or more groups.",
+            "required": true
+          }
+        },
+        "notes": "Required; one per civic-sidebar.",
+        "summary": "The region between header and footer that holds the groups and scrolls when they overflow.",
+        "tag": "civic-sidebar-content"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "footer",
+            "notes": "Column with the panel's padding and gap.",
+            "parent": null,
+            "part": "footer",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Any content.",
+            "required": true
+          }
+        },
+        "notes": "Optional; last child of civic-sidebar.",
+        "summary": "Region at the bottom of the panel that does not scroll.",
+        "tag": "civic-sidebar-footer"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "group",
+            "notes": "Column with the panel's padding.",
+            "parent": null,
+            "part": "group",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "component": "civic-sidebar-group-label, civic-sidebar-menu",
+            "multiple": true,
+            "notes": "An optional group label, then one menu.",
+            "required": true
+          }
+        },
+        "notes": "Named by its civic-sidebar-group-label when it has one.",
+        "role": "group",
+        "summary": "A section of the navigation: an optional group label followed by a menu.",
+        "tag": "civic-sidebar-group"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "label",
+            "notes": "One line, small muted text.",
+            "parent": null,
+            "part": "label",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Text.",
+            "required": true
+          }
+        },
+        "notes": "Direct child of civic-sidebar-group. Not a heading.",
+        "summary": "The short visible name of a group.",
+        "tag": "civic-sidebar-group-label"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "menu",
+            "notes": "Column of items with the menu gap.",
+            "parent": null,
+            "part": "menu",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "component": "civic-sidebar-menu-item",
+            "multiple": true,
+            "notes": "Items only.",
+            "required": true
+          }
+        },
+        "notes": "Inside civic-sidebar-group (or directly in civic-sidebar-content).",
+        "role": "list",
+        "summary": "The list of items in a group.",
+        "tag": "civic-sidebar-menu"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "item",
+            "notes": "Wraps one menu button.",
+            "parent": null,
+            "part": "item",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "component": "civic-sidebar-menu-button",
+            "multiple": false,
+            "notes": "One menu button.",
+            "required": true
+          }
+        },
+        "notes": "Direct child of civic-sidebar-menu.",
+        "role": "listitem",
+        "summary": "One entry of a menu.",
+        "tag": "civic-sidebar-menu-item"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "button",
+            "notes": "Full-width row: optional icon, then the text, which wraps; the row is at least 32px high and grows with the text.",
+            "parent": null,
+            "part": "button",
+            "role": "control"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Text, optionally preceded by a decorative icon.",
+            "required": true
+          }
+        },
+        "events": {
+          "click": {
+            "bubbles": true,
+            "composed": true,
+            "detail": null,
+            "native": true,
+            "note": "Follows the link, or activates the button."
+          }
+        },
+        "notes": "Inside civic-sidebar-menu-item.",
+        "props": {
+          "active": {
+            "default": false,
+            "note": "The current page: aria-current=\"page\" and the filled look. Only one item per sidebar. Ignored without href.",
+            "reflect": true,
+            "type": "boolean"
+          },
+          "href": {
+            "default": "",
+            "note": "The address the item links to. Navigation items always set it. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+            "reflect": true,
+            "type": "text"
+          }
+        },
+        "summary": "The interactive row of an item: a link when href is set, otherwise a button.",
+        "tag": "civic-sidebar-menu-button"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "trigger",
+            "notes": "Square ghost icon button.",
+            "parent": null,
+            "part": "trigger",
+            "role": "control"
+          },
+          {
+            "name": "icon",
+            "notes": "Panel icon, decorative.",
+            "parent": "trigger",
+            "part": "icon",
+            "role": "icon"
+          }
+        ],
+        "events": {
+          "click": {
+            "bubbles": true,
+            "composed": true,
+            "detail": null,
+            "native": true,
+            "note": "Pointer, Enter or Space; toggles."
+          }
+        },
+        "notes": "Anywhere inside civic-sidebar-provider, usually in the main content's header so it stays visible while the panel is hidden.",
+        "props": {
+          "label": {
+            "default": "Toggle Sidebar",
+            "note": "Accessible name of the button (its only text is an icon).",
+            "reflect": true,
+            "type": "text"
+          }
+        },
+        "summary": "An icon button that toggles the panel on wide viewports and opens the drawer on narrow ones.",
+        "tag": "civic-sidebar-trigger"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Yes: the visual reference docs and registry entry, and the APG landmark, disclosure and modal dialog patterns.",
+        "answeredOn": "2026-11-12",
+        "id": "Q0",
+        "question": "Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)?",
+        "status": "answered"
+      },
+      {
+        "answer": "Yes. color.sidebar, color.sidebar-foreground and color.sidebar-border are added (approved by the owner).",
+        "answeredOn": "2026-11-12",
+        "id": "Q1",
+        "question": "Sidebar surface colors: the visual reference has its own sidebar color roles (light neutral 50, dark neutral 900); no semantic token matches both modes. Add semantic tokens?",
+        "recommendation": "Add color.sidebar and color.sidebar-foreground only (plan, Semantic tokens to add); keep accent, border and ring shared. Until then the panel uses color.card, which matches dark and is white in light. color.muted is not usable: in dark it equals color.accent, so hover and the current item would vanish.",
+        "status": "answered"
+      },
+      {
+        "answer": "Yes. size.sidebar.width (256px) and size.sidebar.drawer-width (288px) are added (approved by the owner).",
+        "answeredOn": "2026-11-12",
+        "id": "Q2",
+        "question": "Panel width (16rem wide, 18rem in the drawer): no foundation or semantic size covers it. Which token?",
+        "recommendation": "Add size.sidebar.width and size.sidebar.width-drawer as semantic tokens on new foundation steps (size 256 and 288) through brand.config; until approved the widths are not in the contract.",
+        "status": "answered"
+      },
+      {
+        "answer": "Yes. The shared color.overlay (also used by Dialog) is the drawer backdrop.",
+        "answeredOn": "2026-11-12",
+        "id": "Q3",
+        "question": "Drawer backdrop color: no semantic scrim token exists (Dialog needs the same).",
+        "recommendation": "One shared semantic token color.overlay (black at 50% in both modes), agreed with the Dialog contract; until then the drawer uses the platform's default backdrop.",
+        "status": "answered"
+      },
+      {
+        "answer": "A breakpoint token with a build step (owner decision): breakpoint foundation tokens from the breakpoints standard and a semantic size.breakpoint.narrow; sidebar.breakpoint is inlined into the stylesheet's media query at build time and read at runtime by the provider from --civic-sidebar-breakpoint (getComputedStyle); no literal and no script constant (SB-0109, SB-0110).",
+        "answeredOn": "2026-11-12",
+        "id": "Q4",
+        "question": "Narrow-viewport breakpoint (the visual reference uses 768px). Tokens cannot be used in a media query.",
+        "recommendation": "768px as a documented literal with an allow-literal reason, read by the same media query in styles and script; a breakpoint foundation can replace it later.",
+        "status": "answered"
+      },
+      {
+        "answer": "Yes: activating a menu link in the open drawer closes it.",
+        "answeredOn": "2026-11-12",
+        "id": "Q5",
+        "question": "Should activating a link in the open drawer close it (for single-page apps that do not reload)?",
+        "recommendation": "Yes: close the drawer when a menu button link is activated; a full page load closes it anyway.",
+        "status": "answered"
+      },
+      {
+        "answer": "The manual pass is replaced by the automated screen-reader views (SB-0113): playwright/tests/sidebar/__screen-reader__/sidebar-drawer-closed.txt, sidebar-drawer-open.txt and sidebar-wide.txt, plus the story views in playwright/tests/sidebar/__screen-reader__/stories/.",
+        "answeredOn": "2026-11-12",
+        "id": "Q6",
+        "question": "Manual screen-reader pass (VoiceOver and NVDA) of the landmark name, group names, current page and the drawer.",
+        "recommendation": "Run it before beta, as for the other composites.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "collapsible": {
+        "default": "offcanvas",
+        "note": "Wide viewports only. offcanvas slides the panel out of the layout when the provider is closed; none keeps it always shown and hides the trigger there. Narrow viewports always use the drawer.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "offcanvas",
+          "none"
+        ]
+      },
+      "label": {
+        "default": "Sidebar",
+        "note": "Accessible name of the navigation landmark, and of the drawer on narrow viewports. Give a page's navigations distinct names.",
+        "proposal": true,
+        "reflect": true,
+        "type": "text"
+      }
+    },
+    "states": {
+      "focus-visible": {
+        "tokens": [
+          "sidebar.focus-ring.color",
+          "sidebar.focus-ring.width"
+        ],
+        "trigger": "keyboard focus on a menu button or the trigger"
+      },
+      "hover": {
+        "tokens": [
+          "sidebar.menu-button.hover.bg",
+          "sidebar.menu-button.hover.fg",
+          "sidebar.trigger.hover.bg"
+        ],
+        "trigger": "pointer over a menu button or the trigger"
+      },
+      "open": {
+        "note": "The panel slides along the inline axis; no motion under reduced-motion preferences.",
+        "tokens": [
+          "sidebar.transition-duration",
+          "sidebar.transition-easing",
+          "sidebar.drawer.shadow"
+        ],
+        "trigger": "the provider opens or closes the panel (wide) or the drawer (narrow)"
+      },
+      "selected": {
+        "note": "Spelled active in code, like the pagination link; exposed as the current page.",
+        "tokens": [
+          "sidebar.menu-button.active.bg",
+          "sidebar.menu-button.active.fg",
+          "sidebar.menu-button.active.font-weight"
+        ],
+        "trigger": "active on a menu button (the current page)"
+      }
+    },
+    "summary": "A named navigation panel at the start edge of an app or docs layout: a header, groups of links with a group label, the current page marked, and a footer. On wide viewports it can collapse off-canvas; on narrow viewports it becomes a modal drawer opened by a trigger. Eleven custom elements share state through a provider.",
+    "tag": "civic-sidebar",
+    "tokens": {
+      "sidebar.backdrop": "{color.overlay}",
+      "sidebar.bg": "{color.sidebar}",
+      "sidebar.border.color": "{color.sidebar-border}",
+      "sidebar.border.width": "{border-width.default}",
+      "sidebar.breakpoint": "{size.breakpoint.narrow}",
+      "sidebar.drawer-width": "{size.sidebar.drawer-width}",
+      "sidebar.drawer.shadow": "{elevation.lg}",
+      "sidebar.fg": "{color.sidebar-foreground}",
+      "sidebar.focus-ring.color": "{color.ring}",
+      "sidebar.focus-ring.width": "{focus.ring.width}",
+      "sidebar.font-family": "{font.family.body}",
+      "sidebar.gap": "{space.stack.sm}",
+      "sidebar.group-label.fg": "{color.muted-foreground}",
+      "sidebar.group-label.font-size": "{font.size.caption}",
+      "sidebar.group-label.font-weight": "{font.weight.label}",
+      "sidebar.group-label.height": "{size.control.sm}",
+      "sidebar.group-label.line-height": "{font.line-height.caption}",
+      "sidebar.group-label.padding-x": "{space.inset.sm}",
+      "sidebar.menu-button.active.bg": "{color.accent}",
+      "sidebar.menu-button.active.fg": "{color.accent-foreground}",
+      "sidebar.menu-button.active.font-weight": "{font.weight.label}",
+      "sidebar.menu-button.font-size": "{font.size.control}",
+      "sidebar.menu-button.font-weight": "{font.weight.body}",
+      "sidebar.menu-button.gap": "{space.control.gap.default}",
+      "sidebar.menu-button.height": "{size.control.sm}",
+      "sidebar.menu-button.hover.bg": "{color.accent}",
+      "sidebar.menu-button.hover.fg": "{color.accent-foreground}",
+      "sidebar.menu-button.icon-size": "{size.icon.default}",
+      "sidebar.menu-button.line-height": "{font.line-height.control}",
+      "sidebar.menu-button.padding": "{space.inset.sm}",
+      "sidebar.menu-button.radius": "{radius.control}",
+      "sidebar.menu.gap": "{space.stack.tight}",
+      "sidebar.padding": "{space.inset.sm}",
+      "sidebar.transition-duration": "{motion.duration.normal}",
+      "sidebar.transition-easing": "{motion.easing.standard}",
+      "sidebar.trigger.fg": "{color.foreground}",
+      "sidebar.trigger.hover.bg": "{color.accent}",
+      "sidebar.trigger.icon-size": "{size.icon.default}",
+      "sidebar.trigger.radius": "{radius.control}",
+      "sidebar.trigger.size": "{size.control.sm}",
+      "sidebar.width": "{size.sidebar.width}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "collapsible": [
+          "offcanvas",
+          "none"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Sidebar (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-sidebar` according to `spec/components/sidebar/contract.json`: A named navigation panel at the start edge of an app or docs layout: a header, groups of links with a group label, the current page marked, and a footer. On wide viewports it can collapse off-canvas; on narrow viewports it becomes a modal drawer opened by a trigger. Eleven custom elements share state through a provider.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/sidebar/contract.json` |\n| 2 | `src/components/sidebar/SidebarProvider.ts` |\n| 3 | `src/components/sidebar/Sidebar.ts` |\n| 4 | `src/components/sidebar/SidebarHeader.ts` |\n| 5 | `src/components/sidebar/SidebarContent.ts` |\n| 6 | `src/components/sidebar/SidebarFooter.ts` |\n| 7 | `src/components/sidebar/SidebarGroup.ts` |\n| 8 | `src/components/sidebar/SidebarGroupLabel.ts` |\n| 9 | `src/components/sidebar/SidebarMenu.ts` |\n| 10 | `src/components/sidebar/SidebarMenuItem.ts` |\n| 11 | `src/components/sidebar/SidebarMenuButton.ts` |\n| 12 | `src/components/sidebar/SidebarTrigger.ts` |\n| 13 | `src/components/sidebar/context.ts` |\n| 14 | `src/components/sidebar/index.ts` |\n| 15 | `src/components/sidebar/Sidebar.scss` |\n| 16 | `src/components/sidebar/Sidebar.styles.ts` |\n| 17 | `src/components/sidebar/Sidebar.stories.ts` |\n| 18 | `playwright/tests/sidebar/sidebar.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/sidebar/sidebar.behavior.spec.ts`.\n\n- native nav landmark named by label; label and collapsible reflect their defaults\n- empty label warns once in the console\n- menus are role=list with role=listitem items; an author role is kept; no menu roles\n- groups named by their group label through ariaLabelledByElements (Chromium accessibility tree), including a label added later\n- menu button renders a link with href, a button without; click is native, bubbles and composes\n- active sets aria-current=page only with href; one current item\n- trigger: native button named by label, aria-expanded per mode, ariaControlsElements to civic-sidebar, no ID\n- provider expanded reflects, defaults to true; civic-toggle bubbles and composes from the trigger and from code\n- offcanvas: collapsed panel has zero width, is hidden from the accessibility tree and the tab order; Enter and Space toggle\n- Collapsed story starts hidden; collapsible=none never hides and hides the trigger (wide)\n- Tab order: links in document order, then the trigger\n- focus ring keyboard-only in the focus-ring token; hover and current fill, color and weight from tokens\n- panel width, height, colors and border, menu button height and trigger size from tokens\n- the media query equals (width < sidebar.breakpoint), inlined at build time\n- RTL: panel at the right edge (wide), drawer at the right edge (narrow)\n- dark mode panel color; forced colors: Highlight marker on the current item, panel border kept; reduced motion: no transition\n- narrow: panel out of the layout; trigger opens a modal dialog drawer named by label; Enter opens it; focus moves inside\n- Tab wraps from the last focusable to the first and Shift+Tab back, inside the open drawer; a summary counts, hidden candidates do not\n- Escape and a press and release on the backdrop close it and return focus to the trigger; a drag from inside does not\n- activating a menu link closes the drawer; crossing to wide closes it and shows the panel\n- focus inside the sidebar moves to the trigger when the viewport crosses the breakpoint, both ways\n- an empty breakpoint token warns once and keeps the wide layout\n- trigger re-links to a sidebar added later; warns once without ariaControlsElements\n- without ariaLabelledByElements, the copied group name follows a label text change\n- a long menu button or group label wraps without clipping and grows the row\n- the drawer leaves expanded and civic-toggle alone; drawer width, surface and backdrop from tokens; collapsible=none still gives a drawer\n- axe clean: Default, Collapsed, Not collapsible, Narrow drawer open, RTL, Dark\n- a modified or non-primary click on a menu link keeps the drawer open\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: navigation (panel); list and listitem (menu); group (group); button with aria-expanded (trigger); modal dialog (drawer, narrow viewports).\n- Native approach: nav, a, button, dialog.\n- Accessible name: Landmark and drawer: the label prop. Group: its group label. Menu button: its text. Trigger: its label prop (default \"Toggle Sidebar\")..\n- Keyboard `Tab`: moves through the trigger and the links in document order; inside the open drawer it stays within the drawer.\n- Keyboard `Shift+Tab`: moves backwards; stays within the open drawer.\n- Keyboard `Enter`: follows the focused link; on the trigger, toggles the panel or opens the drawer.\n- Keyboard `Space`: on the trigger, toggles the panel or opens the drawer.\n- Keyboard `Escape`: closes the open drawer and returns focus to the trigger.\n- Keyboard `Control+B / Meta+B`: toggles the sidebar like the trigger (panel on wide viewports unless collapsible=none, drawer on narrow); ignored while typing in a text field or editable region.\n- ARIA: panel: a native nav landmark named by label (aria-label inside the panel's own tree, so no ID reference crosses a shadow root, SB-0009).\n- ARIA: menu: role=list; menu item: role=listitem, set on the hosts only when the author set no role (the pagination pattern); no menu or menuitem roles, since these are site links.\n- ARIA: group: role=group named by its group label through an element reference (ariaLabelledByElements, as in Tabs); where unsupported the label text is copied into aria-label; with no label (and no author aria-label or aria-labelledby) the group has no role.\n- ARIA: menu button: a native link when href is set, otherwise a native button; active sets aria-current=page on the link.\n- ARIA: trigger: a native button with aria-expanded that follows the visible state (panel shown on wide viewports, drawer open on narrow) and aria-controls through an element reference to the panel (ariaControlsElements), never an ID.\n- ARIA: drawer: a native modal dialog named by label; the rest of the page is inert while it is open; Escape and a press and release both on the backdrop close it (as in Dialog); focus moves to the first focusable element inside and returns to the trigger on close, whether Escape, the backdrop or an activated menu link closed it.\n- ARIA: viewport change: when the panel and the drawer swap while focus is inside the sidebar, focus moves to the trigger (or to the first menu button when the trigger is hidden).\n- ARIA: a collapsed panel (wide) and a closed drawer (narrow) are removed from the accessibility tree and the tab order.\n- ARIA: trigger with collapsible=none on a wide viewport: hidden, since it controls nothing there.\n- ARIA: forced colors: the current item keeps a visible marker (Highlight) and the panel keeps its border.\n- ARIA: closing the panel from code (expanded = false) while focus is inside it moves focus to the trigger.\n- ARIA: trigger: aria-keyshortcuts=\"Control+B Meta+B\" announces the toggle shortcut.\n- WCAG references: 1.3.1, 1.4.3, 1.4.11, 1.4.10, 2.1.1, 2.1.2, 2.4.1, 2.4.3, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- trigger size: the visual reference is 28px; 32px is the system small control size (WCAG 2.5.8 target size)\n- collapsible=none on narrow viewports: the visual reference renders a plain block and loses the navigation on phones; here the trigger still opens the drawer\n- drawer focus wrap: the native modal lets Tab leave the last control for the browser UI, so a keydown handler on the drawer wraps from last to first and back; custom elements count as focusable only when their shadow root delegates focus, and hidden or inert candidates are skipped\n- drawer motion: it slides in on open (@starting-style) and closes without an exit slide\n- menu button and group label text: the visual reference truncates on one line; wrapping keeps text spacing and zoom readable (WCAG 1.4.12, 1.4.10), and one line still renders 32px high\n- aria-controls: set through ariaControlsElements; Chromium reflects it as an empty aria-controls attribute; where the property is missing there is no aria-controls (informative only) and the trigger warns once in the console (SB-0108)\n- href default: a menu button without an address carries href=\"\" on the host and renders a native button\n\n## Open questions\n\n- Q0 (answered): Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)? Answer/recommendation: Yes: the visual reference docs and registry entry, and the APG landmark, disclosure and modal dialog patterns..\n- Q1 (answered): Sidebar surface colors: the visual reference has its own sidebar color roles (light neutral 50, dark neutral 900); no semantic token matches both modes. Add semantic tokens? Answer/recommendation: Yes. color.sidebar, color.sidebar-foreground and color.sidebar-border are added (approved by the owner)..\n- Q2 (answered): Panel width (16rem wide, 18rem in the drawer): no foundation or semantic size covers it. Which token? Answer/recommendation: Yes. size.sidebar.width (256px) and size.sidebar.drawer-width (288px) are added (approved by the owner)..\n- Q3 (answered): Drawer backdrop color: no semantic scrim token exists (Dialog needs the same). Answer/recommendation: Yes. The shared color.overlay (also used by Dialog) is the drawer backdrop..\n- Q4 (answered): Narrow-viewport breakpoint (the visual reference uses 768px). Tokens cannot be used in a media query. Answer/recommendation: A breakpoint token with a build step (owner decision): breakpoint foundation tokens from the breakpoints standard and a semantic size.breakpoint.narrow; sidebar.breakpoint is inlined into the stylesheet's media query at build time and read at runtime by the provider from --civic-sidebar-breakpoint (getComputedStyle); no literal and no script constant (SB-0109, SB-0110)..\n- Q5 (answered): Should activating a link in the open drawer close it (for single-page apps that do not reload)? Answer/recommendation: Yes: activating a menu link in the open drawer closes it..\n- Q6 (answered): Manual screen-reader pass (VoiceOver and NVDA) of the landmark name, group names, current page and the drawer. Answer/recommendation: The manual pass is replaced by the automated screen-reader views (SB-0113): playwright/tests/sidebar/__screen-reader__/sidebar-drawer-closed.txt, sidebar-drawer-open.txt and sidebar-wide.txt, plus the story views in playwright/tests/sidebar/__screen-reader__/stories/..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

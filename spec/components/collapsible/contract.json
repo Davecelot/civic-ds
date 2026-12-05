@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Collapsible",
   "tag": "civic-collapsible",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -264,15 +264,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Collapsible": 6
-        }
-      },
-      "coverage": [
-        "Collapsible: 6 variant(s), State (Rest, Focus) x Open (False, True) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

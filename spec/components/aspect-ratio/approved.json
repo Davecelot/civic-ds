@@ -1,0 +1,115 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "None. The slotted content is named as usual (alt text on an img, title on an iframe).",
+      "announcements": [],
+      "aria": [
+        "adds no role, no ARIA and no focus stop",
+        "the slotted content keeps its own semantics and accessible name"
+      ],
+      "contrast": [],
+      "keyboard": {},
+      "role": "none: the box adds no semantics",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.1.1",
+        "1.4.4",
+        "1.4.10"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Give the img alt text, or alt=\"\" if purely decorative",
+          "pattern": "Image without alt text inside the box",
+          "why": "The box does not name its content"
+        },
+        {
+          "alternative": "Wrap them in one element",
+          "pattern": "Several children in the box",
+          "why": "They are all stretched over each other"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "aspect ratio",
+        "ratio",
+        "16:9",
+        "media",
+        "image",
+        "video",
+        "frame"
+      ],
+      "useCases": [
+        {
+          "use": "civic-aspect-ratio with ratio=16/9 around the media",
+          "when": "An image or video must keep its shape while the width changes"
+        },
+        {
+          "use": "the default ratio of 1",
+          "when": "A square avatar or thumbnail slot"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "frame",
+        "notes": "The box that holds the ratio; the slotted child is stretched to fill it.",
+        "parent": null,
+        "part": "frame",
+        "role": "container"
+      }
+    ],
+    "component": "AspectRatio",
+    "content": {
+      "default": {
+        "multiple": false,
+        "notes": "One child, usually an image, video or iframe. It is stretched to fill the box; set object-fit on it to crop or contain.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-005",
+      "D-011",
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Number or a/b fraction in the ratio attribute.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How is the ratio written?",
+        "recommendation": "A number, plus the fraction form 16/9 which is easier to read than 1.7778.",
+        "status": "answered"
+      },
+      {
+        "answer": "The author sets object-fit on the child.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Crop or contain the child?",
+        "recommendation": "Neither: the child fills the box; the author chooses object-fit, so the component stays neutral.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "ratio": {
+        "default": 1,
+        "note": "Width divided by height. Accepts a number (1.7778) or a fraction written as 16/9. Invalid or non-positive values fall back to 1.",
+        "type": "number"
+      }
+    },
+    "states": {},
+    "summary": "A box that keeps a fixed width-to-height ratio for the media or content placed inside it.",
+    "tag": "civic-aspect-ratio",
+    "tokens": {}
+  },
+  "plan": "# Plan: AspectRatio (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-aspect-ratio` according to `spec/components/aspect-ratio/contract.json`: A box that keeps a fixed width-to-height ratio for the media or content placed inside it.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/aspect-ratio/contract.json` |\n| 2 | `src/components/aspect-ratio/AspectRatio.ts` |\n| 3 | `src/components/aspect-ratio/AspectRatio.scss` |\n| 4 | `src/components/aspect-ratio/AspectRatio.styles.ts` |\n| 5 | `src/components/aspect-ratio/AspectRatio.stories.ts` |\n| 6 | `src/components/aspect-ratio/index.ts` |\n| 7 | `playwright/tests/aspect-ratio/aspect-ratio.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/aspect-ratio/aspect-ratio.behavior.spec.ts`.\n\n- square by default; numeric, fraction and changing ratio\n- invalid ratios fall back to 1\n- slotted child fills the box; tall content does not stretch it\n- no role or focus stop; child keeps its name; axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none: the box adds no semantics.\n- Accessible name: None. The slotted content is named as usual (alt text on an img, title on an iframe)..\n- ARIA: adds no role, no ARIA and no focus stop.\n- ARIA: the slotted content keeps its own semantics and accessible name.\n- WCAG references: 1.1.1, 1.4.4, 1.4.10.\n\n## Risks and known drift\n\n- ratio syntax: the visual reference takes a number only\n\n## Open questions\n\n- Q1 (answered): How is the ratio written? Answer/recommendation: Number or a/b fraction in the ratio attribute..\n- Q2 (answered): Crop or contain the child? Answer/recommendation: The author sets object-fit on the child..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

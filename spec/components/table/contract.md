@@ -1,6 +1,6 @@
 ---
 component: Table
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -58,7 +58,7 @@ Put the caption first or last in the markup; it always draws below the table.
 
 ## Realizations
 ### Figma
-Drawn in the library: one table with header, two body rows (the second selected), footer and caption. Not drawn: row hover.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/table/Table.ts, src/components/table/TableHeader.ts, src/components/table/TableBody.ts, src/components/table/TableFooter.ts, src/components/table/TableRow.ts, src/components/table/TableHead.ts, src/components/table/TableCell.ts, src/components/table/TableCaption.ts. Parts: none. Slots: default.
 ### Coverage

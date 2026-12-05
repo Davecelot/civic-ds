@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Card",
   "tag": "civic-card",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -133,15 +133,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Card": 2
-        }
-      },
-      "coverage": [
-        "Card: 2 variant(s), Size (Medium, Small); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

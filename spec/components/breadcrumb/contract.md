@@ -1,6 +1,6 @@
 ---
 component: Breadcrumb
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -61,7 +61,7 @@ Set `label` for the page language. Replace the chevron with a slash by slotting 
 
 ## Realizations
 ### Figma
-Drawn in the library: one trail (link, separator, collapsed crumbs, separator, current page). Not drawn: link hover and focus, and the wider gap from a wide viewport.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/breadcrumb/`: `Breadcrumb.ts` (`civic-breadcrumb`), `BreadcrumbList.ts`, `BreadcrumbItem.ts`, `BreadcrumbLink.ts`, `BreadcrumbPage.ts`, `BreadcrumbSeparator.ts`, `BreadcrumbEllipsis.ts`; one shared `Breadcrumb.scss`. Parts `nav`, `link`, `page`, `icon`, `label`.
 ### Coverage

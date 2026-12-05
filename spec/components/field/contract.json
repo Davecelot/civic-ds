@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Field",
   "tag": "civic-field",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -469,23 +469,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Field": 4,
-          "FieldSet": 1,
-          "FieldGroup": 1,
-          "FieldSeparator": 1,
-          "FieldTitle": 1
-        }
-      },
-      "coverage": [
-        "Field: 4 variant(s), Orientation (Vertical, Horizontal) x Validation (None, Error); read back ok",
-        "FieldSet: 1 variant(s); read back ok",
-        "FieldGroup: 1 variant(s); read back ok",
-        "FieldSeparator: 1 variant(s); read back ok",
-        "FieldTitle: 1 variant(s); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

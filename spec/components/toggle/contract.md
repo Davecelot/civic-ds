@@ -1,6 +1,6 @@
 ---
 component: Toggle
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -68,7 +68,7 @@ Group related toggles in Toggle Group. Toolbars may hold several toggles.
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma toggle`): axes Variant (Ghost, Tertiary), Size, State (Rest, Hover, Focus), Selected and Disabled, with a Label text property.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/toggle/Toggle.ts`, part `button`, slot `default`. Complete.
 ### Coverage

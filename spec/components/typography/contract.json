@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Typography",
   "tag": "civic-typography",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -261,42 +261,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Typography": 12
-        }
-      },
-      "coverage": [
-        "Typography: 12 variant(s), Kind (H1, H2, H3, H4, P, Blockquote, List, Inline code, Lead, Large, Small, Muted); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "typography.blockquote.margin-top",
-          "contract": "Space before a block when it follows another one in prose.",
-          "realization": "Each variant is one block: flow spacing between blocks is not drawn."
-        },
-        {
-          "aspect": "typography.h2.margin-top",
-          "contract": "Space before a block when it follows another one in prose.",
-          "realization": "Each variant is one block: flow spacing between blocks is not drawn."
-        },
-        {
-          "aspect": "typography.h3.margin-top",
-          "contract": "Space before a block when it follows another one in prose.",
-          "realization": "Each variant is one block: flow spacing between blocks is not drawn."
-        },
-        {
-          "aspect": "typography.list.margin-block",
-          "contract": "Space before a block when it follows another one in prose.",
-          "realization": "Each variant is one block: flow spacing between blocks is not drawn."
-        },
-        {
-          "aspect": "typography.p.margin-top",
-          "contract": "Space before a block when it follows another one in prose.",
-          "realization": "Each variant is one block: flow spacing between blocks is not drawn."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

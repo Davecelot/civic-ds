@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Command",
   "tag": "civic-command",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -617,37 +617,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Command": 4
-        }
-      },
-      "coverage": [
-        "Command: 4 variant(s), Selected (False, True) x Disabled (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "command.empty.padding-y",
-          "contract": "Block padding of the empty state.",
-          "realization": "The library draws the filled list; the empty state shows only with no match, which a static set has no axis for."
-        },
-        {
-          "aspect": "command.item.active.shortcut-fg",
-          "contract": "Shortcut color on the active item.",
-          "realization": "The drawn active item (Calendar) has no shortcut, so there is no shortcut to color."
-        },
-        {
-          "aspect": "command.list.max-height",
-          "contract": "Height at which the list starts to scroll.",
-          "realization": "The drawn list is shorter than the maximum height; Figma cannot express a scroll threshold."
-        },
-        {
-          "aspect": "command.list.scroll-padding",
-          "contract": "Scroll padding that keeps the active item clear of the edges while scrolling.",
-          "realization": "Scroll behavior has no equivalent in a static component."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

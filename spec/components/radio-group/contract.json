@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "RadioGroup",
   "tag": "civic-radio-group",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -329,15 +329,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "RadioGroup": 6
-        }
-      },
-      "coverage": [
-        "RadioGroup: 6 variant(s), Orientation (Vertical, Horizontal) x State (Rest, Focus) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

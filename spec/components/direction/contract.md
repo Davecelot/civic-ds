@@ -1,6 +1,6 @@
 ---
 component: Direction
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -54,7 +54,7 @@ Set `dir` to the language's direction; keep `lang` on the content in step.
 
 ## Realizations
 ### Figma
-Drawn in the library as an empty sample frame. It has no look: it only sets the reading direction of what it holds.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/direction/Direction.ts. Parts: .
 ### Coverage

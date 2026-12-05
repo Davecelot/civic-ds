@@ -1,6 +1,6 @@
 ---
 component: InputGroup
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Button, Input]
@@ -72,7 +72,7 @@ Use `civic-input-group-text` for symbols and units, `civic-input-group-button` f
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma input-group`): axes State (Rest, Focus) and Validation; a full-width shell with no padding of its own, one inline-start addon (its start padding, block padding and gap, holding an icon) and the input filling the rest with its own padding, as the styles lay them out. Not drawn: addons at the end, above or below (`block-padding`), addon text and buttons.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/input-group/`: `InputGroup.ts`, `InputGroupAddon.ts`, `InputGroupText.ts`, `InputGroupButton.ts` and one stylesheet. Complete.
 ### Coverage

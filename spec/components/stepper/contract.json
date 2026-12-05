@@ -189,8 +189,15 @@
       ]
     },
     "design": {
-      "status": "not-started",
-      "coverage": [],
+      "status": "partial",
+      "properties": {
+        "sets": {
+          "Stepper": 8
+        }
+      },
+      "coverage": [
+        "Stepper: 8 variant(s), Orientation (Horizontal, Vertical) x Size (Tiny, Small, Medium, Large); read back ok"
+      ],
       "drift": []
     }
   },

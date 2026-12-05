@@ -24,11 +24,6 @@ test-results/
 # OS
 .DS_Store
 
-# Design sync outputs rebuilt by `sketchbook sync` / `sync compare` (Figma read-back *.fg.json and state JSON stay tracked)
-generated/design/figma/
-generated/design/compare/**/*.sb.json
-generated/design/compare/**/*.sb.png
-
 # Env, logs, packs, coverage
 .env
 .env.*

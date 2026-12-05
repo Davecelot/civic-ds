@@ -1,6 +1,6 @@
 ---
 component: Empty
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -57,7 +57,7 @@ Icon media + title + description, then one primary `civic-button` and an optiona
 
 ## Realizations
 ### Figma
-Drawn in the library: media icon box, title, description and content as samples. Not drawn: the larger padding from a wide viewport (`padding-lg`) and the description link states.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/empty/`: `Empty.ts` (`civic-empty`), `EmptyHeader.ts`, `EmptyMedia.ts`, `EmptyTitle.ts`, `EmptyDescription.ts`, `EmptyContent.ts`; one shared `Empty.scss`.
 ### Coverage

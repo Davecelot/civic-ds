@@ -1,6 +1,6 @@
 ---
 component: NativeSelect
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -66,7 +66,7 @@ Inside a form. Children can change after load; the shadow select follows.
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma native-select`): axes Size, State (Rest, Focus), Validation and Disabled; text properties Label, Description and Error, booleans Required and Description. The select shows a fixed "Select an option" text and the chevron. Disabled dims the select only, not the label, description or error. The select binds the block padding. Not drawn: the popup's option colors, which the browser draws (`realizations.design`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/native-select/NativeSelect.ts`; parts `field`, `label`, `required-indicator`, `control`, `select`, `icon`, `description`, `error`.
 ### Coverage

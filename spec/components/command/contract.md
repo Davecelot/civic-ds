@@ -1,6 +1,6 @@
 ---
 component: Command
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -102,7 +102,7 @@ Search text and items: control size (14px) and line height. Group heading: capti
 
 ## Realizations
 ### Figma
-Not realized yet.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Lit elements in `src/components/command/` sharing state through context; the search field in `civic-command-input`'s shadow root with `delegatesFocus`; `ariaActiveDescendantElement` and `ariaControlsElements` set on the inner input; roles as host attributes on list, group and item; the roving-focus controller does not apply (DOM focus never moves to the items). Enter is ignored while an input method is composing text. Behavior spec: `playwright/tests/command/command.behavior.spec.ts` (34 tests, written and seen failing before the code).
 ### Coverage

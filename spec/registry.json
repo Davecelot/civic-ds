@@ -5,189 +5,189 @@
     {
       "name": "Accordion",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-accordion",
       "path": "spec/components/accordion"
     },
     {
       "name": "Alert",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-alert",
       "path": "spec/components/alert"
     },
     {
       "name": "Aspect Ratio",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-aspect-ratio",
       "path": "spec/components/aspect-ratio"
     },
     {
       "name": "Avatar",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-avatar",
       "path": "spec/components/avatar"
     },
     {
       "name": "Badge",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-badge",
       "path": "spec/components/badge"
     },
     {
       "name": "Breadcrumb",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-breadcrumb",
       "path": "spec/components/breadcrumb"
     },
     {
       "name": "Button",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-button",
       "path": "spec/components/button"
     },
     {
       "name": "Button Group",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-button-group",
       "path": "spec/components/button-group"
     },
     {
       "name": "Card",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-card",
       "path": "spec/components/card"
     },
     {
       "name": "Checkbox",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-checkbox",
       "path": "spec/components/checkbox"
     },
     {
       "name": "Collapsible",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-collapsible",
       "path": "spec/components/collapsible"
     },
     {
       "name": "Direction",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-direction",
       "path": "spec/components/direction"
     },
     {
       "name": "Empty",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-empty",
       "path": "spec/components/empty"
     },
     {
       "name": "Field",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-field",
       "path": "spec/components/field"
     },
     {
       "name": "Input",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-input",
       "path": "spec/components/input"
     },
     {
       "name": "Input Group",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-input-group",
       "path": "spec/components/input-group"
     },
     {
       "name": "Item",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-item",
       "path": "spec/components/item"
     },
     {
       "name": "Kbd",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-kbd",
       "path": "spec/components/kbd"
     },
     {
       "name": "Label",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-label",
       "path": "spec/components/label"
     },
     {
       "name": "Native Select",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-native-select",
       "path": "spec/components/native-select"
     },
     {
       "name": "Pagination",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-pagination",
       "path": "spec/components/pagination"
     },
     {
       "name": "Progress",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-progress",
       "path": "spec/components/progress"
     },
     {
       "name": "Radio Group",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-radio-group",
       "path": "spec/components/radio-group"
     },
     {
       "name": "Scroll Area",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-scroll-area",
       "path": "spec/components/scroll-area"
     },
     {
       "name": "Separator",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-separator",
       "path": "spec/components/separator"
     },
     {
       "name": "Skeleton",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-skeleton",
       "path": "spec/components/skeleton"
     },
     {
       "name": "Slider",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-slider",
       "path": "spec/components/slider"
     },
@@ -201,14 +201,14 @@
     {
       "name": "Spinner",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-spinner",
       "path": "spec/components/spinner"
     },
     {
       "name": "Switch",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-switch",
       "path": "spec/components/switch"
     },
@@ -222,63 +222,63 @@
     {
       "name": "Table",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-table",
       "path": "spec/components/table"
     },
     {
       "name": "Tabs",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-tabs",
       "path": "spec/components/tabs"
     },
     {
       "name": "Textarea",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-textarea",
       "path": "spec/components/textarea"
     },
     {
       "name": "Toggle",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-toggle",
       "path": "spec/components/toggle"
     },
     {
       "name": "Toggle Group",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-toggle-group",
       "path": "spec/components/toggle-group"
     },
     {
       "name": "Typography",
       "tier": 1,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-typography",
       "path": "spec/components/typography"
     },
     {
       "name": "Sidebar",
       "tier": 2,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-sidebar",
       "path": "spec/components/sidebar"
     },
     {
       "name": "Dialog",
       "tier": 2,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-dialog",
       "path": "spec/components/dialog"
     },
     {
       "name": "Command",
       "tier": 2,
-      "status": "stable",
+      "status": "code-only",
       "tag": "civic-command",
       "path": "spec/components/command"
     }

@@ -1,0 +1,222 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "None. Card has no role, so it is not a landmark or a named region; the title is a visual heading. For a heading in the document outline, put a real heading element inside civic-card-title.",
+      "announcements": [],
+      "aria": [
+        "no roles or ARIA on any card element: content keeps its own semantics",
+        "civic-card-header sets data-has-action (presentation only)"
+      ],
+      "contrast": [
+        {
+          "bg": "card.bg",
+          "fg": "card.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "card.bg",
+          "fg": "card.description.fg",
+          "kind": "text"
+        }
+      ],
+      "keyboard": {},
+      "role": "none (generic container)",
+      "targetSize": "Card itself is not interactive; controls placed in it follow their own components.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.10"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Separator or Item inside one card",
+          "pattern": "Nesting cards inside cards",
+          "why": "Stacked borders and shadows flatten the hierarchy and waste space"
+        },
+        {
+          "alternative": "Plain layout",
+          "pattern": "Using a card as the only way to group a whole page",
+          "why": "A page-wide card adds a border without grouping anything"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "card",
+        "surface",
+        "panel",
+        "container",
+        "header",
+        "footer"
+      ],
+      "useCases": [
+        {
+          "use": "civic-card with civic-card-header, civic-card-content, civic-card-footer",
+          "when": "Group related content with an optional title and actions"
+        },
+        {
+          "use": "size=small",
+          "when": "A dense list of cards or a sidebar panel"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "root",
+        "notes": "The host is the card surface (border, radius, shadow); its parts are child elements in the default slot.",
+        "parent": null,
+        "role": "container"
+      }
+    ],
+    "component": "Card",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "civic-card-header, civic-card-content and civic-card-footer, in reading order.",
+        "required": false
+      }
+    },
+    "decisions": [
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-card-title, civic-card-description and an optional civic-card-action.",
+            "required": false
+          }
+        },
+        "notes": "Sets the data-has-action host attribute from slotchange; sibling selectors do not cross shadow roots.",
+        "summary": "Groups title, description and an optional action. A civic-card-action child moves the action to the end of the header.",
+        "tag": "civic-card-header"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Title text.",
+            "required": true
+          }
+        },
+        "summary": "The card's heading text.",
+        "tag": "civic-card-title"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Description text.",
+            "required": false
+          }
+        },
+        "summary": "Supporting text under the title, in muted color.",
+        "tag": "civic-card-description"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "A control such as civic-button.",
+            "required": false
+          }
+        },
+        "summary": "An action (button, menu trigger) placed at the end of the header, spanning title and description.",
+        "tag": "civic-card-action"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Any content.",
+            "required": false
+          }
+        },
+        "summary": "The card's main content, inset like the header.",
+        "tag": "civic-card-content"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Actions or text, laid out in a row.",
+            "required": false
+          }
+        },
+        "summary": "A row of actions or summary text at the bottom of the card.",
+        "tag": "civic-card-footer"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Host attribute from slotchange (data-has-action).",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How does the header know it has an action, without sibling selectors across shadow roots?",
+        "recommendation": "civic-card-header listens to slotchange and sets data-has-action on itself; CSS keys off that attribute.",
+        "status": "answered"
+      },
+      {
+        "answer": "Out of scope for v1.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Optional header and footer borders?",
+        "recommendation": "Not in v1: no class hooks in Web Components; add boolean props when a use case appears.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "size": {
+        "default": "medium",
+        "note": "medium: 24px padding and gap. small: 16px.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "medium",
+          "small"
+        ]
+      }
+    },
+    "states": {},
+    "summary": "A surface that groups related content and actions: header, title, description, action, content and footer (a family of Web Components).",
+    "tag": "civic-card",
+    "tokens": {
+      "card.bg": "{color.card}",
+      "card.border": "{color.border}",
+      "card.border-width": "{border-width.default}",
+      "card.description.fg": "{color.muted-foreground}",
+      "card.description.font-size": "{font.size.body}",
+      "card.description.line-height": "{font.line-height.body}",
+      "card.fg": "{color.card-foreground}",
+      "card.font-family": "{font.family.body}",
+      "card.gap": "{space.inset.surface}",
+      "card.gap-sm": "{space.stack.loose}",
+      "card.header-gap": "{space.stack.sm}",
+      "card.padding": "{space.inset.surface}",
+      "card.padding-sm": "{space.stack.loose}",
+      "card.radius": "{radius.large}",
+      "card.shadow": "{elevation.sm}",
+      "card.title.font-size": "{font.size.heading}",
+      "card.title.font-weight": "{font.weight.heading}",
+      "card.title.line-height": "{font.line-height.heading}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "size": [
+          "medium",
+          "small"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Card (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-card` according to `spec/components/card/contract.json`: A surface that groups related content and actions: header, title, description, action, content and footer (a family of Web Components).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/card/contract.json` |\n| 2 | `src/components/card/Card.ts` |\n| 3 | `src/components/card/CardHeader.ts` |\n| 4 | `src/components/card/CardTitle.ts` |\n| 5 | `src/components/card/CardDescription.ts` |\n| 6 | `src/components/card/CardAction.ts` |\n| 7 | `src/components/card/CardContent.ts` |\n| 8 | `src/components/card/CardFooter.ts` |\n| 9 | `src/components/card/Card.scss` |\n| 10 | `src/components/card/Card.styles.ts` |\n| 11 | `src/components/card/Card.stories.ts` |\n| 12 | `src/components/card/index.ts` |\n| 13 | `playwright/tests/card/card.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/card/card.behavior.spec.ts`.\n\n- all seven elements registered\n- border, radius, padding, gap from tokens\n- size small tightens padding, gap and part inset; parts outside a card use the default inset\n- card colors in light and dark\n- title and description typography\n- data-has-action set and cleared with slotchange; action at the end spanning both rows\n- no roles or ARIA on any part\n- content in reading order\n- axe clean (default, with action, small, content only)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none (generic container).\n- Accessible name: None. Card has no role, so it is not a landmark or a named region; the title is a visual heading. For a heading in the document outline, put a real heading element inside civic-card-title..\n- ARIA: no roles or ARIA on any card element: content keeps its own semantics.\n- ARIA: civic-card-header sets data-has-action (presentation only).\n- WCAG references: 1.3.1, 1.4.3, 1.4.10.\n\n## Risks and known drift\n\n- header and footer borders: the reference implementation adds padding with [.border-b] and [.border-t] class hooks\n- part inset: the reference implementation hard-codes px-6 on each part and relies on size variants reaching them through group selectors\n\n## Open questions\n\n- Q1 (answered): How does the header know it has an action, without sibling selectors across shadow roots? Answer/recommendation: Host attribute from slotchange (data-has-action)..\n- Q2 (answered): Optional header and footer borders? Answer/recommendation: Out of scope for v1..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

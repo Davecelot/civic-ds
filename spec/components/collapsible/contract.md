@@ -1,6 +1,6 @@
 ---
 component: Collapsible
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -60,7 +60,7 @@ Use `expanded` for content that should start visible. Use `disabled` only with a
 
 ## Realizations
 ### Figma
-Drawn in the library: axes State, Open and Disabled: a trigger with sample text and the content.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/collapsible/Collapsible.ts, src/components/collapsible/CollapsibleTrigger.ts, src/components/collapsible/CollapsibleContent.ts, src/components/collapsible/context.ts. Parts: trigger, content, inner.
 ### Coverage

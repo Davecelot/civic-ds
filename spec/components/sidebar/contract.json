@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Sidebar",
   "tag": "civic-sidebar",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -660,32 +660,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Sidebar": 12
-        }
-      },
-      "coverage": [
-        "Sidebar: 12 variant(s), State (Rest, Hover, Focus) x Selected (False, True) x Open (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "sidebar.backdrop",
-          "contract": "Backdrop color behind the narrow-viewport drawer.",
-          "realization": "The library draws the wide-viewport panel; the drawer exists only below the breakpoint."
-        },
-        {
-          "aspect": "sidebar.drawer-width",
-          "contract": "Width of the narrow-viewport drawer.",
-          "realization": "The drawer exists only below the breakpoint and is not a library variant."
-        },
-        {
-          "aspect": "sidebar.drawer.shadow",
-          "contract": "Shadow of the narrow-viewport drawer.",
-          "realization": "The drawer exists only below the breakpoint and is not a library variant."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

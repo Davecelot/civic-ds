@@ -1,6 +1,6 @@
 ---
 component: Tabs
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -64,7 +64,7 @@ Use `line` for lightweight sub-navigation, `vertical` for side lists, `manual` w
 
 ## Realizations
 ### Figma
-Drawn in the library: axes Orientation, State, Selected and Disabled, with two tabs so a selected tab is seen beside an unselected one, and the panel (sample text) at the tabs gap. Element set TabsList: Variant Primary and Line; the line list's selected tab shows the indicator as an inside bottom edge. Not drawn: the tab icons (`realizations.design`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/tabs/Tabs.ts, src/components/tabs/TabsList.ts, src/components/tabs/TabsTrigger.ts, src/components/tabs/TabsContent.ts, src/components/tabs/context.ts. Parts: root, list, trigger, panel.
 ### Coverage

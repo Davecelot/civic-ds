@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Toggle",
   "tag": "civic-toggle",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -309,15 +309,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Toggle": 48
-        }
-      },
-      "coverage": [
-        "Toggle: 48 variant(s), Variant (Ghost, Tertiary) x Size (Medium, Small, Large) x State (Rest, Hover, Focus) x Selected (False, True) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

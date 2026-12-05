@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Empty",
   "tag": "civic-empty",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -144,32 +144,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Empty": 1
-        }
-      },
-      "coverage": [
-        "Empty: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "empty.description.link-hover-fg",
-          "contract": "Hover color of a link in the description.",
-          "realization": "A link inside the text; the sample has none. Text formatting on a property-bound label is shared by every variant in Figma (tool-mapping), so link underlines stay in code."
-        },
-        {
-          "aspect": "empty.description.link-underline-offset",
-          "contract": "Underline offset of a link in the description.",
-          "realization": "A link inside the text; the sample has none. Text formatting on a property-bound label is shared by every variant in Figma (tool-mapping), so link underlines stay in code."
-        },
-        {
-          "aspect": "empty.padding-lg",
-          "contract": "Padding at 48em and wider.",
-          "realization": "A wider-viewport value (media query); the design file draws the narrow value, viewports are not an axis."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

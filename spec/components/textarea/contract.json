@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Textarea",
   "tag": "civic-textarea",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -397,15 +397,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Textarea": 6
-        }
-      },
-      "coverage": [
-        "Textarea: 6 variant(s), State (Rest, Focus) x Validation (None, Error) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

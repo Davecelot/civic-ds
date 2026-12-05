@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "ToggleGroup",
   "tag": "civic-toggle-group",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -374,132 +374,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "ToggleGroup": 48
-        }
-      },
-      "coverage": [
-        "ToggleGroup: 48 variant(s), Variant (Ghost, Tertiary) x Size (Medium, Small, Large) x Orientation (Horizontal, Vertical) x Disabled (False, True) x Spacing (0, 2); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "toggle-group.border-width",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.fg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.focus-ring.color",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.focus-ring.width",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.height.default",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.height.lg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.height.sm",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.hover.bg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.hover.fg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.icon-size",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.on.bg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.on.fg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.outline.bg-hover",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.outline.border",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.outline.fg-hover",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.outline.shadow",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.padding-x.default",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.padding-x.lg",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.padding-x.sm",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.radius",
-          "contract": "ToggleGroupItem is styled with the group's own tokens.",
-          "realization": "The items are Toggle instances (dependsOn Toggle, practice nested-instances), so they show Toggle's bindings; both sets of tokens name the same semantic tokens today. Re-pointing a toggle-group token is not shown in the file."
-        },
-        {
-          "aspect": "toggle-group.gap",
-          "contract": "Gap between items when the group has spacing.",
-          "realization": "The set draws the joined bar (spacing 0), the default."
-        },
-        {
-          "aspect": "toggle-group.spacing-unit",
-          "contract": "Gap between items when the group has spacing.",
-          "realization": "The set draws the joined bar (spacing 0), the default."
-        },
-        {
-          "aspect": "toggle-group.on.border",
-          "contract": "A pressed item carries a 1px foreground border (WCAG 1.4.11).",
-          "realization": "ToggleGroup items are Toggle instances; a pressed item shows the Toggle on border (toggle.on.border)."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

@@ -1,0 +1,153 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "Content: the key text. An icon-only key needs a visually hidden or aria-label name from the author.",
+      "announcements": [],
+      "aria": [
+        "not focusable and not interactive",
+        "svg icons slotted in are decorative unless the author names them",
+        "a key made only of an icon needs a text alternative on the svg (role=img with aria-label)"
+      ],
+      "contrast": [
+        {
+          "bg": "kbd.bg",
+          "fg": "kbd.fg",
+          "kind": "text"
+        }
+      ],
+      "keyboard": {},
+      "native": "kbd",
+      "role": "generic (kbd has no ARIA role); the text is read as is",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.4",
+        "1.4.11"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Button",
+          "pattern": "Kbd styled as a button",
+          "why": "It is not interactive and has no focus state"
+        },
+        {
+          "alternative": "Give the svg role=img and aria-label",
+          "pattern": "Icon-only key without a text alternative",
+          "why": "The key has no accessible name"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "kbd",
+        "keyboard",
+        "shortcut",
+        "key",
+        "hotkey"
+      ],
+      "useCases": [
+        {
+          "use": "civic-kbd-group containing one civic-kbd per key",
+          "when": "Showing a keyboard shortcut next to an action"
+        },
+        {
+          "use": "one civic-kbd inline in the sentence",
+          "when": "Naming a single key in text"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "key",
+        "notes": "Native <kbd> in the shadow root.",
+        "parent": null,
+        "part": "key",
+        "role": "container"
+      }
+    ],
+    "component": "Kbd",
+    "content": {
+      "default": {
+        "multiple": false,
+        "notes": "The key name or symbol (Ctrl, Esc, a command symbol) or an svg icon. Text or icon only.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-005",
+      "D-011",
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [
+          {
+            "name": "group",
+            "notes": "Native <kbd> that wraps the keys: a nested kbd means one key sequence.",
+            "parent": null,
+            "part": "group",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-kbd elements and optional separator text such as +.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "summary": "Groups several civic-kbd keys into one combination, spaced evenly.",
+        "tag": "civic-kbd-group"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Yes: civic-kbd-group, a separate custom element.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Is KbdGroup its own element?",
+        "recommendation": "Yes, civic-kbd-group, a separate custom element declared in elements (SB-0007).",
+        "status": "answered"
+      },
+      {
+        "answer": "Not reproduced; logged as drift.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "The visual reference restyles Kbd inside a tooltip. Reproduce it?",
+        "recommendation": "No: there is no Tooltip yet; Tooltip can theme its own content through the tokens later.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {},
+    "states": {},
+    "summary": "Marks up a key or shortcut people should press, such as Ctrl + K.",
+    "tag": "civic-kbd",
+    "tokens": {
+      "kbd.bg": "{color.muted}",
+      "kbd.fg": "{color.muted-foreground}",
+      "kbd.font-family": "{font.family.body}",
+      "kbd.font-size": "{font.size.caption}",
+      "kbd.font-weight": "{font.weight.label}",
+      "kbd.gap": "{space.control.gap.xs}",
+      "kbd.group.gap": "{space.control.gap.xs}",
+      "kbd.height": "{size.key}",
+      "kbd.icon-size": "{size.icon.sm}",
+      "kbd.min-width": "{size.key}",
+      "kbd.padding-x": "{space.key.padding-x}",
+      "kbd.radius": "{radius.small}"
+    }
+  },
+  "plan": "# Plan: Kbd (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-kbd` according to `spec/components/kbd/contract.json`: Marks up a key or shortcut people should press, such as Ctrl + K.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/kbd/contract.json` |\n| 2 | `src/components/kbd/Kbd.ts` |\n| 3 | `src/components/kbd/Kbd.scss` |\n| 4 | `src/components/kbd/Kbd.styles.ts` |\n| 5 | `src/components/kbd/Kbd.stories.ts` |\n| 6 | `src/components/kbd/index.ts` |\n| 7 | `src/components/kbd/KbdGroup.ts` |\n| 8 | `playwright/tests/kbd/kbd.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/kbd/kbd.behavior.spec.ts`.\n\n- native kbd with slotted text; 20px high, 20px minimum width, grows with text\n- color, background, font, radius, padding from tokens; slotted svg 12px\n- group: inline-flex, gap token, keys in order and on one line\n- inline in a sentence; not focusable, no role added\n- group inherits the surrounding font (no native monospace)\n- axe clean (default, group, icon, in text)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: generic (kbd has no ARIA role); the text is read as is.\n- Native approach: kbd.\n- Accessible name: Content: the key text. An icon-only key needs a visually hidden or aria-label name from the author..\n- ARIA: not focusable and not interactive.\n- ARIA: svg icons slotted in are decorative unless the author names them.\n- ARIA: a key made only of an icon needs a text alternative on the svg (role=img with aria-label).\n- WCAG references: 1.3.1, 1.4.3, 1.4.4, 1.4.11.\n\n## Risks and known drift\n\n- tooltip content styling: the reference implementation restyles Kbd inside tooltip content; not reproduced until Tooltip exists\n\n## Open questions\n\n- Q1 (answered): Is KbdGroup its own element? Answer/recommendation: Yes: civic-kbd-group, a separate custom element..\n- Q2 (answered): The visual reference restyles Kbd inside a tooltip. Reproduce it? Answer/recommendation: Not reproduced; logged as drift..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

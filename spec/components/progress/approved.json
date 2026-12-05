@@ -1,0 +1,165 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "label prop, else aria-label or aria-labelledby on the host. The host carries the role, so aria-labelledby resolves in the page.",
+      "announcements": [],
+      "aria": [
+        "host: role=progressbar with aria-valuemin=0, aria-valuemax=max and aria-valuenow=value",
+        "indeterminate: aria-valuenow is omitted, as the pattern requires",
+        "aria-label comes from label unless the author already set aria-label",
+        "console warning, once per element (in every build), when there is no accessible name",
+        "the indicator animation stops under prefers-reduced-motion",
+        "clearing label removes the aria-label it set and restores an author aria-label",
+        "forced colors: the track gets a CanvasText outline and the fill is drawn in Highlight (backgrounds would otherwise both become Canvas)"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "progress.indicator.bg",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": "Not focusable.",
+      "keyboard": {},
+      "role": "progressbar",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.1.1",
+        "1.4.11",
+        "2.3.3",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Set label, aria-label or aria-labelledby",
+          "pattern": "A bar with no accessible name",
+          "why": "Screen reader users hear an unlabeled progressbar"
+        },
+        {
+          "alternative": "Leave value out, or use a spinner",
+          "pattern": "A fixed value that never changes",
+          "why": "It claims progress that is not happening"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "progress",
+        "progress bar",
+        "loading",
+        "upload",
+        "meter"
+      ],
+      "useCases": [
+        {
+          "use": "value and max",
+          "when": "A task has a known amount of work"
+        },
+        {
+          "use": "no value (indeterminate)",
+          "when": "A task is running but its length is unknown"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "track",
+        "notes": "Rounded, clipped background of the bar.",
+        "parent": null,
+        "part": "track",
+        "role": "container"
+      },
+      {
+        "name": "indicator",
+        "notes": "The filled part; its width is value divided by max, or a sliding segment when indeterminate.",
+        "parent": "track",
+        "part": "indicator",
+        "role": "other"
+      }
+    ],
+    "component": "Progress",
+    "content": {},
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0009"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "On the host, set in willUpdate, so aria-labelledby from the page resolves and the host-role approach is kept.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Where does the progressbar role live?",
+        "status": "answered"
+      },
+      {
+        "answer": "No: the bar is the visual; label is the accessible name only. Compose text around it.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Is there a visible label or percentage?",
+        "status": "answered"
+      },
+      {
+        "answer": "A segment sliding along the track, motion-token duration, static under reduced motion.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Indeterminate look?",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "label": {
+        "default": "",
+        "note": "Accessible name of the bar, not drawn. Alternatively use aria-label or aria-labelledby on the host.",
+        "type": "text"
+      },
+      "max": {
+        "default": 100,
+        "note": "The amount that means done. Must be greater than 0.",
+        "type": "number"
+      },
+      "value": {
+        "default": null,
+        "note": "Current amount, from 0 to max. Values outside the range are clamped. When absent the bar is indeterminate. An empty value attribute is the same as no value (indeterminate).",
+        "type": "number"
+      }
+    },
+    "states": {
+      "determinate": {
+        "note": "The fill width eases to the new value.",
+        "tokens": [
+          "progress.indicator.bg",
+          "progress.transition-duration",
+          "progress.transition-easing"
+        ],
+        "trigger": "value is set"
+      },
+      "indeterminate": {
+        "note": "A segment slides along the track; reduced motion shows a static segment instead.",
+        "tokens": [
+          "progress.loop-duration"
+        ],
+        "trigger": "value is absent"
+      }
+    },
+    "summary": "A horizontal bar that shows how far a task has come, or that it is still working when the amount is not known.",
+    "tag": "civic-progress",
+    "tokens": {
+      "progress.height": "{size.track.default}",
+      "progress.indicator.bg": "{color.primary}",
+      "progress.loop-duration": "{motion.duration.loop}",
+      "progress.radius": "{radius.pill}",
+      "progress.track.bg": "{color.primary}",
+      "progress.transition-duration": "{motion.duration.normal}",
+      "progress.transition-easing": "{motion.easing.standard}"
+    }
+  },
+  "plan": "# Plan: Progress (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-progress` according to `spec/components/progress/contract.json`: A horizontal bar that shows how far a task has come, or that it is still working when the amount is not known.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/progress/contract.json` |\n| 2 | `src/components/progress/Progress.ts` |\n| 3 | `src/components/progress/Progress.scss` |\n| 4 | `src/components/progress/Progress.styles.ts` |\n| 5 | `src/components/progress/Progress.stories.ts` |\n| 6 | `src/components/progress/index.ts` |\n| 7 | `playwright/tests/progress/progress.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/progress/progress.behavior.spec.ts`.\n\n- progressbar role, name from label, valuemin/max/now\n- max scales the fill\n- value updates fill and aria-valuenow\n- clamping\n- indeterminate: no valuenow, animated, static under reduced motion\n- aria-label and aria-labelledby name the bar\n- one-time missing-name warning\n- size, radius, colors from tokens\n- clearing label removes its aria-label; empty value is indeterminate, not 0\n- forced colors: fill is Highlight, track outlined\n- axe clean (five stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: progressbar.\n- Accessible name: label prop, else aria-label or aria-labelledby on the host. The host carries the role, so aria-labelledby resolves in the page..\n- ARIA: host: role=progressbar with aria-valuemin=0, aria-valuemax=max and aria-valuenow=value.\n- ARIA: indeterminate: aria-valuenow is omitted, as the pattern requires.\n- ARIA: aria-label comes from label unless the author already set aria-label.\n- ARIA: console warning, once per element (in every build), when there is no accessible name.\n- ARIA: the indicator animation stops under prefers-reduced-motion.\n- ARIA: clearing label removes the aria-label it set and restores an author aria-label.\n- ARIA: forced colors: the track gets a CanvasText outline and the fill is drawn in Highlight (backgrounds would otherwise both become Canvas).\n- WCAG references: 1.1.1, 1.4.11, 2.3.3, 4.1.2.\n\n## Risks and known drift\n\n- indeterminate: the visual reference has no indeterminate state; the reference implementation's progress bar is determinate only\n- fill motion: the reference animates a translateX; width is used so the fill measures directly\n\n## Open questions\n\n- Q1 (answered): Where does the progressbar role live? Answer/recommendation: On the host, set in willUpdate, so aria-labelledby from the page resolves and the host-role approach is kept..\n- Q2 (answered): Is there a visible label or percentage? Answer/recommendation: No: the bar is the visual; label is the accessible name only. Compose text around it..\n- Q3 (answered): Indeterminate look? Answer/recommendation: A segment sliding along the track, motion-token duration, static under reduced motion..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

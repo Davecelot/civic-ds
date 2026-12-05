@@ -1,0 +1,288 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "alt on civic-avatar-image; label on civic-avatar-fallback and civic-avatar-group-count (role img); label on civic-avatar-badge. Without a label, plain text inside the fallback or count is read as text.",
+      "announcements": [],
+      "aria": [
+        "image: native img with alt; empty alt makes it decorative",
+        "fallback: with label set, role=img and aria-label are set before first render",
+        "group count: with label set, role=img and aria-label are set before first render",
+        "badge: with label set, role=img and aria-label; otherwise aria-hidden=true",
+        "the hidden image or fallback is removed from the accessibility tree (hidden attribute)",
+        "data-image-status and data-size are presentation-only host attributes",
+        "civic-avatar-image with an empty alt takes the sibling civic-avatar-fallback label as the image alt, so the avatar keeps its name once the image replaces the fallback"
+      ],
+      "contrast": [
+        {
+          "bg": "avatar.fallback.bg",
+          "fg": "avatar.fallback.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "avatar.count.bg",
+          "fg": "avatar.count.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "avatar.badge.bg",
+          "fg": "avatar.badge.fg",
+          "kind": "ui"
+        },
+        {
+          "bg": "avatar.badge.ring-color",
+          "fg": "avatar.badge.bg",
+          "kind": "ui"
+        }
+      ],
+      "keyboard": {},
+      "role": "none (generic); the image has role img from the native img element",
+      "targetSize": "Not interactive. Put an avatar inside a button or link to make it a control; that control sets the target size.",
+      "wcag": [
+        "1.1.1",
+        "1.4.3",
+        "1.4.11"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Always add civic-avatar-fallback",
+          "pattern": "An avatar with no fallback",
+          "why": "A failed or slow image leaves an empty circle"
+        },
+        {
+          "alternative": "Give the badge a label, or show the status as text nearby",
+          "pattern": "Presence shown by badge color alone",
+          "why": "Color cannot be the only signal"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "avatar",
+        "profile picture",
+        "initials",
+        "user",
+        "badge",
+        "group"
+      ],
+      "useCases": [
+        {
+          "use": "civic-avatar with civic-avatar-image and a civic-avatar-fallback of initials",
+          "when": "Show who a comment, row or card belongs to"
+        },
+        {
+          "use": "civic-avatar-group with a civic-avatar-group-count for the rest",
+          "when": "Show who shares a document"
+        },
+        {
+          "use": "civic-avatar-badge with a label",
+          "when": "Show presence"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "root",
+        "notes": "The host is the circle and the positioning context for the badge. It tracks whether its image has loaded and shows the fallback until then.",
+        "parent": null,
+        "role": "container"
+      }
+    ],
+    "component": "Avatar",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "civic-avatar-image, civic-avatar-fallback and an optional civic-avatar-badge.",
+        "required": false
+      }
+    },
+    "decisions": [
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [
+          {
+            "name": "image",
+            "notes": "Native img inside the shadow root.",
+            "parent": null,
+            "part": "image",
+            "role": "control"
+          }
+        ],
+        "content": {},
+        "props": {
+          "alt": {
+            "default": "",
+            "note": "Text alternative. Empty means the image is decorative, which suits an avatar whose name is written next to it.",
+            "type": "text"
+          },
+          "src": {
+            "default": null,
+            "note": "Image address. Changing it starts a new load and brings the fallback back until it finishes.",
+            "type": "text"
+          }
+        },
+        "summary": "The picture. It stays hidden until it has loaded, and reports success or failure to the surrounding avatar.",
+        "tag": "civic-avatar-image"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Initials or an icon.",
+            "required": false
+          }
+        },
+        "props": {
+          "label": {
+            "default": null,
+            "note": "Accessible name for initials or an icon. When set the fallback is exposed as an image with this name.",
+            "type": "text"
+          }
+        },
+        "summary": "Shown while there is no loaded image: initials, an icon or any short content, on a muted disc.",
+        "tag": "civic-avatar-fallback"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Optional svg icon.",
+            "required": false
+          }
+        },
+        "props": {
+          "label": {
+            "default": null,
+            "note": "Says what the badge means (for example Online). Without it the badge is decorative and hidden from assistive technology.",
+            "type": "text"
+          }
+        },
+        "summary": "A small status dot at the bottom end of the avatar, optionally holding an icon (hidden at size small).",
+        "tag": "civic-avatar-badge"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-avatar elements and an optional civic-avatar-group-count.",
+            "required": false
+          }
+        },
+        "notes": "Sets data-size on itself from its avatars (large, else small, else medium) so the count matches.",
+        "summary": "Overlaps its avatars in a row; each gets a ring in the page background so the edges stay readable. Author may set role=group and aria-label on it.",
+        "tag": "civic-avatar-group"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "A short count such as +3, or an icon.",
+            "required": false
+          }
+        },
+        "props": {
+          "label": {
+            "default": null,
+            "note": "Accessible name for the count or an icon (for example 3 more members). When set the count is exposed as an image with this name.",
+            "type": "text"
+          }
+        },
+        "summary": "A disc, sized like the group's avatars, showing how many more there are.",
+        "tag": "civic-avatar-group-count"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Context from civic-avatar; status reflected in data-image-status.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How do the image and the fallback coordinate across shadow roots?",
+        "recommendation": "The avatar provides a context (@lit/context) holding the image status; the image reports load and error, the fallback hides itself when loaded.",
+        "status": "answered"
+      },
+      {
+        "answer": "label props as described.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Name for initials and for the badge?",
+        "recommendation": "A label prop on the fallback and on the badge sets role=img and aria-label; without a label the badge is decorative.",
+        "status": "answered"
+      },
+      {
+        "answer": "Badge diameter is 30% of the avatar size; logged as drift.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Badge size tokens (8, 10 and 12px do not exist in the size scale)?",
+        "recommendation": "Derive from the avatar diameter (30%) in CSS.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "size": {
+        "default": "medium",
+        "note": "Diameter from the media size tokens: 32px, 24px or 40px.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "medium",
+          "small",
+          "large"
+        ]
+      }
+    },
+    "states": {
+      "image-loading": {
+        "note": "The fallback is visible and the image hidden. The avatar reflects the status in data-image-status (idle, loaded, error).",
+        "tokens": [
+          "avatar.fallback.bg",
+          "avatar.fallback.fg"
+        ],
+        "trigger": "image has not loaded, or failed to load"
+      }
+    },
+    "summary": "A circular picture or initials that represent a person or entity, with an optional status badge and an overlapping group (a family of Web Components).",
+    "tag": "civic-avatar",
+    "tokens": {
+      "avatar.badge.bg": "{color.primary}",
+      "avatar.badge.fg": "{color.primary-foreground}",
+      "avatar.badge.ring-color": "{color.background}",
+      "avatar.badge.ring-width": "{border-width.thick}",
+      "avatar.count.bg": "{color.border}",
+      "avatar.count.fg": "{color.foreground}",
+      "avatar.fallback.bg": "{color.border}",
+      "avatar.fallback.fg": "{color.foreground}",
+      "avatar.fallback.font-size": "{font.size.body}",
+      "avatar.fallback.font-size-sm": "{font.size.caption}",
+      "avatar.font-family": "{font.family.body}",
+      "avatar.group.overlap": "{space.stack.sm}",
+      "avatar.group.ring-color": "{color.background}",
+      "avatar.group.ring-width": "{border-width.thick}",
+      "avatar.icon-size": "{size.icon.default}",
+      "avatar.icon-size-lg": "{size.icon.lg}",
+      "avatar.icon-size-sm": "{size.icon.sm}",
+      "avatar.radius": "{radius.pill}",
+      "avatar.size": "{size.media.default}",
+      "avatar.size-lg": "{size.media.lg}",
+      "avatar.size-sm": "{size.media.sm}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "size": [
+          "medium",
+          "small",
+          "large"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Avatar (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-avatar` according to `spec/components/avatar/contract.json`: A circular picture or initials that represent a person or entity, with an optional status badge and an overlapping group (a family of Web Components).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/avatar/contract.json` |\n| 2 | `src/components/avatar/Avatar.ts` |\n| 3 | `src/components/avatar/AvatarImage.ts` |\n| 4 | `src/components/avatar/AvatarFallback.ts` |\n| 5 | `src/components/avatar/AvatarBadge.ts` |\n| 6 | `src/components/avatar/AvatarGroup.ts` |\n| 7 | `src/components/avatar/AvatarGroupCount.ts` |\n| 8 | `src/components/avatar/context.ts` |\n| 9 | `src/components/avatar/Avatar.scss` |\n| 10 | `src/components/avatar/Avatar.styles.ts` |\n| 11 | `src/components/avatar/Avatar.stories.ts` |\n| 12 | `src/components/avatar/index.ts` |\n| 13 | `playwright/tests/avatar/avatar.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/avatar/avatar.behavior.spec.ts`.\n\n- all six elements registered\n- 32/24/40px circles; size reflects\n- image shown and fallback hidden once loaded\n- slow image keeps the fallback until it loads\n- failed image and src change back to a bad source keep or restore the fallback\n- fallback-only colors and size\n- image alt is the accessible name; hidden parts out of the tree\n- fallback label: role img, name set before first render; no role without label\n- badge geometry (30%, bottom end, ring), icon hidden at small\n- badge label or aria-hidden\n- group overlap and ring\n- group count follows the largest avatar size, icon size\n- count colors, authored group role and name kept\n- loaded image with empty alt is named by the fallback label\n- axe clean (all stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none (generic); the image has role img from the native img element.\n- Accessible name: alt on civic-avatar-image; label on civic-avatar-fallback and civic-avatar-group-count (role img); label on civic-avatar-badge. Without a label, plain text inside the fallback or count is read as text..\n- ARIA: image: native img with alt; empty alt makes it decorative.\n- ARIA: fallback: with label set, role=img and aria-label are set before first render.\n- ARIA: group count: with label set, role=img and aria-label are set before first render.\n- ARIA: badge: with label set, role=img and aria-label; otherwise aria-hidden=true.\n- ARIA: the hidden image or fallback is removed from the accessibility tree (hidden attribute).\n- ARIA: data-image-status and data-size are presentation-only host attributes.\n- ARIA: civic-avatar-image with an empty alt takes the sibling civic-avatar-fallback label as the image alt, so the avatar keeps its name once the image replaces the fallback.\n- WCAG references: 1.1.1, 1.4.3, 1.4.11.\n\n## Risks and known drift\n\n- badge size: reference uses fixed 8, 10 and 12px; the size scale has no such tokens\n- naming: reference has no way to name initials or the badge\n- image clipping: reference clips the root with overflow hidden, which also cuts the badge ring\n- fixed proportions: no semantic token expresses a ratio of the avatar size; sizes themselves come from the media size tokens\n\n## Open questions\n\n- Q1 (answered): How do the image and the fallback coordinate across shadow roots? Answer/recommendation: Context from civic-avatar; status reflected in data-image-status..\n- Q2 (answered): Name for initials and for the badge? Answer/recommendation: label props as described..\n- Q3 (answered): Badge size tokens (8, 10 and 12px do not exist in the size scale)? Answer/recommendation: Badge diameter is 30% of the avatar size; logged as drift..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

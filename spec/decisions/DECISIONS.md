@@ -3,8 +3,18 @@
 Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
 
 ## Index
+- Process and outputs: SB-0129
 - Components: SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
+
+---
+
+### SB-0129 · 2026-12-05 · Defer Figma and release coded outputs first
+**Status:** accepted
+**Context:** The first public milestone must be reproducible now, while Figma realization is only token-complete and 2 of 40 components are drawn. Registry `stable` is ahead of the records for 38 customized components, and Sketchbook still ties `stable` to complete design realization.
+**Decision:** Defer active Figma integration and component design realization. Set the Sketchbook design adapter to `none`, remove active Figma scripts and outputs from the product after preserving their evidence, and publish the full documentation site plus Storybook as the first coded outputs. The 38 customized components that lack recorded plans become `code-only` rather than `stable`; Stepper and Summary List remain `beta`. Missing historical plans are reconstructed retrospectively and approved through Sketchbook `approve --backfill` with basis SB-0011, recorded as `test-first: unverified (pre-record)`. We will not fabricate original red/green evidence.
+**Why:** The registry must match what the repository can prove today. The coded library, Storybook and documentation site are complete enough to be the first product outputs, while the Figma parity story remains available later without blocking release.
+**Watch out:** A `code-only` component is not a released stable API. If coded components are promoted to `stable` later, Sketchbook's current stable gate or a newer engine must support that without Figma; do not relabel them manually.
 
 ---
 

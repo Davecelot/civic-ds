@@ -1,6 +1,6 @@
 ---
 component: Skeleton
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -53,7 +53,7 @@ There are none; match the size and shape of the content that replaces it.
 
 ## Realizations
 ### Figma
-Drawn in the library: one block (sample 320 by 64px) with the fill and radius tokens. Not drawn: the pulse (animation, `pulse-opacity`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/skeleton/Skeleton.ts`, `src/components/skeleton/Skeleton.scss`, `src/components/skeleton/Skeleton.styles.ts`, `src/components/skeleton/Skeleton.stories.ts`, `src/components/skeleton/index.ts`. Parts: `block`. Slots: none. Spec: `playwright/tests/skeleton/skeleton.behavior.spec.ts`.
 ### Coverage

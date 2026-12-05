@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Label",
   "tag": "civic-label",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -132,22 +132,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Label": 2
-        }
-      },
-      "coverage": [
-        "Label: 2 variant(s), Disabled (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "label.gap",
-          "contract": "Gap between the label text and a slotted control or icon.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

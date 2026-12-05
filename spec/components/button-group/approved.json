@@ -1,0 +1,204 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "Host aria-label is forwarded to the group. Name it when the buttons together express one control (for example a split button) and the surrounding text does not.",
+      "announcements": [],
+      "aria": [
+        "group: role=\"group\" with the forwarded aria-label",
+        "separators are decorative (aria-hidden)",
+        "text children are read in order as plain text"
+      ],
+      "contrast": [
+        {
+          "bg": "button-group.text.bg",
+          "fg": "button-group.text.fg",
+          "kind": "text"
+        }
+      ],
+      "focusRingVisible": "The focused child is raised (position: relative) so its ring is not hidden by its neighbours.",
+      "formAssociation": {
+        "note": "Layout only. Buttons inside keep their own behavior.",
+        "value": false
+      },
+      "keyboard": {
+        "Tab": "each button is its own tab stop; the group adds none"
+      },
+      "missingNameWarning": "Console warning, once per element (in every build), when the host has no aria-label. A name from an outer legend or label is not detected.",
+      "native": "div",
+      "role": "group",
+      "targetSize": "Set by the buttons inside.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "2.4.7",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "civic-toggle-group or civic-radio-group",
+          "pattern": "Mutually exclusive or on/off options in a button group",
+          "why": "A group of plain buttons does not show or expose a selected state"
+        },
+        {
+          "alternative": "Separate buttons with normal spacing",
+          "pattern": "Unrelated actions joined in one strip",
+          "why": "Joining implies one control"
+        },
+        {
+          "alternative": "Use civic-input-group for inputs with buttons",
+          "pattern": "Nesting interactive controls other than buttons",
+          "why": "Only civic-button children get joined corners"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "button group",
+        "split button",
+        "segmented actions",
+        "joined buttons"
+      ],
+      "useCases": [
+        {
+          "use": "civic-button-group with tertiary buttons",
+          "when": "Closely related actions that belong together, such as previous and next"
+        },
+        {
+          "use": "a button, a civic-button-group-separator and an icon button",
+          "when": "A primary action with a related menu trigger"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "group",
+        "notes": "div role=group in the shadow root; named by the host's aria-label.",
+        "parent": null,
+        "part": "group",
+        "role": "container"
+      }
+    ],
+    "component": "ButtonGroup",
+    "content": {
+      "default": {
+        "component": "civic-button, civic-button-group-separator, civic-button-group-text",
+        "multiple": true,
+        "notes": "Direct children only. The group sets data-position (first, middle, last, only), data-orientation and data-overlap on them when the slot changes.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-003",
+      "D-011",
+      "SB-0007",
+      "SB-0009",
+      "SB-0011"
+    ],
+    "dependsOn": [
+      "Button"
+    ],
+    "elements": [
+      {
+        "anatomy": [
+          {
+            "name": "separator",
+            "notes": "aria-hidden line; its direction follows data-orientation set by the group.",
+            "parent": null,
+            "part": "separator",
+            "role": "other"
+          }
+        ],
+        "notes": "Must be a direct child of civic-button-group.",
+        "summary": "A thin divider between two children of a button group, mostly used between filled buttons that have no border of their own.",
+        "tag": "civic-button-group-separator"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "text",
+            "notes": "Boxed cell with muted background and a border.",
+            "parent": null,
+            "part": "text",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Text and an optional icon.",
+            "required": true
+          }
+        },
+        "notes": "Must be a direct child of civic-button-group.",
+        "summary": "A non-interactive text or icon cell shaped like a neighbouring button, for a label or a unit inside the strip.",
+        "tag": "civic-button-group-text"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Slotted rules set --civic-button-radius per child.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How can the group change the corners of civic-button, whose border is inside its shadow root?",
+        "recommendation": "The group sets --civic-button-radius on each slotted button (a four-corner value chosen from data-position, orientation and direction). Button already reads it, so no cross-shadow selectors are needed.",
+        "status": "answered"
+      },
+      {
+        "answer": "Negative margin of one border width on bordered children.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "How are shared borders drawn?",
+        "recommendation": "Outline buttons and text cells after the first overlap their neighbour by one border width (negative margin), except directly after a separator.",
+        "status": "answered"
+      },
+      {
+        "answer": "No.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Does the group manage focus or selection?",
+        "recommendation": "No. Each button stays a tab stop; selection belongs to Toggle Group.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "orientation": {
+        "default": "horizontal",
+        "note": "Direction of the strip. Vertical stacks the children and joins their top and bottom edges.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "states": {},
+    "summary": "Joins related buttons, with optional dividers and text labels, into one connected strip.",
+    "tag": "civic-button-group",
+    "tokens": {
+      "button-group.border-width": "{border-width.default}",
+      "button-group.radius": "{radius.control}",
+      "button-group.separator.bg": "{color.input}",
+      "button-group.text.bg": "{color.muted}",
+      "button-group.text.border": "{color.border}",
+      "button-group.text.fg": "{color.foreground}",
+      "button-group.text.font-family": "{font.family.body}",
+      "button-group.text.font-size": "{font.size.control}",
+      "button-group.text.font-weight": "{font.weight.control}",
+      "button-group.text.gap": "{space.control.gap.default}",
+      "button-group.text.height": "{size.control.default}",
+      "button-group.text.icon-size": "{size.icon.default}",
+      "button-group.text.line-height": "{font.line-height.control}",
+      "button-group.text.padding-x": "{space.control.padding-x.default}",
+      "button-group.text.shadow": "{elevation.xs}"
+    }
+  },
+  "plan": "# Plan: ButtonGroup (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-button-group` according to `spec/components/button-group/contract.json`: Joins related buttons, with optional dividers and text labels, into one connected strip.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/button-group/contract.json` |\n| 2 | `src/components/button-group/ButtonGroup.ts` |\n| 3 | `src/components/button-group/ButtonGroupSeparator.ts` |\n| 4 | `src/components/button-group/ButtonGroupText.ts` |\n| 5 | `src/components/button-group/ButtonGroup.scss` |\n| 6 | `src/components/button-group/ButtonGroup.styles.ts` |\n| 7 | `src/components/button-group/ButtonGroup.stories.ts` |\n| 8 | `src/components/button-group/index.ts` |\n| 9 | `playwright/tests/button-group/button-group.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/button-group/button-group.behavior.spec.ts`.\n\n- role=group named by aria-label\n- data-position, data-orientation kept current\n- corner radii horizontal, vertical, RTL, single\n- shared border overlap\n- separator decorative, size, color, no overlap after it, vertical\n- text cell content and tokens\n- Tab order and raised focused child\n- missing-name warning on the group, once\n- axe clean (default, vertical, separator, text)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: group.\n- Native approach: div.\n- Accessible name: Host aria-label is forwarded to the group. Name it when the buttons together express one control (for example a split button) and the surrounding text does not..\n- Keyboard `Tab`: each button is its own tab stop; the group adds none.\n- ARIA: group: role=\"group\" with the forwarded aria-label.\n- ARIA: separators are decorative (aria-hidden).\n- ARIA: text children are read in order as plain text.\n- WCAG references: 1.3.1, 1.4.3, 2.4.7, 4.1.2.\n\n## Risks and known drift\n\n- joined corners: the visual reference removes radii with child selectors; here the group sets the button's own radius token because the border lives in the button's shadow root\n- text cell border contrast: below 3:1 on the background; the cell is not a control, so WCAG 1.4.11 does not apply\n\n## Open questions\n\n- Q1 (answered): How can the group change the corners of civic-button, whose border is inside its shadow root? Answer/recommendation: Slotted rules set --civic-button-radius per child..\n- Q2 (answered): How are shared borders drawn? Answer/recommendation: Negative margin of one border width on bordered children..\n- Q3 (answered): Does the group manage focus or selection? Answer/recommendation: No..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

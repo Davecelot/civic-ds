@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "InputGroup",
   "tag": "civic-input-group",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -379,27 +379,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "InputGroup": 4
-        }
-      },
-      "coverage": [
-        "InputGroup: 4 variant(s), State (Rest, Focus) x Validation (None, Error); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "input-group.addon.block-padding",
-          "contract": "Padding of a block-start or block-end addon (a header or footer over a textarea).",
-          "realization": "The set draws an inline-start addon with an input; block addons are not drawn yet."
-        },
-        {
-          "aspect": "input-group.disabled-opacity",
-          "contract": "A disabled slotted native input or textarea is dimmed.",
-          "realization": "The InputGroup set has no disabled variant: the shell has no disabled state of its own (Q3), so the dimmed control is not drawn."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

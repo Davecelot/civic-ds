@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Checkbox",
   "tag": "civic-checkbox",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -401,15 +401,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Checkbox": 18
-        }
-      },
-      "coverage": [
-        "Checkbox: 18 variant(s), State (Rest, Focus) x Selected (False, True) x Indeterminate (False, True) x Validation (None, Error) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

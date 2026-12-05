@@ -1,6 +1,6 @@
 ---
 component: AspectRatio
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -55,7 +55,7 @@ Common ratios: 1 (square), 4/3, 16/9, 21/9.
 
 ## Realizations
 ### Figma
-Drawn in the library: one frame at the default ratio (1) and the sample width. It has no look of its own: no tokens, no fill.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/aspect-ratio/AspectRatio.ts`, `src/components/aspect-ratio/AspectRatio.scss`, `src/components/aspect-ratio/AspectRatio.styles.ts`, `src/components/aspect-ratio/AspectRatio.stories.ts`, `src/components/aspect-ratio/index.ts`. Parts: `frame`. Slots: `default`. Spec: `playwright/tests/aspect-ratio/aspect-ratio.behavior.spec.ts`.
 ### Coverage

@@ -1,6 +1,6 @@
 ---
 component: Accordion
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -67,7 +67,7 @@ Use `single` with `collapsible` for independent topics; use `multiple` when peop
 
 ## Realizations
 ### Figma
-Drawn in the library: axes State, Open and Disabled: trigger, chevron (up when open), content and the item border. The content text uses the body style (its line height is the body's; the styles use the control's). The trigger label fills the row so the chevron sits at the end with the trigger gap (the styles' space-between). Not drawn: the hover underline.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/accordion/Accordion.ts, src/components/accordion/AccordionItem.ts, src/components/accordion/AccordionTrigger.ts, src/components/accordion/AccordionContent.ts, src/components/accordion/context.ts. Parts: header, trigger, label, chevron, content, inner, body.
 ### Coverage

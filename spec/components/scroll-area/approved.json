@@ -1,0 +1,192 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "label prop. Without a label the viewport stays focusable but is not exposed as a region, and a console warning fires once per element.",
+      "announcements": [],
+      "aria": [
+        "viewport: tabindex=0, role=region and aria-label only while content overflows, so every scrollable area can be reached and operated without a mouse (WCAG 2.1.1)",
+        "a resize observer re-evaluates overflow when the viewport or the content changes size; it is re-attached when the element is moved in the DOM",
+        "scrollbars are native, styled with scrollbar-width and scrollbar-color"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "scroll-area.thumb",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "scroll-area.focus-ring.color",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; 3px solid ring in scroll-area.focus-ring.color.",
+      "keyboard": {
+        "ArrowDown": "scroll down (native)",
+        "ArrowLeft": "scroll left (native)",
+        "ArrowRight": "scroll right (native)",
+        "ArrowUp": "scroll up (native)",
+        "End": "scroll to the end (native)",
+        "Home": "scroll to the start (native)",
+        "PageDown": "scroll one page down (native)",
+        "PageUp": "scroll one page up (native)",
+        "Tab": "focus the viewport while it can scroll"
+      },
+      "role": "region while scrollable, otherwise none",
+      "targetSize": "Scrollbars are the browser's (thin).",
+      "wcag": [
+        "1.4.4",
+        "1.4.10",
+        "1.4.11",
+        "2.1.1",
+        "2.4.7",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Set height or max-height on the host",
+          "pattern": "A scroll area with no height or max-height",
+          "why": "It grows with its content and never scrolls"
+        },
+        {
+          "alternative": "Scroll one container",
+          "pattern": "Nested scroll areas",
+          "why": "Wheel and keyboard scrolling get trapped"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "scroll",
+        "scroll area",
+        "overflow",
+        "scrollbar",
+        "viewport"
+      ],
+      "useCases": [
+        {
+          "use": "civic-scroll-area with a height and a label",
+          "when": "A bounded panel (list, log, code) that must scroll inside a fixed size"
+        },
+        {
+          "use": "add <civic-scroll-bar orientation=\"horizontal\">",
+          "when": "Content that is also wider than its container"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "viewport",
+        "notes": "The native scroll container (overflow auto on the enabled axes). Focusable and a region only while content overflows.",
+        "parent": null,
+        "part": "viewport",
+        "role": "container"
+      },
+      {
+        "name": "content",
+        "notes": "Wraps the slotted content so growth can be observed.",
+        "parent": "viewport",
+        "part": "content",
+        "role": "container"
+      }
+    ],
+    "component": "ScrollArea",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "Any content, plus optional civic-scroll-bar children that choose the scrolling axes.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0007",
+      "SB-0009"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [],
+        "content": {},
+        "events": {},
+        "notes": "Child of civic-scroll-area. Draws nothing.",
+        "props": {
+          "orientation": {
+            "default": "vertical",
+            "note": "The axis to enable. A scroll area with no civic-scroll-bar scrolls vertically; with some, it scrolls on exactly the axes they name.",
+            "reflect": true,
+            "type": "variant",
+            "values": [
+              "vertical",
+              "horizontal"
+            ]
+          }
+        },
+        "summary": "Declares which axis the scroll area scrolls on. The scrollbar itself is native; this element only switches the axis on.",
+        "tag": "civic-scroll-bar"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Native, so wheel, touch, drag and keyboard stay the browser's; style with scrollbar-width and scrollbar-color. civic-scroll-bar only declares the axis.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Custom scrollbar elements or native scrollbars?",
+        "status": "answered"
+      },
+      {
+        "answer": "The viewport gets tabindex=0 and role=region with an aria-label while it overflows.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "How do keyboard users reach the content?",
+        "status": "answered"
+      },
+      {
+        "answer": "color.input (3:1 on the background); the reference's border color is too light for WCAG 1.4.11.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Scrollbar thumb color?",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "label": {
+        "default": "",
+        "note": "Accessible name of the scrollable region. Required for a good experience: it names the focus stop that keyboard users land on.",
+        "type": "text"
+      }
+    },
+    "states": {
+      "focus-visible": {
+        "tokens": [
+          "scroll-area.focus-ring.color",
+          "scroll-area.focus-ring.width"
+        ],
+        "trigger": "keyboard focus on the viewport"
+      },
+      "scrollable": {
+        "note": "The viewport becomes a focus stop and a named region.",
+        "tokens": [
+          "scroll-area.focus-ring.color",
+          "scroll-area.focus-ring.width"
+        ],
+        "trigger": "content is larger than the viewport on an enabled axis"
+      }
+    },
+    "summary": "A region that scrolls its content natively, with themed thin scrollbars and keyboard access when there is something to scroll to.",
+    "tag": "civic-scroll-area",
+    "tokens": {
+      "scroll-area.focus-ring.color": "{color.ring}",
+      "scroll-area.focus-ring.width": "{focus.ring.width}",
+      "scroll-area.thumb": "{color.input}"
+    }
+  },
+  "plan": "# Plan: ScrollArea (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-scroll-area` according to `spec/components/scroll-area/contract.json`: A region that scrolls its content natively, with themed thin scrollbars and keyboard access when there is something to scroll to.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/scroll-area/contract.json` |\n| 2 | `src/components/scroll-area/ScrollArea.ts` |\n| 3 | `src/components/scroll-area/ScrollBar.ts` |\n| 4 | `src/components/scroll-area/ScrollArea.scss` |\n| 5 | `src/components/scroll-area/ScrollArea.styles.ts` |\n| 6 | `src/components/scroll-area/ScrollArea.stories.ts` |\n| 7 | `src/components/scroll-area/index.ts` |\n| 8 | `playwright/tests/scroll-area/scroll-area.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/scroll-area/scroll-area.behavior.spec.ts`.\n\n- native vertical scrolling by default\n- civic-scroll-bar chooses axes, updates when removed\n- scrollable: focus stop and region named by label\n- nothing to scroll: no tabindex, no region\n- overflow re-checked on content growth and shrink\n- overflow still detected after the element is moved in the DOM\n- Tab focus, arrow/Page/End scrolling, keyboard-only ring\n- thin scrollbar and thumb color from token\n- one-time missing-label warning\n- axe clean (four stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: region while scrollable, otherwise none.\n- Accessible name: label prop. Without a label the viewport stays focusable but is not exposed as a region, and a console warning fires once per element..\n- Keyboard `Tab`: focus the viewport while it can scroll.\n- Keyboard `ArrowUp`: scroll up (native).\n- Keyboard `ArrowDown`: scroll down (native).\n- Keyboard `ArrowLeft`: scroll left (native).\n- Keyboard `ArrowRight`: scroll right (native).\n- Keyboard `PageUp`: scroll one page up (native).\n- Keyboard `PageDown`: scroll one page down (native).\n- Keyboard `Home`: scroll to the start (native).\n- Keyboard `End`: scroll to the end (native).\n- ARIA: viewport: tabindex=0, role=region and aria-label only while content overflows, so every scrollable area can be reached and operated without a mouse (WCAG 2.1.1).\n- ARIA: a resize observer re-evaluates overflow when the viewport or the content changes size; it is re-attached when the element is moved in the DOM.\n- ARIA: scrollbars are native, styled with scrollbar-width and scrollbar-color.\n- WCAG references: 1.4.4, 1.4.10, 1.4.11, 2.1.1, 2.4.7, 4.1.2.\n\n## Risks and known drift\n\n- scrollbars: the visual reference draws its own scrollbar parts; native bars keep wheel, touch, drag and keyboard behavior\n- thumb color: the visual reference uses the border color, below 3:1 (WCAG 1.4.11)\n- keyboard: the reference has no keyboard stop (WCAG 2.1.1)\n- scrollbar thickness: CSS offers keywords only, so no dimension token applies\n\n## Open questions\n\n- Q1 (answered): Custom scrollbar elements or native scrollbars? Answer/recommendation: Native, so wheel, touch, drag and keyboard stay the browser's; style with scrollbar-width and scrollbar-color. civic-scroll-bar only declares the axis..\n- Q2 (answered): How do keyboard users reach the content? Answer/recommendation: The viewport gets tabindex=0 and role=region with an aria-label while it overflows..\n- Q3 (answered): Scrollbar thumb color? Answer/recommendation: color.input (3:1 on the background); the reference's border color is too light for WCAG 1.4.11..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Alert",
   "tag": "civic-alert",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -175,22 +175,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Alert": 2
-        }
-      },
-      "coverage": [
-        "Alert: 2 variant(s), Feedback (Neutral, Danger); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "alert.description.gap",
-          "contract": "Gap between paragraphs of one description.",
-          "realization": "The sample description is one paragraph: there is no gap to bind."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Breadcrumb",
   "tag": "civic-breadcrumb",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -169,42 +169,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Breadcrumb": 1
-        }
-      },
-      "coverage": [
-        "Breadcrumb: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "breadcrumb.focus-ring.color",
-          "contract": "Focus ring of a breadcrumb link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "breadcrumb.focus-ring.radius",
-          "contract": "Focus ring of a breadcrumb link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "breadcrumb.focus-ring.width",
-          "contract": "Focus ring of a breadcrumb link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "breadcrumb.link.fg-hover",
-          "contract": "Hover color of a breadcrumb link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "breadcrumb.gap-wide",
-          "contract": "Gap between items at 40em and wider.",
-          "realization": "A wider-viewport value (media query); the design file draws the narrow value, viewports are not an axis."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

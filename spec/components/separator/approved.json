@@ -1,0 +1,125 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "None: a separator is not named.",
+      "announcements": [],
+      "aria": [
+        "decorative (default): role=\"none\" on the host, nothing exposed",
+        "not decorative: role=\"separator\" on the host; aria-orientation=\"vertical\" only when vertical (horizontal is the implicit value)",
+        "semantics are set on the host before the first render (willUpdate)"
+      ],
+      "contrast": [],
+      "keyboard": {},
+      "role": "separator when decorative is false; none when decorative",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Use a heading (Typography)",
+          "pattern": "Separator instead of a heading to start a section",
+          "why": "A line has no name for navigation"
+        },
+        {
+          "alternative": "Keep the default decorative",
+          "pattern": "Marking every separator as non-decorative",
+          "why": "Screen readers announce each one and add noise"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "separator",
+        "divider",
+        "hr",
+        "line",
+        "rule"
+      ],
+      "useCases": [
+        {
+          "use": "decorative (default)",
+          "when": "Visual spacing between groups of content"
+        },
+        {
+          "use": "decorative=\"false\"",
+          "when": "A divider that marks a real section boundary for screen-reader users"
+        },
+        {
+          "use": "orientation=vertical",
+          "when": "Dividing items in a horizontal toolbar or row"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "line",
+        "notes": "The drawn line (border color, thickness token).",
+        "parent": null,
+        "part": "line",
+        "role": "container"
+      }
+    ],
+    "component": "Separator",
+    "content": {},
+    "decisions": [
+      "D-001",
+      "D-005",
+      "D-011",
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Yes, default true; decorative=\"false\" exposes the separator.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Decorative by default?",
+        "recommendation": "Yes: decorative by default; only meaningful boundaries are exposed.",
+        "status": "answered"
+      },
+      {
+        "answer": "No contrast pair; documented.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "No contrast pair for the line?",
+        "recommendation": "Correct: the line is a decorative divider, not a graphical object needed to understand content (WCAG 1.4.11 does not apply); border-on-background is 1.2:1; the light line is intentional.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "decorative": {
+        "default": true,
+        "note": "Default true. True removes the separator from the accessibility tree (role none). Set decorative=\"false\" (or the property to false) to expose role separator. Because an attribute cannot default to true in HTML, the value \"false\" turns it off.",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "orientation": {
+        "default": "horizontal",
+        "note": "Direction of the line. Horizontal is full width and 1px high; vertical is 1px wide and as high as its container.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "states": {},
+    "summary": "A thin line that separates content, horizontal or vertical, decorative or announced as a separator.",
+    "tag": "civic-separator",
+    "tokens": {
+      "separator.color": "{color.border}",
+      "separator.thickness": "{border-width.default}"
+    }
+  },
+  "plan": "# Plan: Separator (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-separator` according to `spec/components/separator/contract.json`: A thin line that separates content, horizontal or vertical, decorative or announced as a separator.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/separator/contract.json` |\n| 2 | `src/components/separator/Separator.ts` |\n| 3 | `src/components/separator/Separator.scss` |\n| 4 | `src/components/separator/Separator.styles.ts` |\n| 5 | `src/components/separator/Separator.stories.ts` |\n| 6 | `src/components/separator/index.ts` |\n| 7 | `playwright/tests/separator/separator.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/separator/separator.behavior.spec.ts`.\n\n- decorative by default: role none, absent from the accessibility tree\n- decorative=\"false\": role separator; aria-orientation only when vertical\n- role correct from first render and follows the property\n- horizontal 1px high full width; vertical 1px wide stretching a flex row\n- color and thickness from tokens; not focusable; axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: separator when decorative is false; none when decorative.\n- Accessible name: None: a separator is not named..\n- ARIA: decorative (default): role=\"none\" on the host, nothing exposed.\n- ARIA: not decorative: role=\"separator\" on the host; aria-orientation=\"vertical\" only when vertical (horizontal is the implicit value).\n- ARIA: semantics are set on the host before the first render (willUpdate).\n- WCAG references: 1.3.1, 4.1.2.\n\n## Risks and known drift\n\n- decorative default: HTML attributes cannot default to true, so the string \"false\" is the off value (custom converter)\n\n## Open questions\n\n- Q1 (answered): Decorative by default? Answer/recommendation: Yes, default true; decorative=\"false\" exposes the separator..\n- Q2 (answered): No contrast pair for the line? Answer/recommendation: No contrast pair; documented..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

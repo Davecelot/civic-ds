@@ -1,6 +1,6 @@
 ---
 component: Sidebar
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -130,8 +130,7 @@ One dimension: `collapsible` (`offcanvas`, `none`). It changes behavior on wide 
 ## Realizations
 
 ### Figma
-Drawn in the library and read back (`realizations.design`).
-
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Lit custom elements per part, state shared through context from the provider (SB-0007); the drawer is a native modal dialog in the sidebar's shadow root; the landmark is a native `<nav>` with `aria-label` in the same shadow root; groups are named through `ariaLabelledByElements` and the trigger references the panel through `ariaControlsElements` (SB-0009); list roles on the menu and item hosts when the author set none. The breakpoint is inlined into the stylesheet's media query at build time (`(width < var(--civic-sidebar-breakpoint))`, SB-0109) and read at runtime by the provider from `--civic-sidebar-breakpoint` with getComputedStyle; it is not a build-time script constant. Where `ariaControlsElements` is missing the trigger warns once; where `ariaLabelledByElements` is missing the group copies its label text and observes it (SB-0108). Files: `src/components/sidebar/` SidebarProvider.ts, Sidebar.ts, SidebarHeader.ts, SidebarContent.ts, SidebarFooter.ts, SidebarGroup.ts, SidebarGroupLabel.ts, SidebarMenu.ts, SidebarMenuItem.ts, SidebarMenuButton.ts, SidebarTrigger.ts, context.ts, index.ts, Sidebar.scss, Sidebar.styles.ts, Sidebar.stories.ts. Parts: wrapper, root, nav, drawer, header, content, footer, group, label, menu, item, button, trigger, icon. Slots: default. Spec: `playwright/tests/sidebar/sidebar.behavior.spec.ts`.
 

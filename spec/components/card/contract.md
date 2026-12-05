@@ -1,6 +1,6 @@
 ---
 component: Card
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -61,7 +61,7 @@ Use `size="small"` for dense grids and side panels.
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Size, with a header (title, description), content and footer as sample text. Not drawn: the header action.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/card/`: `Card.ts` (`civic-card`), `CardHeader.ts`, `CardTitle.ts`, `CardDescription.ts`, `CardAction.ts`, `CardContent.ts`, `CardFooter.ts`; one shared `Card.scss`. No shadow parts: the host is the surface.
 ### Coverage

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Button",
   "tag": "civic-button",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -489,42 +489,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Button": 220
-        }
-      },
-      "coverage": [
-        "Button: 220 variant(s), Variant (Primary, Destructive, Tertiary, Secondary, Ghost, Link) x Size (Medium, Tiny, Small, Large, Icon, Icon tiny, Icon small, Icon large) x State (Rest, Hover, Focus, Loading) x Disabled (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "button.link.underline-offset",
-          "contract": "Underline offset of the link variant on hover.",
-          "realization": "The underline is drawn (a second label on the underlined text style, shown on hover); its offset is not: Figma cannot bind a text decoration offset to a variable."
-        },
-        {
-          "aspect": "button.padding-x-icon.default",
-          "contract": "Narrower inline padding when the button holds an icon.",
-          "realization": "Figma padding cannot follow the Left icon and Right icon booleans; the variants keep the text padding."
-        },
-        {
-          "aspect": "button.padding-x-icon.xs",
-          "contract": "Narrower inline padding when the button holds an icon.",
-          "realization": "Figma padding cannot follow the Left icon and Right icon booleans; the variants keep the text padding."
-        },
-        {
-          "aspect": "button.padding-x-icon.sm",
-          "contract": "Narrower inline padding when the button holds an icon.",
-          "realization": "Figma padding cannot follow the Left icon and Right icon booleans; the variants keep the text padding."
-        },
-        {
-          "aspect": "button.padding-x-icon.lg",
-          "contract": "Narrower inline padding when the button holds an icon.",
-          "realization": "Figma padding cannot follow the Left icon and Right icon booleans; the variants keep the text padding."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

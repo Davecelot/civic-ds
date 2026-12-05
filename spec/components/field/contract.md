@@ -1,6 +1,6 @@
 ---
 component: Field
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -77,7 +77,7 @@ Set `validation="error"` together with a `civic-field-error` that says what to f
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma field`): axes Orientation and Validation; label, description and error text only. The control slot is not drawn: a field is layout, and its content is placed by the person using it. Element sets (spec/api.json `sets`): FieldSet (legend and two Field instances, the set gap and legend margin), FieldGroup (two Field instances, the group gap), FieldSeparator (lines and an optional text, the Label boolean) and FieldTitle. What is not drawn and why: `realizations.design`.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/field/`: `Field.ts` plus one file per element (`FieldSet`, `FieldGroup`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldSeparator`, `FieldContent`, `FieldTitle`) and one shared stylesheet. Complete.
 ### Coverage

@@ -1,0 +1,408 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "label prop (default \"pagination\"). Give each pagination on a page a distinct label.",
+      "announcements": [],
+      "aria": [
+        "root: native nav landmark with aria-label",
+        "content: role=list; item: role=listitem (set on the hosts, which resolve across the shadow roots in the flat tree)",
+        "link: native a; the current page has aria-current=\"page\"",
+        "previous and next: named by the slotted text when no label is set (WCAG 2.5.3 label in name); an explicit label becomes the aria-label; with no slotted text the name is \"Go to previous page\" / \"Go to next page\"",
+        "ellipsis: aria-hidden, decorative; \"More pages\" stays in the DOM as visually hidden text",
+        "civic-pagination-content and civic-pagination-item set role=list and role=listitem only when the author set no role"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "pagination.link.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "pagination.link.hover.bg",
+          "fg": "pagination.link.hover.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "pagination.link.active.bg",
+          "fg": "pagination.link.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "pagination.link.active.border",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "pagination.focus-ring.color",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; 3px solid ring in pagination.focus-ring.color.",
+      "keyboard": {
+        "Enter": "follows the focused link",
+        "Tab": "moves through the links in order"
+      },
+      "native": "nav",
+      "role": "navigation",
+      "targetSize": "Links are 36px square or 36px high (WCAG 2.5.8).",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.11",
+        "2.4.3",
+        "2.4.7",
+        "2.5.3",
+        "2.5.8",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Give every link an href",
+          "pattern": "Page links without href",
+          "why": "They are not links: no keyboard focus and no navigation"
+        },
+        {
+          "alternative": "Set a distinct label on each",
+          "pattern": "Two paginations on one page with the same label",
+          "why": "Screen reader users cannot tell the landmarks apart"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "pagination",
+        "pages",
+        "previous",
+        "next",
+        "navigation"
+      ],
+      "useCases": [
+        {
+          "use": "civic-pagination with previous, links, ellipsis and next",
+          "when": "A list or table split over several pages"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "nav",
+        "notes": "Native <nav> in the shadow root; named by label.",
+        "parent": null,
+        "part": "nav",
+        "role": "container"
+      }
+    ],
+    "component": "Pagination",
+    "content": {
+      "default": {
+        "component": "civic-pagination-content",
+        "multiple": false,
+        "notes": "One civic-pagination-content.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0007",
+      "SB-0009",
+      "SB-0115"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "component": "civic-pagination-item",
+            "multiple": true,
+            "notes": "Items only.",
+            "required": true
+          }
+        },
+        "events": {},
+        "notes": "Child of civic-pagination.",
+        "props": {},
+        "role": "list",
+        "summary": "The row of items.",
+        "tag": "civic-pagination-content"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "One link or ellipsis element.",
+            "required": true
+          }
+        },
+        "events": {},
+        "notes": "Child of civic-pagination-content.",
+        "props": {},
+        "role": "listitem",
+        "summary": "One entry of the row: a link, a previous or next link, or a gap.",
+        "tag": "civic-pagination-item"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "link",
+            "notes": "Native <a>.",
+            "parent": null,
+            "part": "link",
+            "role": "control"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "The page number or text.",
+            "required": true
+          }
+        },
+        "events": {
+          "click": {
+            "bubbles": true,
+            "composed": true,
+            "detail": null,
+            "native": true,
+            "note": "Follows the link."
+          }
+        },
+        "notes": "Own anchor, not civic-button: Button cannot forward aria-current to its inner link.",
+        "props": {
+          "active": {
+            "default": false,
+            "note": "The current page: aria-current=\"page\" and the outlined look.",
+            "reflect": true,
+            "type": "boolean"
+          },
+          "href": {
+            "default": null,
+            "note": "Target of the link. Without it the anchor is not a link. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+            "type": "text"
+          },
+          "size": {
+            "default": "icon",
+            "note": "icon is a 36px square for page numbers; medium is padded for words.",
+            "reflect": true,
+            "type": "variant",
+            "values": [
+              "icon",
+              "medium"
+            ]
+          }
+        },
+        "role": "link",
+        "summary": "A link to one page. The current page is filled and marked.",
+        "tag": "civic-pagination-link"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "link",
+            "notes": "Native <a>.",
+            "parent": null,
+            "part": "link",
+            "role": "control"
+          },
+          {
+            "name": "icon",
+            "notes": "Chevron, decorative; mirrored in right-to-left.",
+            "parent": "link",
+            "part": "icon",
+            "role": "icon"
+          },
+          {
+            "controlledBy": "label",
+            "name": "text",
+            "parent": "link",
+            "part": "text",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Visible text; defaults to \"Previous\".",
+            "required": false
+          }
+        },
+        "events": {
+          "click": {
+            "bubbles": true,
+            "composed": true,
+            "detail": null,
+            "native": true,
+            "note": "Follows the link."
+          }
+        },
+        "props": {
+          "href": {
+            "default": null,
+            "note": "Target of the link. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+            "type": "text"
+          },
+          "label": {
+            "default": "",
+            "note": "Accessible name override. Without it the slotted text names the link (so the visible text is always in the name); with no slotted text the name is \"Go to previous page\". Translate it, keep the visible text inside it.",
+            "type": "text"
+          }
+        },
+        "role": "link",
+        "summary": "Link to the previous page, with a chevron and text.",
+        "tag": "civic-pagination-previous"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "link",
+            "notes": "Native <a>.",
+            "parent": null,
+            "part": "link",
+            "role": "control"
+          },
+          {
+            "controlledBy": "label",
+            "name": "text",
+            "parent": "link",
+            "part": "text",
+            "role": "text"
+          },
+          {
+            "name": "icon",
+            "notes": "Chevron, decorative; mirrored in right-to-left.",
+            "parent": "link",
+            "part": "icon",
+            "role": "icon"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Visible text; defaults to \"Next\".",
+            "required": false
+          }
+        },
+        "events": {
+          "click": {
+            "bubbles": true,
+            "composed": true,
+            "detail": null,
+            "native": true,
+            "note": "Follows the link."
+          }
+        },
+        "props": {
+          "href": {
+            "default": null,
+            "note": "Target of the link. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+            "type": "text"
+          },
+          "label": {
+            "default": "",
+            "note": "Accessible name override. Without it the slotted text names the link (so the visible text is always in the name); with no slotted text the name is \"Go to next page\". Translate it, keep the visible text inside it.",
+            "type": "text"
+          }
+        },
+        "role": "link",
+        "summary": "Link to the next page, with text and a chevron.",
+        "tag": "civic-pagination-next"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "icon",
+            "notes": "Three dots.",
+            "parent": null,
+            "part": "icon",
+            "role": "icon"
+          },
+          {
+            "controlledBy": "label",
+            "name": "text",
+            "notes": "Visually hidden.",
+            "parent": null,
+            "part": "text",
+            "role": "text"
+          }
+        ],
+        "content": {},
+        "events": {},
+        "props": {
+          "label": {
+            "default": "More pages",
+            "note": "Visually hidden text. The element is hidden from assistive technology.",
+            "type": "text"
+          }
+        },
+        "summary": "A gap standing for skipped pages.",
+        "tag": "civic-pagination-ellipsis"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "No: civic-button forwards only aria-label, so aria-current=\"page\" would sit on a generic host. The link renders its own anchor with the same look from pagination tokens.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Reuse civic-button with href for the links?",
+        "status": "answered"
+      },
+      {
+        "answer": "No: the element is aria-hidden; \"More pages\" stays as visually hidden text in the DOM.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Are the ellipsis words read by assistive technology?",
+        "status": "answered"
+      },
+      {
+        "answer": "role=list and role=listitem on the content and item hosts; the flat tree puts the link inside the item.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "List semantics across shadow roots?",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "label": {
+        "default": "pagination",
+        "note": "Accessible name of the navigation landmark. Translate it for other languages.",
+        "type": "text"
+      }
+    },
+    "states": {},
+    "summary": "Navigation between pages of a long list: a landmark holding page links, previous and next links, and gaps. Seven custom elements.",
+    "tag": "civic-pagination",
+    "tokens": {
+      "pagination.focus-ring.color": "{color.ring}",
+      "pagination.focus-ring.width": "{focus.ring.width}",
+      "pagination.font-family": "{font.family.body}",
+      "pagination.font-size": "{font.size.control}",
+      "pagination.font-weight": "{font.weight.control}",
+      "pagination.gap": "{space.control.gap.xs}",
+      "pagination.line-height": "{font.line-height.control}",
+      "pagination.link.active.bg": "{color.background}",
+      "pagination.link.active.border": "{color.input}",
+      "pagination.link.active.shadow": "{elevation.xs}",
+      "pagination.link.border-width": "{border-width.default}",
+      "pagination.link.fg": "{color.foreground}",
+      "pagination.link.gap": "{space.control.gap.xs}",
+      "pagination.link.hover.bg": "{color.accent}",
+      "pagination.link.hover.fg": "{color.accent-foreground}",
+      "pagination.link.icon-size": "{size.icon.default}",
+      "pagination.link.padding-x": "{space.control.padding-x-icon.sm}",
+      "pagination.link.radius": "{radius.control}",
+      "pagination.link.size": "{size.control.default}",
+      "pagination.transition-duration": "{motion.duration.fast}",
+      "pagination.transition-easing": "{motion.easing.standard}"
+    }
+  },
+  "plan": "# Plan: Pagination (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-pagination` according to `spec/components/pagination/contract.json`: Navigation between pages of a long list: a landmark holding page links, previous and next links, and gaps. Seven custom elements.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/pagination/contract.json` |\n| 2 | `src/components/pagination/Pagination.ts` |\n| 3 | `src/components/pagination/PaginationContent.ts` |\n| 4 | `src/components/pagination/PaginationItem.ts` |\n| 5 | `src/components/pagination/PaginationLink.ts` |\n| 6 | `src/components/pagination/PaginationPrevious.ts` |\n| 7 | `src/components/pagination/PaginationNext.ts` |\n| 8 | `src/components/pagination/PaginationEllipsis.ts` |\n| 9 | `src/components/pagination/Pagination.scss` |\n| 10 | `src/components/pagination/Pagination.styles.ts` |\n| 11 | `src/components/pagination/Pagination.stories.ts` |\n| 12 | `src/components/pagination/index.ts` |\n| 13 | `playwright/tests/pagination/pagination.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/pagination/pagination.behavior.spec.ts`.\n\n- navigation landmark, list, listitems; label renames the landmark\n- native links with href\n- active: aria-current and outlined look from tokens\n- previous and next names, visible text, translated labels\n- ellipsis aria-hidden, text kept, absent from the accessibility tree\n- sizes 36px\n- hover tokens\n- Tab order, Enter, keyboard-only ring\n- forwarded aria-label\n- chevrons mirror in rtl\n- previous and next named by slotted text without a label; author role kept on content and item\n- axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: navigation.\n- Native approach: nav.\n- Accessible name: label prop (default \"pagination\"). Give each pagination on a page a distinct label..\n- Keyboard `Tab`: moves through the links in order.\n- Keyboard `Enter`: follows the focused link.\n- ARIA: root: native nav landmark with aria-label.\n- ARIA: content: role=list; item: role=listitem (set on the hosts, which resolve across the shadow roots in the flat tree).\n- ARIA: link: native a; the current page has aria-current=\"page\".\n- ARIA: previous and next: named by the slotted text when no label is set (WCAG 2.5.3 label in name); an explicit label becomes the aria-label; with no slotted text the name is \"Go to previous page\" / \"Go to next page\".\n- ARIA: ellipsis: aria-hidden, decorative; \"More pages\" stays in the DOM as visually hidden text.\n- ARIA: civic-pagination-content and civic-pagination-item set role=list and role=listitem only when the author set no role.\n- WCAG references: 1.3.1, 1.4.3, 1.4.11, 2.4.3, 2.4.7, 2.5.3, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- link implementation: the visual reference composes its Button; civic-button cannot forward aria-current to its inner link\n- active outline: the visual reference uses the border color, which is below 3:1 (WCAG 1.4.11)\n- focus ring: the visual reference uses a translucent ring\n- active link hover: same as the reference\n\n## Open questions\n\n- Q1 (answered): Reuse civic-button with href for the links? Answer/recommendation: No: civic-button forwards only aria-label, so aria-current=\"page\" would sit on a generic host. The link renders its own anchor with the same look from pagination tokens..\n- Q2 (answered): Are the ellipsis words read by assistive technology? Answer/recommendation: No: the element is aria-hidden; \"More pages\" stays as visually hidden text in the DOM..\n- Q3 (answered): List semantics across shadow roots? Answer/recommendation: role=list and role=listitem on the content and item hosts; the flat tree puts the link inside the item..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

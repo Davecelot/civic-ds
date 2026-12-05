@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Badge",
   "tag": "civic-badge",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -227,27 +227,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Badge": 18
-        }
-      },
-      "coverage": [
-        "Badge: 18 variant(s), Variant (Primary, Secondary, Destructive, Tertiary, Ghost, Link) x State (Rest, Hover, Focus); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "badge.link-min-height",
-          "contract": "A badge with href keeps a minimum target height.",
-          "realization": "The set draws the badge look, not the link element."
-        },
-        {
-          "aspect": "badge.link.underline-offset",
-          "contract": "Underline offset of the link variant on hover.",
-          "realization": "The underline is drawn (a second label on the underlined text style, shown on hover); its offset is not: Figma cannot bind a text decoration offset to a variable."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

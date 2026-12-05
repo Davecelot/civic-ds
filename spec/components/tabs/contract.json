@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Tabs",
   "tag": "civic-tabs",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -419,24 +419,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Tabs": 12,
-          "TabsList": 6
-        }
-      },
-      "coverage": [
-        "Tabs: 12 variant(s), Orientation (Horizontal, Vertical) x State (Rest, Focus) x Selected (False, True) x Disabled (False, True); read back ok",
-        "TabsList: 6 variant(s), Variant (Primary, Line) x Active (1, 2, 3); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "tabs.trigger.icon-size",
-          "contract": "Size of an icon slotted in a tab.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

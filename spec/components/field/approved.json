@@ -1,0 +1,439 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "For a native input, select or textarea inside the field, the field wires aria-labelledby to its civic-field-label and aria-describedby to its civic-field-description and non-empty civic-field-error. civic-input, civic-checkbox and the other DS controls carry their own label, description and error inside their shadow root: they do not need Field for names, because ID references do not cross shadow roots (SB-0009). civic-field-set is a native fieldset named by its legend.",
+      "announcements": [
+        "civic-field-error content changes are announced (role=alert)"
+      ],
+      "aria": [
+        "civic-field-set: native fieldset with a legend, exposed as a group named by the legend and described by a civic-field-description placed directly in it; a set without a legend warns once",
+        "native control in a civic-field: the field adds its own ids to aria-labelledby and aria-describedby (description, then error when it has text) and sets aria-invalid, keeping ids and an aria-invalid the author set",
+        "civic-field-error: role=\"alert\" so a message that appears is announced",
+        "civic-field-separator lines are aria-hidden; its text stays readable"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "field.label.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "field.label.fg-invalid",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "field.description.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "field.error.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "field.separator.text.bg",
+          "fg": "field.separator.text.fg",
+          "kind": "text"
+        }
+      ],
+      "focusRingVisible": "Not applicable: the elements are not focusable. Clicking a civic-field-label focuses or activates its control.",
+      "formAssociation": {
+        "note": "Layout only. Controls keep their own form behavior.",
+        "value": false
+      },
+      "keyboard": {
+        "Tab": "no stops of its own; moves between the controls inside"
+      },
+      "native": "fieldset (civic-field-set only)",
+      "role": "none",
+      "targetSize": "Set by the controls inside.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "3.3.1",
+        "3.3.2",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Use their label, description and error props; use civic-field-group only for spacing",
+          "pattern": "civic-field around civic-input or civic-checkbox just to add a label",
+          "why": "They already render their own label, description and error; a second label duplicates the name"
+        },
+        {
+          "alternative": "Use the control's own label prop",
+          "pattern": "Pointing aria-labelledby at a civic-field-label from inside a DS control",
+          "why": "ID references do not cross shadow roots"
+        },
+        {
+          "alternative": "One civic-field per control, grouped by civic-field-set",
+          "pattern": "Several controls in one civic-field",
+          "why": "The field names only its first native control"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "field",
+        "form layout",
+        "fieldset",
+        "legend",
+        "label",
+        "description",
+        "error"
+      ],
+      "useCases": [
+        {
+          "use": "civic-field with civic-field-label, the control, civic-field-description and civic-field-error",
+          "when": "Labelling a native input, select or textarea with description and error"
+        },
+        {
+          "use": "civic-field-set with a legend around civic-field children",
+          "when": "A group of related controls such as a set of radios or checkboxes"
+        },
+        {
+          "use": "civic-field orientation=horizontal with civic-field-content",
+          "when": "A checkbox or switch row with text beside it"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "field",
+        "notes": "Flex container in the shadow root; no role of its own.",
+        "parent": null,
+        "part": "field",
+        "role": "container"
+      }
+    ],
+    "component": "Field",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "civic-field-label, civic-field-content, civic-field-description, civic-field-error, civic-field-title and one control.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-003",
+      "D-011",
+      "SB-0007",
+      "SB-0009",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [
+          {
+            "name": "fieldset",
+            "notes": "Native <fieldset> in the shadow root.",
+            "parent": null,
+            "part": "fieldset",
+            "role": "container"
+          },
+          {
+            "name": "legend",
+            "notes": "Native <legend>; rendered only when legend is set.",
+            "parent": "fieldset",
+            "part": "legend",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Fields, civic-field-group and civic-field-description.",
+            "required": false
+          }
+        },
+        "notes": "To disable a set of fields, wrap them in a native <fieldset disabled> in the light DOM: a fieldset inside a shadow root cannot disable slotted controls.",
+        "props": {
+          "legend": {
+            "default": "",
+            "note": "Visible group name; becomes the accessible name of the group.",
+            "reflect": true,
+            "type": "text"
+          }
+        },
+        "summary": "A native fieldset with a visible legend that groups related fields into one named group.",
+        "tag": "civic-field-set"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "group",
+            "parent": null,
+            "part": "group",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-field, civic-field-separator and civic-field-set children.",
+            "required": false
+          }
+        },
+        "summary": "A vertical stack of fields with the standard spacing between them.",
+        "tag": "civic-field-group"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "label",
+            "parent": null,
+            "part": "label",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Label text.",
+            "required": false
+          }
+        },
+        "props": {
+          "for": {
+            "default": null,
+            "note": "Id of the control to focus or activate on click. civic-field fills it in for its native control.",
+            "reflect": true,
+            "type": "text"
+          }
+        },
+        "summary": "The visible label of a field. Names a native control through aria-labelledby and forwards clicks to it.",
+        "tag": "civic-field-label"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "description",
+            "parent": null,
+            "part": "description",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Description text.",
+            "required": false
+          }
+        },
+        "summary": "Helper text under or beside a control; announced after the name through aria-describedby.",
+        "tag": "civic-field-description"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "error",
+            "notes": "div role=alert, hidden while it has no content.",
+            "parent": null,
+            "part": "error",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Error text.",
+            "required": false
+          }
+        },
+        "summary": "Error text for a field. Hidden while empty; announced when text appears.",
+        "tag": "civic-field-error"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "separator",
+            "parent": null,
+            "part": "separator",
+            "role": "container"
+          },
+          {
+            "name": "line",
+            "notes": "Two aria-hidden lines either side of the text.",
+            "parent": "separator",
+            "part": "line",
+            "role": "other"
+          },
+          {
+            "name": "text",
+            "notes": "Shown only when the default slot has content.",
+            "parent": "separator",
+            "part": "text",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Optional text such as \"or\".",
+            "required": false
+          }
+        },
+        "summary": "A divider between fields, with optional text in the middle.",
+        "tag": "civic-field-separator"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "content",
+            "parent": null,
+            "part": "content",
+            "role": "container"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-field-label, civic-field-title and civic-field-description.",
+            "required": false
+          }
+        },
+        "summary": "A column that keeps a label and description together, used in horizontal fields.",
+        "tag": "civic-field-content"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "title",
+            "parent": null,
+            "part": "title",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Title text.",
+            "required": false
+          }
+        },
+        "summary": "Non-label heading text for a field, such as the name of a choice card.",
+        "tag": "civic-field-title"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "As recommended; documented in Usage and in anti-patterns.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "When to use Field and when the control's own label?",
+        "recommendation": "civic-input, civic-checkbox and other DS controls carry label, description and error themselves: use those props. Use Field for native controls, custom controls without their own label, groups (civic-field-set), spacing (civic-field-group) and side-by-side layouts.",
+        "status": "answered"
+      },
+      {
+        "answer": "civic-field wires aria-labelledby, aria-describedby and aria-invalid on its first native control, and re-wires on DOM changes.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "How does a label in one shadow root name a control in another tree?",
+        "recommendation": "It cannot with for or ID references from inside the label. The civic-field-label host is the label: civic-field gives it an id and sets aria-labelledby on its native control in the same tree, and gives the control an id for the label's click forwarding.",
+        "status": "answered"
+      },
+      {
+        "answer": "legend prop on civic-field-set.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "How is the legend done?",
+        "recommendation": "civic-field-set renders a native fieldset and legend from a legend prop; a slotted element cannot be a native legend.",
+        "status": "answered"
+      },
+      {
+        "answer": "Deferred.",
+        "answeredOn": "2026-11-08",
+        "id": "Q4",
+        "question": "Responsive orientation?",
+        "recommendation": "Not now: vertical and horizontal only; add when a layout needs it.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "orientation": {
+        "default": "vertical",
+        "note": "vertical stacks label, control, description and error; horizontal puts the control and its text side by side (checkbox or switch rows).",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "validation": {
+        "default": "none",
+        "note": "error marks the field as invalid: label turns to the error color, the native control gets aria-invalid, and children receive data-invalid.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "none",
+          "error"
+        ]
+      }
+    },
+    "states": {
+      "error": {
+        "tokens": [
+          "field.label.fg-invalid"
+        ],
+        "trigger": "validation=\"error\""
+      }
+    },
+    "summary": "Layout and grouping for form controls: a labelled row or column of label, control, description and error, plus sets, groups and dividers.",
+    "tag": "civic-field",
+    "tokens": {
+      "field.content-gap": "{space.stack.xs}",
+      "field.description.fg": "{color.muted-foreground}",
+      "field.description.font-size": "{font.size.body}",
+      "field.description.line-height": "{font.line-height.body}",
+      "field.error.fg": "{color.destructive}",
+      "field.error.font-size": "{font.size.body}",
+      "field.error.font-weight": "{font.weight.control}",
+      "field.error.line-height": "{font.line-height.body}",
+      "field.font-family": "{font.family.body}",
+      "field.gap": "{space.stack.md}",
+      "field.group.gap": "{space.stack.lg}",
+      "field.label.fg": "{color.foreground}",
+      "field.label.fg-invalid": "{color.destructive}",
+      "field.label.font-size": "{font.size.control}",
+      "field.label.font-weight": "{font.weight.label}",
+      "field.label.line-height": "{font.line-height.control}",
+      "field.legend.fg": "{color.foreground}",
+      "field.legend.font-size": "{font.size.control}",
+      "field.legend.font-weight": "{font.weight.label}",
+      "field.legend.line-height": "{font.line-height.control}",
+      "field.legend.margin-bottom": "{space.stack.md}",
+      "field.separator.font-size": "{font.size.body}",
+      "field.separator.line": "{color.border}",
+      "field.separator.line-height": "{font.line-height.body}",
+      "field.separator.text.bg": "{color.background}",
+      "field.separator.text.fg": "{color.muted-foreground}",
+      "field.separator.text.padding-x": "{space.stack.sm}",
+      "field.separator.thickness": "{border-width.default}",
+      "field.set.gap": "{space.stack.lg}",
+      "field.title.fg": "{color.foreground}",
+      "field.title.font-size": "{font.size.control}",
+      "field.title.font-weight": "{font.weight.label}",
+      "field.title.line-height": "{font.line-height.control}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "orientation": [
+          "vertical",
+          "horizontal"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Field (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-field` according to `spec/components/field/contract.json`: Layout and grouping for form controls: a labelled row or column of label, control, description and error, plus sets, groups and dividers.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/field/contract.json` |\n| 2 | `src/components/field/Field.scss` |\n| 3 | `src/components/field/Field.stories.ts` |\n| 4 | `src/components/field/Field.styles.ts` |\n| 5 | `src/components/field/Field.ts` |\n| 6 | `src/components/field/FieldContent.ts` |\n| 7 | `src/components/field/FieldDescription.ts` |\n| 8 | `src/components/field/FieldError.ts` |\n| 9 | `src/components/field/FieldGroup.ts` |\n| 10 | `src/components/field/FieldLabel.ts` |\n| 11 | `src/components/field/FieldSeparator.ts` |\n| 12 | `src/components/field/FieldSet.ts` |\n| 13 | `src/components/field/FieldTitle.ts` |\n| 14 | `src/components/field/index.ts` |\n| 15 | `playwright/tests/field/field.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/field/field.behavior.spec.ts`.\n\n- field set is a native group named by its legend\n- native input named and described through wiring\n- error joins description only with text\n- validation error: aria-invalid and label color\n- wiring follows DOM changes\n- label click focuses or toggles\n- error live region, hidden while empty\n- separator text and lines\n- vertical/horizontal layout and token gaps\n- group gap\n- description and title tokens\n- DS controls keep their own names\n- axe clean (seven stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none.\n- Native approach: fieldset (civic-field-set only).\n- Accessible name: For a native input, select or textarea inside the field, the field wires aria-labelledby to its civic-field-label and aria-describedby to its civic-field-description and non-empty civic-field-error. civic-input, civic-checkbox and the other DS controls carry their own label, description and error inside their shadow root: they do not need Field for names, because ID references do not cross shadow roots (SB-0009). civic-field-set is a native fieldset named by its legend..\n- Keyboard `Tab`: no stops of its own; moves between the controls inside.\n- ARIA: civic-field-set: native fieldset with a legend, exposed as a group named by the legend and described by a civic-field-description placed directly in it; a set without a legend warns once.\n- ARIA: native control in a civic-field: the field adds its own ids to aria-labelledby and aria-describedby (description, then error when it has text) and sets aria-invalid, keeping ids and an aria-invalid the author set.\n- ARIA: civic-field-error: role=\"alert\" so a message that appears is announced.\n- ARIA: civic-field-separator lines are aria-hidden; its text stays readable.\n- WCAG references: 1.3.1, 1.4.3, 3.3.1, 3.3.2, 4.1.2.\n\n## Risks and known drift\n\n- label element: the visual reference uses a native label with htmlFor; a label in a shadow root cannot reference a light-DOM control\n- field role: the visual reference gives each field role=group; an unnamed group is noise, civic-field-set is the named group\n- orientation: the visual reference also has a responsive orientation; deferred (Q4)\n- legend: the visual reference has a separate legend component; a native legend must be a direct child of the fieldset in the same shadow root\n\n## Open questions\n\n- Q1 (answered): When to use Field and when the control's own label? Answer/recommendation: As recommended; documented in Usage and in anti-patterns..\n- Q2 (answered): How does a label in one shadow root name a control in another tree? Answer/recommendation: civic-field wires aria-labelledby, aria-describedby and aria-invalid on its first native control, and re-wires on DOM changes..\n- Q3 (answered): How is the legend done? Answer/recommendation: legend prop on civic-field-set..\n- Q4 (answered): Responsive orientation? Answer/recommendation: Deferred..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

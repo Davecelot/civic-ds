@@ -1,6 +1,6 @@
 ---
 component: ButtonGroup
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Button]
@@ -60,7 +60,7 @@ Vertical for toolbars stacked in a narrow column; horizontal otherwise.
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Orientation, two Button instances and a text segment with the inner corners square. Element set ButtonGroupSeparator: two filled Button instances with the separator line between them. Not drawn: the shared border (the neighbours overlap by one border width in the styles; here they sit side by side) and the text segment's icon.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 `src/components/button-group/ButtonGroup.ts`, `ButtonGroupSeparator.ts`, `ButtonGroupText.ts`; parts `group`, `separator`, `text`; slot `default`. Complete.
 ### Coverage

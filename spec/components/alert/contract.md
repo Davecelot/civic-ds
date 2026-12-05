@@ -1,6 +1,6 @@
 ---
 component: Alert
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -61,7 +61,7 @@ Static content; the host role updates when `feedback` changes, unless the author
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Feedback (Neutral, Danger), icon, title and description. Not drawn: the action, and the gap between description paragraphs.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/alert/`: `Alert.ts` (`civic-alert`), `AlertTitle.ts`, `AlertDescription.ts`, `AlertAction.ts`; one shared `Alert.scss`. Slots `icon` and default.
 ### Coverage

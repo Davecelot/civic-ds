@@ -1,6 +1,6 @@
 ---
 component: Pagination
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -62,7 +62,7 @@ Translate `label` values for the page language. Use `size="medium"` for a word l
 
 ## Realizations
 ### Figma
-Drawn in the library: previous, three pages (the first current), the collapsed-pages box and next. Not drawn: link hover and focus.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/pagination/Pagination.ts, src/components/pagination/PaginationContent.ts, src/components/pagination/PaginationItem.ts, src/components/pagination/PaginationLink.ts, src/components/pagination/PaginationPrevious.ts, src/components/pagination/PaginationNext.ts, src/components/pagination/PaginationEllipsis.ts. Parts: nav, link, icon, text.
 ### Coverage

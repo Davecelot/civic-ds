@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Item",
   "tag": "civic-item",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -246,54 +246,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Item": 18,
-          "ItemGroup": 1
-        }
-      },
-      "coverage": [
-        "Item: 18 variant(s), Variant (Primary, Tertiary, Muted) x Size (Medium, Small) x State (Rest, Hover, Focus); read back ok",
-        "ItemGroup: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "item.description.link-hover-fg",
-          "contract": "Hover color of a link in the description.",
-          "realization": "A link inside the text; the sample has none. Text formatting on a property-bound label is shared by every variant in Figma (tool-mapping), so link underlines stay in code."
-        },
-        {
-          "aspect": "item.description.link-underline-offset",
-          "contract": "Underline offset of a link in the description.",
-          "realization": "A link inside the text; the sample has none. Text formatting on a property-bound label is shared by every variant in Figma (tool-mapping), so link underlines stay in code."
-        },
-        {
-          "aspect": "item.media.gap",
-          "contract": "Layout of slotted actions, image media, header and footer rows, and title content.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only. The set draws icon media, a title and a description."
-        },
-        {
-          "aspect": "item.media.image.size",
-          "contract": "Layout of slotted actions, image media, header and footer rows, and title content.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only. The set draws icon media, a title and a description."
-        },
-        {
-          "aspect": "item.media.offset",
-          "contract": "Layout of slotted actions, image media, header and footer rows, and title content.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only. The set draws icon media, a title and a description."
-        },
-        {
-          "aspect": "item.row-gap",
-          "contract": "Layout of slotted actions, image media, header and footer rows, and title content.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only. The set draws icon media, a title and a description."
-        },
-        {
-          "aspect": "item.title.gap",
-          "contract": "Layout of slotted actions, image media, header and footer rows, and title content.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only. The set draws icon media, a title and a description."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

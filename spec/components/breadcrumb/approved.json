@@ -1,0 +1,311 @@
+{
+  "contract": {
+    "$extensions": {
+      "design.figma": {
+        "options": [
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Middle",
+            "reason": "The code takes any number of items; the stories show one between Home and the current page.",
+            "shows": [
+              "link-middle",
+              "separator-mid"
+            ]
+          },
+          {
+            "default": true,
+            "kind": "boolean",
+            "name": "Ellipsis",
+            "reason": "The collapsed-items marker is optional in the code; the stories show trails with and without it.",
+            "shows": [
+              "ellipsis",
+              "separator-end"
+            ]
+          }
+        ]
+      }
+    },
+    "accessibility": {
+      "accessibleNameSource": "label prop as aria-label on the inner nav; link text for links.",
+      "announcements": [],
+      "aria": [
+        "inner nav has aria-label from label",
+        "list host: role=list; item host: role=listitem; set when the element connects, before it renders",
+        "current page: inner span with role=link, aria-disabled=true and aria-current=page; Chromium drops aria-current from a generic node, so the role is what exposes it (checked in the accessibility tree); it has no href and is not focusable",
+        "separator host: role=presentation and aria-hidden=true, so only items count in the list",
+        "ellipsis: icon hidden, label read as text (not aria-hidden, unlike the reference)"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "breadcrumb.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "breadcrumb.fg-current",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "breadcrumb.link.fg-hover",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "breadcrumb.focus-ring.color",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; solid ring in breadcrumb.focus-ring.color.",
+      "keyboard": {
+        "Enter": "follows the focused link",
+        "Tab": "moves through the links in order"
+      },
+      "native": "nav, a",
+      "role": "navigation (landmark) containing a list of listitems",
+      "targetSize": "Links in the trail are inline text and fall under the WCAG 2.5.8 inline exception.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "2.1.1",
+        "2.4.7",
+        "2.4.8",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "civic-breadcrumb-page",
+          "pattern": "Making the current page a link",
+          "why": "A link to where you already are adds noise"
+        },
+        {
+          "alternative": "Give each a different label",
+          "pattern": "Two breadcrumbs with the same label on one page",
+          "why": "Landmarks need distinct names"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "breadcrumb",
+        "trail",
+        "navigation",
+        "hierarchy",
+        "path"
+      ],
+      "useCases": [
+        {
+          "use": "civic-breadcrumb with links and a final civic-breadcrumb-page",
+          "when": "Show the ancestors of the current page so people can jump up"
+        },
+        {
+          "use": "Replace middle steps with civic-breadcrumb-ellipsis",
+          "when": "The trail is too long"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "nav",
+        "notes": "Native nav element in the shadow root; the landmark.",
+        "parent": null,
+        "part": "nav",
+        "role": "container"
+      }
+    ],
+    "component": "Breadcrumb",
+    "content": {
+      "default": {
+        "multiple": false,
+        "notes": "One civic-breadcrumb-list.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "SB-0007",
+      "SB-0011",
+      "SB-0115"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-breadcrumb-item and civic-breadcrumb-separator elements, in order.",
+            "required": false
+          }
+        },
+        "notes": "The host carries role=list because a native ol cannot span custom element boundaries.",
+        "role": "list",
+        "summary": "The ordered list of the trail. Wraps onto several lines when it does not fit.",
+        "tag": "civic-breadcrumb-list"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "civic-breadcrumb-link, civic-breadcrumb-page or civic-breadcrumb-ellipsis.",
+            "required": false
+          }
+        },
+        "notes": "The host carries role=listitem.",
+        "role": "listitem",
+        "summary": "One step of the trail: a link, the current page or an ellipsis.",
+        "tag": "civic-breadcrumb-item"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "link",
+            "notes": "Native a in the shadow root; receives focus.",
+            "parent": null,
+            "part": "link",
+            "role": "control"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Link text.",
+            "required": true
+          }
+        },
+        "props": {
+          "href": {
+            "default": null,
+            "note": "Link address. Without it the element renders an anchor without href, which is not focusable or a link. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+            "type": "text"
+          }
+        },
+        "summary": "A link to an ancestor page.",
+        "tag": "civic-breadcrumb-link"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "page",
+            "notes": "Span with role=link, aria-disabled=true and aria-current=page; not focusable.",
+            "parent": null,
+            "part": "page",
+            "role": "text"
+          }
+        ],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Page title.",
+            "required": true
+          }
+        },
+        "summary": "The current page: a non-interactive item marked aria-current=page.",
+        "tag": "civic-breadcrumb-page"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Optional replacement for the default chevron, for example a slash.",
+            "required": false
+          }
+        },
+        "notes": "Default content is an inline chevron icon in the slot fallback.",
+        "summary": "The mark between two items. Decorative: hidden from assistive technology.",
+        "tag": "civic-breadcrumb-separator"
+      },
+      {
+        "anatomy": [
+          {
+            "name": "icon",
+            "notes": "Three dots, hidden from assistive technology.",
+            "parent": null,
+            "part": "icon",
+            "role": "icon"
+          },
+          {
+            "controlledBy": "label",
+            "name": "label",
+            "notes": "Visually hidden text.",
+            "parent": null,
+            "part": "label",
+            "role": "text"
+          }
+        ],
+        "content": {},
+        "props": {
+          "label": {
+            "default": "More",
+            "note": "Text read in place of the dots. Translate it.",
+            "type": "text"
+          }
+        },
+        "summary": "Stands for collapsed steps. Announced with a label so the gap is not silent.",
+        "tag": "civic-breadcrumb-ellipsis"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Host roles, checked in the accessibility tree by the spec.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How do ol and li semantics survive custom element boundaries?",
+        "recommendation": "Hosts carry role=list and role=listitem; shadow roots hold only slots. Verify in the accessibility tree.",
+        "status": "answered"
+      },
+      {
+        "answer": "role=link with aria-disabled=true and aria-current=page, not focusable.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Current page: plain span with aria-current, or a disabled link role?",
+        "recommendation": "A span with role=link, aria-disabled and aria-current=page: the accessibility tree prunes aria-current from a generic span (verified), and the link role is the pattern the trail pattern allows.",
+        "status": "answered"
+      },
+      {
+        "answer": "Label is read; icon hidden.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Ellipsis hidden from assistive technology with a hidden label (reference), or announced?",
+        "recommendation": "Announced with its label: hidden content cannot be read, so the visible dots would be an unexplained gap.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "label": {
+        "default": "Breadcrumb",
+        "note": "Accessible name of the navigation landmark. Translate it, and make it unique when a page has several navigation landmarks.",
+        "type": "text"
+      }
+    },
+    "states": {},
+    "summary": "A trail of links showing where the current page sits in a hierarchy, built from a navigation landmark and an ordered list (a family of Web Components).",
+    "tag": "civic-breadcrumb",
+    "tokens": {
+      "breadcrumb.ellipsis.icon-size": "{size.icon.default}",
+      "breadcrumb.ellipsis.size": "{size.control.default}",
+      "breadcrumb.fg": "{color.muted-foreground}",
+      "breadcrumb.fg-current": "{color.foreground}",
+      "breadcrumb.focus-ring.color": "{color.ring}",
+      "breadcrumb.focus-ring.radius": "{radius.small}",
+      "breadcrumb.focus-ring.width": "{focus.ring.width}",
+      "breadcrumb.font-family": "{font.family.body}",
+      "breadcrumb.font-size": "{font.size.body}",
+      "breadcrumb.font-weight": "{font.weight.body}",
+      "breadcrumb.gap": "{space.stack.snug}",
+      "breadcrumb.gap-wide": "{space.stack.cozy}",
+      "breadcrumb.line-height": "{font.line-height.control}",
+      "breadcrumb.link.fg-hover": "{color.foreground}",
+      "breadcrumb.separator.size": "{size.icon.default}",
+      "breadcrumb.transition-duration": "{motion.duration.fast}",
+      "breadcrumb.transition-easing": "{motion.easing.standard}"
+    }
+  },
+  "plan": "# Plan: Breadcrumb (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-breadcrumb` according to `spec/components/breadcrumb/contract.json`: A trail of links showing where the current page sits in a hierarchy, built from a navigation landmark and an ordered list (a family of Web Components).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/breadcrumb/contract.json` |\n| 2 | `src/components/breadcrumb/Breadcrumb.ts` |\n| 3 | `src/components/breadcrumb/BreadcrumbList.ts` |\n| 4 | `src/components/breadcrumb/BreadcrumbItem.ts` |\n| 5 | `src/components/breadcrumb/BreadcrumbLink.ts` |\n| 6 | `src/components/breadcrumb/BreadcrumbPage.ts` |\n| 7 | `src/components/breadcrumb/BreadcrumbSeparator.ts` |\n| 8 | `src/components/breadcrumb/BreadcrumbEllipsis.ts` |\n| 9 | `src/components/breadcrumb/Breadcrumb.scss` |\n| 10 | `src/components/breadcrumb/Breadcrumb.styles.ts` |\n| 11 | `src/components/breadcrumb/Breadcrumb.stories.ts` |\n| 12 | `src/components/breadcrumb/index.ts` |\n| 13 | `playwright/tests/breadcrumb/breadcrumb.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/breadcrumb/breadcrumb.behavior.spec.ts`.\n\n- all seven elements registered\n- navigation landmark named by label\n- accessibility tree: one list whose semantic children are exactly the steps\n- separators presentation and aria-hidden, absent from the tree\n- list and item roles set before first render, no flicker\n- current page: disabled, unfocusable link node with aria-current=page\n- links with href, tab order, Enter follows\n- solid focus ring on keyboard focus only\n- link, page and hover colors in light and dark\n- ellipsis label read, icon hidden, 36px box\n- default 16px chevron and replaced separator\n- wrapping, gap 6px and 10px from 640px\n- axe clean (all stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: navigation (landmark) containing a list of listitems.\n- Native approach: nav, a.\n- Accessible name: label prop as aria-label on the inner nav; link text for links..\n- Keyboard `Tab`: moves through the links in order.\n- Keyboard `Enter`: follows the focused link.\n- ARIA: inner nav has aria-label from label.\n- ARIA: list host: role=list; item host: role=listitem; set when the element connects, before it renders.\n- ARIA: current page: inner span with role=link, aria-disabled=true and aria-current=page; Chromium drops aria-current from a generic node, so the role is what exposes it (checked in the accessibility tree); it has no href and is not focusable.\n- ARIA: separator host: role=presentation and aria-hidden=true, so only items count in the list.\n- ARIA: ellipsis: icon hidden, label read as text (not aria-hidden, unlike the reference).\n- WCAG references: 1.3.1, 1.4.3, 2.1.1, 2.4.7, 2.4.8, 4.1.2.\n\n## Risks and known drift\n\n- list semantics: reference uses native ol and li, which cannot span custom elements\n- separator size: reference icon is 14px; no 14px token\n- ellipsis: reference hides the whole ellipsis from assistive technology, including its hidden label\n- current page: kept: aria-current on a generic span is not exposed by Chromium's accessibility tree\n\n## Open questions\n\n- Q1 (answered): How do ol and li semantics survive custom element boundaries? Answer/recommendation: Host roles, checked in the accessibility tree by the spec..\n- Q2 (answered): Current page: plain span with aria-current, or a disabled link role? Answer/recommendation: role=link with aria-disabled=true and aria-current=page, not focusable..\n- Q3 (answered): Ellipsis hidden from assistive technology with a hidden label (reference), or announced? Answer/recommendation: Label is read; icon hidden..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

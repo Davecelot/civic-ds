@@ -1,6 +1,6 @@
 ---
 component: Slider
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -67,7 +67,7 @@ Set `step` to a meaningful increment; two numbers in `value` make a range.
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma slider`): axes Orientation, State (Rest, Focus), Validation and Disabled; one thumb at the middle of the track with the range filled before it; the `Range` property shows a second thumb and moves the fill between the two (the thumb part repeats per value, `spec/api.json` parts). Text properties Label, Description and Error and the Description switch; no Required, since a slider never shows an asterisk. Disabled dims the control (track and thumbs) only, as the styles do. The 24px press area (`target-size`) and the value inside the track are not drawn.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/slider/Slider.ts`; parts `field`, `label`, `control`, `track`, `range`, `thumb`, `description`, `error`.
 ### Coverage

@@ -1,0 +1,115 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "The label prop as aria-label on the host (default \"Loading\").",
+      "announcements": [
+        "status role: polite announcement of the label when the spinner is inserted"
+      ],
+      "aria": [
+        "host: role=\"status\" and aria-label=label, set before the first render",
+        "label is also visually hidden text inside the status",
+        "decorative: aria-hidden=\"true\" on the host, no role, no label text"
+      ],
+      "contrast": [],
+      "keyboard": {},
+      "role": "status",
+      "wcag": [
+        "1.1.1",
+        "2.2.2",
+        "4.1.3"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Progress",
+          "pattern": "Spinner for a long task with known progress",
+          "why": "People can't tell how long is left"
+        },
+        {
+          "alternative": "One spinner or Skeleton placeholders",
+          "pattern": "Several spinners at once on one screen",
+          "why": "Several status announcements compete"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "spinner",
+        "loading",
+        "busy",
+        "progress"
+      ],
+      "useCases": [
+        {
+          "use": "civic-spinner with a label that names what is loading",
+          "when": "Content or an action is loading and its duration is unknown"
+        },
+        {
+          "use": "Button renders it decorative; Button announces busy",
+          "when": "Inside a loading Button"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "controlledBy": "label",
+        "name": "label",
+        "notes": "Visually hidden text inside the status, so the live region has content to announce.",
+        "parent": null,
+        "part": "label",
+        "role": "text"
+      },
+      {
+        "name": "icon",
+        "notes": "Inline SVG of Lucide's loader icon, stroked in currentColor.",
+        "parent": null,
+        "part": "icon",
+        "role": "icon"
+      }
+    ],
+    "component": "Spinner",
+    "content": {},
+    "decisions": [
+      "D-027",
+      "SB-0006"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Yes, at double duration.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Keep spinning under prefers-reduced-motion?",
+        "recommendation": "Yes, slower: it conveys essential state, so it keeps moving (WCAG 2.2.2 allows essential motion) at double duration.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "decorative": {
+        "default": false,
+        "note": "Hides the spinner from assistive technology. Use it when the container already announces busy (e.g. a loading Button).",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "label": {
+        "default": "Loading",
+        "note": "Accessible name announced by the status role. Change it to say what is loading.",
+        "type": "text"
+      }
+    },
+    "states": {},
+    "summary": "A small rotating mark that says work is in progress and its end is unknown.",
+    "tag": "civic-spinner",
+    "tokens": {
+      "spinner.duration": "{motion.duration.loop}",
+      "spinner.easing": "{motion.easing.linear}",
+      "spinner.size": "{size.icon.default}"
+    }
+  },
+  "plan": "# Plan: Spinner (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-spinner` according to `spec/components/spinner/contract.json`: A small rotating mark that says work is in progress and its end is unknown.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/spinner/contract.json` |\n| 2 | `src/components/spinner/Spinner.ts` |\n| 3 | `src/components/spinner/Spinner.scss` |\n| 4 | `src/components/spinner/Spinner.styles.ts` |\n| 5 | `src/components/spinner/Spinner.stories.ts` |\n| 6 | `src/components/spinner/index.ts` |\n| 7 | `playwright/tests/spinner/spinner.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/spinner/spinner.behavior.spec.ts`.\n\n- role status + default name\n- label changes the name\n- decorative hides it\n- 16px + --civic-spinner-size override\n- animation + reduced motion\n- inherits color\n- axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: status.\n- Accessible name: The label prop as aria-label on the host (default \"Loading\")..\n- ARIA: host: role=\"status\" and aria-label=label, set before the first render.\n- ARIA: label is also visually hidden text inside the status.\n- ARIA: decorative: aria-hidden=\"true\" on the host, no role, no label text.\n- WCAG references: 1.1.1, 2.2.2, 4.1.3.\n\n## Risks and known drift\n\n- size: the reference implementation resizes with size-* utility classes\n\n## Open questions\n\n- Q1 (answered): Keep spinning under prefers-reduced-motion? Answer/recommendation: Yes, at double duration..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

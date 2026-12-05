@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "NativeSelect",
   "tag": "civic-native-select",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -406,27 +406,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "NativeSelect": 12
-        }
-      },
-      "coverage": [
-        "NativeSelect: 12 variant(s), Size (Medium, Small) x State (Rest, Focus) x Validation (None, Error) x Disabled (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "native-select.option.bg",
-          "contract": "Background of the options in the open popup.",
-          "realization": "Drawn by the browser and the operating system, not by the component."
-        },
-        {
-          "aspect": "native-select.option.fg",
-          "contract": "Text color of the options in the open popup.",
-          "realization": "Drawn by the browser and the operating system, not by the component."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

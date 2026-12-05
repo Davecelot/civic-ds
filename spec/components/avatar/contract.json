@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Avatar",
   "tag": "civic-avatar",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -179,77 +179,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Avatar": 3
-        }
-      },
-      "coverage": [
-        "Avatar: 3 variant(s), Size (Medium, Small, Large); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "avatar.badge.bg",
-          "contract": "civic-avatar-badge, a dot on the avatar corner.",
-          "realization": "Its size is 30% of the avatar (a calc with no token) and it sits outside the auto layout; AvatarBadge is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.badge.fg",
-          "contract": "civic-avatar-badge, a dot on the avatar corner.",
-          "realization": "Its size is 30% of the avatar (a calc with no token) and it sits outside the auto layout; AvatarBadge is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.badge.ring-color",
-          "contract": "civic-avatar-badge, a dot on the avatar corner.",
-          "realization": "Its size is 30% of the avatar (a calc with no token) and it sits outside the auto layout; AvatarBadge is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.badge.ring-width",
-          "contract": "civic-avatar-badge, a dot on the avatar corner.",
-          "realization": "Its size is 30% of the avatar (a calc with no token) and it sits outside the auto layout; AvatarBadge is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.group.overlap",
-          "contract": "civic-avatar-group overlaps avatars with a negative margin, rings each one and ends with a count.",
-          "realization": "Auto layout cannot bind a negative spacing to a variable; AvatarGroup is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.group.ring-color",
-          "contract": "civic-avatar-group overlaps avatars with a negative margin, rings each one and ends with a count.",
-          "realization": "Auto layout cannot bind a negative spacing to a variable; AvatarGroup is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.group.ring-width",
-          "contract": "civic-avatar-group overlaps avatars with a negative margin, rings each one and ends with a count.",
-          "realization": "Auto layout cannot bind a negative spacing to a variable; AvatarGroup is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.count.bg",
-          "contract": "civic-avatar-group overlaps avatars with a negative margin, rings each one and ends with a count.",
-          "realization": "Auto layout cannot bind a negative spacing to a variable; AvatarGroup is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.count.fg",
-          "contract": "civic-avatar-group overlaps avatars with a negative margin, rings each one and ends with a count.",
-          "realization": "Auto layout cannot bind a negative spacing to a variable; AvatarGroup is not drawn as a set yet."
-        },
-        {
-          "aspect": "avatar.icon-size",
-          "contract": "Size of an icon slotted in a fallback or a group count.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only."
-        },
-        {
-          "aspect": "avatar.icon-size-sm",
-          "contract": "Size of an icon slotted in a fallback or a group count.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only."
-        },
-        {
-          "aspect": "avatar.icon-size-lg",
-          "contract": "Size of an icon slotted in a fallback or a group count.",
-          "realization": "Content the person using it places (a slotted icon, image or control); the library sample shows text only."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

@@ -1,0 +1,109 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "Not applicable.",
+      "announcements": [],
+      "aria": [
+        "the dir attribute is the platform's mechanism, so assistive technology and bidi text handling use it directly",
+        "components that need direction read it from the platform: :dir() in CSS, getComputedStyle(...).direction in the roving-focus controller (tabs arrows reverse in right-to-left)"
+      ],
+      "contrast": [],
+      "focusRingVisible": "Not focusable.",
+      "keyboard": {},
+      "role": "none (generic wrapper)",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.3.2",
+        "3.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Use dir and logical CSS properties",
+          "pattern": "Mirroring layouts with transforms",
+          "why": "Text, focus order and logical properties stay in the old direction"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "direction",
+        "rtl",
+        "ltr",
+        "bidi",
+        "dir",
+        "locale"
+      ],
+      "useCases": [
+        {
+          "use": "civic-direction dir=\"rtl\" around the region",
+          "when": "A region whose language reads right to left inside a left-to-right page, or the reverse"
+        },
+        {
+          "use": "dir on the html element is enough",
+          "when": "Setting the direction of a whole page"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "root",
+        "notes": "civic-direction host: display: contents, so it adds no box. Its dir attribute does the work.",
+        "parent": null,
+        "role": "container"
+      }
+    ],
+    "component": "Direction",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "Any content.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0007"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "No: display: contents, so it can wrap anything without changing layout.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Does civic-direction draw a box?",
+        "status": "answered"
+      },
+      {
+        "answer": "From the platform (:dir(), computed direction), never from a context, so components work without civic-direction too.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "How do other components learn the direction?",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "dir": {
+        "default": "ltr",
+        "note": "The direction applied to the subtree. It is the native dir attribute, so text, flex rows and logical CSS properties all follow it.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "states": {},
+    "summary": "Sets the reading direction, left-to-right or right-to-left, for everything inside it. Components that depend on direction follow it with no extra wiring.",
+    "tag": "civic-direction",
+    "tokens": {}
+  },
+  "plan": "# Plan: Direction (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-direction` according to `spec/components/direction/contract.json`: Sets the reading direction, left-to-right or right-to-left, for everything inside it. Components that depend on direction follow it with no extra wiring.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/direction/contract.json` |\n| 2 | `src/components/direction/Direction.ts` |\n| 3 | `src/components/direction/Direction.scss` |\n| 4 | `src/components/direction/Direction.styles.ts` |\n| 5 | `src/components/direction/Direction.stories.ts` |\n| 6 | `src/components/direction/index.ts` |\n| 7 | `playwright/tests/direction/direction.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/direction/direction.behavior.spec.ts`.\n\n- dir reflects and sets subtree direction\n- live change\n- nested override\n- display: contents\n- civic-tabs roving focus reverses under rtl and flips back (also story starting in rtl)\n- tabs lay out from the right\n- pagination chevrons mirror only in rtl\n- axe clean (three stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none (generic wrapper).\n- Accessible name: Not applicable..\n- ARIA: the dir attribute is the platform's mechanism, so assistive technology and bidi text handling use it directly.\n- ARIA: components that need direction read it from the platform: :dir() in CSS, getComputedStyle(...).direction in the roving-focus controller (tabs arrows reverse in right-to-left).\n- WCAG references: 1.3.2, 3.1.2.\n\n## Risks and known drift\n\n- mechanism: the visual reference provides a React context; no context is needed in Web Components\n\n## Open questions\n\n- Q1 (answered): Does civic-direction draw a box? Answer/recommendation: No: display: contents, so it can wrap anything without changing layout..\n- Q2 (answered): How do other components learn the direction? Answer/recommendation: From the platform (:dir(), computed direction), never from a context, so components work without civic-direction too..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

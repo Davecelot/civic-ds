@@ -1,0 +1,395 @@
+{
+  "contract": {
+    "$extensions": {
+      "design.figma": {
+        "options": [
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Avatar",
+            "reason": "The code puts any element in the media slot; the activity rows in the stories use an Avatar.",
+            "shows": [
+              "avatar-media"
+            ]
+          },
+          {
+            "default": true,
+            "kind": "boolean",
+            "name": "Icon",
+            "reason": "The icon media is one choice for the media slot, so the design file can turn it off for the avatar.",
+            "shows": [
+              "media"
+            ]
+          }
+        ]
+      }
+    },
+    "accessibility": {
+      "accessibleNameSource": "The row's text content, for an item with href (the link's name is everything inside it).",
+      "announcements": [],
+      "aria": [
+        "civic-item-group host: role=list; civic-item inside it: role=listitem, both set when the element connects; an item moved in or out of a group gains or loses the listitem role it was given (an author role is never touched)",
+        "civic-item-separator: role=presentation, so a list has only listitem children",
+        "href: the whole row is one native link, so nested interactive controls should not be placed inside it",
+        "data-has-description and data-fixed are presentation-only attributes set by civic-item"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "item.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "item.description.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "item.muted-bg",
+          "fg": "item.description.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "item.muted-bg",
+          "fg": "item.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "item.focus-ring.color",
+          "kind": "ui"
+        },
+        {
+          "bg": "item.media.icon.bg",
+          "fg": "item.media.icon.fg",
+          "kind": "text"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; border and solid ring in item.focus-ring.color.",
+      "keyboard": {
+        "Enter": "follows the link",
+        "Tab": "focuses an item with href"
+      },
+      "native": "a",
+      "role": "none for a standalone item; listitem when its parent is civic-item-group; link when href is set (native a)",
+      "targetSize": "A linked item is at least as tall as its padding plus text (more than 24px).",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.11",
+        "2.1.1",
+        "2.4.7",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Drop href and put the controls in civic-item-actions",
+          "pattern": "Buttons or links inside an item that has href",
+          "why": "Nested interactive content inside a link is invalid and confusing"
+        },
+        {
+          "alternative": "Table",
+          "pattern": "A data grid made of items",
+          "why": "Rows and columns need table semantics"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "item",
+        "list item",
+        "row",
+        "media object",
+        "entry",
+        "link row"
+      ],
+      "useCases": [
+        {
+          "use": "civic-item-group of civic-item with media, content and actions",
+          "when": "A list of entries with an icon, a title, some text and an action"
+        },
+        {
+          "use": "civic-item with href",
+          "when": "The whole row goes somewhere"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "item",
+        "notes": "A div, or an a when href is set; wraps the slotted parts, carries border, padding and the focus ring.",
+        "parent": null,
+        "part": "item",
+        "role": "container"
+      }
+    ],
+    "component": "Item",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "civic-item-media, civic-item-content, civic-item-actions, civic-item-header and civic-item-footer.",
+        "required": false
+      }
+    },
+    "decisions": [
+      "SB-0007",
+      "SB-0011",
+      "SB-0115"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-item and civic-item-separator elements.",
+            "required": false
+          }
+        },
+        "notes": "The host carries role=list.",
+        "role": "list",
+        "summary": "A vertical stack of items, exposed as a list.",
+        "tag": "civic-item-group"
+      },
+      {
+        "content": {},
+        "notes": "Host role=presentation, so the list's only semantic children are its items.",
+        "role": "presentation",
+        "summary": "A thin rule between items in a group. Decorative.",
+        "tag": "civic-item-separator"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "An svg, an img or an avatar.",
+            "required": false
+          }
+        },
+        "props": {
+          "variant": {
+            "default": "primary",
+            "note": "primary: no frame. icon: 32px muted tile with a border and a 16px svg. image: 40px rounded crop.",
+            "reflect": true,
+            "type": "variant",
+            "values": [
+              "primary",
+              "icon",
+              "image"
+            ]
+          }
+        },
+        "summary": "Leading visual: an icon in a bordered tile, an image, or anything else.",
+        "tag": "civic-item-media"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-item-title and civic-item-description.",
+            "required": false
+          }
+        },
+        "notes": "Grows to fill the row. A second civic-item-content next to it does not grow (data-fixed set by civic-item).",
+        "summary": "The text block: title and description.",
+        "tag": "civic-item-content"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Title text.",
+            "required": true
+          }
+        },
+        "summary": "The item's main text, in medium weight; can hold a badge next to the text.",
+        "tag": "civic-item-title"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Description text.",
+            "required": false
+          }
+        },
+        "summary": "Supporting text in muted color. Direct child links are underlined.",
+        "tag": "civic-item-description"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "civic-button or other controls.",
+            "required": false
+          }
+        },
+        "summary": "Controls at the end of the row.",
+        "tag": "civic-item-actions"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Content spread across the row.",
+            "required": false
+          }
+        },
+        "summary": "A full-width row above the content.",
+        "tag": "civic-item-header"
+      },
+      {
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Content spread across the row.",
+            "required": false
+          }
+        },
+        "summary": "A full-width row below the content.",
+        "tag": "civic-item-footer"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "href renders <a part=\"item\">.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How does a row become a link without a render-as-child mechanism?",
+        "recommendation": "An href prop renders the wrapper as a native a.",
+        "status": "answered"
+      },
+      {
+        "answer": "As recommended; checked in the accessibility tree.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "List semantics: who is the list and who are the items?",
+        "recommendation": "civic-item-group is role=list; a civic-item whose parent is the group becomes role=listitem; the separator is presentational.",
+        "status": "answered"
+      },
+      {
+        "answer": "Dropped; logged as drift.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Two-line description clamp?",
+        "recommendation": "Drop it: clipped text hides content (WCAG 1.4.10).",
+        "status": "answered"
+      },
+      {
+        "answer": "data-fixed from slotchange.",
+        "answeredOn": "2026-11-08",
+        "id": "Q4",
+        "question": "Sibling rule: a second content block does not grow.",
+        "recommendation": "civic-item marks it with data-fixed from slotchange.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "href": {
+        "default": null,
+        "note": "Renders the whole row as a native link. Without it, or when empty, the row is a plain container. javascript:, vbscript: and data: URLs are dropped: the link renders without href and a console warning names it (SB-0115).",
+        "type": "text"
+      },
+      "size": {
+        "default": "medium",
+        "note": "medium: 16px padding and gap. small: 12px block padding, 10px gap.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "medium",
+          "small"
+        ]
+      },
+      "variant": {
+        "default": "primary",
+        "note": "primary: no surface. tertiary: bordered. muted: tinted surface (muted at half strength).",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "primary",
+          "tertiary",
+          "muted"
+        ]
+      }
+    },
+    "states": {
+      "focus-visible": {
+        "note": "Border and a solid ring in the ring color.",
+        "tokens": [
+          "item.focus-ring.color",
+          "item.focus-ring.width"
+        ],
+        "trigger": "keyboard focus on an item with href"
+      },
+      "hover": {
+        "note": "Tinted at half strength.",
+        "tokens": [
+          "item.hover-bg"
+        ],
+        "trigger": "pointer over an item that has href"
+      }
+    },
+    "summary": "A flexible row for a piece of content with optional media, title, description and actions, usable alone, as a link, or in a list (a family of Web Components).",
+    "tag": "civic-item",
+    "tokens": {
+      "item.actions.gap": "{space.stack.sm}",
+      "item.border": "{color.border}",
+      "item.border-width": "{border-width.default}",
+      "item.content.gap": "{space.stack.tight}",
+      "item.description.fg": "{color.muted-foreground}",
+      "item.description.line-height": "{font.line-height.body}",
+      "item.description.link-hover-fg": "{color.primary}",
+      "item.description.link-underline-offset": "{space.text.underline-offset}",
+      "item.fg": "{color.foreground}",
+      "item.focus-ring.color": "{color.ring}",
+      "item.focus-ring.width": "{focus.ring.width}",
+      "item.font-family": "{font.family.body}",
+      "item.font-size": "{font.size.body}",
+      "item.gap": "{space.stack.loose}",
+      "item.gap-sm": "{space.stack.cozy}",
+      "item.hover-bg": "{color.accent}",
+      "item.line-height": "{font.line-height.control}",
+      "item.media.gap": "{space.stack.sm}",
+      "item.media.icon.bg": "{color.muted}",
+      "item.media.icon.border": "{color.border}",
+      "item.media.icon.fg": "{color.foreground}",
+      "item.media.icon.radius": "{radius.small}",
+      "item.media.icon.size": "{size.media.default}",
+      "item.media.icon.svg-size": "{size.icon.default}",
+      "item.media.image.size": "{size.media.lg}",
+      "item.media.offset": "{space.stack.2xs}",
+      "item.muted-bg": "{color.muted}",
+      "item.padding": "{space.stack.loose}",
+      "item.padding-block-sm": "{space.stack.md}",
+      "item.padding-inline-sm": "{space.stack.loose}",
+      "item.radius": "{radius.control}",
+      "item.row-gap": "{space.stack.sm}",
+      "item.separator.bg": "{color.border}",
+      "item.separator.height": "{border-width.default}",
+      "item.title.font-weight": "{font.weight.label}",
+      "item.title.gap": "{space.stack.sm}",
+      "item.transition-duration": "{motion.duration.fast}",
+      "item.transition-easing": "{motion.easing.standard}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "size": [
+          "medium",
+          "small"
+        ],
+        "variant": [
+          "primary",
+          "tertiary",
+          "muted"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Item (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-item` according to `spec/components/item/contract.json`: A flexible row for a piece of content with optional media, title, description and actions, usable alone, as a link, or in a list (a family of Web Components).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/item/contract.json` |\n| 2 | `src/components/item/Item.ts` |\n| 3 | `src/components/item/ItemGroup.ts` |\n| 4 | `src/components/item/ItemSeparator.ts` |\n| 5 | `src/components/item/ItemMedia.ts` |\n| 6 | `src/components/item/ItemContent.ts` |\n| 7 | `src/components/item/ItemTitle.ts` |\n| 8 | `src/components/item/ItemDescription.ts` |\n| 9 | `src/components/item/ItemActions.ts` |\n| 10 | `src/components/item/ItemHeader.ts` |\n| 11 | `src/components/item/ItemFooter.ts` |\n| 12 | `src/components/item/Item.scss` |\n| 13 | `src/components/item/Item.styles.ts` |\n| 14 | `src/components/item/Item.stories.ts` |\n| 15 | `src/components/item/index.ts` |\n| 16 | `playwright/tests/item/item.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/item/item.behavior.spec.ts`.\n\n- all ten elements registered\n- default layout, padding, gap, radius, transparent border\n- variant and size reflect; small padding and gap\n- tertiary border and muted surface in light and dark\n- plain row is a div, no link, no role\n- href renders a native link named by the row text; Enter follows\n- solid focus ring and border for keyboard focus only\n- hover tint on links only\n- group is a list of listitems in the accessibility tree; separator presentational\n- standalone item has no role; roles set before first render\n- separator rule\n- media frames (icon 32px, image 40px, primary)\n- media moves to the top while a description exists\n- second content block does not grow\n- title weight, description muted and unclamped\n- actions, header and footer layout\n- description links underlined\n- empty href renders no link; moving an item in or out of a group updates its role\n- axe clean (all stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none for a standalone item; listitem when its parent is civic-item-group; link when href is set (native a).\n- Native approach: a.\n- Accessible name: The row's text content, for an item with href (the link's name is everything inside it)..\n- Keyboard `Tab`: focuses an item with href.\n- Keyboard `Enter`: follows the link.\n- ARIA: civic-item-group host: role=list; civic-item inside it: role=listitem, both set when the element connects; an item moved in or out of a group gains or loses the listitem role it was given (an author role is never touched).\n- ARIA: civic-item-separator: role=presentation, so a list has only listitem children.\n- ARIA: href: the whole row is one native link, so nested interactive controls should not be placed inside it.\n- ARIA: data-has-description and data-fixed are presentation-only attributes set by civic-item.\n- WCAG references: 1.3.1, 1.4.3, 1.4.11, 2.1.1, 2.4.7, 4.1.2.\n\n## Risks and known drift\n\n- focus ring: reference uses a ring at half strength, which falls below 3:1\n- description clamp: reference clamps it to two lines, hiding content (WCAG 1.4.10)\n- list semantics: reference sets role=list on the group only and uses a separator with role separator\n- separator: reference composes its Separator component\n- link rows: reference renders any element through asChild\n\n## Open questions\n\n- Q1 (answered): How does a row become a link without a render-as-child mechanism? Answer/recommendation: href renders <a part=\"item\">..\n- Q2 (answered): List semantics: who is the list and who are the items? Answer/recommendation: As recommended; checked in the accessibility tree..\n- Q3 (answered): Two-line description clamp? Answer/recommendation: Dropped; logged as drift..\n- Q4 (answered): Sibling rule: a second content block does not grow. Answer/recommendation: data-fixed from slotchange..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

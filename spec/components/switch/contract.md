@@ -1,6 +1,6 @@
 ---
 component: Switch
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -65,7 +65,7 @@ Settings lists, one switch per row; inside a form it behaves like a checkbox.
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma switch`): axes Size, State, Selected, Validation and Disabled; `control` wraps the `input` track, whose thumb sits at the start and moves to the end when selected; text properties as Checkbox. Disabled dims the track, thumb and label, not the description or error. Not drawn: the track is not centered on the label's first line.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/switch/Switch.ts`; parts `field`, `control`, `input`, `thumb`, `label`, `required-indicator`, `description`, `error`.
 ### Coverage

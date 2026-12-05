@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Pagination",
   "tag": "civic-pagination",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -439,37 +439,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Pagination": 1
-        }
-      },
-      "coverage": [
-        "Pagination: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "pagination.focus-ring.color",
-          "contract": "Focus ring of a pagination link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "pagination.focus-ring.width",
-          "contract": "Focus ring of a pagination link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "pagination.link.hover.bg",
-          "contract": "Hover look of a pagination link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        },
-        {
-          "aspect": "pagination.link.hover.fg",
-          "contract": "Hover look of a pagination link.",
-          "realization": "Links take hover and focus only in code; the set has no State axis for them."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

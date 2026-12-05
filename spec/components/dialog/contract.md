@@ -1,6 +1,6 @@
 ---
 component: Dialog
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Button]
@@ -91,7 +91,7 @@ Body font. Title 18px (`heading-lg`), semibold, line height none. Description 14
 
 ## Realizations
 ### Figma
-Not realized yet.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/dialog/Dialog.ts, src/components/dialog/DialogTrigger.ts, src/components/dialog/DialogContent.ts, src/components/dialog/DialogHeader.ts, src/components/dialog/DialogFooter.ts, src/components/dialog/DialogTitle.ts, src/components/dialog/DialogDescription.ts, src/components/dialog/DialogClose.ts, src/components/dialog/context.ts. Parts: dialog, close. One stylesheet for the family (Dialog.scss).
 ### Coverage

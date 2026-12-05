@@ -1,6 +1,6 @@
 ---
 component: Kbd
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -53,7 +53,7 @@ There are none; pick the key text. Use platform symbols only with an accessible 
 
 ## Realizations
 ### Figma
-Drawn in the library: one key with a sample letter, and the element set KbdGroup (two Kbd instances at the group gap). Not drawn: an icon in the key (`realizations.design`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/kbd/Kbd.ts`, `src/components/kbd/Kbd.scss`, `src/components/kbd/Kbd.styles.ts`, `src/components/kbd/Kbd.stories.ts`, `src/components/kbd/index.ts`, `src/components/kbd/KbdGroup.ts`. Parts: `key`, `group`. Slots: `default`. Spec: `playwright/tests/kbd/kbd.behavior.spec.ts`.
 ### Coverage

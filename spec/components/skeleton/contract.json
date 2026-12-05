@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Skeleton",
   "tag": "civic-skeleton",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -85,22 +85,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Skeleton": 1
-        }
-      },
-      "coverage": [
-        "Skeleton: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "skeleton.pulse-opacity",
-          "contract": "Lowest opacity of the pulse animation.",
-          "realization": "An animation keyframe: the design file draws the resting frame."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

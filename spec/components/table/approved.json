@@ -1,0 +1,400 @@
+{
+  "contract": {
+    "$extensions": {
+      "design.figma": {
+        "options": [
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Row 3",
+            "reason": "The code takes any number of rows; the stories show up to six.",
+            "shows": [
+              "row-2-border",
+              "row-3"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Row 4",
+            "reason": "Row 4 of the sample.",
+            "shows": [
+              "row-3-border",
+              "row-4"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Row 5",
+            "reason": "Row 5 of the sample.",
+            "shows": [
+              "row-4-border",
+              "row-5"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Row 6",
+            "reason": "Row 6 of the sample.",
+            "shows": [
+              "row-5-border",
+              "row-6"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Column 4",
+            "reason": "The code takes any number of columns; the stories show up to five.",
+            "shows": [
+              "head-d",
+              "cell-d",
+              "cell-*-d",
+              "foot-d"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Column 5",
+            "reason": "Column 5 of the sample.",
+            "shows": [
+              "head-e",
+              "cell-e",
+              "cell-*-e",
+              "foot-e"
+            ]
+          },
+          {
+            "default": true,
+            "kind": "boolean",
+            "name": "Status text",
+            "reason": "Status is plain text or a Badge in the stories; this is the text choice.",
+            "shows": [
+              "cell-b-text",
+              "cell-*-b-text"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Status badge",
+            "reason": "Status is plain text or a Badge in the stories; this is the Badge choice.",
+            "shows": [
+              "badge-*"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Person",
+            "reason": "The first cell can hold a person (avatar, name and email), as the data table story does.",
+            "shows": [
+              "avatar-*-a",
+              "email-*-a"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Select",
+            "reason": "The first cell can hold a selection checkbox, in the header too, as the data table story does.",
+            "shows": [
+              "select-*"
+            ]
+          },
+          {
+            "default": false,
+            "kind": "boolean",
+            "name": "Wide first column",
+            "reason": "Column widths come from the content in the code; the design file widens the first column with a spacer cell.",
+            "shows": [
+              "head-a2",
+              "cell-a2",
+              "cell-*-a2",
+              "foot-a2"
+            ]
+          }
+        ]
+      }
+    },
+    "accessibility": {
+      "accessibleNameSource": "A civic-table-caption child, else aria-label or aria-labelledby on civic-table.",
+      "announcements": [],
+      "aria": [
+        "civic-table: role=table; header, body and footer: role=rowgroup; row: role=row; head: role=columnheader; cell: role=cell; caption: role=caption",
+        "roles are set on the hosts before the first render; they resolve across shadow roots because the accessibility tree follows the flat tree",
+        "the caption names the table through ElementInternals ariaLabelledByElements (same tree scope as the table, so it resolves); where unsupported, the caption text is copied into aria-label; an aria-label or aria-labelledby set by the author wins",
+        "a selected row has aria-selected=true",
+        "an author role attribute is kept on civic-table and can override a head or cell role (for example rowheader); the component sets a role only where the author set none"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "table.cell.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "table.head.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "table.row.selected.bg",
+          "fg": "table.cell.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "table.caption.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "table.row.selected.border",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": "Not focusable.",
+      "keyboard": {},
+      "role": "table",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Use layout CSS",
+          "pattern": "A table used for page layout",
+          "why": "Screen readers announce a data table that is not one"
+        },
+        {
+          "alternative": "Add civic-table-caption or aria-label",
+          "pattern": "A table with no caption or name",
+          "why": "Screen reader users cannot tell what it contains"
+        }
+      ],
+      "category": "organism",
+      "keywords": [
+        "table",
+        "data table",
+        "rows",
+        "columns",
+        "grid of data"
+      ],
+      "useCases": [
+        {
+          "use": "header, body and rows of heads and cells",
+          "when": "Showing records with the same fields"
+        },
+        {
+          "use": "civic-table-footer",
+          "when": "A summary line under the data"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "table",
+        "notes": "civic-table host: role=table, display: table, collapsed borders. No shadow content besides the slot.",
+        "parent": null,
+        "role": "container"
+      }
+    ],
+    "component": "Table",
+    "content": {
+      "default": {
+        "component": "civic-table-header, civic-table-body, civic-table-footer, civic-table-caption",
+        "multiple": true,
+        "notes": "Row groups, and an optional caption.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0007",
+      "SB-0009"
+    ],
+    "dependsOn": [],
+    "elements": [
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "component": "civic-table-row",
+            "multiple": true,
+            "notes": "Header rows.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "rowgroup",
+        "summary": "The header row group.",
+        "tag": "civic-table-header"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "component": "civic-table-row",
+            "multiple": true,
+            "notes": "Data rows.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "rowgroup",
+        "summary": "The body row group; the last row has no bottom border.",
+        "tag": "civic-table-body"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "component": "civic-table-row",
+            "multiple": true,
+            "notes": "Summary rows.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "rowgroup",
+        "summary": "The footer row group, filled and set in medium weight.",
+        "tag": "civic-table-footer"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "component": "civic-table-head, civic-table-cell",
+            "multiple": true,
+            "notes": "Heads and cells.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {
+          "selected": {
+            "default": false,
+            "note": "Selected fill and aria-selected=true.",
+            "reflect": true,
+            "type": "boolean"
+          }
+        },
+        "role": "row",
+        "summary": "One row, with a bottom border and hover and selected fills.",
+        "tag": "civic-table-row"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Column title.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "columnheader",
+        "summary": "A column header cell.",
+        "tag": "civic-table-head"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "multiple": true,
+            "notes": "Any inline content.",
+            "required": false
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "cell",
+        "summary": "A data cell.",
+        "tag": "civic-table-cell"
+      },
+      {
+        "anatomy": [],
+        "content": {
+          "default": {
+            "multiple": false,
+            "notes": "Short description of the table.",
+            "required": true
+          }
+        },
+        "events": {},
+        "props": {},
+        "role": "caption",
+        "summary": "The table's caption, drawn below it and used as its name.",
+        "tag": "civic-table-caption"
+      }
+    ],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "ARIA roles on the hosts and CSS table display, 's table; the flat accessibility tree makes the roles resolve across shadow roots.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "How are table semantics kept with custom elements?",
+        "status": "answered"
+      },
+      {
+        "answer": "role=caption on civic-table-caption plus ariaLabelledByElements on civic-table (both in the light DOM tree scope); aria-label copy as fallback.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "How is the table named without ID references?",
+        "status": "answered"
+      },
+      {
+        "answer": "No: a host with display: table cannot be a scroll container. Wrap wide tables in civic-scroll-area.",
+        "answeredOn": "2026-11-08",
+        "id": "Q3",
+        "question": "Does the table scroll horizontally?",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {},
+    "states": {},
+    "summary": "Rows and columns of data. Custom elements take ARIA table roles and CSS table display, so the markup stays flexible and the semantics stay those of a table.",
+    "tag": "civic-table",
+    "tokens": {
+      "table.border": "{color.border}",
+      "table.border-width": "{border-width.default}",
+      "table.caption.fg": "{color.muted-foreground}",
+      "table.caption.margin": "{space.inset.md}",
+      "table.cell.fg": "{color.foreground}",
+      "table.cell.padding": "{space.inset.sm}",
+      "table.font-family": "{font.family.body}",
+      "table.font-size": "{font.size.body}",
+      "table.footer.bg": "{color.muted}",
+      "table.footer.font-weight": "{font.weight.control}",
+      "table.head.fg": "{color.foreground}",
+      "table.head.font-weight": "{font.weight.control}",
+      "table.head.height": "{size.control.lg}",
+      "table.head.padding-x": "{space.inset.sm}",
+      "table.line-height": "{font.line-height.control}",
+      "table.row.hover.bg": "{color.muted}",
+      "table.row.selected.bg": "{color.muted}",
+      "table.row.selected.border": "{color.input}",
+      "table.transition-duration": "{motion.duration.fast}",
+      "table.transition-easing": "{motion.easing.standard}"
+    }
+  },
+  "plan": "# Plan: Table (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-table` according to `spec/components/table/contract.json`: Rows and columns of data. Custom elements take ARIA table roles and CSS table display, so the markup stays flexible and the semantics stay those of a table.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/table/contract.json` |\n| 2 | `src/components/table/Table.ts` |\n| 3 | `src/components/table/TableHeader.ts` |\n| 4 | `src/components/table/TableBody.ts` |\n| 5 | `src/components/table/TableFooter.ts` |\n| 6 | `src/components/table/TableRow.ts` |\n| 7 | `src/components/table/TableHead.ts` |\n| 8 | `src/components/table/TableCell.ts` |\n| 9 | `src/components/table/TableCaption.ts` |\n| 10 | `src/components/table/Table.scss` |\n| 11 | `src/components/table/Table.styles.ts` |\n| 12 | `src/components/table/Table.stories.ts` |\n| 13 | `src/components/table/index.ts` |\n| 14 | `playwright/tests/table/table.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/table/table.behavior.spec.ts`.\n\n- table, rowgroup, row, columnheader, cell roles\n- caption and aria-label name the table\n- CSS table display on every host, columns aligned\n- head height and cell padding from tokens\n- row borders, last body row, footer border and fill\n- row hover fill\n- selected row fill and aria-selected\n- caption below the table in the muted color\n- author role kept on civic-table; head role override (rowheader)\n- axe clean (three stories)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: table.\n- Accessible name: A civic-table-caption child, else aria-label or aria-labelledby on civic-table..\n- ARIA: civic-table: role=table; header, body and footer: role=rowgroup; row: role=row; head: role=columnheader; cell: role=cell; caption: role=caption.\n- ARIA: roles are set on the hosts before the first render; they resolve across shadow roots because the accessibility tree follows the flat tree.\n- ARIA: the caption names the table through ElementInternals ariaLabelledByElements (same tree scope as the table, so it resolves); where unsupported, the caption text is copied into aria-label; an aria-label or aria-labelledby set by the author wins.\n- ARIA: a selected row has aria-selected=true.\n- ARIA: an author role attribute is kept on civic-table and can override a head or cell role (for example rowheader); the component sets a role only where the author set none.\n- WCAG references: 1.3.1, 1.4.3, 4.1.2.\n\n## Risks and known drift\n\n- horizontal scroll: the visual reference wraps the table in an overflow container; a display: table host cannot be one\n- hover and footer fill: same as the reference; light muted is neutral-50 (SB-0004) so the fill is faint\n- colspan: custom elements have no colspan or rowspan; use empty cells\n- selected row indicator: the visual reference marks a selected row with a muted fill only (about 1.04:1); the row also gets a 3:1 input-colored outline at table.border-width (WCAG 1.4.11, 1.4.1)\n\n## Open questions\n\n- Q1 (answered): How are table semantics kept with custom elements? Answer/recommendation: ARIA roles on the hosts and CSS table display, 's table; the flat accessibility tree makes the roles resolve across shadow roots..\n- Q2 (answered): How is the table named without ID references? Answer/recommendation: role=caption on civic-table-caption plus ariaLabelledByElements on civic-table (both in the light DOM tree scope); aria-label copy as fallback..\n- Q3 (answered): Does the table scroll horizontally? Answer/recommendation: No: a host with display: table cannot be a scroll container. Wrap wide tables in civic-scroll-area..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

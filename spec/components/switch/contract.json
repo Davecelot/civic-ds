@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Switch",
   "tag": "civic-switch",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -420,15 +420,8 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Switch": 24
-        }
-      },
-      "coverage": [
-        "Switch: 24 variant(s), Size (Medium, Small) x State (Rest, Focus) x Selected (False, True) x Validation (None, Error) x Disabled (False, True); read back ok"
-      ],
+      "status": "not-started",
+      "coverage": [],
       "drift": []
     }
   },

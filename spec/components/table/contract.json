@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Table",
   "tag": "civic-table",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -306,27 +306,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Table": 1
-        }
-      },
-      "coverage": [
-        "Table: 1 variant(s); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "table.row.hover.bg",
-          "contract": "Hover fill of a body row.",
-          "realization": "Rows take hover only in code; the set draws a rest row and a selected row."
-        },
-        {
-          "aspect": "table.row.selected.border",
-          "contract": "A selected row carries a 1px input-colored outline (WCAG 1.4.11).",
-          "realization": "The library Table sample has no selected row (rows are toggled by boolean properties, not a selection state), so the outline has nothing to draw on."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

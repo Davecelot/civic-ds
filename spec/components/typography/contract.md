@@ -1,6 +1,6 @@
 ---
 component: Typography
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -73,7 +73,7 @@ Put `inline-code` and `small` inside a `p`. Use one `h1` per page and nest `h2`-
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Kind, one sample per kind from the text styles. Not drawn: the margins between blocks, the monospace family of inline code, and the tightened heading tracking.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. Files: `src/components/typography/Typography.ts`, `src/components/typography/Typography.scss`, `src/components/typography/Typography.styles.ts`, `src/components/typography/Typography.stories.ts`, `src/components/typography/index.ts`. Parts: `text`. Slots: `default`. Spec: `playwright/tests/typography/typography.behavior.spec.ts`.
 ### Coverage

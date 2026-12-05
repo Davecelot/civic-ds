@@ -152,8 +152,15 @@
       ]
     },
     "design": {
-      "status": "not-started",
-      "coverage": [],
+      "status": "partial",
+      "properties": {
+        "sets": {
+          "SummaryList": 1
+        }
+      },
+      "coverage": [
+        "SummaryList: 1 variant(s); read back ok"
+      ],
       "drift": []
     }
   },

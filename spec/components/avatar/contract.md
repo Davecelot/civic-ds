@@ -1,6 +1,6 @@
 ---
 component: Avatar
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -62,7 +62,7 @@ Put the avatar inside a button or link to make it actionable. Pair a group with 
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Size, the fallback surface with sample initials. Not drawn: the image, the badge, the group with its overlap and ring, and the group count (separate elements).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/avatar/`: `Avatar.ts` (`civic-avatar`, context provider), `AvatarImage.ts`, `AvatarFallback.ts`, `AvatarBadge.ts`, `AvatarGroup.ts`, `AvatarGroupCount.ts`, `context.ts`; one shared `Avatar.scss`. Part `image` (in `civic-avatar-image`).
 ### Coverage

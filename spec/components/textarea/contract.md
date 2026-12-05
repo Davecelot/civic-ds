@@ -1,6 +1,6 @@
 ---
 component: Textarea
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -64,7 +64,7 @@ Use `description` for limits or format; `errorMessage` to say what went wrong an
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma textarea`): axes State (Rest, Focus), Validation and Disabled; text properties Label, Value, Placeholder, Description and Error, booleans Required, Value, Placeholder and Description. Disabled dims the textarea only, not the label, description or error, as the styles do.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/textarea/Textarea.ts`; parts `field`, `label`, `required-indicator`, `textarea`, `description`, `error`.
 ### Coverage

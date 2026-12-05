@@ -1,6 +1,6 @@
 ---
 component: Item
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -61,7 +61,7 @@ Icon media, content with title and description, actions with buttons. Wrap sever
 
 ## Realizations
 ### Figma
-Drawn in the library: axes Variant, Size and State, with an icon media box, title and description. Hover and focus are drawn for the link form. Element set ItemGroup: two Item instances with an item separator between them. Not drawn: actions, header, footer, image media, the media offset, and the description link states (`realizations.design`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/item/`: `Item.ts` (`civic-item`), `ItemGroup.ts`, `ItemSeparator.ts`, `ItemMedia.ts`, `ItemContent.ts`, `ItemTitle.ts`, `ItemDescription.ts`, `ItemActions.ts`, `ItemHeader.ts`, `ItemFooter.ts`; one shared `Item.scss`. Part `item` (in `civic-item`).
 ### Coverage

@@ -1,6 +1,6 @@
 ---
 component: Progress
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -58,7 +58,7 @@ Set `max` to the real total (for example a file count) instead of converting to 
 
 ## Realizations
 ### Figma
-Drawn in the library: axis Indeterminate. The track is tinted to 20% of its color (a layer); the fill is a sample 50% wide (40% when indeterminate, where the styles slide it). Not drawn: the slide animation (`loop-duration`).
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. src/components/progress/Progress.ts. Parts: track, indicator.
 ### Coverage

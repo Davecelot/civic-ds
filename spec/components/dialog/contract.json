@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Dialog",
   "tag": "civic-dialog",
-  "status": "stable",
+  "status": "code-only",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -469,27 +469,9 @@
       ]
     },
     "design": {
-      "status": "complete",
-      "properties": {
-        "sets": {
-          "Dialog": 2
-        }
-      },
-      "coverage": [
-        "Dialog: 2 variant(s), Open (False, True); read back ok"
-      ],
-      "drift": [
-        {
-          "aspect": "dialog.close.inset",
-          "contract": "Offset of the close button from the top and inline-end edges.",
-          "realization": "The close button sits in the header row of the auto layout; an absolutely positioned inset is not drawn."
-        },
-        {
-          "aspect": "dialog.header.close-space",
-          "contract": "Inline-end space reserved in the header while the close button shows.",
-          "realization": "The header row lays the title and the close button side by side, so the space is implied by the layout."
-        }
-      ]
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
     }
   },
   "openQuestions": [

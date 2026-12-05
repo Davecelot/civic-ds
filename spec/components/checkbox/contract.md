@@ -1,6 +1,6 @@
 ---
 component: Checkbox
-status: stable
+status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -65,7 +65,7 @@ One per option; a group of them goes in a Field set (later).
 
 ## Realizations
 ### Figma
-Drawn in the library (`sketchbook api figma checkbox`): axes State, Selected, Indeterminate, Validation and Disabled; Label text, Description text, Error text and the Required and Description switches. The layers follow the anatomy: `control` wraps the `input` box, which holds the check (selected) or minus (indeterminate) icon, sized to the box; the label, description and error share a column beside it (registered in `spec/api.json` layers). Disabled dims the box and the label, not the description or error, as the styles do. Not drawn: the box is not centered on the label's first line.
+Deferred (SB-0129). The active coded-output scope does not claim a Figma realization. Historical design work remains available in the evidence workspace but is not a current deliverable.
 ### Web
 Complete. `src/components/checkbox/Checkbox.ts`; parts `field`, `control`, `input`, `label`, `required-indicator`, `description`, `error`.
 ### Coverage

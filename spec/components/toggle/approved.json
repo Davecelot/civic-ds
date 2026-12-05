@@ -1,0 +1,287 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "Default slot text. Host aria-label is forwarded to the inner button. aria-labelledby and aria-describedby are not forwarded: ID references do not resolve across shadow roots (SB-0009).",
+      "announcements": [],
+      "aria": [
+        "aria-pressed=\"true\" or \"false\" on the native button (APG toggle button pattern); the label does not change with the state",
+        "disabled: native disabled",
+        "slotted icons are decorative; the label or aria-label names the control"
+      ],
+      "contrast": [
+        {
+          "bg": "color.background",
+          "fg": "toggle.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "toggle.on.bg",
+          "fg": "toggle.on.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "toggle.hover.bg",
+          "fg": "toggle.hover.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "toggle.outline.bg-hover",
+          "fg": "toggle.outline.fg-hover",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "toggle.outline.border",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "toggle.focus-ring.color",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "toggle.on.border",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": ":focus-visible only; 3px solid ring in toggle.focus-ring.color.",
+      "formAssociation": {
+        "note": "A toggle is an action button with state, not a form field: it submits nothing. It is formAssociated only to follow <fieldset disabled>.",
+        "value": false
+      },
+      "keyboard": {
+        "Enter": "toggle",
+        "Space": "toggle",
+        "Tab": "move focus in and out"
+      },
+      "missingNameWarning": "Dev-only console warning, once per element, when there is no text and no aria-label.",
+      "native": "button",
+      "role": "button",
+      "targetSize": "At least 32x32px in every size (WCAG 2.5.8).",
+      "wcag": [
+        "1.4.3",
+        "1.4.11",
+        "2.1.1",
+        "2.4.7",
+        "2.5.8",
+        "4.1.2"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "civic-switch or civic-checkbox",
+          "pattern": "Toggle for a setting saved with a form",
+          "why": "It submits no value"
+        },
+        {
+          "alternative": "Keep the label, let aria-pressed carry the state",
+          "pattern": "Changing the label when pressed",
+          "why": "aria-pressed already announces the state; a changed label reads as a double state"
+        },
+        {
+          "alternative": "Set aria-label on civic-toggle",
+          "pattern": "Icon-only toggle without aria-label",
+          "why": "The button has no accessible name"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "toggle",
+        "pressed",
+        "on off",
+        "bold",
+        "italic",
+        "toggle button"
+      ],
+      "useCases": [
+        {
+          "use": "civic-toggle, optionally in a civic-toggle-group",
+          "when": "A formatting or view option that is on or off and takes effect at once"
+        },
+        {
+          "use": "civic-toggle with aria-label",
+          "when": "An icon-only on/off action"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "button",
+        "notes": "Native <button aria-pressed> in the shadow root; receives focus and keyboard input.",
+        "parent": null,
+        "part": "button",
+        "role": "control"
+      }
+    ],
+    "component": "Toggle",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "Text, an icon, or both. An icon-only toggle needs aria-label on the host.",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-003",
+      "D-011",
+      "SB-0005",
+      "SB-0009",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "events": {
+      "change": {
+        "bubbles": true,
+        "composed": true,
+        "detail": "{ selected: boolean }",
+        "note": "Fired after a person toggles it. Not fired when the selected property is set from code."
+      },
+      "click": {
+        "bubbles": true,
+        "composed": true,
+        "detail": null,
+        "native": true,
+        "note": "Pointer, Enter or Space. Cancelled while disabled."
+      }
+    },
+    "openQuestions": [
+      {
+        "answer": "Not a form field. formAssociated only for fieldset disabled.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Is Toggle form-associated?",
+        "recommendation": "No: it is a stateful action button and submits nothing (it is a button, not a field). It only follows <fieldset disabled> through formDisabledCallback, like Button.",
+        "status": "answered"
+      },
+      {
+        "answer": "selected property, flipped by the person, change event with detail.selected.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Controlled or uncontrolled selected state?",
+        "recommendation": "Uncontrolled with a selected property: a click flips it and fires change; code can set it.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "disabled": {
+        "default": false,
+        "note": "Native disabled: dimmed, not interactive, out of the tab order.",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "selected": {
+        "default": false,
+        "note": "On state. Toggled by click, Enter or Space; reflected as aria-pressed on the inner button.",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "size": {
+        "default": "medium",
+        "note": "Sizes: 32/36/40px high, at least as wide as high.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "medium",
+          "small",
+          "large"
+        ]
+      },
+      "variant": {
+        "default": "ghost",
+        "note": "Variants: tertiary adds a border and a shadow.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "ghost",
+          "tertiary"
+        ]
+      }
+    },
+    "states": {
+      "disabled": {
+        "tokens": [
+          "toggle.disabled-opacity"
+        ],
+        "trigger": "disabled attribute"
+      },
+      "focus-visible": {
+        "note": "3px solid ring so it reaches 3:1.",
+        "tokens": [
+          "toggle.focus-ring.color",
+          "toggle.focus-ring.width"
+        ],
+        "trigger": "keyboard focus"
+      },
+      "hover": {
+        "tokens": [
+          "toggle.hover.bg",
+          "toggle.hover.fg",
+          "toggle.outline.bg-hover",
+          "toggle.outline.fg-hover"
+        ],
+        "trigger": "pointer over an enabled toggle"
+      },
+      "selected": {
+        "tokens": [
+          "toggle.on.bg",
+          "toggle.on.fg"
+        ],
+        "trigger": "selected attribute"
+      }
+    },
+    "summary": "A pressable control that stays on or off until pressed again, for one setting such as bold (Web Component).",
+    "tag": "civic-toggle",
+    "tokens": {
+      "toggle.border-width": "{border-width.default}",
+      "toggle.disabled-opacity": "{opacity.disabled}",
+      "toggle.fg": "{color.foreground}",
+      "toggle.focus-ring.color": "{color.ring}",
+      "toggle.focus-ring.width": "{focus.ring.width}",
+      "toggle.font-family": "{font.family.body}",
+      "toggle.font-size": "{font.size.control}",
+      "toggle.font-weight": "{font.weight.control}",
+      "toggle.gap": "{space.control.gap.default}",
+      "toggle.height.default": "{size.control.default}",
+      "toggle.height.lg": "{size.control.lg}",
+      "toggle.height.sm": "{size.control.sm}",
+      "toggle.hover.bg": "{color.muted}",
+      "toggle.hover.fg": "{color.muted-foreground}",
+      "toggle.icon-size": "{size.icon.default}",
+      "toggle.line-height": "{font.line-height.control}",
+      "toggle.on.bg": "{color.accent}",
+      "toggle.on.border": "{color.foreground}",
+      "toggle.on.fg": "{color.accent-foreground}",
+      "toggle.outline.bg-hover": "{color.accent}",
+      "toggle.outline.border": "{color.input}",
+      "toggle.outline.fg-hover": "{color.accent-foreground}",
+      "toggle.outline.shadow": "{elevation.xs}",
+      "toggle.padding-x.default": "{space.control.padding-x.xs}",
+      "toggle.padding-x.lg": "{space.control.padding-x-icon.sm}",
+      "toggle.padding-x.sm": "{space.control.padding-x-icon.xs}",
+      "toggle.radius": "{radius.control}",
+      "toggle.transition-duration": "{motion.duration.fast}",
+      "toggle.transition-easing": "{motion.easing.standard}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "size": [
+          "medium",
+          "small",
+          "large"
+        ],
+        "variant": [
+          "ghost",
+          "tertiary"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: Toggle (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-toggle` according to `spec/components/toggle/contract.json`: A pressable control that stays on or off until pressed again, for one setting such as bold (Web Component).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/toggle/contract.json` |\n| 2 | `src/components/toggle/Toggle.ts` |\n| 3 | `src/components/toggle/Toggle.scss` |\n| 4 | `src/components/toggle/Toggle.styles.ts` |\n| 5 | `src/components/toggle/Toggle.stories.ts` |\n| 6 | `src/components/toggle/index.ts` |\n| 7 | `playwright/tests/toggle/toggle.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/toggle/toggle.behavior.spec.ts`.\n\n- native button with aria-pressed, named by label\n- selected reflects to aria-pressed\n- click/Enter/Space flip and fire one composed change\n- property set fires no change\n- native click event\n- control heights, min-width\n- on, hover and tertiary colors from component tokens\n- keyboard-only focus ring\n- disabled: dimmed, no toggle\n- fieldset disabled\n- aria-label forwarded\n- one-time missing-name warning\n- axe clean (matrix, pressed, tertiary, icon-only, disabled)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: button.\n- Native approach: button.\n- Accessible name: Default slot text. Host aria-label is forwarded to the inner button. aria-labelledby and aria-describedby are not forwarded: ID references do not resolve across shadow roots (SB-0009)..\n- Keyboard `Enter`: toggle.\n- Keyboard `Space`: toggle.\n- Keyboard `Tab`: move focus in and out.\n- ARIA: aria-pressed=\"true\" or \"false\" on the native button (APG toggle button pattern); the label does not change with the state.\n- ARIA: disabled: native disabled.\n- ARIA: slotted icons are decorative; the label or aria-label names the control.\n- WCAG references: 1.4.3, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- focus ring: the visual reference uses ring/50 plus border-ring; changed for WCAG 1.4.11\n- hover colors: same as the visual reference; light muted is neutral-50 (SB-0004), so the hover fill is subtle\n- pressed indicator: the visual reference shows pressed with an accent fill only (about 1.1:1 against the page); a pressed item also gets a foreground border so the state reaches 3:1 without relying on the fill (WCAG 1.4.11, 1.4.1)\n\n## Open questions\n\n- Q1 (answered): Is Toggle form-associated? Answer/recommendation: Not a form field. formAssociated only for fieldset disabled..\n- Q2 (answered): Controlled or uncontrolled selected state? Answer/recommendation: selected property, flipped by the person, change event with detail.selected..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}

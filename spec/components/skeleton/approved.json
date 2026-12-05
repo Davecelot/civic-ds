@@ -1,0 +1,109 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "None. The loading state is announced by the author on the container (aria-busy, or a visible or live status).",
+      "announcements": [],
+      "aria": [
+        "aria-hidden=\"true\" on the host, set before the first render",
+        "not focusable",
+        "the container of skeletons should carry aria-busy=\"true\" while loading, or the page should announce loading in a status region"
+      ],
+      "contrast": [],
+      "keyboard": {},
+      "role": "none: hidden from assistive technology (aria-hidden)",
+      "targetSize": "Not interactive.",
+      "wcag": [
+        "1.4.3",
+        "2.2.2",
+        "2.3.3",
+        "4.1.3"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "Set aria-busy on the container or announce loading in a status",
+          "pattern": "Skeleton as the only loading signal for assistive technology",
+          "why": "It is hidden from them"
+        },
+        {
+          "alternative": "Progress or Spinner",
+          "pattern": "Skeleton for a short, known-progress task",
+          "why": "Placeholders imply content is about to appear"
+        }
+      ],
+      "category": "atom",
+      "keywords": [
+        "skeleton",
+        "placeholder",
+        "loading",
+        "shimmer",
+        "pulse"
+      ],
+      "useCases": [
+        {
+          "use": "one civic-skeleton per text line, image or avatar, sized with CSS",
+          "when": "The layout of loading content is known"
+        },
+        {
+          "use": "set --civic-skeleton-radius to the pill radius token",
+          "when": "Round avatars"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "block",
+        "notes": "The filled, pulsing shape; it fills the host, which the author sizes.",
+        "parent": null,
+        "part": "block",
+        "role": "container"
+      }
+    ],
+    "component": "Skeleton",
+    "content": {},
+    "decisions": [
+      "D-001",
+      "D-005",
+      "D-011",
+      "SB-0007",
+      "SB-0011"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "answer": "Static block under reduced motion.",
+        "answeredOn": "2026-11-08",
+        "id": "Q1",
+        "question": "Pulse under prefers-reduced-motion?",
+        "recommendation": "Stop it: a placeholder conveys no essential state, so the block stays static (WCAG 2.3.3, 2.2.2). Unlike Spinner it is not the only signal.",
+        "status": "answered"
+      },
+      {
+        "answer": "No size props; sized by CSS.",
+        "answeredOn": "2026-11-08",
+        "id": "Q2",
+        "question": "Sizing API?",
+        "recommendation": "None: the author sizes the host with CSS (width, height, or a flex or grid cell), like a plain block; radius is themable through --civic-skeleton-radius.",
+        "status": "answered"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {},
+    "states": {},
+    "summary": "A pulsing placeholder block that holds the space of content that is still loading.",
+    "tag": "civic-skeleton",
+    "tokens": {
+      "skeleton.bg": "{color.accent}",
+      "skeleton.duration": "{motion.duration.loop}",
+      "skeleton.easing": "{motion.easing.standard}",
+      "skeleton.pulse-opacity": "{opacity.pulse}",
+      "skeleton.radius": "{radius.control}"
+    }
+  },
+  "plan": "# Plan: Skeleton (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-skeleton` according to `spec/components/skeleton/contract.json`: A pulsing placeholder block that holds the space of content that is still loading.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/skeleton/contract.json` |\n| 2 | `src/components/skeleton/Skeleton.ts` |\n| 3 | `src/components/skeleton/Skeleton.scss` |\n| 4 | `src/components/skeleton/Skeleton.styles.ts` |\n| 5 | `src/components/skeleton/Skeleton.stories.ts` |\n| 6 | `src/components/skeleton/index.ts` |\n| 7 | `playwright/tests/skeleton/skeleton.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/skeleton/skeleton.behavior.spec.ts`.\n\n- aria-hidden from connection, out of the accessibility tree\n- sized by the author's CSS\n- fill and radius from tokens; radius overridable\n- pulse at twice the loop duration; off with reduced motion\n- not focusable; axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none: hidden from assistive technology (aria-hidden).\n- Accessible name: None. The loading state is announced by the author on the container (aria-busy, or a visible or live status)..\n- ARIA: aria-hidden=\"true\" on the host, set before the first render.\n- ARIA: not focusable.\n- ARIA: the container of skeletons should carry aria-busy=\"true\" while loading, or the page should announce loading in a status region.\n- WCAG references: 1.4.3, 2.2.2, 2.3.3, 4.1.3.\n\n## Risks and known drift\n\n- reduced motion: the visual reference keeps pulsing\n- pulse easing: the visual reference uses a slightly different curve (0.4, 0, 0.6, 1)\n\n## Open questions\n\n- Q1 (answered): Pulse under prefers-reduced-motion? Answer/recommendation: Static block under reduced motion..\n- Q2 (answered): Sizing API? Answer/recommendation: No size props; sized by CSS..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+}
