@@ -50,5 +50,5 @@ assets/screenshots/          Reference captures
 - Demonstration brand inspired by Saint-Oradoux-près-Crocq, Creuse, France; explicitly unofficial.
 - First public milestone must include components, templates, and one complete service journey.
 - Code licensed MIT; original documentation and Figma assets CC BY 4.0.
-- Figma target file key is kept in the local environment, not tracked in product files.
+- Figma target file key is not tracked in product files. Active Figma integration is deferred (SB-0129); historical design evidence remains in this workspace.
 - Product custom-element and CSS prefix: `civic`.
