@@ -1,0 +1,129 @@
+@use 'a11y';
+
+:host {
+  display: block;
+  font-family: var(--civic-pagination-font-family);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+[part='nav'] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+:host(civic-pagination-content) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--civic-pagination-gap);
+}
+
+:host(civic-pagination-item),
+:host(civic-pagination-link),
+:host(civic-pagination-previous),
+:host(civic-pagination-next),
+:host(civic-pagination-ellipsis) {
+  display: block;
+}
+
+[part='link'] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--civic-pagination-link-gap);
+  min-width: var(--civic-pagination-link-size);
+  height: var(--civic-pagination-link-size);
+  margin: 0;
+  padding: 0;
+  border: var(--civic-pagination-link-border-width) solid transparent;
+  border-radius: var(--civic-pagination-link-radius);
+  background: transparent;
+  color: var(--civic-pagination-link-fg);
+  font-size: var(--civic-pagination-font-size);
+  font-weight: var(--civic-pagination-font-weight);
+  line-height: var(--civic-pagination-line-height);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--civic-pagination-transition-duration);
+  transition-timing-function: var(--civic-pagination-transition-easing);
+  @include a11y.respect-reduced-motion;
+
+  &:hover {
+    background: var(--civic-pagination-link-hover-bg);
+    color: var(--civic-pagination-link-hover-fg);
+  }
+
+  &:focus-visible {
+    @include a11y.focus-ring(var(--civic-pagination-focus-ring-color), var(--civic-pagination-focus-ring-width));
+  }
+}
+
+:host([size='medium']) [part='link'],
+:host(civic-pagination-previous) [part='link'],
+:host(civic-pagination-next) [part='link'] {
+  padding-inline: var(--civic-pagination-link-padding-x);
+}
+
+:host([active]) [part='link'] {
+  border-color: var(--civic-pagination-link-active-border);
+  background: var(--civic-pagination-link-active-bg);
+  box-shadow: var(--civic-pagination-link-active-shadow);
+
+  // Forced colors give every link the same border and Canvas fill; the current page takes the highlight pair,
+  // unadjusted so the text gets no Canvas backplate over the fill.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  &:hover {
+    background: var(--civic-pagination-link-hover-bg);
+  }
+
+  &:focus-visible {
+    @include a11y.focus-ring(var(--civic-pagination-focus-ring-color), var(--civic-pagination-focus-ring-width));
+  }
+}
+
+[part='icon'] {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--civic-pagination-link-icon-size);
+  height: var(--civic-pagination-link-icon-size);
+
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+:host(civic-pagination-ellipsis) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--civic-pagination-link-size);
+  height: var(--civic-pagination-link-size);
+  color: var(--civic-pagination-link-fg);
+}
+
+[part='text'] {
+  display: inline;
+}
+
+:host(civic-pagination-ellipsis) [part='text'] {
+  @include a11y.visually-hidden;
+}

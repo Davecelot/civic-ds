@@ -1,0 +1,88 @@
+# Decisions
+
+Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
+
+## Index
+- Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
+
+---
+
+### SB-0005 · 2026-11-08 · Button and Input follow shadcn/ui, with three accessibility deviations
+**Context:** UI follows shadcn/ui; process follows the contract-first standard; D-001 makes accessibility a requirement.
+**Decision:** Button gets shadcn variants and sizes (icon-only via `size="icon"`), plus a `loading` prop. Input gets shadcn's look with label, description and error built in. Deviations: solid 3px focus ring; loading keeps focus; the Input error is announced when it appears.
+**Why:** shadcn's ring/50 is below 3:1; the reference implementation's loading drops focus mid-action; an unannounced error is missed by screen-reader users.
+**Watch out:** Every deviation is listed in the contract's `realizations.*.drift` so it can be revisited.
+
+### SB-0006 · 2026-11-08 · Button: href, xs sizes, and Spinner in the slice
+**Context:** Open question Q4 and current shadcn Button sizes.
+**Decision:** `href` renders a native `<a part="button">` with button styling (shadcn's asChild link pattern). Sizes add `xs` (24px) and `icon-xs`. Spinner is built in the slice and Button uses it.
+**Why:** Links keep link semantics; sizes match the reference; no throwaway inline spinner.
+**Watch out:** With `href`, `type`, `name` and `value` are ignored and `disabled` removes the href (links can't be disabled natively).
+
+### SB-0007 · 2026-11-08 · Component architecture for the 35 Tier 1 components
+**Context:** shadcn/ui is the UI reference; implementation is Lit Web Components built the the reference implementation way.
+**Decision:** Parts are separate custom elements named like shadcn's (`ds-card`, `ds-card-header`); compound state uses `@lit/context`; roving focus is one reactive controller generalized from a name-based radio-group mixin; native elements first (checkbox, switch, radio, select, range, ARIA table roles on custom elements); `ds-direction` sets `dir` and components read `:dir(rtl)`. Shared mixins and controllers are added in the wave that first needs them (hammock YAGNI).
+**Why:** Native semantics and proven patterns give accessibility for free; shadcn names keep the API familiar.
+**Watch out:** Native Select must mirror light-DOM options into its shadow `<select>`; Slider needs one range input per thumb.
+
+### SB-0009 · 2026-11-08 · Shadow-DOM controls: what crosses the boundary and what doesn't
+**Context:** The review-rangers review and the parity audit of Spinner, Button and Input (reports in docs/parity-audits/) found three shadow-DOM gaps, each reproduced in Chromium.
+**Decision:** (1) Form controls handle Enter themselves and call `form.requestSubmit()`, because an input inside a shadow root has no form owner and implicit submission never fires. (2) A prop that shows an error also sets a `customError` validity, so the form blocks submission. (3) Only `aria-label` is forwarded from the host; `aria-labelledby` and `aria-describedby` are not, because ID references don't resolve across shadow roots.
+**Why:** Each gap broke a promise in the contract while every test passed; the tests now cover all three.
+**Watch out:** Enter submits without a submitter, so a ds-button submit's name/value is not sent on Enter (logged as Input drift).
+
+### SB-0011 · 2026-11-08 · Owner pre-approves all remaining waves
+**Context:** The owner asked to complete every phase without being asked (2026-11-08).
+**Decision:** The planning gate still runs (contract, check, plan.md for every component), but each plan is recorded as approved by this decision instead of a per-wave approval. Test-first, checks, parity audit and review before beta are unchanged.
+**Why:** Keep the gate's artifacts and quality bar while removing the wait.
+**Watch out:** Decisions a plan would normally ask about are taken with the recommendation and listed in that plan's open questions as answered, so the owner can revisit them.
+
+### SB-0101 · 2026-11-12 · Add Sidebar
+**Status:** accepted
+**Context:** The docs-site shell needs a navigation sidebar: a named landmark with a header, labelled groups of links, the current page marked, optional collapse, and an off-canvas drawer on narrow viewports. SB-0030 kept sidebar layouts out of the kits until the component exists.
+**Decision:** PROPOSAL: add Sidebar (spec/components/sidebar/) as eleven custom elements with the reference's names: provider, sidebar, header, content, footer, group, group label, menu, menu item, menu button, trigger. The provider owns the wide-viewport `open` state (alias of `expanded`, as Collapsible) and shares it through context (SB-0007); `collapsible` is `offcanvas` | `none` (extension). The panel is one native nav landmark named by `label`; menus are lists of links with `aria-current="page"` on the active one; groups are named by their label through element references; the trigger is a disclosure button that references the panel through `ariaControlsElements`, never an ID (SB-0009). Below the breakpoint the panel becomes a native modal dialog drawer (inert page, Escape, focus back to the trigger).
+**Why:** It is the smallest set the docs shell needs plus what is cheap and coherent; a provider keeps the trigger outside the panel without ID wiring; native nav, links and dialog give the semantics without scripts. Deferred: end side, floating and inset looks, icon collapse, rail, actions, badges, skeleton, sub-menus, cookie persistence, keyboard shortcut.
+**Watch out:** The surface, panel widths and backdrop use their own tokens (color.sidebar, color.sidebar-foreground, color.sidebar-border, size.sidebar.width, size.sidebar.drawer-width, the color.overlay shared with Dialog). The breakpoint is a token, not a literal: sidebar.breakpoint (size.breakpoint.narrow, SB-0110) is inlined into the media query at build time and read at runtime by the provider (SB-0109), so a changed breakpoint needs a rebuild. `collapsible=none` still gives a drawer on narrow viewports (the reference turns it off).
+
+### SB-0102 · 2026-11-12 · Add Dialog
+**Status:** accepted
+**Context:** The docs site needs a modal search palette (a Command inside a Dialog), and edit and confirm dialogs come next. The library has no overlay yet.
+**Decision:** Add Dialog (spec/components/dialog/) as eight elements: `sb-dialog` (owns `open`, fires `sb-toggle` and a cancelable `sb-cancel` before Escape or a backdrop click closes), `sb-dialog-trigger` and `sb-dialog-close` (role-less wrappers around a slotted control), `sb-dialog-content` (the surface, built-in close Button with `hideCloseButton` and a translatable `closeLabel`), `sb-dialog-header`, `sb-dialog-footer`, `sb-dialog-title`, `sb-dialog-description`. The surface is the platform's modal dialog (`<dialog>` with `showModal()` in the content's shadow root, slotted content). The title names it and the description describes it through element references (`ariaLabelledByElements` / `ariaDescribedByElements`), with an `aria-label` copy of the title where unsupported; host `aria-label` on the content names a dialog with no title. The title host is a level 2 heading through ElementInternals.
+**Why:** The native modal dialog gives the top layer, an inert page, Escape and focus restore with no focus-trap script (SB-0007, native first). SB-0009 rules out ID references across shadow roots; element references from a shadow root out to the light DOM resolve, as Accordion's region already relies on. Alternatives: a script focus trap with a portal (re-implements the platform), compose-only close (no visible close by default, against the APG).
+**Watch out:** Native Tab from the last control may pass through the browser's own controls before wrapping (the APG and the reference wrap inside the page). A native modal does not lock page scroll, so the component locks the document element while open. `<form method="dialog">` does not close it. The backdrop and max-width tokens exist (color.overlay, size.dialog.max-width). On narrow screens the footer stacks in DOM order (the visual reference reverses it). Deferred: non-modal, alert dialog, sheet, animation, sticky header and footer. Screen-reader output for the element-reference name needs a manual pass (VoiceOver, NVDA).
+
+### SB-0103 · 2026-11-12 · Add Command
+**Status:** accepted
+**Context:** The docs site needs a search palette: a field that filters grouped pages, arrows to move, Enter to go, an empty state, shown inside a dialog. The visual reference's Command covers it.
+**Decision:** Add Command (spec/components/command/) as eight elements sharing state through context (the dialog version is the composition sb-dialog > sb-command, not a part). DOM focus stays in the search field (role combobox); the active item is exposed with aria-activedescendant set as an element reference (ariaActiveDescendantElement) from the field to the sb-command-item host, plus ariaControlsElements to the listbox. Filtering is built in (every term must appear in value or keywords, case and accent insensitive, document order kept) and can be turned off with filter=manual. Choosing fires sb-select with { value }. A polite status announces the result count. Not form-associated: the search text is never submitted.
+**Why:** SB-0009 rules out ID references across shadow roots, and moving DOM focus to the items breaks typing; element references from a shadow root outward resolve, as Tabs already relies on. A built-in substring rule meets the docs need with no consumer code; manual leaves room for remote search without an API change.
+**Watch out:** Screen-reader output for element-reference aria-activedescendant needs a manual pass (VoiceOver, NVDA). Deviations from the reference: Home/End move the caret (APG), matches are not ranked, the active item adds an inset ring (accent fill alone is about 1.1:1), the shortcut on the active item uses accent-foreground. Two semantic tokens are missing (list maximum height, shortcut letter spacing).
+
+### SB-0109 · 2026-11-13 · breakpoints uses the tailwind preset
+**Status:** accepted
+**Context:** Sidebar needs a viewport breakpoint, and media queries cannot read custom properties. The owner chose a breakpoint token with a build step over a documented literal (sidebar contract Q4).
+**Decision:** brand.config.json breakpoints = { "preset": "tailwind" } (Five breakpoints) via sketchbook tokens preset breakpoints tailwind. Source: https://tailwindcss.com/docs/responsive-design. The style build (scripts/build-styles.mjs, also used by check G1 and sketchbook prefix) inlines a component length token written as `var(--sb-…)` inside an `@media` query with its resolved value; anything else in a media query fails the build. Scripts read the same token at runtime with getComputedStyle, so there is no second constant.
+**Why:** The breakpoint follows the brand like every other foundation, stays checked by T4 (the component token is used) and needs no literal; inlining only media preludes keeps every other variable live.
+**Watch out:** CSS: light 0 changed, 5 added, 0 removed. A changed breakpoint reaches components only after a rebuild (sketchbook generate or propagate), unlike other tokens that update live.
+
+### SB-0110 · 2026-11-13 · New semantic token size.breakpoint.narrow
+**Status:** accepted
+**Context:** Sidebar switches to a drawer below a narrow viewport (sidebar contract Q4); the owner chose a token over a literal.
+**Decision:** Add size.breakpoint.narrow (dimension) with base "{breakpoint.md}" (sketchbook tokens add).
+**Why:** A role name ("narrow") lets components agree on one switch point while the foundation step stays replaceable through the breakpoints preset (SB-0109).
+**Watch out:** CSS: light 0 changed, 1 added, 0 removed. Components using changed semantic tokens: none yet (Sidebar through sidebar.breakpoint).
+
+### SB-0115 · 2026-11-14 · Link components drop script URLs from href
+**Status:** accepted
+**Context:** The project scan found eight elements that render a native `<a>` from an `href` prop (button, badge, item, breadcrumb link, pagination link, previous and next, sidebar menu button), bound straight into the template. Lit does not sanitize URLs, so an app that passes a user-supplied link renders `javascript:` as a script sink.
+**Decision:** Every `href` goes through `safeHref()` (`src/utils/safe-href.ts`). It drops `javascript:`, `vbscript:` and `data:` URLs after removing the tab, newline and control characters browsers ignore inside a scheme, renders the `<a>` without `href`, and logs a console warning naming the URL. Every other value passes unchanged. A behavior spec per element proves a script URL is not rendered.
+**Why:** A blocklist of the script-capable schemes closes the XSS sink without breaking legitimate links (`sms:`, `ftp:`, app schemes such as `slack:`) that an allowlist would refuse. This matches how React 19 and Angular treat `javascript:` URLs.
+**Watch out:** A blocked link stops being a link: it leaves the tab order, which is visible in development through the warning. This is defense in depth, not a substitute for the app validating the URLs it stores. A new element that renders `href` must use `safeHref()` too.
+
+### SB-0121 · 2026-11-17 · The design file may bind a spacing-scale step where the styles multiply the unit
+**Status:** accepted
+**Context:** ToggleGroup's gap is `calc(var(--sb-toggle-group-spacing-unit) * spacing)`; Onboarding uses `spacing="2"` (separate items) since the Nov 15 reflow fix. A design-file gap binds one variable and variables cannot multiply, so the set could only draw the joined bar, and check T4 refuses a contract token the styles do not use. Every spacing preset (`harness/standards/spacing.json`) is linear: step N is N x base and `space.unit` is step 1.
+**Decision:** A library recipe may bind a step of the spacing scale (`space.N`) where the component's styles compute `space.unit x N`, and only for the pairs listed in `SCALE_BINDINGS` (`harness/lib/design/recipes.mts`, today `toggle-group: space.2`). ToggleGroup gets a design option `Spacing` (`0 | 2`, contract `$extensions["design.figma"]`): `0` is the joined bar, `2` draws separate items with every corner and border and the gap bound to `space.2`. FG9 (bindings are contract tokens) and FG12 / `parityOf` (bound tokens are styled) accept exactly those pairs; FG16 proves both looks.
+**Why:** The value is exact in every brand (the scale is unit x N by construction), and nothing else in the drawn library leaves the component's own tokens.
+**Watch out:** A custom spacing scale that is not linear breaks the equality; a new spacing value drawn in the file needs its step added to `SCALE_BINDINGS` and to the option's values.
+

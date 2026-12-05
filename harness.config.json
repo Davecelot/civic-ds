@@ -1,0 +1,56 @@
+{
+  "$schema": "./spec/schemas/harness-config.schema.json",
+  "prefix": "civic",
+  "language": {
+    "ai": "en",
+    "human": "en"
+  },
+  "adapters": {
+    "components": "lit",
+    "tokens": "style-dictionary",
+    "preview": "storybook",
+    "tests": "playwright",
+    "design": {
+      "tool": "figma",
+      "file": null,
+      "available": false
+    }
+  },
+  "features": {
+    "planningGate": true,
+    "specTasks": false,
+    "testFirst": true,
+    "issueTracker": false,
+    "reviewGate": false,
+    "releaseFlow": false
+  },
+  "approval": {
+    "triage": true,
+    "requireRecord": true
+  },
+  "ui": {
+    "reference": "shadcn/ui",
+    "note": "Visuals and theme variables follow shadcn/ui; the component API speaks spec/api.json (SB-0122); deviations are listed in each contract (realizations.*.drift)."
+  },
+  "process": {
+    "reference": "contract-first standard",
+    "note": "Contract pair, file layout, Lit mixins, behavior specs, decision log format."
+  },
+  "contextBudget": {
+    "alwaysOnBytes": 16000,
+    "note": "What the Claude layer puts in context in every session: CLAUDE.md, rules without paths:, skill and command descriptions, hook output (check H1, SB-0114). Team-owned: raise it only with a reason, and measure the change with docs/research/value-benchmark/scripts/fixed-context.mjs. H1 warns at 90%."
+  },
+  "whiteLabel": {
+    "forbiddenTerms": [],
+    "note": "Brand or product names that must never appear in components, stories, tests or contracts (check W1). The visual reference may be named only in contract source lines and drift."
+  },
+  "catalog": {
+    "source": false,
+    "note": "harness/catalog is the catalog this project installs from (sketchbook add, kits add); it is not rebuilt here (catalog.source false, catalog:build is a no-op) and an upgrade replaces it. The components in src/ are the team's own (SB-0061, SB-0071)."
+  },
+  "harnessVersion": "0.12.0",
+  "agentProfiles": [
+    "generic"
+  ],
+  "starter": "library"
+}

@@ -1,0 +1,42 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+[part='key'] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--civic-kbd-gap);
+  width: fit-content;
+  height: var(--civic-kbd-height);
+  min-width: var(--civic-kbd-min-width);
+  padding-inline: var(--civic-kbd-padding-x);
+  border-radius: var(--civic-kbd-radius);
+  background: var(--civic-kbd-bg);
+  color: var(--civic-kbd-fg);
+  font-family: var(--civic-kbd-font-family);
+  font-size: var(--civic-kbd-font-size);
+  font-weight: var(--civic-kbd-font-weight);
+  pointer-events: none;
+  user-select: none;
+}
+
+::slotted(svg) {
+  flex-shrink: 0;
+  width: var(--civic-kbd-icon-size);
+  height: var(--civic-kbd-icon-size);
+}
+
+[part='group'] {
+  // A native <kbd> defaults to monospace; the group only lays keys out and passes the surrounding font on.
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--civic-kbd-group-gap);
+}
