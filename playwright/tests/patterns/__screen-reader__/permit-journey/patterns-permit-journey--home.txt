@@ -1,0 +1,44 @@
+- main
+  - sectionheader
+    - heading "Permits and approvals" [level=1]
+    - paragraph
+      - text "Find the permit you need, check what it costs and apply online."
+  - status [live=polite]
+    - text "Application windows open on the first working day of each month"
+    - text "This is a demonstration service. No data is stored, no payments are taken and no real applications are created."
+  - text "Search permits"
+  - searchbox "Search permits" desc "Try a keyword such as “tree”, “stall” or “terrace”."
+  - paragraph
+    - text "Try a keyword such as “tree”, “stall” or “terrace”."
+  - paragraph [live=polite]
+  - region "Top tasks"
+    - heading "Top tasks" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Apply for a permit Start a new application for any listed permit."
+      - listitem [level=1]
+        - link "Check an existing application See where your application is in the review process."
+      - listitem [level=1]
+        - link "Understand the fees What a permit costs, when it is free and how refunds work."
+  - region "Browse by category"
+    - heading "Browse by category" [level=2]
+    - text "Building and renovation"
+    - text "2"
+    - text "permits"
+    - link "Browse"
+    - text "Business and trading"
+    - text "2"
+    - text "permits"
+    - link "Browse"
+    - text "Events and gatherings"
+    - text "1"
+    - text "permits"
+    - link "Browse"
+    - text "Environment and waste"
+    - text "2"
+    - text "permits"
+    - link "Browse"
+    - text "Streets and mobility"
+    - text "1"
+    - text "permits"
+    - link "Browse"

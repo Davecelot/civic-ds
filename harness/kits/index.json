@@ -1,0 +1,26 @@
+{
+  "$description": "Kit catalog: page patterns composed only of system components and semantic tokens. Check K1 keeps this list in step with src/patterns.",
+  "kits": [
+    {
+      "id": "permit-journey",
+      "title": "Permit journey",
+      "summary": "Three pages of a fictional municipal permit journey — home with top tasks, service discovery with search and an empty state, and a service detail page with fees and actions — composed from existing components.",
+      "path": "src/patterns/permit-journey",
+      "components": [
+        "alert",
+        "badge",
+        "breadcrumb",
+        "button",
+        "card",
+        "empty",
+        "input",
+        "item",
+        "native-select",
+        "pagination",
+        "table",
+        "tabs",
+        "typography"
+      ]
+    }
+  ]
+}

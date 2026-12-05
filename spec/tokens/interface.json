@@ -1699,7 +1699,8 @@
       "usedBy": [
         "contract:card",
         "contract:dialog",
-        "contract:empty"
+        "contract:empty",
+        "patterns"
       ]
     },
     "space.inset.track": {
@@ -1801,6 +1802,7 @@
         "contract:radio-group",
         "contract:stepper",
         "contract:summary-list",
+        "patterns",
         "stories"
       ]
     },
@@ -1825,6 +1827,7 @@
         "contract:item",
         "contract:radio-group",
         "contract:summary-list",
+        "patterns",
         "stories"
       ]
     },
@@ -1840,6 +1843,7 @@
         "contract:item",
         "contract:sidebar",
         "contract:stepper",
+        "patterns",
         "stories"
       ]
     },
@@ -1870,6 +1874,7 @@
         "contract:command",
         "contract:field",
         "contract:input-group",
+        "patterns",
         "stories"
       ]
     },

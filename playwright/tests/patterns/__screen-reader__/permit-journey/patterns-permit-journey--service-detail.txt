@@ -1,0 +1,53 @@
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Permits and approvals"
+      - listitem [level=1]
+        - link "Find a permit"
+      - listitem [level=1]
+        - link "Tree felling and pruning permit" [disabled]
+  - sectionheader
+    - heading "Tree felling and pruning permit" [level=1]
+    - paragraph
+      - text "Permission to fell or heavily prune a tree protected by the local tree register."
+    - text "Paused"
+    - text "Fee:"
+    - text "20"
+    - text "demo units"
+    - text "Environment and waste"
+  - alert [live=assertive]
+    - text "This permit is paused"
+    - text "New applications are not accepted while the service is paused. Existing applications continue."
+  - tablist "Permit information" [orientation=horizontal]
+    - tab "Overview" [selected]
+    - tab "Requirements"
+    - tab "Fees and status"
+  - tabpanel "Overview"
+    - heading "What this permit covers" [level=2]
+    - paragraph
+      - text "This fictional permit covers work on protected trees inside the demo service area. Use it to check structure, not as legal guidance."
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Typical review time:"
+        - text "Up to 25 working days"
+        - text "."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Decisions are published in a demo register; nothing is sent anywhere."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Appeals follow the demo service's standard process."
+  - text "Apply"
+  - text "Applications are checked for completeness before review starts."
+  - text "Applicant group"
+  - combobox "Applicant group" [expanded=false] value "Any applicant"
+    - MenuListPopup
+      - option "Any applicant" [selected]
+      - option "Local residents"
+      - option "Registered businesses"
+      - option "Community associations"
+  - paragraph [live=polite]
+  - button "Start application" [disabled]
+  - button "Save for later"

@@ -1,0 +1,40 @@
+- main
+  - sectionheader
+    - heading "Find a permit" [level=1]
+    - paragraph
+      - text "Filter the full list of permits, or search by keyword."
+  - text "Search permits"
+  - searchbox "Search permits" value "zzz no match"
+  - paragraph [live=polite]
+  - text "Category"
+  - combobox "Category" [expanded=false] value "All categories" desc "Leave on “All categories” to search every permit."
+    - MenuListPopup
+      - option "All categories" [selected]
+      - option "Building and renovation"
+      - option "Business and trading"
+      - option "Events and gatherings"
+      - option "Environment and waste"
+      - option "Streets and mobility"
+  - paragraph
+    - text "Leave on “All categories” to search every permit."
+  - paragraph [live=polite]
+  - region "Results"
+    - heading "Results (8)" [level=2]
+    - list
+    - text "No permit matches your search"
+    - text "Try a shorter keyword, or remove the category filter. If the permit does not exist yet, contact the permits desk."
+    - button "Clear filters"
+    - navigation "Permit search results pages"
+      - list
+        - listitem [level=1]
+          - link "Go to previous page"
+            - text "Previous"
+        - listitem [level=1]
+          - link "1" [current=page]
+        - listitem [level=1]
+          - link "2"
+        - listitem [level=1]
+          - link "3"
+        - listitem [level=1]
+          - link "Go to next page"
+            - text "Next"

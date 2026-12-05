@@ -1,0 +1,48 @@
+/* Permit Journey pattern layout. Semantic tokens only (check K1): the kit
+   does not restyle components, it arranges them. */
+
+.permit-journey {
+  display: grid;
+  gap: var(--civic-space-stack-lg);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 70ch);
+  padding: var(--civic-space-inset-surface);
+  margin-inline: auto;
+}
+
+.permit-journey__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-xs);
+}
+
+.permit-journey__categories {
+  display: grid;
+  gap: var(--civic-space-stack-md);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28ch), 1fr));
+}
+
+.permit-journey__filters {
+  display: grid;
+  gap: var(--civic-space-stack-sm);
+}
+
+/* Two columns when there is room; the search field grows, the filter holds. */
+@media (min-width: 48em) {
+  .permit-journey__filters {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.permit-journey__empty {
+  margin-block: var(--civic-space-stack-md);
+}
+
+.permit-journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+}

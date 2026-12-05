@@ -1,0 +1,53 @@
+- main
+  - sectionheader
+    - heading "Find a permit" [level=1]
+    - paragraph
+      - text "Filter the full list of permits, or search by keyword."
+  - text "Search permits"
+  - searchbox "Search permits"
+  - paragraph [live=polite]
+  - text "Category"
+  - combobox "Category" [expanded=false] value "All categories" desc "Leave on “All categories” to search every permit."
+    - MenuListPopup
+      - option "All categories" [selected]
+      - option "Building and renovation"
+      - option "Business and trading"
+      - option "Events and gatherings"
+      - option "Environment and waste"
+      - option "Streets and mobility"
+  - paragraph
+    - text "Leave on “All categories” to search every permit."
+  - paragraph [live=polite]
+  - region "Results"
+    - heading "Results (8)" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Garden shed and small outbuilding permit Permission to build a shed, greenhouse or other small outbuilding in a residential garden. Available Fee: 40 demo units"
+      - listitem [level=1]
+        - link "Facade alteration permit Changes to the outside face of a building: repainting, new cladding, window openings. Available Fee: 65 demo units"
+      - listitem [level=1]
+        - link "Market stall trading permit A seasonal or annual permit to trade from a stall on a public market square. Available Fee: 25 demo units"
+      - listitem [level=1]
+        - link "Street furniture for cafés Permission to place tables, chairs or planters on the pavement in front of a food business. Available Fee: 30 demo units"
+      - listitem [level=1]
+        - link "Street party and neighbourhood event permit Closing a residential street for a neighbourhood celebration, with road-safety conditions attached. Available No fee"
+      - listitem [level=1]
+        - link "Tree felling and pruning permit Permission to fell or heavily prune a tree protected by the local tree register. Paused Fee: 20 demo units"
+      - listitem [level=1]
+        - link "Skip and building-waste container permit Placing a waste container on the street during building or clearance work. Available Fee: 15 demo units"
+      - listitem [level=1]
+        - link "Temporary road closure for utility works Closing a road, footway or parking bay for scheduled utility or construction works, including the very long descriptive case used to check that titles and controls wrap without clipping at narrow widths. Available Fee: 55 demo units"
+    - navigation "Permit search results pages"
+      - list
+        - listitem [level=1]
+          - link "Go to previous page"
+            - text "Previous"
+        - listitem [level=1]
+          - link "1" [current=page]
+        - listitem [level=1]
+          - link "2"
+        - listitem [level=1]
+          - link "3"
+        - listitem [level=1]
+          - link "Go to next page"
+            - text "Next"

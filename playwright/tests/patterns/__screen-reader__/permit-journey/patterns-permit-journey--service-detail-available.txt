@@ -1,0 +1,34 @@
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Permits and approvals"
+      - listitem [level=1]
+        - link "Find a permit"
+      - listitem [level=1]
+        - link "Garden shed and small outbuilding permit" [disabled]
+  - sectionheader
+    - heading "Garden shed and small outbuilding permit" [level=1]
+    - paragraph
+      - text "Permission to build a shed, greenhouse or other small outbuilding in a residential garden."
+    - text "Available"
+    - text "Fee:"
+    - text "40"
+    - text "demo units"
+    - text "Building and renovation"
+  - status [live=polite]
+    - text "Typical review time:"
+    - text "Up to 20 working days"
+    - text "You can save the application and return to it later."
+  - text "Apply"
+  - text "Applications are checked for completeness before review starts."
+  - text "Applicant group"
+  - combobox "Applicant group" [expanded=false] value "Any applicant"
+    - MenuListPopup
+      - option "Any applicant" [selected]
+      - option "Local residents"
+      - option "Registered businesses"
+      - option "Community associations"
+  - paragraph [live=polite]
+  - button "Apply for this permit"
+  - button "Save for later"
