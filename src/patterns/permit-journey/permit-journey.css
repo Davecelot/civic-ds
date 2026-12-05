@@ -47,12 +47,30 @@
   gap: var(--civic-space-stack-sm);
 }
 
-/* A horizontal Stepper's min-content width exceeds narrow viewports, so the
-   region scrolls inline instead of stretching the page (keyboard accessible
-   via tabindex=0, named by its label). */
-.permit-journey__steps {
+/* Grid items may shrink below their intrinsic min-content width, so one
+   wide child reflows at 320px instead of stretching the page. Children that
+   still cannot wrap scroll inline (see the regions below). */
+.permit-journey > * {
+  min-inline-size: 0;
+}
+
+/* Inline-scroll regions for content whose min-content width exceeds narrow
+   viewports (a horizontal Stepper row, a pagination link row). Each keeps
+   the page from stretching and stays keyboard accessible via tabindex=0,
+   named by its label. */
+.permit-journey__steps,
+.permit-journey__scroller {
   overflow-x: auto;
   min-inline-size: 0;
+}
+
+/* A line Tabs list is one nowrap row of triggers; on a 320px viewport the
+   list scrolls inline inside its own box instead of stretching the page.
+   Tabs keep their contract: focus and arrow keys move across triggers, and
+   the browser scrolls the region to reveal focused ones. */
+.permit-journey__tabs-list {
+  max-inline-size: 100%;
+  overflow-x: auto;
 }
 
 /* A native file input has a large intrinsic min-content width (its default

@@ -37,17 +37,18 @@
         - link "Skip and building-waste container permit Placing a waste container on the street during building or clearance work. Available Fee: 15 demo units"
       - listitem [level=1]
         - link "Temporary road closure for utility works Closing a road, footway or parking bay for scheduled utility or construction works, including the very long descriptive case used to check that titles and controls wrap without clipping at narrow widths. Available Fee: 55 demo units"
-    - navigation "Permit search results pages"
-      - list
-        - listitem [level=1]
-          - link "Go to previous page"
-            - text "Previous"
-        - listitem [level=1]
-          - link "1" [current=page]
-        - listitem [level=1]
-          - link "2"
-        - listitem [level=1]
-          - link "3"
-        - listitem [level=1]
-          - link "Go to next page"
-            - text "Next"
+    - region "Permit search results pages"
+      - navigation "Permit search results pages"
+        - list
+          - listitem [level=1]
+            - link "Go to previous page"
+              - text "Previous"
+          - listitem [level=1]
+            - link "1" [current=page]
+          - listitem [level=1]
+            - link "2"
+          - listitem [level=1]
+            - link "3"
+          - listitem [level=1]
+            - link "Go to next page"
+              - text "Next"

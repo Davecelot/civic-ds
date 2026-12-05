@@ -24,17 +24,18 @@
     - text "No permit matches your search"
     - text "Try a shorter keyword, or remove the category filter. If the permit does not exist yet, contact the permits desk."
     - button "Clear filters"
-    - navigation "Permit search results pages"
-      - list
-        - listitem [level=1]
-          - link "Go to previous page"
-            - text "Previous"
-        - listitem [level=1]
-          - link "1" [current=page]
-        - listitem [level=1]
-          - link "2"
-        - listitem [level=1]
-          - link "3"
-        - listitem [level=1]
-          - link "Go to next page"
-            - text "Next"
+    - region "Permit search results pages"
+      - navigation "Permit search results pages"
+        - list
+          - listitem [level=1]
+            - link "Go to previous page"
+              - text "Previous"
+          - listitem [level=1]
+            - link "1" [current=page]
+          - listitem [level=1]
+            - link "2"
+          - listitem [level=1]
+            - link "3"
+          - listitem [level=1]
+            - link "Go to next page"
+              - text "Next"

@@ -155,25 +155,27 @@ const discoveryPage = (queryValue: string) => {
         </civic-empty-content>
       </civic-empty>
 
-      <civic-pagination label=${copy.paginationLabel}>
-        <civic-pagination-content>
-          <civic-pagination-item
-            ><civic-pagination-previous href="#results-1"></civic-pagination-previous
-          ></civic-pagination-item>
-          <civic-pagination-item
-            ><civic-pagination-link href="#results-1" active>1</civic-pagination-link></civic-pagination-item
-          >
-          <civic-pagination-item
-            ><civic-pagination-link href="#results-2">2</civic-pagination-link></civic-pagination-item
-          >
-          <civic-pagination-item
-            ><civic-pagination-link href="#results-3">3</civic-pagination-link></civic-pagination-item
-          >
-          <civic-pagination-item
-            ><civic-pagination-next href="#results-2"></civic-pagination-next
-          ></civic-pagination-item>
-        </civic-pagination-content>
-      </civic-pagination>
+      <div class="permit-journey__scroller" role="region" aria-label=${copy.paginationLabel} tabindex="0">
+        <civic-pagination label=${copy.paginationLabel}>
+          <civic-pagination-content>
+            <civic-pagination-item
+              ><civic-pagination-previous href="#results-1"></civic-pagination-previous
+            ></civic-pagination-item>
+            <civic-pagination-item
+              ><civic-pagination-link href="#results-1" active>1</civic-pagination-link></civic-pagination-item
+            >
+            <civic-pagination-item
+              ><civic-pagination-link href="#results-2">2</civic-pagination-link></civic-pagination-item
+            >
+            <civic-pagination-item
+              ><civic-pagination-link href="#results-3">3</civic-pagination-link></civic-pagination-item
+            >
+            <civic-pagination-item
+              ><civic-pagination-next href="#results-2"></civic-pagination-next
+            ></civic-pagination-item>
+          </civic-pagination-content>
+        </civic-pagination>
+      </div>
     </section>
   `;
 };
@@ -454,7 +456,7 @@ export const ServiceDetail: Story = {
         </civic-alert>
 
         <civic-tabs value="overview" aria-label="Permit information">
-          <civic-tabs-list variant="line" aria-label="Permit information">
+          <civic-tabs-list variant="line" class="permit-journey__tabs-list" aria-label="Permit information">
             <civic-tabs-trigger value="overview">${copy.tabs.overview}</civic-tabs-trigger>
             <civic-tabs-trigger value="requirements">${copy.tabs.requirements}</civic-tabs-trigger>
             <civic-tabs-trigger value="fees">${copy.tabs.fees}</civic-tabs-trigger>
