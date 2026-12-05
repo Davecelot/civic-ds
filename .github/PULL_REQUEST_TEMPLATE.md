@@ -33,7 +33,7 @@
 - [ ] Contract or plan approval recorded by a person
 - [ ] Registry status agrees with the evidence
 - [ ] Decision log updated for a material change
-- [ ] Process evidence recorded in `civic-ds-evidence`
+- [ ] Process evidence recorded under `evidence/`
 - [ ] No fabricated or unverified history presented as original test-first evidence
 
 ## Notes

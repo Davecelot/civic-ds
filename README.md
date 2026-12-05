@@ -20,7 +20,7 @@ Civic DS is an open-source, jurisdiction-neutral design system for government an
 2. **Design tokens** (`spec/tokens` and `generated/css/tokens.css`) supporting light/dark modes, density, radius, and adopter theming.
 3. **Storybook** (`npm run storybook`) as the component development and verification surface.
 4. **Civic patterns and templates** (growing incrementally from the reference kits).
-5. **Documentation website** (`docs-site/`), generated from the component and pattern metadata. Figma realization is deferred (SB-0129); historical design work remains available in the separate evidence workspace.
+5. **Documentation website** (`docs-site/`), generated from the component and pattern metadata. Figma realization is deferred (SB-0129); historical design work remains available under `evidence/`.
 
 ## Repository layout
 
@@ -35,6 +35,7 @@ playwright/            Behavior and accessibility tests
 docs-site/             Public documentation site
 docs/                  Harness documentation and current workflow guidance
 generated/             Rebuilt outputs; do not edit by hand
+evidence/              Process evidence; not required by adopters
 ```
 
 Sketchbook treats `spec/` as the source of truth. Contracts, approvals, and portable evidence stay in the product so adopters can reproduce the same quality gates.

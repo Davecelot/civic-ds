@@ -3,9 +3,18 @@
 Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
 
 ## Index
-- Process and outputs: SB-0129
+- Process and outputs: SB-0130, SB-0129
 - Components: SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
+
+---
+
+### SB-0130 · 2026-12-05 · Move process evidence into the product repository
+**Status:** accepted
+**Context:** Process evidence was held in a separate sibling repository (`civic-ds-evidence`, 22 hand-authored Markdown files, 5 commits, no remotes). Publishing or sharing the product repository alone therefore left the evidence behind, and the skill and command hard-coded an absolute sibling path. The owner asked for the evidence inside the design system.
+**Decision:** Merge the evidence workspace into this repository at `evidence/`, preserving its existing commit history (`git subtree add --prefix=evidence … main`). Process evidence remains process-only: product code, contracts and generated outputs never depend on it, and generated product artifacts are not copied into it. The evidence commit cadence stays as an evidence-only commit (a commit that touches only `evidence/`) matching each product commit. This supersedes the sibling-repository separation; the rule that evidence is not required by adopters and not presented as product documentation is unchanged.
+**Why:** A published clone now carries its process evidence, paths stop depending on the owner's home directory, and the tiny history stays verifiable.
+**Watch out:** The evidence has not had its licensing and privacy review yet. Until that review, keep synthetic-only content and no official marks in `evidence/`. If a future review requires withholding contents, move them back to a private repository as a new decision; do not rewrite published history silently.
 
 ---
 

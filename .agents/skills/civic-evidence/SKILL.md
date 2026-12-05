@@ -1,8 +1,8 @@
 ---
 name: civic-evidence
 description: >
-  Capture and maintain Civic DS process evidence in the sibling
-  civic-ds-evidence workspace: product commits, commands and results,
+  Capture and maintain Civic DS process evidence in the `evidence/`
+  directory of this repository: product commits, commands and results,
   decisions, audits, screenshots, defects and release evidence. Trigger:
   finishing work, running quality gates, recording a decision or release,
   adding visual evidence, or answering "what happened?" in the project.
@@ -32,11 +32,11 @@ Do not use this skill for:
 
 ## Critical patterns
 
-### 1. Product and evidence stay separate
+### 1. Evidence stays process-only
 
-The product repository must work on its own. The sibling evidence workspace
-records process evidence only. Do not make the product depend on the evidence
-repository, and do not copy generated product artifacts into evidence.
+The product repository must work on its own. The `evidence/` directory records
+process evidence only. Do not make product code, contracts or generated outputs
+depend on evidence, and do not copy generated product artifacts into `evidence/`.
 
 ### 2. Claim only what actually ran
 
@@ -46,9 +46,10 @@ is available. If a check was skipped or blocked, say so.
 
 ### 3. Match commit cadence
 
-A product commit should be followed by a matching evidence commit. If the
-commit hash was not known at planning time, update the evidence entry with it
-immediately after committing. Never invent a hash.
+A product commit should be matched by an evidence commit. In this repository,
+record it as an evidence-only commit: a commit that touches only `evidence/`.
+If the product commit hash was not known at planning time, update the evidence
+entry with it immediately after committing. Never invent a hash.
 
 ### 4. Human approvals stay human
 
@@ -60,7 +61,7 @@ statement for a person's approval.
 
 For interface-facing work, link screenshots showing the relevant states:
 light and dark, desktop and 320px, RTL and long strings when applicable. Store
-them under `assets/screenshots/` in the evidence workspace.
+them under `evidence/assets/screenshots/`.
 
 ---
 
@@ -71,15 +72,15 @@ Is this a routine checkpoint?         -> logs/<YYYY-MM-DD>.md
 Is it a decision?                     -> the relevant evidence record + log entry
 Is it an audit, check or defect?      -> audits/<YYYY-MM-DD>-<topic>.md
 Is it a release?                      -> releases/<version>.md
-Is it visual?                         -> assets/screenshots/ + a log link
-Is it generated product output?       -> leave it in the product repo
+Is it visual?                         -> evidence/assets/screenshots/ + a log link
+Is it generated product output?       -> keep it outside evidence/
 ```
 
 ---
 
 ## Log format
 
-Use the templates in `assets/`:
+Use the templates in `evidence/assets/`:
 
 - `LOG-TEMPLATE.md` for daily checkpoints.
 - `AUDIT-TEMPLATE.md` for audit and defect records.
@@ -98,18 +99,18 @@ git -C /Users/die/Desktop/civic-ds status --short --branch  # product state
 npx sketchbook check                                        # deterministic gates
 npm run lint
 npx tsc --noEmit
-git -C /Users/die/Desktop/civic-ds-evidence status --short   # evidence state
+git status --short -- evidence                              # evidence state
 ```
 
-The evidence workspace lives at `/Users/die/Desktop/civic-ds-evidence`.
+The evidence workspace lives in this repository at `evidence/`.
 
 ---
 
 ## Resources
 
-- `assets/LOG-TEMPLATE.md`: daily checkpoint template.
-- `assets/AUDIT-TEMPLATE.md`: audit, gate or defect template.
-- `assets/RELEASE-TEMPLATE.md`: release evidence template.
+- `evidence/assets/LOG-TEMPLATE.md`: daily checkpoint template.
+- `evidence/assets/AUDIT-TEMPLATE.md`: audit, gate or defect template.
+- `evidence/assets/RELEASE-TEMPLATE.md`: release evidence template.
 - `../contract-author/SKILL.md`: contract and approval workflow.
 - `../a11y-checker/SKILL.md`: accessibility audit workflow.
 - `../security-guardian/SKILL.md`: advisory security review workflow.
