@@ -1,0 +1,95 @@
+{
+  "$schema": "../spec/schemas/brand-config.schema.json",
+  "name": "saint-oradoux",
+  "$description": "Saint-Oradoux demonstration brand. Direction A 'Stone and Moor': granite neutrals, slate-blue primary, heather accent. Original and unofficial; no gradients, no government marks.",
+  "color": {
+    "primary": "#43566B",
+    "neutral": {
+      "hue": 250,
+      "chroma": 0.008
+    },
+    "accents": {
+      "danger": "#E7000B",
+      "heather": "#7C5C8E",
+      "moss": "#5C7351"
+    },
+    "ramp": {
+      "method": "oklch",
+      "steps": [
+        50,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        950
+      ]
+    }
+  },
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "typography": {
+    "family": "IBM Plex Sans",
+    "fallback": "system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'",
+    "mono": "IBM Plex Mono",
+    "baseSize": 16,
+    "scale": "tailwind",
+    "letterSpacing": {
+      "preset": "tailwind"
+    },
+    "source": {
+      "kind": "google",
+      "family": "IBM Plex Sans",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "mono": {
+        "family": "IBM Plex Mono",
+        "weights": [
+          400,
+          500
+        ]
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "steps": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16
+    ]
+  },
+  "radius": {
+    "style": "sharp",
+    "base": 6
+  },
+  "density": "comfortable",
+  "breakpoints": {
+    "preset": "tailwind"
+  },
+  "contrast": {
+    "standard": "WCAG21-AA",
+    "apca": true
+  }
+}

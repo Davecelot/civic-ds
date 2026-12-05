@@ -4,10 +4,10 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'"
+        "$value": "IBM Plex Sans, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'"
       },
       "mono": {
-        "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        "$value": "IBM Plex Mono"
       }
     },
     "size": {

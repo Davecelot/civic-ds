@@ -6,19 +6,19 @@
       "$value": "0px"
     },
     "xs": {
-      "$value": "4px"
+      "$value": "0px"
     },
     "sm": {
-      "$value": "6px"
+      "$value": "2px"
     },
     "md": {
-      "$value": "8px"
+      "$value": "4px"
     },
     "lg": {
-      "$value": "10px"
+      "$value": "6px"
     },
     "xl": {
-      "$value": "14px"
+      "$value": "10px"
     },
     "full": {
       "$value": "9999px"

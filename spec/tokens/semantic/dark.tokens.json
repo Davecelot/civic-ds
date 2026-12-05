@@ -21,10 +21,10 @@
       "$value": "{color.neutral.50}"
     },
     "primary": {
-      "$value": "{color.neutral.200}"
+      "$value": "{color.brand.400}"
     },
     "primary-foreground": {
-      "$value": "{color.neutral.900}"
+      "$value": "{color.neutral.950}"
     },
     "secondary": {
       "$value": "{color.neutral.800}"

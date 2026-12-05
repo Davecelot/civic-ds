@@ -1,15 +1,17 @@
 {
   "$schema": "./spec/schemas/brand-config.schema.json",
-  "name": "Civic DS",
-  "$description": "Default = shadcn/ui 'neutral' theme on Tailwind v4 scales. Set color.primary to a hex to brand it; change font, radius style or density to restyle everything.",
+  "name": "saint-oradoux",
+  "$description": "Saint-Oradoux demonstration brand. Direction A 'Stone and Moor': granite neutrals, slate-blue primary, heather accent. Original and unofficial; no gradients, no government marks.",
   "color": {
-    "primary": "neutral",
+    "primary": "#43566B",
     "neutral": {
-      "hue": 0,
-      "chroma": 0
+      "hue": 250,
+      "chroma": 0.008
     },
     "accents": {
-      "danger": "#E7000B"
+      "danger": "#E7000B",
+      "heather": "#7C5C8E",
+      "moss": "#5C7351"
     },
     "ramp": {
       "method": "oklch",
@@ -33,12 +35,30 @@
     "dark"
   ],
   "typography": {
-    "family": "ui-sans-serif",
+    "family": "IBM Plex Sans",
     "fallback": "system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'",
+    "mono": "IBM Plex Mono",
     "baseSize": 16,
     "scale": "tailwind",
     "letterSpacing": {
       "preset": "tailwind"
+    },
+    "source": {
+      "kind": "google",
+      "family": "IBM Plex Sans",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "mono": {
+        "family": "IBM Plex Mono",
+        "weights": [
+          400,
+          500
+        ]
+      }
     }
   },
   "spacing": {
@@ -61,7 +81,8 @@
     ]
   },
   "radius": {
-    "style": "soft"
+    "style": "sharp",
+    "base": 6
   },
   "density": "comfortable",
   "breakpoints": {
