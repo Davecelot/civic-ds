@@ -10,6 +10,7 @@
   - `d04e38c` — Add CI, contributor governance and fast push gates
   - `48fdfc8` — Enable issue-tracker workflow and public issue templates
   - `2b59993` — Resync beta contract realizations after coded-output rebaseline
+  - `eaa1187` — Allow more time for cold Storybook test startup
 
 ## Scope decision
 
@@ -83,6 +84,7 @@
 | `npm run test:component` | first run: 944/950 pass | 5 cold Storybook timeouts and 1 missing screen-reader snapshot; focused reruns passed |
 | focused badge + breadcrumb rerun | pass | 35/35 |
 | focused screen-reader rerun | pass | 41/41 |
+| Playwright timeout hardening | applied | cold-start timeout raised to 60 seconds; CI still retries once |
 | `npm run test:harness` | 2 upstream engine failures | See engine issue below |
 
 ## Known engine issue
