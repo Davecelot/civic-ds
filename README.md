@@ -21,7 +21,7 @@ Civic DS is an open-source, jurisdiction-neutral design system for government an
 3. **Storybook** (`npm run storybook`) as the component development and verification surface.
 4. **Civic patterns and templates** (growing incrementally from the reference kits).
 5. **Public documentation website** (`docs-site/`), generated from the component and pattern metadata.
-6. **Figma UI library**, generated from the component and token spec through the Sketchbook Figma adapter.
+6. **Figma UI library**, generated from the component and token spec through the Sketchbook Figma adapter. Token sync scripts are prepared; actual file application still requires the Figma MCP `use_figma` tool and file connection.
 
 ## Repository layout
 
