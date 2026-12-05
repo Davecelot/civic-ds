@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { siteCss } from './src/layout.mjs';
+import { generateComponentPages } from './src/component-page.mjs';
 import index from './src/pages/index.mjs';
 import { componentsPage, patternsPage } from './src/pages/generated.mjs';
 import {
@@ -23,11 +24,13 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, 'dist');
 
+const { componentPages, registry } = await generateComponentPages();
+
 const pages = [
   ['', index],
   ['getting-started', gettingStarted],
   ['foundations', foundations],
-  ['components', componentsPage],
+  ['components', componentsPage(registry)],
   ['patterns', patternsPage],
   ['accessibility', accessibility],
   ['localization', localization],
@@ -45,4 +48,14 @@ for (const [slug, html] of pages) {
   await writeFile(path.join(dir, 'index.html'), html);
 }
 
-console.log(`Built ${pages.length} pages + styles.css into docs-site/dist`);
+let componentCount = 0;
+for (const { slug, html } of componentPages) {
+  const dir = path.join(dist, 'components', slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), html);
+  componentCount++;
+}
+
+console.log(
+  `Built ${pages.length + componentCount} pages (${componentCount} component pages) + styles.css into docs-site/dist`,
+);

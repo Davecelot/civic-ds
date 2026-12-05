@@ -31,7 +31,7 @@ export default tseslint.config(
   { files: ['src/**/*.ts'], ...litConfigs['flat/recommended'] },
   // lit-a11y ships no flat config, so its recommended rules are wired by hand.
   { files: ['src/**/*.ts'], plugins: { 'lit-a11y': litA11y }, rules: litA11y.configs.recommended.rules },
-  { files: ['scripts/**/*.{mjs,mts}', 'apps/docs/scripts/**/*.{mjs,mts}', 'harness/**/*.{mjs,mts}', 'plugins/opencode/scripts/**/*.mjs', '.claude/**/*.{js,mjs,mts}', '*.config.{js,ts}'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**/*.{mjs,mts}', 'apps/docs/scripts/**/*.{mjs,mts}', 'harness/**/*.{mjs,mts}', 'plugins/opencode/scripts/**/*.mjs', '.claude/**/*.{js,mjs,mts}', '*.config.{js,ts}', 'docs-site/**/*.mjs'], languageOptions: { globals: globals.node } },
   { files: ['harness/templates/project/.storybook/**/*.ts'], languageOptions: { globals: globals.browser } },
   { files: ['apps/docs/content/_assets/docs.ts'], languageOptions: { globals: globals.browser } },
   // Node scripts that also hand functions to page.evaluate, which run in the browser.

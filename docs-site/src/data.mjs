@@ -19,7 +19,9 @@ export async function loadRegistry() {
     tag: c.tag,
     tier: c.tier,
     status: c.status,
-    href: storybookDocUrl('components', c.name),
+    path: c.path,
+    href: `/components/${c.tag.replace(/^civic-/, '')}/`,
+    storybookHref: storybookDocUrl('components', c.name),
   }));
 }
 
