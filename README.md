@@ -46,8 +46,9 @@ assets/screenshots/          Reference captures
 
 ## Project decisions recorded so far
 
-- Working product folder: `~/Desktop/civic-ds`.
+- Working npm package name: `@civic-ds/core`.
 - Demonstration brand inspired by Saint-Oradoux-près-Crocq, Creuse, France; explicitly unofficial.
 - First public milestone must include components, templates, and one complete service journey.
 - Code licensed MIT; original documentation and Figma assets CC BY 4.0.
 - Figma target file key is kept in the local environment, not tracked in product files.
+- Product custom-element and CSS prefix: `civic`.
