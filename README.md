@@ -86,4 +86,4 @@ The initial demonstration theme is inspired by **Saint-Oradoux-près-Crocq**, Fr
 
 ## Contributing
 
-Read `CONTRIBUTING.md` before changing components. Component APIs are contract-first and require human approval before implementation. Every change must pass the Sketchbook checks and include behavior, accessibility, and documentation updates.
+Read `CONTRIBUTING.md` before changing components. Component APIs are contract-first and require human approval before implementation. Every change must pass the Sketchbook checks and include behavior, accessibility, and documentation updates. Contributor behavior is governed by `CODE_OF_CONDUCT.md`; support remains pre-release and is described in `SUPPORT.md`.

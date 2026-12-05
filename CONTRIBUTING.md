@@ -20,10 +20,11 @@ Civic DS uses Sketchbook’s contract-first workflow.
    ```bash
    npm run sketchbook -- approve <name> --by <your-name>
    ```
-4. **Test-first.** Write the Playwright behavior spec and stories, record the red state, implement, record green, and prove the tests are not vacuous with the stub flow.
-5. **Evidence.** Run the Sketchbook checks and component tests.
+4. **Test-first.** Write the Playwright behavior spec and stories, record the red state, implement, record green, and prove the tests are not vacuous with the stub flow. For historical plans created before this record system, use the explicit pre-record path rather than presenting recreated runs as original history.
+5. **Evidence.** Run the Sketchbook checks and component tests, then record process evidence with the `civic-evidence` workflow.
 6. **Docs and current outputs.** Update Storybook docs, public guidance, and behavior evidence as required. Design-file work only when design realization is in scope (currently deferred by SB-0129).
-7. **Registry.** Keep `spec/registry.json` lifecycle status accurate.
+7. **Registry.** Keep `spec/registry.json` lifecycle status accurate. A `code-only` status means implemented and tested; it does not mean released as a stable API.
+8. **Review.** Use the pull-request checklist, and request independent accessibility, parity or security review when the change warrants it.
 
 ## Commands
 
@@ -34,7 +35,12 @@ npm run typecheck
 npm run lint
 npm run generate
 npm run storybook
+npm run build-storybook
+npm run docs:build
+npm run test:harness
 ```
+
+CI runs the same gates for every pull request.
 
 ## Accessibility target
 
@@ -58,5 +64,8 @@ The universal target is **WCAG 2.2 AA**. Automated checks are necessary but not 
 ## Commit and release
 
 - The pre-commit hook runs `npm run check`.
+- Pre-push repeats the checks and adds lint/typecheck where configured.
+- CI runs Sketchbook checks, lint, typecheck, component tests, library build, Storybook build, and documentation build. The engine self-test is a local tool check; Sketchbook 0.12.0 currently has two upstream packaging failures in installed projects.
 - Changes that affect public API, tokens, templates, accessibility, or content must update docs and changelog.
 - Release proposals go through the governance process and require the full release gate.
+- Contributor behavior follows `CODE_OF_CONDUCT.md`.

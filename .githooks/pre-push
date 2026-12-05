@@ -22,4 +22,15 @@ if [ -f scripts/build-harness.mjs ]; then
       exit 1
     fi
   done
+else
+  # Installed project: fast push gates; CI runs the browser suites and builds.
+  out=$(mktemp) || exit 1
+  trap 'rm -f "$out"' EXIT
+  for step in lint typecheck; do
+    if ! npm run "$step" > "$out" 2>&1; then
+      cat "$out"
+      echo "\nPush blocked: npm run $step failed. Fix it, then push again."
+      exit 1
+    fi
+  done
 fi

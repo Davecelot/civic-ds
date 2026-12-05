@@ -59,6 +59,7 @@ A release requires the gate described in `README.md` and the contributing guide:
 - security and secret review passes;
 - Storybook and documentation builds are complete; design-file parity only when that output is in scope.
 - changelog, known limitations, and migration notes are published.
+- CI and the local Git hooks pass the same required gates.
 
 ## Neutral core and demo brand
 
@@ -68,4 +69,4 @@ A release requires the gate described in `README.md` and the contributing guide:
 
 ## Community conduct
 
-Public-service design must respect users, contributors, and communities. Contributions must avoid cultural appropriation, stereotyping, discriminatory defaults, inaccessible exceptions, or content that would exclude language and ability groups.
+Public-service design must respect users, contributors, and communities. `CODE_OF_CONDUCT.md` is the contributor behavior policy. Contributions must avoid cultural appropriation, stereotyping, discriminatory defaults, inaccessible exceptions, or content that would exclude language and ability groups.
