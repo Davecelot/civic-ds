@@ -69,9 +69,9 @@ One row per question. Group by topic when the review is long. Keep the action to
 
 ## Realizations
 ### Web
-Not started. Planned files: `src/components/summary-list/SummaryList.ts`, `SummaryList.scss`, `SummaryList.styles.ts` (generated), `SummaryList.stories.ts`, `index.ts` (rows and group elements may live beside the host in the same folder); spec `playwright/tests/summary-list/summary-list.behavior.spec.ts`.
+Complete. Files: `src/components/summary-list/SummaryList.ts`, `SummaryListRow.ts`, `SummaryListGroup.ts`, `SummaryList.scss`, `SummaryList.styles.ts` (generated), `SummaryList.stories.ts`, `index.ts`. Parts: `root`, `row`, `question`, `answer`, `action`, `group`, `label`. Slots: `answer`, `action`. Spec: `playwright/tests/summary-list/summary-list.behavior.spec.ts`.
 ### Figma
-Not drawn.
+Historical partial realization: one variant was drawn and read back. Active Figma realization is deferred (SB-0129); this record is not a current output claim.
 
 ## Open questions
 Q1 list semantics, Q2 change action ownership, Q3 group heading level, Q4 destructive actions, Q5 relation to civic-table — see contract.json.
