@@ -1,6 +1,6 @@
 ---
-stage: test
-next: Write the behavior tests and confirm they fail for the intended reason.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 approved-by: die
 approved-on: 2026-12-05
 approved-contract: sha256:20178218db9bac8005fa97a2137f0c0b08e2c7267ce2e439b5d8f679d9e3b9b6

@@ -1,0 +1,31 @@
+{
+  "red": {
+    "on": "2026-12-05",
+    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
+    "impl": {},
+    "context": "sha256:539e30a1e28c561a44a4ac4d1a2e04a4f7791f0d0b845a507d7c27bcd4b3895c",
+    "failed": 10,
+    "total": 10
+  },
+  "green": {
+    "on": "2026-12-05",
+    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
+    "impl": {
+      "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
+      "src/components/summary-list/SummaryList.ts": "sha256:06dba1b85b9f13a72273ca7b15a5e7bbbeeb05b7b276d66ffcec828b974acd80",
+      "src/components/summary-list/SummaryListGroup.ts": "sha256:ab06cd02ba64b2fb580a670f758df29109195cab4a2fa523e20c4a25b2751908",
+      "src/components/summary-list/SummaryListRow.ts": "sha256:573106b9d5fed0ec5bedb5b25e7cd91fa63b385997f027e770f349dd095f469e",
+      "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
+    },
+    "context": "sha256:539e30a1e28c561a44a4ac4d1a2e04a4f7791f0d0b845a507d7c27bcd4b3895c",
+    "failed": 0,
+    "total": 10
+  },
+  "stub": {
+    "on": "2026-12-05",
+    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
+    "failed": 10,
+    "total": 10,
+    "passing": []
+  }
+}
