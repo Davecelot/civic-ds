@@ -22,7 +22,7 @@ const patternCards = patterns
     (p) => `<li>
   <h3><a href="${p.href}">${p.name}</a></h3>
   <p>${p.summary}</p>
-  <p><small>Uses ${p.components.length} component tags. Status and demos live in <a href="${storybookBase}">Storybook</a>.</small></p>
+  <p><small>Uses ${p.components.length} component tags. Interactive demo in <a href="${p.storybookHref}">Storybook</a>.</small></p>
 </li>`,
   )
   .join('\n');
@@ -56,10 +56,71 @@ export const patternsPage = layout({
   active: '/patterns/',
   content: `
 <h1>Patterns</h1>
-<p>Patterns combine existing components into complete civic journeys, including errors, handoffs, and recovery. They are demonstrated in the <a href="${storybookBase}">Storybook</a>.</p>
+<p>Patterns combine existing components into complete civic journeys, including errors, handoffs, and recovery. Each pattern has a generated reference page here and an interactive demo in the <a href="${storybookBase}">Storybook</a>.</p>
 <p class="notice">Only one pattern exists so far. More will be added as journeys are designed against real civic tasks.</p>
 <ul class="cards">
 ${patternCards}
 </ul>
 `,
+});
+
+const patternTagList = (pattern) =>
+  `<ul class="tag-list">
+${pattern.components
+  .map((c) =>
+    c.href
+      ? `<li><code>${c.tag}</code> — <a href="${c.href}">${c.name}</a> <span class="status status-${c.status}">${c.status}</span></li>`
+      : `<li><code>${c.tag}</code> <small>(no generated docs page)</small></li>`,
+  )
+  .join('\n')}
+</ul>`;
+
+const patternStateList = (pattern) =>
+  `<ul>
+${pattern.states.map((state) => `<li><code>${state}</code></li>`).join('\n')}
+</ul>`;
+
+const patternLandmarkList = (pattern) =>
+  `<ul>
+${pattern.landmarks.map((item) => `<li>${item}</li>`).join('\n')}
+</ul>`;
+
+const patternA11yList = (pattern) =>
+  `<ul>
+${pattern.a11y.map((item) => `<li>${item}</li>`).join('\n')}
+</ul>`;
+
+export const patternPages = patterns.map((pattern) => {
+  const linkedCount = pattern.components.filter((c) => c.href).length;
+  const content = `
+<h1>${pattern.name} pattern</h1>
+<p class="lead">${pattern.summary}</p>
+<p>Interactive demo: <a href="${pattern.storybookHref}">${pattern.name} in Storybook</a>. The demo is fully synthetic; nothing calls a real service.</p>
+
+<h2>Component tags used</h2>
+<p>This pattern composes ${pattern.components.length} component tags; ${linkedCount} of them have generated documentation pages on this site.</p>
+${patternTagList(pattern)}
+
+<h2>When to use and how to adapt</h2>
+${pattern.readmeHtml}
+
+<h2>States demonstrated</h2>
+<p>Each state is a Storybook story of the pattern. Names are the story ids.</p>
+${patternStateList(pattern)}
+
+<h2>Landmarks</h2>
+${patternLandmarkList(pattern)}
+
+<h2>Accessibility notes</h2>
+${patternA11yList(pattern)}
+`;
+  return {
+    slug: pattern.slug,
+    html: layout({
+      title: `${pattern.name} pattern`,
+      description: `How the ${pattern.name} pattern composes ${pattern.components.length} Civic DS component tags, what to replace before production use, and its accessibility notes.`,
+      active: '/patterns/',
+      content,
+    }),
+  };
 });

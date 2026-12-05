@@ -178,6 +178,16 @@ th { background: var(--bg-soft); font-weight: 700; }
 }
 .cards h3 { margin: 0 0 0.35rem; }
 .cards p { margin: 0; color: var(--text-soft); }
+p.lead { font-size: 1.1rem; color: var(--text-soft); max-width: 46rem; }
+ul.tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 0.25rem 1.5rem;
+}
+ul.tag-list li { padding: 0.3rem 0; border-block-end: 1px solid var(--border); }
 footer.site {
   border-block-start: 1px solid var(--border);
   padding-block: 1.5rem;

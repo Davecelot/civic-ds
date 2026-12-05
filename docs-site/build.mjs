@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { siteCss } from './src/layout.mjs';
 import { generateComponentPages } from './src/component-page.mjs';
 import index from './src/pages/index.mjs';
-import { componentsPage, patternsPage } from './src/pages/generated.mjs';
+import { componentsPage, patternsPage, patternPages } from './src/pages/generated.mjs';
 import {
   gettingStarted,
   foundations,
@@ -56,6 +56,14 @@ for (const { slug, html } of componentPages) {
   componentCount++;
 }
 
+let patternCount = 0;
+for (const { slug, html } of patternPages) {
+  const dir = path.join(dist, 'patterns', slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'index.html'), html);
+  patternCount++;
+}
+
 console.log(
-  `Built ${pages.length + componentCount} pages (${componentCount} component pages) + styles.css into docs-site/dist`,
+  `Built ${pages.length + componentCount + patternCount} pages (${componentCount} component pages, ${patternCount} pattern pages) + styles.css into docs-site/dist`,
 );
