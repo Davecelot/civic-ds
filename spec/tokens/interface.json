@@ -24,6 +24,8 @@
         "contract:separator",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -114,6 +116,8 @@
         "contract:scroll-area",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -142,6 +146,8 @@
         "contract:field",
         "contract:item",
         "contract:separator",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:table",
         "contract:typography",
         "specs",
@@ -226,6 +232,8 @@
         "contract:radio-group",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -331,6 +339,8 @@
         "contract:native-select",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -384,6 +394,8 @@
         "contract:progress",
         "contract:radio-group",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contrast",
         "specs",
@@ -399,6 +411,7 @@
         "contract:badge",
         "contract:button",
         "contract:checkbox",
+        "contract:stepper",
         "contract:switch",
         "contrast"
       ]
@@ -423,6 +436,7 @@
         "contract:scroll-area",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "contract:tabs",
         "contract:textarea",
@@ -479,6 +493,7 @@
       "in": "modes",
       "usedBy": [
         "brand-links",
+        "contract:stepper",
         "contrast"
       ]
     },
@@ -487,6 +502,7 @@
       "in": "modes",
       "usedBy": [
         "brand-links",
+        "contract:stepper",
         "contrast"
       ]
     },
@@ -577,6 +593,7 @@
         "contract:scroll-area",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "contract:tabs",
         "contract:textarea",
@@ -613,6 +630,8 @@
         "contract:radio-group",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -659,6 +678,8 @@
         "contract:item",
         "contract:native-select",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:textarea",
         "stories"
@@ -727,6 +748,7 @@
       "type": "number",
       "in": "base",
       "usedBy": [
+        "contract:summary-list",
         "contract:typography"
       ]
     },
@@ -796,6 +818,8 @@
         "contract:item",
         "contract:native-select",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:table",
         "contract:textarea",
@@ -812,6 +836,7 @@
         "contract:command",
         "contract:kbd",
         "contract:sidebar",
+        "contract:stepper",
         "stories"
       ]
     },
@@ -832,6 +857,7 @@
         "contract:radio-group",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "contract:tabs",
         "contract:textarea",
@@ -872,6 +898,7 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
+        "contract:summary-list",
         "contract:typography"
       ]
     },
@@ -919,6 +946,7 @@
       "usedBy": [
         "contract:breadcrumb",
         "contract:sidebar",
+        "contract:stepper",
         "stories"
       ]
     },
@@ -953,6 +981,7 @@
       "usedBy": [
         "contract:card",
         "contract:dialog",
+        "contract:summary-list",
         "contract:typography",
         "stories"
       ]
@@ -975,6 +1004,8 @@
         "contract:radio-group",
         "contract:sidebar",
         "contract:slider",
+        "contract:stepper",
+        "contract:summary-list",
         "contract:switch",
         "contract:textarea",
         "contract:typography",
@@ -1039,6 +1070,7 @@
         "contract:pagination",
         "contract:radio-group",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -1119,6 +1151,7 @@
         "contract:sidebar",
         "contract:skeleton",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "contract:table",
         "contract:tabs",
@@ -1198,6 +1231,7 @@
         "contract:progress",
         "contract:radio-group",
         "contract:slider",
+        "contract:stepper",
         "contract:switch",
         "stories"
       ]
@@ -1283,6 +1317,7 @@
         "contract:dialog",
         "contract:native-select",
         "contract:sidebar",
+        "contract:stepper",
         "contract:toggle",
         "contract:toggle-group",
         "specs",
@@ -1358,6 +1393,7 @@
         "contract:badge",
         "contract:button",
         "contract:kbd",
+        "contract:stepper",
         "contract:switch"
       ]
     },
@@ -1366,7 +1402,8 @@
       "in": "base",
       "usedBy": [
         "brand-links",
-        "contract:empty"
+        "contract:empty",
+        "contract:stepper"
       ]
     },
     "size.key": {
@@ -1762,6 +1799,8 @@
         "contract:command",
         "contract:field",
         "contract:radio-group",
+        "contract:stepper",
+        "contract:summary-list",
         "stories"
       ]
     },
@@ -1785,6 +1824,7 @@
         "contract:input-group",
         "contract:item",
         "contract:radio-group",
+        "contract:summary-list",
         "stories"
       ]
     },
@@ -1799,6 +1839,7 @@
         "contract:field",
         "contract:item",
         "contract:sidebar",
+        "contract:stepper",
         "stories"
       ]
     },
@@ -1806,7 +1847,9 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:breadcrumb"
+        "contract:breadcrumb",
+        "contract:stepper",
+        "contract:summary-list"
       ]
     },
     "space.stack.tight": {
@@ -1815,7 +1858,9 @@
       "usedBy": [
         "contract:alert",
         "contract:item",
-        "contract:sidebar"
+        "contract:sidebar",
+        "contract:stepper",
+        "contract:summary-list"
       ]
     },
     "space.stack.xs": {
@@ -1843,6 +1888,7 @@
         "contract:button",
         "contract:empty",
         "contract:item",
+        "contract:summary-list",
         "stories"
       ]
     },

@@ -192,6 +192,13 @@
       "path": "spec/components/slider"
     },
     {
+      "name": "Stepper",
+      "tier": 1,
+      "status": "draft",
+      "tag": "civic-stepper",
+      "path": "spec/components/stepper"
+    },
+    {
       "name": "Spinner",
       "tier": 1,
       "status": "stable",
@@ -204,6 +211,13 @@
       "status": "stable",
       "tag": "civic-switch",
       "path": "spec/components/switch"
+    },
+    {
+      "name": "Summary List",
+      "tier": 1,
+      "status": "draft",
+      "tag": "civic-summary-list",
+      "path": "spec/components/summary-list"
     },
     {
       "name": "Table",

@@ -3,9 +3,24 @@
 Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
 
 ## Index
+- Components: SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0128 · 2026-12-05 · Add SummaryList
+**Status:** proposed
+**Context:** The first civic vertical slice needs a check-your-answers review step: rows pairing a question with the answer given and an optional change action. No existing component covers it (Table is a data grid; Field is a form control wrapper).
+**Decision:** PROPOSAL: add SummaryList (spec/components/summary-list/) as three elements: `civic-summary-list` (host, role=list, named by `label`), `civic-summary-list-row` (listitem; drawn `question` prop, `answer` and `action` slots; builds the change action's accessible name "Change <question>") and `civic-summary-list-group` (heading label, holds rows). Deliberately no table or grid semantics; unanswered rows show explicit fallback text; change actions are consumer-slotted controls, recommended `civic-button variant="link" href`.
+**Why:** PROPOSAL: list semantics keep rows navigable and read in order; slots keep Button as the single link implementation (SB-0006, SB-0115).
+**Watch out:** PROPOSAL: the change-action naming recipe and the group heading level (ElementInternals, level 3) are open questions Q2/Q3 in the contract; the component must not silently host unnamed "Change"-only links.
+
+### SB-0127 · 2026-12-05 · Add Stepper
+**Status:** proposed
+**Context:** The first civic vertical slice needs a persistent journey progress indicator for multi-step service journeys. `civic-progress` is a single bar and must stay one; a competing progress-bar component is out.
+**Decision:** PROPOSAL: add Stepper (spec/components/stepper/) as two elements: `civic-stepper` (host, role=list, orientation and size variants, named by `label`) and `civic-stepper-step` (listitem; `state` completed | current | upcoming; `aria-current="step"` on the current one; number indicator, check when completed, decorative connector). It is a non-interactive list: no widget role, no tab stop, no roving focus. A polite live region announces "Step N of M: label" when the current step changes (proposal).
+**Why:** PROPOSAL: list semantics plus aria-current convey the journey without inventing a widget role; keeping it non-interactive matches the brief and leaves any step links to native consumer content.
+**Watch out:** PROPOSAL: the announcement is contract open question Q1; the APG has no stepper pattern, so this is list guidance plus aria-current; interactive steps are deferred (Q2).
 
 ### SB-0005 · 2026-11-08 · Button and Input follow shadcn/ui, with three accessibility deviations
 **Context:** UI follows shadcn/ui; process follows the contract-first standard; D-001 makes accessibility a requirement.

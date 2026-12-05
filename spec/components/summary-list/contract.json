@@ -1,0 +1,296 @@
+{
+  "$schema": "../../schemas/contract.schema.json",
+  "component": "SummaryList",
+  "tag": "civic-summary-list",
+  "status": "draft",
+  "version": "0.1.0",
+  "platforms": [
+    "web",
+    "design"
+  ],
+  "summary": "A check-your-answers list: rows that pair a question with the answer given and an optional change action.",
+  "dependsOn": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "default": "",
+      "note": "Accessible name of the list. Not drawn. Alternatively aria-label or aria-labelledby on the host."
+    }
+  },
+  "anatomy": [
+    {
+      "name": "root",
+      "role": "container",
+      "parent": null,
+      "part": "root",
+      "notes": "The host element; carries role=list and is named by label."
+    }
+  ],
+  "content": {
+    "default": {
+      "required": true,
+      "multiple": true,
+      "notes": "One or more civic-summary-list-row elements, optionally interleaved with civic-summary-list-group elements."
+    }
+  },
+  "events": {},
+  "states": {},
+  "accessibility": {
+    "role": "list on the host; listitem on each row and on each group label wrapper (deliberately no table semantics: the structure is two-column reading order, not a data grid)",
+    "native": "Custom elements; host carries role=list, rows role=listitem (SB-0007: list semantics without an ol that cannot span shadow roots)",
+    "accessibleNameSource": "The list: label, or aria-label / aria-labelledby on the host. A row: its question text. A change action: the question it belongs to, prefixed to \"Change\" so the link names its destination out of context (WCAG 2.4.4).",
+    "keyboard": {
+      "Tab": "skips the summary list itself; only the change actions inside rows are focusable. The component adds no keyboard handling: a change action is a link or button with native behavior."
+    },
+    "aria": [
+      "each row reads in order: question, then answer; the row's question names the row so a screen-reader user can navigate by list items",
+      "change actions are slotted by the consumer; the recommended pattern is a civic-button variant=link with href, whose accessible name is \"Change <question>\" (the component builds it from the row's question when the consumer leaves the action's own name to it)",
+      "a missing answer shows an explicit fallback text rather than an empty region (token summary-list.answer-fg); an empty cell is never conveyed by whitespace alone",
+      "group labels are headings so the page has a heading structure for the grouped answers; the group wrapper names its rows (proposal: heading level through ElementInternals)",
+      "long questions and answers wrap; the row keeps question and answer in reading order under dir=rtl (:dir(rtl))"
+    ],
+    "announcements": [],
+    "contrast": [
+      {
+        "fg": "summary-list.question.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "summary-list.answer.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "summary-list.unanswered-fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "summary-list.group-label.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "summary-list.action.fg",
+        "bg": "color.background",
+        "kind": "text"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.3",
+      "1.4.11",
+      "2.4.4",
+      "2.4.6",
+      "4.1.2"
+    ]
+  },
+  "tokens": {
+    "summary-list.font-family": "{font.family.body}",
+    "summary-list.font-size": "{font.size.body}",
+    "summary-list.question.font-weight": "{font.weight.label}",
+    "summary-list.line-height": "{font.line-height.body}",
+    "summary-list.row-gap": "{space.stack.tight}",
+    "summary-list.row-padding-y": "{space.stack.snug}",
+    "summary-list.gap": "{space.stack.md}",
+    "summary-list.action-gap": "{space.stack.snug}",
+    "summary-list.group-label.font-size": "{font.size.heading-3}",
+    "summary-list.group-label.line-height": "{font.line-height.heading-3}",
+    "summary-list.group-label.font-weight": "{font.weight.heading}",
+    "summary-list.group-label.margin-top": "{space.stack.lg}",
+    "summary-list.question.fg": "{color.foreground}",
+    "summary-list.answer.fg": "{color.foreground}",
+    "summary-list.unanswered-fg": "{color.muted-foreground}",
+    "summary-list.group-label.fg": "{color.foreground}",
+    "summary-list.action.fg": "{color.primary}",
+    "summary-list.action.underline-offset": "{space.text.underline-offset}",
+    "summary-list.divider": "{color.border}",
+    "summary-list.divider-thickness": "{border-width.default}"
+  },
+  "realizations": {
+    "web": {
+      "status": "not-started",
+      "files": [],
+      "spec": "playwright/tests/summary-list/summary-list.behavior.spec.ts",
+      "coverage": [],
+      "drift": []
+    },
+    "design": {
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
+    }
+  },
+  "openQuestions": [
+    {
+      "id": "Q1",
+      "question": "List semantics or a definition list structure (dt/dd pattern via roles)?",
+      "recommendation": "List: role=list / listitem keeps rows as navigable units and reads question-then-answer in order. A table or grid would promise column scanning the component does not support; a dl role pattern adds nothing the list item text does not already say.",
+      "status": "open"
+    },
+    {
+      "id": "Q2",
+      "question": "Does the component build the change action, or only host a slot?",
+      "recommendation": "Slot only, with a documented recipe: put a civic-button variant=link href=... in the action slot; when the consumer leaves its label as \"Change\", the row supplies \"Change <question>\" as the accessible name. Building the link inside would duplicate Button and complicate routing (SB-0006, SB-0115).",
+      "status": "open"
+    },
+    {
+      "id": "Q3",
+      "question": "Heading level of the group label?",
+      "recommendation": "Level 3 through ElementInternals (as Dialog's title is level 2): grouped check-your-answers usually sits under a page h1 and section h2. Revisit if a consumer nests differently.",
+      "status": "open"
+    },
+    {
+      "id": "Q4",
+      "question": "Should an action ever be a destructive \"Remove\" rather than \"Change\"?",
+      "recommendation": "Yes, allowed in the slot: the component does not care which action it hosts, but it should keep the same \"question-prefixed\" naming recipe. Not built in this slice beyond the naming recipe.",
+      "status": "open"
+    },
+    {
+      "id": "Q5",
+      "question": "Any relation to civic-table?",
+      "recommendation": "No overlap: Table is a data grid with headers and cells; Summary List is a form-review pattern with change actions and no table semantics. Keep them separate.",
+      "status": "open"
+    }
+  ],
+  "decisions": [
+    "SB-0128"
+  ],
+  "elements": [
+    {
+      "tag": "civic-summary-list-row",
+      "summary": "One question with its answer and an optional change action.",
+      "props": {
+        "question": {
+          "type": "text",
+          "default": "",
+          "note": "The question (or field label) the row answers. Drawn as the row's first line and used to build the change action's accessible name."
+        }
+      },
+      "anatomy": [
+        {
+          "name": "row",
+          "role": "container",
+          "parent": null,
+          "part": "row",
+          "notes": "The row container; carries role=listitem, with a bottom divider between rows."
+        },
+        {
+          "name": "question",
+          "role": "text",
+          "parent": null,
+          "part": "question",
+          "controlledBy": "question",
+          "notes": "Drawn text of the question."
+        },
+        {
+          "name": "answer",
+          "role": "slot",
+          "parent": null,
+          "part": "answer",
+          "notes": "The answer content region (attribute slot=answer). Rich content allowed: text, list, a small set of values."
+        },
+        {
+          "name": "action",
+          "role": "slot",
+          "parent": null,
+          "part": "action",
+          "optional": true,
+          "notes": "The change action (attribute slot=action). Recommended: civic-button variant=link with href."
+        }
+      ],
+      "content": {
+        "answer": {
+          "required": false,
+          "multiple": true,
+          "notes": "The answer, in slot=answer. When absent and the consumer marks the row unanswered, the fallback text shows."
+        },
+        "action": {
+          "required": false,
+          "multiple": false,
+          "notes": "One link or button, in slot=action."
+        }
+      },
+      "role": "listitem"
+    },
+    {
+      "tag": "civic-summary-list-group",
+      "summary": "A labelled group of rows.",
+      "props": {
+        "label": {
+          "type": "text",
+          "default": "",
+          "note": "The group title, drawn as a heading and used to name the group for its rows."
+        }
+      },
+      "anatomy": [
+        {
+          "name": "group",
+          "role": "container",
+          "parent": null,
+          "part": "group",
+          "notes": "The group container."
+        },
+        {
+          "name": "label",
+          "role": "text",
+          "parent": null,
+          "part": "label",
+          "controlledBy": "label",
+          "notes": "The heading; level through ElementInternals (proposal)."
+        }
+      ],
+      "content": {
+        "default": {
+          "required": true,
+          "multiple": true,
+          "notes": "civic-summary-list-row elements."
+        }
+      },
+      "notes": "Groups nest inside the list; rows inside a group are list items of the same outer list, so group navigation stays flat and simple."
+    }
+  ],
+  "aiHints": {
+    "category": "molecule",
+    "keywords": [
+      "summary",
+      "check your answers",
+      "review",
+      "answers",
+      "confirmation",
+      "change"
+    ],
+    "useCases": [
+      {
+        "when": "A review step before submitting an application",
+        "use": "one row per question, with a change action linking back to its form step"
+      },
+      {
+        "when": "A confirmation page after submission",
+        "use": "rows without change actions"
+      },
+      {
+        "when": "A long application split into topics",
+        "use": "civic-summary-list-group per topic"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "pattern": "Change links that all read just \"Change\"",
+        "why": "Out of context the link purpose is unclear",
+        "alternative": "Name each action \"Change <question>\" (the row recipe)"
+      },
+      {
+        "pattern": "Using the component as a data table",
+        "why": "It has no column headers or grid semantics",
+        "alternative": "civic-table"
+      },
+      {
+        "pattern": "An empty answer region",
+        "why": "Looks like an omission to someone using a screen reader or scanning fast",
+        "alternative": "The explicit fallback text"
+      }
+    ]
+  }
+}

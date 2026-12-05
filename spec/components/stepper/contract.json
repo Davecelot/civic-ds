@@ -1,0 +1,308 @@
+{
+  "$schema": "../../schemas/contract.schema.json",
+  "component": "Stepper",
+  "tag": "civic-stepper",
+  "status": "draft",
+  "version": "0.1.0",
+  "platforms": [
+    "web",
+    "design"
+  ],
+  "summary": "A persistent list of the steps of a civic service journey, with each step marked completed, current or upcoming.",
+  "dependsOn": [],
+  "props": {
+    "orientation": {
+      "type": "variant",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "reflect": true,
+      "note": "Direction of the step list. Vertical suits narrow screens and forms; horizontal suits a page header."
+    },
+    "size": {
+      "type": "variant",
+      "values": [
+        "tiny",
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "medium",
+      "reflect": true,
+      "note": "Size step of the step indicators and labels. tiny and small are the compact variants for headers and side panels."
+    },
+    "label": {
+      "type": "text",
+      "default": "",
+      "note": "Accessible name of the step list. Not drawn. Alternatively aria-label or aria-labelledby on the host."
+    }
+  },
+  "anatomy": [
+    {
+      "name": "root",
+      "role": "container",
+      "parent": null,
+      "part": "root",
+      "notes": "The host element; carries role=list and is named by label."
+    }
+  ],
+  "content": {
+    "default": {
+      "required": true,
+      "multiple": true,
+      "notes": "One or more civic-stepper-step elements, in journey order."
+    }
+  },
+  "events": {},
+  "states": {},
+  "accessibility": {
+    "role": "list on the host; listitem on each step (the list is not interactive, so no tab stop and no widget role)",
+    "native": "Custom elements; host carries role=list, each step role=listitem (SB-0007 native-first: list semantics without an ol that cannot span shadow roots)",
+    "accessibleNameSource": "The list: label, or aria-label / aria-labelledby on the host. A step: its visible label text, plus its optional description.",
+    "keyboard": {
+      "Tab": "skips the stepper: it is a non-interactive progress indicator with no tab stop of its own. Interactive content a consumer puts inside a step (for example a link to jump back to a step) participates in the tab order naturally and keeps its own semantics."
+    },
+    "aria": [
+      "the current step carries aria-current=\"step\" (WAI-ARIA APG stepper guidance)",
+      "step state is never conveyed by color alone: completed steps show a check icon, the current step shows the step number filled, upcoming steps show an empty indicator",
+      "when the current step changes, the new step is announced politely as \"Step N of M: label\" through a visually hidden polite live region owned by the root (proposal)",
+      "the host is not a progressbar: no role=progressbar and no value attributes, so it cannot be confused with civic-progress",
+      "the component follows the writing direction: dir=rtl on an ancestor mirrors the flow and the connectors (:dir(rtl))"
+    ],
+    "announcements": [
+      "current step change: \"Step N of M: <label>\" (polite live region; proposal)"
+    ],
+    "contrast": [
+      {
+        "fg": "stepper.completed.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "stepper.completed-indicator.fg",
+        "bg": "stepper.completed-indicator.bg",
+        "kind": "ui"
+      },
+      {
+        "fg": "stepper.current.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "stepper.current-indicator.fg",
+        "bg": "stepper.current-indicator.bg",
+        "kind": "ui"
+      },
+      {
+        "fg": "stepper.upcoming.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "stepper.upcoming-indicator.fg",
+        "bg": "stepper.upcoming-indicator.bg",
+        "kind": "text"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.1",
+      "1.4.3",
+      "1.4.11",
+      "4.1.2"
+    ]
+  },
+  "tokens": {
+    "stepper.font-family": "{font.family.body}",
+    "stepper.font-size": "{font.size.body}",
+    "stepper.font-size-sm": "{font.size.caption}",
+    "stepper.font-weight": "{font.weight.body}",
+    "stepper.font-weight-current": "{font.weight.label}",
+    "stepper.line-height": "{font.line-height.body}",
+    "stepper.indicator-size": "{size.control.sm}",
+    "stepper.indicator-size-sm": "{size.icon.xl}",
+    "stepper.indicator-font-size": "{font.size.control}",
+    "stepper.indicator-font-size-sm": "{font.size.caption}",
+    "stepper.icon-size": "{size.icon.sm}",
+    "stepper.gap": "{space.stack.sm}",
+    "stepper.gap-sm": "{space.stack.tight}",
+    "stepper.label-gap": "{space.stack.snug}",
+    "stepper.connector-thickness": "{border-width.default}",
+    "stepper.connector-length": "{space.stack.lg}",
+    "stepper.radius": "{radius.pill}",
+    "stepper.focus-ring.color": "{color.ring}",
+    "stepper.focus-ring.width": "{focus.ring.width}",
+    "stepper.completed-indicator.bg": "{color.success}",
+    "stepper.completed-indicator.fg": "{color.success-foreground}",
+    "stepper.completed.fg": "{color.foreground}",
+    "stepper.current-indicator.bg": "{color.primary}",
+    "stepper.current-indicator.fg": "{color.primary-foreground}",
+    "stepper.current.fg": "{color.foreground}",
+    "stepper.current.description-fg": "{color.muted-foreground}",
+    "stepper.upcoming-indicator.bg": "{color.background}",
+    "stepper.upcoming-indicator.border": "{color.border}",
+    "stepper.upcoming-indicator.fg": "{color.muted-foreground}",
+    "stepper.upcoming.fg": "{color.muted-foreground}",
+    "stepper.connector": "{color.border}",
+    "stepper.transition-duration": "{motion.duration.fast}",
+    "stepper.transition-easing": "{motion.easing.standard}"
+  },
+  "realizations": {
+    "web": {
+      "status": "not-started",
+      "files": [],
+      "spec": "playwright/tests/stepper/stepper.behavior.spec.ts",
+      "coverage": [],
+      "drift": []
+    },
+    "design": {
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
+    }
+  },
+  "openQuestions": [
+    {
+      "id": "Q1",
+      "question": "Announce the current step through a polite live region in addition to aria-current=\"step\"?",
+      "recommendation": "Yes: aria-current is only read when the user reaches the step, and a journey typically moves by page load, which breaks reading continuity. A polite \"Step N of M\" region closes the gap.",
+      "status": "open"
+    },
+    {
+      "id": "Q2",
+      "question": "Should completed steps ever be links back to their page (interactive steps)?",
+      "recommendation": "Not in this slice: keep the stepper a plain list. If a journey needs jump-back links, compose them inside the step's content slot (or use Button href) so the link semantics stay native. Revisit if a real journey proves the need.",
+      "status": "open"
+    },
+    {
+      "id": "Q3",
+      "question": "Numbers, icons or letters in the step indicator?",
+      "recommendation": "Numbers, always: the ordinal is the state-independent content, the check replaces it only on completed steps. Icon-only indicators lose the position information for people who cannot see the layout.",
+      "status": "open"
+    },
+    {
+      "id": "Q4",
+      "question": "Does civic-progress cover any of this?",
+      "recommendation": "No: civic-progress is a single bar for an amount of work; the Stepper is a named list of stages with a current step. They stay separate components; neither should grow the other's features.",
+      "status": "open"
+    }
+  ],
+  "decisions": [
+    "SB-0127"
+  ],
+  "elements": [
+    {
+      "tag": "civic-stepper-step",
+      "summary": "One step of the journey: an indicator (number or check), a label and an optional description.",
+      "props": {
+        "state": {
+          "type": "variant",
+          "values": [
+            "completed",
+            "current",
+            "upcoming"
+          ],
+          "default": "upcoming",
+          "reflect": true,
+          "note": "Where the journey stands. current adds aria-current=\"step\" on the step host."
+        }
+      },
+      "anatomy": [
+        {
+          "name": "indicator",
+          "role": "container",
+          "parent": null,
+          "part": "indicator",
+          "notes": "Circle: the step number, or a check icon when completed. aria-hidden; the state is in the label and the live region."
+        },
+        {
+          "name": "label",
+          "role": "text",
+          "parent": null,
+          "part": "label",
+          "notes": "The step name; wraps onto several lines for long labels."
+        },
+        {
+          "name": "connector",
+          "role": "other",
+          "parent": null,
+          "part": "connector",
+          "optional": true,
+          "notes": "Decorative line to the next step, hidden from assistive technology and absent on the last step."
+        }
+      ],
+      "content": {
+        "default": {
+          "required": true,
+          "multiple": false,
+          "notes": "The step label."
+        },
+        "description": {
+          "required": false,
+          "multiple": false,
+          "notes": "Optional second line under the label (attribute slot=description)."
+        }
+      },
+      "role": "listitem",
+      "notes": "The host carries role=listitem; with state=current it also carries aria-current=\"step\"."
+    }
+  ],
+  "variantMatrix": {
+    "dimensions": {
+      "orientation": [
+        "horizontal",
+        "vertical"
+      ],
+      "size": [
+        "tiny",
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  },
+  "aiHints": {
+    "category": "molecule",
+    "keywords": [
+      "stepper",
+      "steps",
+      "wizard",
+      "journey",
+      "progress",
+      "checklist"
+    ],
+    "useCases": [
+      {
+        "when": "A multi-step service journey where the person should see what is done and what is next",
+        "use": "civic-stepper with one step per stage, aria-current on the current one"
+      },
+      {
+        "when": "A narrow panel or a page header",
+        "use": "size=tiny or small"
+      },
+      {
+        "when": "A journey that reads top to bottom beside a form",
+        "use": "orientation=vertical"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "pattern": "Using the Stepper to show a fraction of work",
+        "why": "A bar, not a list of stages",
+        "alternative": "civic-progress"
+      },
+      {
+        "pattern": "Color-only step states",
+        "why": "State must survive without color",
+        "alternative": "Check icon on completed, filled number on current"
+      },
+      {
+        "pattern": "Long sentences as step labels",
+        "why": "A step is a stage name, not instructions",
+        "alternative": "Keep the label short; put detail in the description slot"
+      }
+    ]
+  }
+}

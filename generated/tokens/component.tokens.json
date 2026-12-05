@@ -2133,6 +2133,191 @@
       "$value": "{motion.easing.linear}"
     }
   },
+  "stepper": {
+    "font-family": {
+      "$value": "{font.family.body}"
+    },
+    "font-size": {
+      "$value": "{font.size.body}"
+    },
+    "font-size-sm": {
+      "$value": "{font.size.caption}"
+    },
+    "font-weight": {
+      "$value": "{font.weight.body}"
+    },
+    "font-weight-current": {
+      "$value": "{font.weight.label}"
+    },
+    "line-height": {
+      "$value": "{font.line-height.body}"
+    },
+    "indicator-size": {
+      "$value": "{size.control.sm}"
+    },
+    "indicator-size-sm": {
+      "$value": "{size.icon.xl}"
+    },
+    "indicator-font-size": {
+      "$value": "{font.size.control}"
+    },
+    "indicator-font-size-sm": {
+      "$value": "{font.size.caption}"
+    },
+    "icon-size": {
+      "$value": "{size.icon.sm}"
+    },
+    "gap": {
+      "$value": "{space.stack.sm}"
+    },
+    "gap-sm": {
+      "$value": "{space.stack.tight}"
+    },
+    "label-gap": {
+      "$value": "{space.stack.snug}"
+    },
+    "connector-thickness": {
+      "$value": "{border-width.default}"
+    },
+    "connector-length": {
+      "$value": "{space.stack.lg}"
+    },
+    "radius": {
+      "$value": "{radius.pill}"
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.ring}"
+      },
+      "width": {
+        "$value": "{focus.ring.width}"
+      }
+    },
+    "completed-indicator": {
+      "bg": {
+        "$value": "{color.success}"
+      },
+      "fg": {
+        "$value": "{color.success-foreground}"
+      }
+    },
+    "completed": {
+      "fg": {
+        "$value": "{color.foreground}"
+      }
+    },
+    "current-indicator": {
+      "bg": {
+        "$value": "{color.primary}"
+      },
+      "fg": {
+        "$value": "{color.primary-foreground}"
+      }
+    },
+    "current": {
+      "fg": {
+        "$value": "{color.foreground}"
+      },
+      "description-fg": {
+        "$value": "{color.muted-foreground}"
+      }
+    },
+    "upcoming-indicator": {
+      "bg": {
+        "$value": "{color.background}"
+      },
+      "border": {
+        "$value": "{color.border}"
+      },
+      "fg": {
+        "$value": "{color.muted-foreground}"
+      }
+    },
+    "upcoming": {
+      "fg": {
+        "$value": "{color.muted-foreground}"
+      }
+    },
+    "connector": {
+      "$value": "{color.border}"
+    },
+    "transition-duration": {
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$value": "{motion.easing.standard}"
+    }
+  },
+  "summary-list": {
+    "font-family": {
+      "$value": "{font.family.body}"
+    },
+    "font-size": {
+      "$value": "{font.size.body}"
+    },
+    "question": {
+      "font-weight": {
+        "$value": "{font.weight.label}"
+      },
+      "fg": {
+        "$value": "{color.foreground}"
+      }
+    },
+    "line-height": {
+      "$value": "{font.line-height.body}"
+    },
+    "row-gap": {
+      "$value": "{space.stack.tight}"
+    },
+    "row-padding-y": {
+      "$value": "{space.stack.snug}"
+    },
+    "gap": {
+      "$value": "{space.stack.md}"
+    },
+    "action-gap": {
+      "$value": "{space.stack.snug}"
+    },
+    "group-label": {
+      "font-size": {
+        "$value": "{font.size.heading-3}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.heading-3}"
+      },
+      "font-weight": {
+        "$value": "{font.weight.heading}"
+      },
+      "margin-top": {
+        "$value": "{space.stack.lg}"
+      },
+      "fg": {
+        "$value": "{color.foreground}"
+      }
+    },
+    "answer": {
+      "fg": {
+        "$value": "{color.foreground}"
+      }
+    },
+    "unanswered-fg": {
+      "$value": "{color.muted-foreground}"
+    },
+    "action": {
+      "fg": {
+        "$value": "{color.primary}"
+      },
+      "underline-offset": {
+        "$value": "{space.text.underline-offset}"
+      }
+    },
+    "divider": {
+      "$value": "{color.border}"
+    },
+    "divider-thickness": {
+      "$value": "{border-width.default}"
+    }
+  },
   "switch": {
     "font-family": {
       "$value": "{font.family.body}"
