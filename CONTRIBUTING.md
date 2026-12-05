@@ -22,7 +22,7 @@ Civic DS uses Sketchbook’s contract-first workflow.
    ```
 4. **Test-first.** Write the Playwright behavior spec and stories, record the red state, implement, record green, and prove the tests are not vacuous with the stub flow.
 5. **Evidence.** Run the Sketchbook checks and component tests.
-6. **Docs and Figma.** Update Storybook docs, public guidance, and the generated Figma library as required.
+6. **Docs and current outputs.** Update Storybook docs, public guidance, and behavior evidence as required. Design-file work only when design realization is in scope (currently deferred by SB-0129).
 7. **Registry.** Keep `spec/registry.json` lifecycle status accurate.
 
 ## Commands
@@ -51,7 +51,7 @@ The universal target is **WCAG 2.2 AA**. Automated checks are necessary but not 
 ## Licensing
 
 - Code is MIT.
-- Original documentation and Figma assets are CC BY 4.0.
+- Original documentation and any future original design assets are CC BY 4.0.
 - Third-party reuse requires a recorded source, license, compatibility decision, and attribution.
 - Do not copy code from projects with unclear or restrictive licenses.
 

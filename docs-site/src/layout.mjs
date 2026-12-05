@@ -162,6 +162,7 @@ th { background: var(--bg-soft); font-weight: 700; }
 }
 .status-stable { color: var(--ok); border-color: currentColor; }
 .status-beta { color: var(--beta); border-color: currentColor; }
+.status-code-only { color: var(--text-soft); border-color: currentColor; }
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
@@ -235,7 +236,7 @@ ${content}
 </main>
 <footer class="site">
   <div class="wrap">
-    <p>Civic DS is open source and jurisdiction-neutral. This documentation site is early work in progress and is not the first public release. Source: <a href="https://example.invalid/civic-ds">repository</a> (link pending).</p>
+    <p>Civic DS is open source and jurisdiction-neutral. This is pre-release documentation and is not the first public release. The repository link will be published with the first release.</p>
   </div>
 </footer>
 ${html}

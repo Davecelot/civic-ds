@@ -9,7 +9,7 @@ export const gettingStarted = page(
   '/getting-started/',
   `
 <h1>Getting started</h1>
-<p class="notice">This page is a short placeholder. Full onboarding guides are planned before the first public release.</p>
+<p class="notice">Pre-release. The component APIs and token names may still change. The active outputs are the library, Storybook, and this documentation site (SB-0129).</p>
 <p>Civic DS is a library of Lit-based web components plus a semantic CSS token layer. You can use the components directly in any framework or plain HTML.</p>
 <h2>Use the tokens</h2>
 <pre><code>import 'civic-ds/tokens.css';
@@ -29,7 +29,7 @@ export const foundations = page(
   '/foundations/',
   `
 <h1>Foundations</h1>
-<p class="notice">This page is <strong>generated from the live sources of truth</strong> — <code>brand.config.json</code>, <code>spec/tokens</code>, and the Foundations stories in the <a href="${storybookBase}">Storybook</a>. It may be expanded later; today it summarizes what exists. Before the first public release, nothing here is a stable published API.</p>
+<p class="notice"><strong>Generated from the live sources of truth</strong> — <code>brand.config.json</code>, <code>spec/tokens</code>, and the Foundations stories in the <a href="${storybookBase}">Storybook</a>. Nothing on the site is a published stable API until the release gate passes.</p>
 
 <p>Civic DS foundations are expressed as <strong>design tokens</strong>: small named values (a color, a size, a font stack) defined in <code>spec/tokens</code>, compiled into CSS custom properties prefixed <code>--civic-</code>, and shipped as <code>civic-ds/tokens.css</code>. Components reference tokens — never raw values — so changing a token changes the components that use it, with no fork of component code.</p>
 
@@ -260,7 +260,7 @@ export const theming = page(
   '/theming/',
   `
 <h1>Theming</h1>
-<p class="notice">This page is a short placeholder. A full theming guide is planned before the first public release.</p>
+<p class="notice">Pre-release. Theming architecture is implemented through the token layer, but adopter packaging is not published yet.</p>
 <p>A jurisdiction adopts Civic DS <strong>by changing tokens, fonts, icons, and content — not by forking components</strong>.</p>
 <ul>
   <li><strong>Tokens</strong> — override the semantic token layer (color, radius, density, typography) in your own brand config.</li>
@@ -277,13 +277,13 @@ export const releases = page(
   '/releases/',
   `
 <h1>Releases</h1>
-<p class="notice"><strong>The first public release is not out yet.</strong> The current state is an initial scaffold.</p>
+<p class="notice"><strong>Pre-release.</strong> The current milestone is the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
 <p>The repository is versioned at <code>0.1.0</code> as a private work in progress. The changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
 <ul>
-  <li><strong>Today:</strong> Sketchbook-generated component library, token generation, Storybook, and automated checks.</li>
-  <li><strong>Before 0.1.0:</strong> complete this documentation site, finalize component API reviews, and publish accessibility evidence.</li>
+  <li><strong>Today:</strong> 40 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Storybook, and this site.</li>
+  <li><strong>Before 0.1.0:</strong> complete output verification, independent accessibility and parity review for the beta components, CI, and release packaging.</li>
 </ul>
-<p>Nothing on this site should yet be treated as a published, stable API.</p>
+<p>Components are marked <code>code-only</code> unless they are ready for release-level review. Nothing should yet be treated as a published stable API.</p>
 `,
 );
 
@@ -293,11 +293,13 @@ export const governance = page(
   '/governance/',
   `
 <h1>Governance</h1>
-<p class="notice">This page is a short placeholder. The full governance policy lives in <code>GOVERNANCE.md</code> in the repository.</p>
+<p class="notice">The repository's governance policy lives in <code>GOVERNANCE.md</code>. This page summarizes it from the same source of truth.</p>
 <p>Civic DS is open source and jurisdiction-neutral. Contributions follow the repository's <code>CONTRIBUTING.md</code>; security reports follow <code>SECURITY.md</code>.</p>
 <ul>
   <li><strong>Decisions</strong> — component additions and API changes are recorded in <code>spec/decisions</code> with their rationale.</li>
+  <li><strong>Lifecycle</strong> — registry statuses are <code>code-only</code> or <code>beta</code> until release evidence supports a stronger status.</li>
   <li><strong>Checks</strong> — registry statuses are validated against automated gates before merge.</li>
+  <li><strong>Evidence</strong> — product evidence stays portable; process evidence is recorded separately.</li>
   <li><strong>License</strong> — the license and third-party notices are in <code>LICENSE</code> and <code>THIRD_PARTY_NOTICES.md</code>.</li>
 </ul>
 `,

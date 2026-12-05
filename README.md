@@ -20,8 +20,7 @@ Civic DS is an open-source, jurisdiction-neutral design system for government an
 2. **Design tokens** (`spec/tokens` and `generated/css/tokens.css`) supporting light/dark modes, density, radius, and adopter theming.
 3. **Storybook** (`npm run storybook`) as the component development and verification surface.
 4. **Civic patterns and templates** (growing incrementally from the reference kits).
-5. **Public documentation website** (`docs-site/`), generated from the component and pattern metadata.
-6. **Figma UI library**, generated from the component and token spec through the Sketchbook Figma adapter. Token sync scripts are prepared; actual file application still requires the Figma MCP `use_figma` tool and file connection.
+5. **Documentation website** (`docs-site/`), generated from the component and pattern metadata. Figma realization is deferred (SB-0129); historical design work remains available in the separate evidence workspace.
 
 ## Repository layout
 
@@ -34,7 +33,7 @@ src/stories/           Storybook stories and component docs
 playwright/            Behavior and accessibility tests
 .storybook/            Storybook configuration
 docs-site/             Public documentation site
-docs/                  Harness inventory and design-docs workflow
+docs/                  Harness documentation and current workflow guidance
 generated/             Rebuilt outputs; do not edit by hand
 ```
 
@@ -54,7 +53,7 @@ npm run docs:build       # Build the public documentation site
 npm run docs:dev         # Serve the documentation site during development
 ```
 
-Design-file work is generated through `npm run sketchbook -- sync …`; the Figma file is an output of the spec, not a hand-edited source.
+Coded outputs are generated through the Sketchbook workflow: contracts, behavior specs, Storybook and the documentation site. Figma realization is deferred (SB-0129).
 
 ## Demonstration brand
 
@@ -63,7 +62,7 @@ The initial demonstration theme is inspired by **Saint-Oradoux-près-Crocq**, Fr
 ## Licensing
 
 - Code: MIT (see `LICENSE`).
-- Original documentation and Figma assets: CC BY 4.0.
+- Original documentation and any future original design assets: CC BY 4.0.
 - Third-party assets and dependencies keep their own licenses and are listed in `THIRD_PARTY_NOTICES.md`.
 - No restricted government fonts or official identity assets are redistributed.
 
@@ -75,7 +74,7 @@ The initial demonstration theme is inspired by **Saint-Oradoux-près-Crocq**, Fr
 - P0 civic components for navigation, forms, feedback, content, and handoffs.
 - P0 templates: site shell, home, service directory/detail, eligibility, application form, review, confirmation, search, alerts, failure pages, cookies/accessibility.
 - One complete synthetic permit journey.
-- Storybook, Figma parity, and the documentation website.
+- Storybook and the documentation website. Figma realization is deferred to later work (SB-0129).
 
 **Later**
 

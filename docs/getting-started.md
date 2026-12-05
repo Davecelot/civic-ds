@@ -57,9 +57,10 @@ Run `npx sketchbook add <name>` to install a reference component from the catalo
 
 If you selected a shared agent profile, use `AGENT-WORKFLOWS.md` and the `contract-author` and `component-builder` skills under `.agents/skills/`. If you selected and activated the Claude Code integration, you can also use `/add <Name>`. A core-only project includes neither integration and can use the CLI directly.
 
-## 7. Keep the design file in step
+## 7. Keep the coded outputs in step
 
-Download the [example Figma file](https://sketchbook-docs.vercel.app/assets/Sketchbook.fig) to explore a reference snapshot. To sync, open your own file in Figma, connect the Figma MCP, and set the target with `npx sketchbook swap design figma --file <your file key>` or the `SKETCHBOOK_FIGMA_FILE` environment variable. Run `npx sketchbook help sync` for the workflow. Check D1 reports drift for a configured target. [Figma setup](https://sketchbook-docs.vercel.app/concepts/design-file/).
+This project currently uses the coded-output scope (SB-0129). Contracts, behavior specs, Storybook and the documentation site are the active outputs. If a future milestone reintroduces a design file, enable it with `npx sketchbook swap design figma --file <your file key>` and follow Sketchbook's design workflow.
 
 ## 8. Change an adapter
-`npx sketchbook swap tokens plain` (no Style Dictionary), `npx sketchbook swap design none` (no design file). Both commands use your existing spec.
+
+`npx sketchbook swap tokens plain` (no Style Dictionary), `npx sketchbook swap design none` (no design file). Both commands use your existing spec. The design adapter is currently `none`; preview the change with `--dry-run` and run `sketchbook check` afterward.

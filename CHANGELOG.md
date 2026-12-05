@@ -22,9 +22,11 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 - Component documentation site now generates per-component pages from contract metadata.
 - ESLint configuration now includes the docs-site Node globals.
+- Registry recovery: 38 previously unsupported `stable` components are now `code-only`; their plans are recorded retrospectively through Sketchbook's supported `approve --backfill` path (SB-0011/SB-0129).
+- Active Figma integration is deferred; coded outputs (library, Storybook, and documentation site) are the current release scope (SB-0129).
 
 ### Notes
 
 - The public 0.1.0 release is not ready.
-- Figma token sync scripts are generated, but actual application still requires the Figma MCP `use_figma` tool and file connection.
+- Figma realization is deferred under SB-0129. Historical token parity remains available in the evidence workspace, but it is not an active output.
 - Saint-Oradoux is a demonstration theme only and does not imply municipal endorsement.

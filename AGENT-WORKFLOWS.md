@@ -18,11 +18,11 @@ For a new composite component or a substantial edit, you can ask to pilot a shar
 - Foundations come from `brand.config.json`; semantic tokens are team-owned. Use `npx sketchbook tokens` for changes, especially `tokens rename` for interface renames. Inspect imports before applying them and run the relevant checks.
 - `npx sketchbook audit-css <path>` produces `generated/import/codebase.proposal.json` with observed CSS values and suggested foundations; it does not apply them. Review the observations and choose values with the user, then use the foundations workflow and `npx sketchbook tokens` to make approved changes. This audit output is not a token-import proposal and cannot be passed to `tokens import apply`.
 - Use `npx sketchbook kits list` and `kits add` for available templates, and adapt installed kits to the team's requirements.
-- For design-file work, use `npx sketchbook help sync` and the configured design adapter. Structural verification alone does not establish visual parity; compare the rendered design with Storybook as described by the design guidance.
+- For design-file work, consult `npx sketchbook help sync` only if a future accepted decision reintroduces a design adapter. The active adapter is `none` (SB-0129): structural design verification does not apply and visual verification happens in Storybook plus the documentation site.
 
 ## Task routing
 
-Use `contract-author` for contracts, `component-builder` for implementation, `hammock` for complexity, `review-rangers` for structured review, and `design-refiner` for the visual taste pass. If your client doesn’t discover skills automatically, read the installed `SKILL.md` files under `.agents/skills/`. To find another skill, run `npx sketchbook harness list`. Run `npx sketchbook harness show <item>` to inspect its files and dependencies, then `npx sketchbook harness add <item> --dry-run` to preview new files, updates, and conflicts. Follow the workflow within your client’s capabilities and permissions.
+Use `contract-author` for contracts, `component-builder` for implementation, `hammock` for complexity, `review-rangers` for structured review, `civic-evidence` for process records, and `design-refiner` for the visual taste pass. If your client doesn’t discover skills automatically, read the installed `SKILL.md` files under `.agents/skills/`. To find another skill, run `npx sketchbook harness list`. Run `npx sketchbook harness show <item>` to inspect its files and dependencies, then `npx sketchbook harness add <item> --dry-run` to preview new files, updates, and conflicts. Follow the workflow within your client’s capabilities and permissions.
 
 | Task | Existing skill |
 | --- | --- |
@@ -35,13 +35,15 @@ Use `contract-author` for contracts, `component-builder` for implementation, `ha
 | Create, import, change or critique foundations and tokens | `foundations` |
 | Refine new or existing UI against generic, unconsidered defaults | `design-refiner` |
 | Add or adapt page templates | `kits` |
-| Sync or verify a Figma design file | `design-figma` |
+| Record product and process evidence | `civic-evidence` |
 | Apply the decision ladder before non-trivial changes, or review complexity and debt | `hammock` |
 | Perform a structured multi-perspective review | `review-rangers` |
 | Perform the advisory repository-security review | `security-guardian` |
 | Create or audit a portable skill | `forge-me-a-skill` |
 
-The catalog contains `command:` workflows for `add`, `check`, `explain`, `foundations`, `import-tokens`, `init`, `kits`, `roast-foundations`, `start`, `swap`, `sync`, and `tour`. Install and read them directly, or invoke the equivalent native command where configured. Use `sketchbook help` to identify CLI operations instead of assuming every slash command is a CLI command.
+Design-file synchronization is currently out of scope under SB-0129; do not route work to `design-figma` unless a new accepted decision reintroduces it.
+
+The catalog contains `command:` workflows for `add`, `check`, `explain`, `foundations`, `import-tokens`, `init`, `kits`, `roast-foundations`, `start`, `swap`, and `tour`. OpenCode commands route to these through `.opencode/commands/`; read the shared command file rather than duplicating its workflow. Use `sketchbook help` to identify CLI operations instead of assuming every slash command is a CLI command.
 
 ## Checks that may otherwise be injected by hooks
 
@@ -51,6 +53,6 @@ The catalog contains `command:` workflows for `add`, `check`, `explain`, `founda
 
 ## Detailed guidance and existing workflows
 
-Read installed rules under `.agents/sketchbook/rules/`, and look up missing rules in the catalog. For example, `contract-first`, `planning-gate`, `test-first`, `form-associated-controls`, `spec-is-source`, `tokens-through-the-harness`, and `figma-fidelity` are rule files. Claude’s native copies are staged in `move-to-.claude/` or installed under `.claude/`. In a project created by `sketchbook init`, `docs/harness.md` lists the initial installation; later changes may not be reflected. In the Sketchbook source checkout, inspect `harness/templates/agent-catalog/` for the sources; `.claude/skills/` and `.claude/commands/` are client projections. Use `sketchbook doctor` for current project setup.
+Read installed rules under `.agents/sketchbook/rules/`, and look up missing rules in the catalog. The installed rules include `contract-first`, `planning-gate`, `test-first`, `form-associated-controls`, `spec-is-source`, `tokens-through-the-harness`, `no-ai-attribution`, `local-verification`, `content-guidelines`, and `comment-minimalism`. OpenCode discovers `.agents/skills/*/SKILL.md` directly; its `.opencode/commands/` files route to the shared Sketchbook command workflows. Use `sketchbook doctor` for current project setup.
 
 These files may contain Claude-specific tool names, model aliases, hooks, slash commands, and delegation instructions. Translate the underlying task into capabilities actually available in the current agent; do not claim that a hook or independent review ran when it did not. If delegation is unavailable or unauthorized, perform the applicable steps directly and report any unmet independent-review requirement. Rules and skills are guidance, while the deterministic CLI checks and configured Git hooks provide tool-independent verification.

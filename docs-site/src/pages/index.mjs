@@ -1,5 +1,5 @@
 import { layout } from '../layout.mjs';
-import { loadRegistry, loadPatterns } from '../data.mjs';
+import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
 
 const registry = await loadRegistry();
 const patterns = await loadPatterns();
@@ -30,7 +30,7 @@ const outputs = `
   <li><strong>Web Components</strong> — reusable Lit-based elements such as <code>&lt;civic-button&gt;</code> and <code>&lt;civic-dialog&gt;</code>.</li>
   <li><strong>Design tokens</strong> — a semantic CSS token layer supporting light/dark modes, density, radius, and adopter theming.</li>
   <li><strong>Patterns</strong> — composed journeys for common civic tasks, such as applying for a permit.</li>
-  <li><strong>Documentation</strong> — this site plus a public <a href="http://localhost:6006/">Storybook</a> with live examples and accessibility notes.</li>
+  <li><strong>Documentation</strong> — this site plus a public <a href="${storybookBase}">Storybook</a> with live examples and accessibility notes.</li>
 </ul>`;
 
 const index = layout({
@@ -40,9 +40,9 @@ const index = layout({
   active: '/',
   content: `
 <h1>Civic DS</h1>
-<p class="notice"><strong>Early work in progress.</strong> This documentation site is being built before the first public release. Content may be incomplete or change without notice.</p>
+<p class="notice"><strong>Pre-release.</strong> This site describes work in progress. APIs and token names may change before the first public release.</p>
 
-<p>Civic DS is an open-source, jurisdiction-neutral design system for government and municipal websites. It provides reusable <strong>web components</strong>, semantic <strong>design tokens</strong>, a public <a href="http://localhost:6006/">Storybook</a>, this documentation site, and civic <strong>patterns and templates</strong>.</p>
+<p>Civic DS is an open-source, jurisdiction-neutral design system for government and municipal websites. It provides reusable <strong>web components</strong>, semantic <strong>design tokens</strong>, a public <a href="${storybookBase}">Storybook</a>, this documentation site, and civic <strong>patterns and templates</strong>.</p>
 
 <p>A jurisdiction adopts Civic DS by changing tokens, fonts, icons, and content — not by forking components. A small city and a national portal can use the same components with their own brand layer.</p>
 
@@ -59,7 +59,7 @@ const index = layout({
 ${outputs}
 
 <h2>Current state</h2>
-<p>The component registry lists <strong>${registry.length} components</strong> (${statusCounts.stable ?? 0} stable, ${statusCounts.beta ?? 0} beta) and the patterns section covers <strong>${patterns.length} pattern${patterns.length === 1 ? '' : 's'}</strong>. Documentation pages are short placeholders until the first public release.</p>
+<p>The component registry lists <strong>${registry.length} components</strong> (${statusCounts['code-only'] ?? 0} code-only, ${statusCounts.beta ?? 0} beta) and the patterns section covers <strong>${patterns.length} pattern${patterns.length === 1 ? '' : 's'}</strong>. A code-only component is implemented and specified, but not yet released as a stable public API.</p>
 
 ${cards}
 `,

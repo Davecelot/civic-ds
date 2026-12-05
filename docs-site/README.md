@@ -28,4 +28,4 @@ Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `http://localhost:6
 
 ## Status
 
-Early work in progress, before the first public release. Content pages are short placeholders that describe what exists today; nothing here is a published stable API.
+Pre-release documentation for the coded outputs (library, Storybook, and this site). Content describes what exists today; nothing here is a published stable API. Figma realization is deferred (SB-0129).

@@ -25,10 +25,11 @@ Civic DS is maintained as a neutral, open, reproducible design system for public
 - `planned`: intended but not implemented.
 - `draft`: contract under development.
 - `candidate`: contract approved and tests passing.
+- `code-only`: implemented with contract, stories, and behavior tests, but not claimed as a released stable API and not tied to design-file realization.
 - `stable`: released with docs, tests, and accessibility evidence.
 - `deprecated`: still documented with migration guidance and removal timeline.
 
-The Sketchbook registry enforces this lifecycle. A component must not become stable without a human-approved contract, test-first evidence, documentation, and Figma parity where applicable.
+The Sketchbook registry enforces this lifecycle. A component must not become stable without a human-approved contract, test-first evidence, documentation, and design-file parity when that output is in scope. Under SB-0129, design-file realization is deferred and the formerly unsupported stable entries are recorded as `code-only`.
 
 ## Decision log
 
@@ -41,7 +42,7 @@ Material changes to architecture, tokens, component APIs, accessibility, governa
 3. Contract and plan.
 4. Human approval.
 5. Test-first implementation.
-6. Documentation and Figma parity.
+6. Documentation and current-output parity (Storybook and documentation site; design-file parity only when in scope).
 7. Registry promotion.
 
 Maintainers may reject proposals that leak jurisdiction-specific identity into the core, reduce accessibility, add unlicensed assets, or bypass the planning gate.
@@ -56,7 +57,7 @@ A release requires the gate described in `README.md` and the contributing guide:
 - synthetic-data and external-call audit passes;
 - license, dependency, and asset review passes;
 - security and secret review passes;
-- Storybook, docs, and Figma parity are complete;
+- Storybook and documentation builds are complete; design-file parity only when that output is in scope.
 - changelog, known limitations, and migration notes are published.
 
 ## Neutral core and demo brand
