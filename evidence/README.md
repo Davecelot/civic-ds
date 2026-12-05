@@ -1,8 +1,8 @@
-# Civic DS — Evidence Workspace
+# Civic DS — Evidence
 
-This repository holds process evidence for **Civic DS**, the jurisdiction-neutral, open-source design system being developed in the sibling folder `~/Desktop/civic-ds`.
+This directory holds process evidence for **Civic DS**, the jurisdiction-neutral, open-source design system whose product code lives in this repository. It was merged from a separate sibling workspace in SB-0130.
 
-It intentionally stays separate from the open-source product. Nothing in this workspace is required for adopters to use or understand Civic DS. Public documentation, component contracts, approvals, and machine-readable evidence needed by the Sketchbook workflow live in the product repository.
+It is process evidence, not product documentation: nothing here is required for adopters to use or understand Civic DS. Public documentation, component contracts, approvals, and machine-readable evidence needed by the Sketchbook workflow live in the product repository outside `evidence/`.
 
 ## What belongs here
 
@@ -23,16 +23,16 @@ It intentionally stays separate from the open-source product. Nothing in this wo
 ## Workspace structure
 
 ```text
-research/landscape/          Design-system benchmark and source register
-research/pattern-inventory/  Civic pattern/template priorities
-research/accessibility/      Universal accessibility and localization baseline
-brand/                       Municipality, licensing, and design decisions
-design/                      Visual direction and design exploration evidence
-governance/                  Charter, release gates, contribution intent
-audits/                      Process audit records
-releases/                    Per-release evidence
-logs/                        Chronological work log
-assets/screenshots/          Reference captures
+evidence/research/landscape/          Design-system benchmark and source register
+evidence/research/pattern-inventory/  Civic pattern/template priorities
+evidence/research/accessibility/      Universal accessibility and localization baseline
+evidence/brand/                       Municipality, licensing, and design decisions
+evidence/design/                      Visual direction and design exploration evidence
+evidence/governance/                  Charter, release gates, contribution intent
+evidence/audits/                      Process audit records
+evidence/releases/                    Per-release evidence
+evidence/logs/                        Chronological work log
+evidence/assets/screenshots/          Reference captures
 ```
 
 ## Ground rules
@@ -42,7 +42,7 @@ assets/screenshots/          Reference captures
 - No government seals, coats of arms, official marks, or restricted fonts are copied.
 - Third-party code or design reuse requires a recorded source, license, compatibility decision, and attribution.
 - Demos contain synthetic data only and never call real government or payment services.
-- The evidence repository may become publicly reviewable later, but only after a licensing and privacy review of its contents.
+- The evidence contents may become publicly reviewable, but only after a licensing and privacy review; until then, keep synthetic-only content and no official marks.
 
 ## Project decisions recorded so far
 
