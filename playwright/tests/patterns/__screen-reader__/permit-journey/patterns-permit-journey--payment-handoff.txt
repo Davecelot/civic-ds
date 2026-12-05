@@ -1,0 +1,33 @@
+- main
+  - region "Application steps"
+    - list "Application steps"
+      - listitem [level=1]
+        - text "Check eligibility"
+      - listitem [level=1]
+        - text "Sign in"
+      - listitem [level=1]
+        - text "Apply"
+      - listitem [level=1]
+        - text "Check answers"
+      - listitem [level=1]
+        - text "Pay"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Pay the application fee" [level=1]
+    - paragraph
+      - text "The final step before confirmation. In this pattern no payment is taken."
+  - status [live=polite]
+    - text "This is a fictional payment handoff"
+    - text "The pattern never contacts a payment provider, stores card data or confirms a transaction. The dialog below is a stub for the handoff step."
+  - list "What you will pay"
+    - listitem [level=1]
+      - text "Permit"
+      - text "Garden shed and small outbuilding permit"
+    - listitem [level=1]
+      - text "Application fee"
+      - text "40 demo units (fictional currency)"
+    - listitem [level=1]
+      - text "Card surcharge"
+      - text "None in this demonstration"
+  - button "Pay 40 demo units"

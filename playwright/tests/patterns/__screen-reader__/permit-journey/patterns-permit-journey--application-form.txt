@@ -1,0 +1,64 @@
+- main
+  - region "Application steps"
+    - list "Application steps"
+      - listitem [level=1]
+        - text "Check eligibility"
+      - listitem [level=1]
+        - text "Sign in"
+      - listitem [level=1]
+        - text "Apply"
+      - listitem [level=1]
+        - text "Check answers"
+      - listitem [level=1]
+        - text "Pay"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Apply for the permit" [level=1]
+    - paragraph
+      - text "Fill in the sections below. Every field is synthetic and nothing is submitted."
+  - group "About you"
+    - Legend
+      - text "About you"
+    - text "Full name"
+    - textbox "Full name" desc "Use your full name as it should appear on the permit."
+    - paragraph
+      - text "Use your full name as it should appear on the permit."
+    - paragraph [live=polite]
+    - text "Address of the work"
+    - textbox "Address of the work" desc "The address where the work will happen."
+    - paragraph
+      - text "The address where the work will happen."
+    - paragraph [live=polite]
+  - group "Your application"
+    - Legend
+      - text "Your application"
+    - text "When will the work start?"
+    - combobox "When will the work start?" [expanded=false] value "January 2027"
+      - MenuListPopup
+        - option "January 2027" [selected]
+        - option "February 2027"
+        - option "March 2027 2027"
+    - paragraph [live=polite]
+    - text "Describe the work"
+    - textbox "Describe the work" desc "One or two sentences is enough."
+    - paragraph
+      - text "One or two sentences is enough."
+    - paragraph [live=polite]
+  - text "Upload a site sketch"
+  - text "File upload is stubbed in this pattern: the control is deferred, disabled, and nothing is uploaded or stored."
+  - text "Demo stub"
+  - text "Not wired to storage"
+  - text "Site sketch file"
+  - paragraph
+    - text "Deferred control: kept as a semantic field, disabled in this pattern because nothing can be uploaded."
+  - button "Site sketch file" [disabled] value "No file chosen" desc "Deferred control: kept as a semantic field, disabled in this pattern because nothing can be uploaded."
+  - group "Declarations"
+    - Legend
+      - text "Declarations"
+    - checkbox "The information I have given is true to the best of my knowledge." [checked=false]
+    - paragraph [live=polite]
+    - checkbox "I understand the permit can be refused if the work does not match the application." [checked=false]
+    - paragraph [live=polite]
+  - link "Back to sign in"
+  - link "Continue to check answers"

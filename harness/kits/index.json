@@ -4,7 +4,7 @@
     {
       "id": "permit-journey",
       "title": "Permit journey",
-      "summary": "Three pages of a fictional municipal permit journey — home with top tasks, service discovery with search and an empty state, and a service detail page with fees and actions — composed from existing components.",
+      "summary": "A fictional municipal permit journey composed from existing components: home with top tasks, service discovery with search and an empty state, service detail with fees and actions, then eligibility checker, sign-in handoff, application form with a deferred file-upload stub, check answers, payment handoff and confirmation, with journey position shown in a Stepper.",
       "path": "src/patterns/permit-journey",
       "components": [
         "alert",
@@ -12,13 +12,20 @@
         "breadcrumb",
         "button",
         "card",
+        "checkbox",
+        "dialog",
         "empty",
+        "field",
         "input",
         "item",
         "native-select",
         "pagination",
+        "radio-group",
+        "stepper",
+        "summary-list",
         "table",
         "tabs",
+        "textarea",
         "typography"
       ]
     }

@@ -46,3 +46,18 @@
   align-items: center;
   gap: var(--civic-space-stack-sm);
 }
+
+/* A horizontal Stepper's min-content width exceeds narrow viewports, so the
+   region scrolls inline instead of stretching the page (keyboard accessible
+   via tabindex=0, named by its label). */
+.permit-journey__steps {
+  overflow-x: auto;
+  min-inline-size: 0;
+}
+
+/* A native file input has a large intrinsic min-content width (its default
+   control size); let the flex item shrink so the page reflows to 320px. */
+.permit-journey__upload input[type='file'] {
+  inline-size: 100%;
+  min-inline-size: 0;
+}

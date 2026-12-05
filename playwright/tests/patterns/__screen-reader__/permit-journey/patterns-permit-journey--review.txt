@@ -1,0 +1,51 @@
+- main
+  - region "Application steps"
+    - list "Application steps"
+      - listitem [level=1]
+        - text "Check eligibility"
+      - listitem [level=1]
+        - text "Sign in"
+      - listitem [level=1]
+        - text "Apply"
+      - listitem [level=1]
+        - text "Check answers"
+      - listitem [level=1]
+        - text "Pay"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Check your answers" [level=1]
+    - paragraph
+      - text "Read through your application. Use a Change link to fix anything before you pay."
+  - status [live=polite]
+    - text "Nothing is submitted from this page"
+    - text "The Confirm button is part of the narrative only; in the pattern no data leaves the page."
+  - list "Your application"
+    - heading "About you" [level=3]
+      - text "Full name"
+      - text "Alex Demo"
+      - link "Change your answer to Full name"
+      - text "Address of the work"
+      - text "12 Example Street, Springfield (fictional demo address)"
+      - link "Change your answer to Address of the work"
+      - text "Email address"
+      - text "alex.demo@example.net"
+      - link "Change your answer to Email address"
+    - heading "Your application" [level=3]
+      - text "Permit"
+      - text "Garden shed and small outbuilding permit"
+      - link "Change your answer to Permit"
+      - text "When the work starts"
+      - text "March 2027"
+      - link "Change your answer to When the work starts"
+      - text "Describe the work"
+      - text "One timber shed, 2.5 by 3 metres, in the rear garden behind the existing fence line. No plumbing is connected."
+      - link "Change your answer to Describe the work"
+      - text "Site sketch"
+      - text "shed-site-sketch.pdf (demo stub, nothing is uploaded)"
+      - link "Change your answer to Site sketch"
+      - text "Declarations"
+      - text "Accepted"
+      - link "Change your answer to Declarations"
+  - link "Back to the application"
+  - link "Continue to payment"

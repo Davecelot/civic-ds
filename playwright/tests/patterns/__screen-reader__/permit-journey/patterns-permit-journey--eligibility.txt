@@ -1,0 +1,53 @@
+- main
+  - region "Application steps"
+    - list "Application steps"
+      - listitem [level=1]
+        - text "Check eligibility"
+      - listitem [level=1]
+        - text "Sign in"
+      - listitem [level=1]
+        - text "Apply"
+      - listitem [level=1]
+        - text "Check answers"
+      - listitem [level=1]
+        - text "Pay"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Check you are eligible" [level=1]
+    - paragraph
+      - text "Three quick questions before you start. Nothing is sent anywhere."
+  - status [live=polite]
+    - text "Answer based on the situation on the day you apply"
+    - text "This is a demonstration eligibility check. The answers are not stored and no eligibility is recorded."
+  - group "Eligibility questions" desc "Answer all three; nothing is stored."
+    - Legend
+      - text "Eligibility questions"
+    - paragraph
+      - text "Answer all three; nothing is stored."
+    - text "Are you a resident of the demo service area?"
+    - paragraph
+      - text "Residents and registered community groups answer yes."
+    - radiogroup "Are you a resident of the demo service area?"
+      - radio "Yes" [checked=false]
+      - text "Yes"
+      - radio "No" [checked=false]
+      - text "No"
+    - text "Do you own the property, or have the owner’s written permission?"
+    - paragraph
+      - text "Tenants need the property owner’s permission before applying."
+    - radiogroup "Do you own the property, or have the owner’s written permission?"
+      - radio "Yes" [checked=false]
+      - text "Yes"
+      - radio "No" [checked=false]
+      - text "No"
+    - text "Has any part of the work already started?"
+    - paragraph
+      - text "Permission cannot be granted for work that has begun."
+    - radiogroup "Has any part of the work already started?"
+      - radio "Yes" [checked=false]
+      - text "Yes"
+      - radio "No" [checked=false]
+      - text "No"
+  - status [live=polite]
+    - text "Answer every question to see the result."

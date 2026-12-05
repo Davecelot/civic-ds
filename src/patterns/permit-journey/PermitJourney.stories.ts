@@ -5,14 +5,17 @@ import './permit-journey.css';
 
 import type { ServiceListing } from './data';
 
-import { categories, categoryLabel, eligibilityOptions, journeyCopy, serviceById, services, statusLabel } from './data';
+import { categories, categoryLabel, demoAnswers, eligibilityOptions, journeyCopy, journeySteps, serviceById, services, statusLabel } from './data';
 
 /**
  * # Permit Journey pattern
  *
- * Three pages of a fictional municipal permit journey — home with top tasks,
- * service discovery with search/filter and an empty state, and a service
- * detail page — composed from existing Civic DS components only.
+ * A fictional municipal permit journey composed from existing Civic DS
+ * components only: home with top tasks, service discovery with search/filter
+ * and an empty state, a service detail page, and then the application pages —
+ * eligibility checker, sign-in handoff (Dialog), application form with a
+ * deferred file-upload stub, check answers (Summary List), payment handoff
+ * and confirmation, each showing journey position in a Stepper.
  *
  * ## What this pattern is
  * A thin, accessible composition recipe. It introduces **no new components**
@@ -27,9 +30,10 @@ import { categories, categoryLabel, eligibilityOptions, journeyCopy, serviceById
  *   `--civic-space-*`, ...) declared in `permit-journey.css`; no hard-coded
  *   colors, fonts or sizes live here, so the pattern follows the demo brand
  *   (Saint-Oradoux) and the Storybook mode toolbar automatically.
- * - The discovery story's search/filter is a small client-side demo over the
- *   rendered rows (see `bindDiscoveryFilter`). A real journey replaces it
- *   with routing or a service call; the markup does not change.
+ * - The discovery story's search/filter and the eligibility checker's outcome
+ *   are small client-side demos over the rendered markup (see
+ *   `bindDiscoveryFilter` and `bindEligibilityCheck`). A real journey replaces
+ *   them with routing or service calls; the markup does not change.
  * - Keyboard operation, visible focus, dark mode, RTL (components mirror
  *   internally), very long strings and 320px reflow follow from the
  *   components' own contracts; the pattern only composes them.
@@ -37,7 +41,8 @@ import { categories, categoryLabel, eligibilityOptions, journeyCopy, serviceById
  * ## Component inventory
  * Typography, Card, Item (group/media/content/title/description), Input,
  * Native Select, Empty, Pagination, Breadcrumb, Tabs, Table, Badge, Button,
- * Alert.
+ * Alert, Stepper, Summary List, Field (set/group/label/description),
+ * Radio Group, Checkbox, Textarea, Dialog.
  */
 
 const meta: Meta = {
@@ -47,7 +52,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'A fictional municipal permit journey built from existing Civic DS components: home with top tasks, service discovery (search, filter, no-results state) and service detail (breadcrumbs, tabs, fees, actions). All content is synthetic demo data; styling comes from semantic tokens only.',
+          'A fictional municipal permit journey built from existing Civic DS components: home with top tasks, service discovery (search, filter, no-results state), service detail (breadcrumbs, tabs, fees, actions), then eligibility checker, sign-in handoff, application form with a deferred file-upload stub, check answers, payment handoff and confirmation — each application page showing journey position in a Stepper. All content is synthetic demo data; styling comes from semantic tokens only.',
       },
     },
   },
@@ -507,6 +512,383 @@ export const ServiceDetailAvailable: Story = {
           <civic-alert-description>You can save the application and return to it later.</civic-alert-description>
         </civic-alert>
         ${applyCard(listing)}
+      </main>
+    `;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Shared application fragments
+// ---------------------------------------------------------------------------
+
+/**
+ * The six narrative steps of the application. Each application page shows the
+ * Stepper once, with its own step marked `current`; a step index past the end
+ * (the confirmation) completes every step. Steps are reachable by narrative
+ * order, not by routing. The horizontal Stepper's min-content width exceeds
+ * narrow viewports, so the pattern wraps it in a keyboard-scrollable region
+ * (see `.permit-journey__steps`).
+ */
+const journeyStepper = (currentStep: number) => html`
+  <div class="permit-journey__steps" role="region" aria-label="Application steps" tabindex="0">
+    <civic-stepper label="Application steps">
+      ${journeySteps.map(
+        (step, i) =>
+          html`<civic-stepper-step
+            state=${i < currentStep ? 'completed' : i === currentStep ? 'current' : 'upcoming'}
+            >${step}</civic-stepper-step
+          >`,
+      )}
+    </civic-stepper>
+  </div>
+`;
+
+const applicationHeader = (title: string, lead: string) => html`
+  <header>
+    <civic-typography kind="h1">${title}</civic-typography>
+    <civic-typography kind="lead">${lead}</civic-typography>
+  </header>
+`;
+
+const applicationNotice = (title: string, body: string) => html`
+  <civic-alert>
+    ${iconInfo}
+    <civic-alert-title>${title}</civic-alert-title>
+    <civic-alert-description>${body}</civic-alert-description>
+  </civic-alert>
+`;
+
+// ---------------------------------------------------------------------------
+// Page 4 — Eligibility checker
+// ---------------------------------------------------------------------------
+
+const eligibilityQuestion = (question: { id: string; title: string; hint: string }) => html`
+  <civic-field>
+    <civic-field-label>${question.title}</civic-field-label>
+    <civic-field-description>${question.hint}</civic-field-description>
+    <civic-radio-group aria-label=${question.title} name=${question.id}>
+      <civic-radio-group-item value="yes" label="Yes"></civic-radio-group-item>
+      <civic-radio-group-item value="no" label="No"></civic-radio-group-item>
+    </civic-radio-group>
+  </civic-field>
+`;
+
+/**
+ * Demo-only client-side outcome toggle for the eligibility story. When every
+ * question is answered the result Alert appears (eligible unless work has
+ * already started). A real journey sends the answers to a service; the markup
+ * does not change.
+ */
+function bindEligibilityCheck(root: HTMLElement) {
+  const groups = [...root.querySelectorAll('civic-radio-group')];
+  const outcome = root.querySelector('civic-alert.permit-journey__outcome');
+  if (!outcome || groups.length === 0) return;
+  // Radio groups report their selection as the `value` property and fire a
+  // composed `change` custom event (per the Radio Group contract).
+  const value = (group: Element) => (group as HTMLElement & { value: string | null }).value;
+  const apply = () => {
+    outcome.removeAttribute('hidden');
+    const answers = groups.map(value);
+    if (answers.some((a) => !a)) {
+      outcome.setAttribute('feedback', 'info');
+      outcome.querySelector('civic-alert-title')!.textContent = journeyCopy.eligibility.unanswered;
+      outcome.querySelector('civic-alert-description')!.textContent = '';
+      return;
+    }
+    const eligible = answers[2] === 'no';
+    outcome.setAttribute('feedback', eligible ? 'success' : 'danger');
+    outcome.querySelector('civic-alert-title')!.textContent = eligible
+      ? journeyCopy.eligibility.outcomeEligibleTitle
+      : journeyCopy.eligibility.outcomeIneligibleTitle;
+    outcome.querySelector('civic-alert-description')!.textContent = eligible
+      ? journeyCopy.eligibility.outcomeEligibleBody
+      : journeyCopy.eligibility.outcomeIneligibleBody;
+  };
+  for (const group of groups) group.addEventListener('change', apply);
+  apply();
+}
+
+/**
+ * Eligibility checker: three synthetic questions with radio answers and a
+ * live demo outcome. Answer all three to see the result appear.
+ */
+export const Eligibility: Story = {
+  name: 'Eligibility checker',
+  render: () => {
+    const copy = journeyCopy.eligibility;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(0)} ${applicationHeader(copy.title, copy.lead)} ${applicationNotice(copy.noticeTitle, copy.noticeBody)}
+        <civic-field-set legend="Eligibility questions">
+          <civic-field-description>Answer all three; nothing is stored.</civic-field-description>
+          <civic-field-group>${copy.questions.map(eligibilityQuestion)}</civic-field-group>
+        </civic-field-set>
+        <civic-alert class="permit-journey__outcome" feedback="info" hidden>
+          <civic-alert-title></civic-alert-title>
+          <civic-alert-description></civic-alert-description>
+        </civic-alert>
+      </main>
+    `;
+  },
+  play: ({ canvasElement }) => {
+    bindEligibilityCheck(canvasElement);
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Page 5 — Authentication handoff
+// ---------------------------------------------------------------------------
+
+/**
+ * Authentication handoff: a Dialog stands in for the sign-in handoff. The
+ * trigger opens the dialog; the Continue action is wrapped in a Dialog Close,
+ * so "continuing" simply returns to the page — nothing is sent anywhere.
+ */
+export const AuthHandoff: Story = {
+  name: 'Authentication handoff',
+  render: () => {
+    const copy = journeyCopy.auth;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(1)} ${applicationHeader(copy.title, copy.lead)} ${applicationNotice(copy.noticeTitle, copy.noticeBody)}
+        <civic-card>
+          <civic-card-header>
+            <civic-card-title>${copy.dialogTitle}</civic-card-title>
+            <civic-card-description>${copy.dialogBody}</civic-card-description>
+          </civic-card-header>
+          <civic-card-footer>
+            <civic-dialog>
+              <civic-dialog-trigger>
+                <civic-button variant="primary">${copy.dialogTrigger}</civic-button>
+              </civic-dialog-trigger>
+              <civic-dialog-content>
+                <civic-dialog-header>
+                  <civic-dialog-title>${copy.dialogTitle}</civic-dialog-title>
+                  <civic-dialog-description>${copy.dialogBody}</civic-dialog-description>
+                </civic-dialog-header>
+                <civic-dialog-footer>
+                  <civic-dialog-close><civic-button variant="tertiary">${copy.dialogCancel}</civic-button></civic-dialog-close>
+                  <civic-dialog-close><civic-button variant="primary">${copy.dialogContinue}</civic-button></civic-dialog-close>
+                </civic-dialog-footer>
+              </civic-dialog-content>
+            </civic-dialog>
+          </civic-card-footer>
+        </civic-card>
+        <civic-card size="small">
+          <civic-card-header>
+            <civic-card-title>${copy.helpTitle}</civic-card-title>
+            <civic-card-description>${copy.helpBody}</civic-card-description>
+          </civic-card-header>
+        </civic-card>
+      </main>
+    `;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Page 6 — Application form
+// ---------------------------------------------------------------------------
+
+const formUploadStub = () => {
+  const copy = journeyCopy.form;
+  return html`
+    <civic-card size="small">
+      <civic-card-header>
+        <civic-card-title>${copy.uploadTitle}</civic-card-title>
+        <civic-card-description>${copy.uploadDescription}</civic-card-description>
+      </civic-card-header>
+      <civic-card-content>
+        <div class="permit-journey__badges">
+          <civic-badge variant="secondary">${copy.uploadStubBadge}</civic-badge>
+          <civic-badge variant="ghost">${copy.uploadNotReady}</civic-badge>
+        </div>
+        <div class="permit-journey__actions">
+          <civic-field class="permit-journey__upload">
+            <civic-field-label>Site sketch file</civic-field-label>
+            <civic-field-description
+              >Deferred control: kept as a semantic field, disabled in this pattern because nothing can be uploaded.</civic-field-description
+            >
+            <input type="file" name="site-sketch" disabled />
+          </civic-field>
+        </div>
+      </civic-card-content>
+    </civic-card>
+  `;
+};
+
+/**
+ * Application form: synthetic fields in a field set (name, address, start
+ * month, work description), the declarations as checkboxes, and the deferred
+ * file-upload stub in its own card. Nothing is validated against a service.
+ */
+export const ApplicationForm: Story = {
+  name: 'Application form',
+  render: () => {
+    const copy = journeyCopy.form;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(2)} ${applicationHeader(copy.title, copy.lead)}
+        <civic-field-set legend=${copy.applicantTitle}>
+          <civic-field-group>
+            <civic-input label="Full name" name="full-name" description=${copy.nameDescription}></civic-input>
+            <civic-input label="Address of the work" name="address" description=${copy.addressDescription}></civic-input>
+          </civic-field-group>
+        </civic-field-set>
+        <civic-field-set legend=${copy.applicationTitle}>
+          <civic-field-group>
+            <civic-native-select label=${copy.startLabel} name="start-month">
+              ${['January', 'February', 'March 2027'].map((m) => html`<option value=${m}>${m} 2027</option>`)}
+            </civic-native-select>
+            <civic-textarea
+              label="Describe the work"
+              name="work-description"
+              description=${copy.workDescription}
+            ></civic-textarea>
+          </civic-field-group>
+        </civic-field-set>
+        ${formUploadStub()}
+        <civic-field-set legend=${copy.declarationsTitle}>
+          <civic-field-group>
+            ${copy.declarations.map(
+              (declaration) => html`<civic-checkbox name="declaration" label=${declaration}></civic-checkbox>`,
+            )}
+          </civic-field-group>
+        </civic-field-set>
+        <div class="permit-journey__actions">
+          <civic-button variant="tertiary" href="#auth">${copy.back}</civic-button>
+          <civic-button variant="primary" href="#review">${copy.continue}</civic-button>
+        </div>
+      </main>
+    `;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Page 7 — Review / check answers
+// ---------------------------------------------------------------------------
+
+const reviewRow = (item: { question: string; answer?: string }) => html`
+  <civic-summary-list-row question=${item.question}>
+    ${item.answer ? html`<span slot="answer">${item.answer}</span>` : ''}
+    <civic-button
+      slot="action"
+      variant="link"
+      href="#form"
+      aria-label="${journeyCopy.review.changeAriaLabel} ${item.question}"
+      >${journeyCopy.review.changeLabel}</civic-button
+    >
+  </civic-summary-list-row>
+`;
+
+/**
+ * Review / check answers: the synthetic application answers in a grouped
+ * Summary List, each row with a Change action (distinct accessible names),
+ * and the confirm/back actions. Confirming is narrative only.
+ */
+export const Review: Story = {
+  name: 'Review · check answers',
+  render: () => {
+    const copy = journeyCopy.review;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(3)} ${applicationHeader(copy.title, copy.lead)} ${applicationNotice(copy.noticeTitle, copy.noticeBody)}
+        <civic-summary-list label=${copy.summaryLabel}>
+          ${demoAnswers.map(
+            (section) => html`
+              <civic-summary-list-group label=${section.section}>${section.items.map(reviewRow)}</civic-summary-list-group>
+            `,
+          )}
+        </civic-summary-list>
+        <div class="permit-journey__actions">
+          <civic-button variant="tertiary" href="#form">${copy.back}</civic-button>
+          <civic-button variant="primary" href="#pay">${copy.confirm}</civic-button>
+        </div>
+      </main>
+    `;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Page 8 — Payment handoff
+// ---------------------------------------------------------------------------
+
+/**
+ * Payment handoff: what the fee would be, and a Dialog standing in for the
+ * payment handoff — the same recipe as the sign-in step, nothing is charged.
+ */
+export const PaymentHandoff: Story = {
+  name: 'Payment handoff',
+  render: () => {
+    const copy = journeyCopy.payment;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(4)} ${applicationHeader(copy.title, copy.lead)} ${applicationNotice(copy.noticeTitle, copy.noticeBody)}
+        <civic-summary-list label=${copy.summaryLabel}>
+          ${copy.rows.map(
+            (row) => html`<civic-summary-list-row question=${row.question}><span slot="answer">${row.answer}</span></civic-summary-list-row>`,
+          )}
+        </civic-summary-list>
+        <civic-dialog>
+          <civic-dialog-trigger>
+            <civic-button variant="primary">${copy.dialogTrigger}</civic-button>
+          </civic-dialog-trigger>
+          <civic-dialog-content>
+            <civic-dialog-header>
+              <civic-dialog-title>${copy.dialogTitle}</civic-dialog-title>
+              <civic-dialog-description>${copy.dialogBody}</civic-dialog-description>
+            </civic-dialog-header>
+            <civic-dialog-footer>
+              <civic-dialog-close><civic-button variant="tertiary">${copy.dialogCancel}</civic-button></civic-dialog-close>
+              <civic-dialog-close><civic-button variant="primary">${copy.dialogContinue}</civic-button></civic-dialog-close>
+            </civic-dialog-footer>
+          </civic-dialog-content>
+        </civic-dialog>
+      </main>
+    `;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Page 9 — Confirmation
+// ---------------------------------------------------------------------------
+
+/**
+ * Confirmation: the Stepper fully completed, a reference number, what happens
+ * next, and decorative save/print actions. The final page of the narrative.
+ */
+export const Confirmation: Story = {
+  name: 'Confirmation',
+  render: () => {
+    const copy = journeyCopy.confirmation;
+    return html`
+      <main class="permit-journey">
+        ${journeyStepper(journeySteps.length)}
+        <civic-alert feedback="success">
+          ${iconFile}
+          <civic-alert-title>${copy.noticeTitle}</civic-alert-title>
+          <civic-alert-description>${copy.noticeBody}</civic-alert-description>
+        </civic-alert>
+        ${applicationHeader(copy.title, copy.lead)}
+        <civic-card>
+          <civic-card-header>
+            <civic-card-title>${copy.nextTitle}</civic-card-title>
+            <civic-card-description>${copy.referenceLabel}</civic-card-description>
+          </civic-card-header>
+          <civic-card-content>
+            <civic-typography kind="list">
+              ${copy.next.map((item) => html`<li>${item}</li>`)}
+            </civic-typography>
+          </civic-card-content>
+        </civic-card>
+        <section aria-label=${copy.actionsTitle}>
+          <civic-typography kind="h2">${copy.actionsTitle}</civic-typography>
+          <civic-typography kind="muted">${copy.actionsBody}</civic-typography>
+          <div class="permit-journey__actions">
+            <civic-button variant="secondary">${copy.print}</civic-button>
+            <civic-button variant="secondary">${copy.download}</civic-button>
+          </div>
+        </section>
+        <civic-button variant="tertiary" href="#home">${copy.backHome}</civic-button>
       </main>
     `;
   },

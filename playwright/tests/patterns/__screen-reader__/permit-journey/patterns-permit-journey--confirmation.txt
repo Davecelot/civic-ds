@@ -1,0 +1,41 @@
+- main
+  - region "Application steps"
+    - list "Application steps"
+      - listitem [level=1]
+        - text "Check eligibility"
+      - listitem [level=1]
+        - text "Sign in"
+      - listitem [level=1]
+        - text "Apply"
+      - listitem [level=1]
+        - text "Check answers"
+      - listitem [level=1]
+        - text "Pay"
+      - listitem [level=1]
+        - text "Confirmation"
+  - status [live=polite]
+    - text "Reference number SUB-2026-0142"
+    - text "Keep it for your records. In a real service it would appear in confirmation email and SMS."
+  - sectionheader
+    - heading "Application received" [level=1]
+    - paragraph
+      - text "Your demo application is complete. This page proves nothing was really submitted."
+  - text "What happens next"
+  - text "Application summary"
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "A demo officer reviews the application within 20 working days."
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "If anything is missing, the service asks for it by message."
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "The decision is published in the demo register."
+  - region "Save your confirmation"
+    - heading "Save your confirmation" [level=2]
+    - paragraph
+      - text "Both actions below are decorative; no file is produced and nothing prints from the pattern."
+    - button "Print this page"
+    - button "Download a demo receipt"
+  - link "Back to the permits home page"

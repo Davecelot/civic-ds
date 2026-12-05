@@ -139,6 +139,48 @@ export const eligibilityOptions: ReadonlyArray<{ id: string; label: string }> = 
   { id: 'association', label: 'Community associations' },
 ];
 
+/**
+ * The journey's ordered page names; every application page shows a Stepper
+ * with one of these as the current step. Order is narrative, not routing.
+ */
+export const journeySteps: ReadonlyArray<string> = [
+  'Check eligibility',
+  'Sign in',
+  'Apply',
+  'Check answers',
+  'Pay',
+  'Confirmation',
+];
+
+/** Synthetic answers shown on the check-answers page; a real journey reads its own form state. */
+export const demoAnswers: ReadonlyArray<{ section: string; items: ReadonlyArray<{ question: string; answer?: string }> }> = [
+  {
+    section: 'About you',
+    items: [
+      { question: 'Full name', answer: 'Alex Demo' },
+      {
+        question: 'Address of the work',
+        answer: '12 Example Street, Springfield (fictional demo address)',
+      },
+      { question: 'Email address', answer: 'alex.demo@example.net' },
+    ],
+  },
+  {
+    section: 'Your application',
+    items: [
+      { question: 'Permit', answer: 'Garden shed and small outbuilding permit' },
+      { question: 'When the work starts', answer: 'March 2027' },
+      {
+        question: 'Describe the work',
+        answer:
+          'One timber shed, 2.5 by 3 metres, in the rear garden behind the existing fence line. No plumbing is connected.',
+      },
+      { question: 'Site sketch', answer: 'shed-site-sketch.pdf (demo stub, nothing is uploaded)' },
+      { question: 'Declarations', answer: 'Accepted' },
+    ],
+  },
+];
+
 /** Journey copy, grouped per page so stories stay readable. */
 export const journeyCopy = {
   home: {
@@ -183,5 +225,121 @@ export const journeyCopy = {
     feesCaption: 'Fee schedule for this permit (demo data)',
     apply: 'Apply for this permit',
     save: 'Save for later',
+  },
+  eligibility: {
+    title: 'Check you are eligible',
+    lead: 'Three quick questions before you start. Nothing is sent anywhere.',
+    noticeTitle: 'Answer based on the situation on the day you apply',
+    noticeBody:
+      'This is a demonstration eligibility check. The answers are not stored and no eligibility is recorded.',
+    questions: [
+      {
+        id: 'resident',
+        title: 'Are you a resident of the demo service area?',
+        hint: 'Residents and registered community groups answer yes.',
+      },
+      {
+        id: 'owner',
+        title: 'Do you own the property, or have the owner’s written permission?',
+        hint: 'Tenants need the property owner’s permission before applying.',
+      },
+      {
+        id: 'started',
+        title: 'Has any part of the work already started?',
+        hint: 'Permission cannot be granted for work that has begun.',
+      },
+    ],
+    outcomeEligibleTitle: 'You can apply for this permit',
+    outcomeEligibleBody: 'The next step is signing in with your demo account. Your answers are not saved.',
+    outcomeIneligibleTitle: 'You cannot apply for this permit yet',
+    outcomeIneligibleBody:
+      'In this demonstration, work that has already started cannot be permitted. Answer the third question differently to see the eligible outcome.',
+    continue: 'Continue to sign in',
+    unanswered: 'Answer every question to see the result.',
+  },
+  auth: {
+    title: 'Sign in to continue',
+    lead: 'Your application is kept with your demo account so you can return to it.',
+    noticeTitle: 'This is a fictional sign-in handoff',
+    noticeBody:
+      'The pattern never contacts a real identity provider, stores credentials or sets cookies. The dialog below is a stub for the handoff step.',
+    dialogTrigger: 'Continue to sign in',
+    dialogTitle: 'Sign in with your demo account',
+    dialogBody:
+      'In a real service this step hands off to an identity provider and returns to the application. In this pattern nothing is sent and no account is checked.',
+    dialogContinue: 'Open the demo account',
+    dialogCancel: 'Go back',
+    helpTitle: 'No account yet?',
+    helpBody: 'In a real service this links to registration. In this pattern the button below is decorative.',
+  },
+  form: {
+    title: 'Apply for the permit',
+    lead: 'Fill in the sections below. Every field is synthetic and nothing is submitted.',
+    applicantTitle: 'About you',
+    applicationTitle: 'Your application',
+    declarationsTitle: 'Declarations',
+    nameDescription: 'Use your full name as it should appear on the permit.',
+    addressDescription: 'The address where the work will happen.',
+    startLabel: 'When will the work start?',
+    workDescription: 'One or two sentences is enough.',
+    uploadTitle: 'Upload a site sketch',
+    uploadDescription:
+      'File upload is stubbed in this pattern: the control is deferred, disabled, and nothing is uploaded or stored.',
+    uploadStubBadge: 'Demo stub',
+    uploadNotReady: 'Not wired to storage',
+    declarations: [
+      'The information I have given is true to the best of my knowledge.',
+      'I understand the permit can be refused if the work does not match the application.',
+    ],
+    back: 'Back to sign in',
+    continue: 'Continue to check answers',
+  },
+  review: {
+    title: 'Check your answers',
+    lead: 'Read through your application. Use a Change link to fix anything before you pay.',
+    changeLabel: 'Change',
+    changeAriaLabel: 'Change your answer to',
+    summaryLabel: 'Your application',
+    confirm: 'Continue to payment',
+    back: 'Back to the application',
+    noticeTitle: 'Nothing is submitted from this page',
+    noticeBody: 'The Confirm button is part of the narrative only; in the pattern no data leaves the page.',
+  },
+  payment: {
+    title: 'Pay the application fee',
+    lead: 'The final step before confirmation. In this pattern no payment is taken.',
+    noticeTitle: 'This is a fictional payment handoff',
+    noticeBody:
+      'The pattern never contacts a payment provider, stores card data or confirms a transaction. The dialog below is a stub for the handoff step.',
+    summaryLabel: 'What you will pay',
+    rows: [
+      { question: 'Permit', answer: 'Garden shed and small outbuilding permit' },
+      { question: 'Application fee', answer: '40 demo units (fictional currency)' },
+      { question: 'Card surcharge', answer: 'None in this demonstration' },
+    ],
+    dialogTrigger: 'Pay 40 demo units',
+    dialogTitle: 'Demo payment',
+    dialogBody:
+      'A real service would hand off to a payment provider here and return with a result. Nothing is charged in this pattern.',
+    dialogContinue: 'Finish the demo payment',
+    dialogCancel: 'Go back',
+  },
+  confirmation: {
+    title: 'Application received',
+    lead: 'Your demo application is complete. This page proves nothing was really submitted.',
+    noticeTitle: 'Reference number SUB-2026-0142',
+    noticeBody: 'Keep it for your records. In a real service it would appear in confirmation email and SMS.',
+    referenceLabel: 'Application summary',
+    nextTitle: 'What happens next',
+    next: [
+      'A demo officer reviews the application within 20 working days.',
+      'If anything is missing, the service asks for it by message.',
+      'The decision is published in the demo register.',
+    ],
+    actionsTitle: 'Save your confirmation',
+    actionsBody: 'Both actions below are decorative; no file is produced and nothing prints from the pattern.',
+    print: 'Print this page',
+    download: 'Download a demo receipt',
+    backHome: 'Back to the permits home page',
   },
 } as const;
