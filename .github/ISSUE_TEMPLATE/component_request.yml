@@ -1,0 +1,47 @@
+name: Component or pattern request
+description: Propose a component, pattern, or foundation change
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Civic DS is contract-first. A proposal becomes work only after research, a contract, a plan, and a person-approved planning gate.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Civic task or problem
+      description: What task or service need is unmet? Link related research or existing components.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should it behave? Include states, variants, errors, and recovery.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Why existing components or patterns are not enough.
+  - type: checkboxes
+    id: neutrality
+    attributes:
+      label: Neutrality and licensing
+      options:
+        - label: The proposal works without government seals, official marks, or restricted assets.
+        - label: Any referenced external design or code has a clear license.
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Accessibility and localization
+      options:
+        - label: Keyboard behavior is described.
+        - label: Screen-reader behavior is described.
+        - label: RTL and translation impacts are considered.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and references
+      description: Research notes, benchmark links, screenshots, or synthetic examples.

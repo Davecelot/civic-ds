@@ -20,7 +20,7 @@
     "planningGate": true,
     "specTasks": false,
     "testFirst": true,
-    "issueTracker": false,
+    "issueTracker": true,
     "reviewGate": false,
     "releaseFlow": false
   },
