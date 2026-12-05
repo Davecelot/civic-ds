@@ -9,6 +9,7 @@
   - `bbcf5b8` — Install the full Sketchbook and OpenCode harness for coded outputs
   - `d04e38c` — Add CI, contributor governance and fast push gates
   - `48fdfc8` — Enable issue-tracker workflow and public issue templates
+  - `2b59993` — Resync beta contract realizations after coded-output rebaseline
 
 ## Scope decision
 
@@ -100,6 +101,14 @@
 - Updated governance to include CI and local hooks in the release gate.
 - Enabled Sketchbook's `issueTracker` workflow now that public issue templates exist.
 - Added fast pre-push lint/typecheck gates for the installed project; expensive browser and build gates run in CI.
+
+## Agent activation verification
+
+- Launched the read-only OpenCode `contract-validator` subagent on the Stepper contract.
+- It activated and inspected the contract, plan, approval, evidence, registry, implementation files, behavior spec, and token aliases.
+- It found one stale prose item in `spec/components/stepper/contract.md`; the primary session fixed it and re-propagated.
+- Because the specialist is intentionally read-only, it did not run shell commands; the primary session ran `npm run check`.
+- Full record: [`../audits/2026-12-05-contract-validator-verification.md`](../audits/2026-12-05-contract-validator-verification.md).
 
 ## Follow-up
 
