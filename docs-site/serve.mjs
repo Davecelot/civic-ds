@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+/** Tiny zero-dependency dev server with a build for the docs site. */
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.join(here, 'dist');
+
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '').replace(/\/+$/, '');
+    let file = path.join(dist, rel === '' ? 'index.html' : rel);
+    try {
+      await readFile(file);
+    } catch {
+      file = path.join(file, 'index.html');
+    }
+    if (!file.startsWith(dist)) throw new Error('forbidden');
+    const data = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[path.extname(file)] ?? 'application/octet-stream' });
+    res.end(data);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+  }
+});
+
+const port = Number(process.env.PORT) || 4173;
+server.listen(port, () => {
+  console.log(`Docs site: http://localhost:${port}/ (Storybook default: http://localhost:6006/)`);
+});

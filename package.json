@@ -59,7 +59,10 @@
     "prebuild-storybook": "sketchbook generate",
     "test:component": "playwright test -c playwright/playwright.config.ts",
     "test:install": "playwright install chromium",
-    "test:harness": "sketchbook selftest"
+    "test:harness": "sketchbook selftest",
+    "docs:build": "node docs-site/build.mjs",
+    "docs:dev": "node docs-site/build.mjs && node docs-site/serve.mjs",
+    "docs:preview": "node docs-site/serve.mjs"
   },
   "dependencies": {
     "get-east-asian-width": "1.7.0",
