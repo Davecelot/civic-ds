@@ -103,36 +103,154 @@ export const foundations = page(
 
 export const accessibility = page(
   'Accessibility',
-  'Civic DS accessibility target, testing, and known limits.',
+  'Civic DS accessibility target, what components document, the testing model, known limits, and how to test.',
   '/accessibility/',
   `
 <h1>Accessibility</h1>
-<p class="notice">This page is a short placeholder. Per-component accessibility documentation lives in the Storybook.</p>
-<p>The universal target is <strong>WCAG 2.2 AA</strong>.</p>
+<p class="lead">Civic DS is built for civic services, where users cannot opt out. Accessibility is therefore a system property, checked at every layer: foundations, components, patterns, templates, Storybook, and this documentation.</p>
+
+<h2>Target: WCAG 2.2 AA</h2>
+<p>The universal normative target is <strong>WCAG 2.2 AA</strong>. Key commitments that follow from it:</p>
 <ul>
-  <li>Each component documents keyboard behavior, focus management, and known limits in its Storybook page.</li>
-  <li>Components are tested with automated audits (axe) and manual keyboard passes.</li>
-  <li>Native controls and semantics come before ARIA; composite widgets get explicit keyboard specs.</li>
+  <li><strong>Native first.</strong> Native HTML behavior and semantics take precedence over ARIA; ARIA is used only where platform behavior is insufficient. Buttons are buttons, links are links, labels are visible and programmatically associated.</li>
+  <li><strong>Keyboard and focus.</strong> Every interactive component is operable by keyboard with a visible <code>:focus-visible</code> ring (3px, ≥3:1 contrast). Composite widgets (tabs, accordion, radio group, dialog) have explicit keyboard contracts, not implied ones.</li>
+  <li><strong>Target size.</strong> Pointer targets stay at least 24×24px in every size — stricter than the WCAG 2.5.8 minimum.</li>
+  <li><strong>Contrast.</strong> Text, non-text UI, focus indicators, and icon meaning are verified against token pairs in <code>spec/tokens/contrast.json</code> for every component, in light and dark modes.</li>
+  <li><strong>Reflow, zoom, and spacing.</strong> No loss of content or function at 320px width, 400% zoom, or 200% text resizing; text-spacing tolerance is preserved because layout reads from tokens.</li>
+  <li><strong>Environment respect.</strong> Motion honors <code>prefers-reduced-motion</code>; forced-colors/Windows High Contrast modes do not rely on shadows alone; no orientation lock.</li>
+  <li><strong>Errors and high-stakes flows.</strong> Errors are identified in text with programmatic association and focus recovery; consequential submissions support review before confirm. No paste blocking, no CAPTCHA-style puzzles.</li>
 </ul>
-<p>Browse the <a href="${storybookBase}">Storybook</a> accessibility notes, and see the repository's <code>docs/a11y-audits</code> for audit records.</p>
+<p>Jurisdiction-specific legal mappings (how WCAG AA maps to a country's procurement or equality rules) live in adopter documentation, never in component code — the components stay jurisdiction-neutral.</p>
+
+<h2>What each component documents</h2>
+<p>Every component has a machine-readable contract (<code>spec/components/&lt;name&gt;/contract.json</code>) rendered into its Storybook docs page. The accessibility section records, in a fixed shape:</p>
+<table>
+  <caption>Fields in a component's accessibility contract</caption>
+  <thead><tr><th scope="col">Field</th><th scope="col">What it tells you</th></tr></thead>
+  <tbody>
+    <tr><td><code>keyboard</code></td><td>Every key that does something, per state.</td></tr>
+    <tr><td><code>role</code> / <code>accessibleNameSource</code></td><td>Where the accessible name comes from (slot text, <code>aria-label</code>, labelled-by) and what is <em>not</em> forwarded across the shadow root.</td></tr>
+    <tr><td><code>aria</code></td><td>State wiring: busy/disabled handling, what is <code>aria-hidden</code>, announcements.</td></tr>
+    <tr><td><code>targetSize</code></td><td>Guaranteed minimum hit area per size.</td></tr>
+    <tr><td><code>focusRingVisible</code></td><td>When the focus ring shows and from which token.</td></tr>
+    <tr><td><code>contrast</code></td><td>The token pairs checked, by kind (text / UI).</td></tr>
+    <tr><td><code>wcag</code></td><td>The success criteria the component claims.</td></tr>
+  </tbody>
+</table>
+<p>Patterns document the same things at the page level — landmark order, per-field labelling, error-summary behavior, reflow — see the <a href="/patterns/">Patterns</a> pages.</p>
+
+<h2>How it is tested</h2>
+<p>Automated checks are necessary but not sufficient. The system uses both, per component:</p>
+<table>
+  <caption>Testing layers</caption>
+  <thead><tr><th scope="col">Layer</th><th scope="col">Method</th></tr></thead>
+  <tbody>
+    <tr><td>Automated</td><td>axe-core runs in the component test suites and in Storybook (the <code>a11y</code> addon is set to <code>test: "error"</code> — violations fail the story).</td></tr>
+    <tr><td>Keyboard</td><td>Manual keyboard-only pass per component and template, against the contract's keyboard table.</td></tr>
+    <tr><td>Screen readers</td><td>A rotating matrix over time: NVDA/Firefox, JAWS/Chrome, VoiceOver on macOS and iOS, TalkBack/Chrome on Android.</td></tr>
+    <tr><td>Zoom and reflow</td><td>200% and 400% zoom, narrow-width reflow, text spacing, orientation.</td></tr>
+    <tr><td>Environment</td><td>Forced-colors and reduced-motion emulation.</td></tr>
+    <tr><td>Locale</td><td>RTL mirroring and long-string checks (see <a href="/localization/">Localization &amp; RTL</a>).</td></tr>
+  </tbody>
+</table>
+<p>Audit records — what was checked, with which tools, and what remains open — are kept in <code>docs/a11y-audits/</code> in the repository, one file per component and date.</p>
+
+<h2>Known limitations</h2>
+<p>Limitations are documented where adopters will meet them: in the component's contract and Storybook notes, and in audit records. Examples currently on record:</p>
+<ul>
+  <li><strong>Dialog title as accessible name:</strong> the dialog copies its title text into the accessible name at render time. Renaming the title afterwards is not followed live in every browser (in Chromium, element references make it live; the difference is documented as known drift).</li>
+  <li><strong>Screen-reader output for element-reference names</strong> in the dialog still needs a dedicated manual pass (VoiceOver, NVDA) — tracked in the audit record.</li>
+</ul>
+<p>Every release regenerates the accessibility statement and evidence pack, and publishes open issues and deprecation notices with it. Check the audit record for a component before relying on an edge case.</p>
+
+<h2>Testing your own pages</h2>
+<p>Adopters should repeat the same layers on composed pages, not just components:</p>
+<ol>
+  <li>Run automated audits (axe or an equivalent) on every template and route.</li>
+  <li>Do a keyboard-only pass of each task flow, tab by tab, including dialogs and error states.</li>
+  <li>Listen to the flow with at least one screen reader per platform you support.</li>
+  <li>Check zoom (200% / 400%), narrow-width reflow, and text spacing.</li>
+  <li>Check forced-colors and reduced-motion emulation.</li>
+  <li>Compose with visible labels and distinct accessible names; never hide the only label.</li>
+</ol>
+
+<h2>What this system does and does not promise</h2>
+<p><strong>Using Civic DS supports accessibility; it does not automatically make a product compliant.</strong> Components ship with verified keyboard contracts, contrast-checked tokens, and documented limits — but conformance is a property of the whole rendered page: the content you supply, the languages you support, the flows you compose, and the assistive technology mix your users bring. Use this system as the floor, test your instances, publish your own accessibility statement with a feedback route, and record jurisdiction mappings in your documentation.</p>
+
+<p>Browse the <a href="${storybookBase}">Storybook</a> for per-component accessibility notes, or the <a href="/components/">component index</a> for status.</p>
 `,
 );
 
 export const localization = page(
   'Localization and RTL',
-  'Civic DS localization, internationalization, and right-to-left readiness.',
+  'Civic DS localization and internationalization: logical CSS, RTL, locale formats, translation pipeline, and testing.',
   '/localization/',
   `
 <h1>Localization &amp; RTL</h1>
-<p class="notice">This page is a short placeholder. Localization guidance is planned before the first public release.</p>
-<p>Localization readiness is a foundation, not an afterthought:</p>
+<p class="lead">Civic DS components carry adopter-provided text, so localization is a shared job: the system provides direction-neutral structure and locale-safe patterns; adopters supply translated content and locale data. This page explains both halves.</p>
+
+<h2>Logical CSS properties and direction-neutral naming</h2>
 <ul>
-  <li>All component styles use <strong>CSS logical properties</strong> (inline-start, block-end), so layouts mirror automatically under <code>dir="rtl"</code>.</li>
-  <li>Token and component naming is direction-agnostic — no "left/right" naming in the API.</li>
-  <li>Components take text direction from the document or nearest <code>dir</code> attribute; no separate RTL builds.</li>
-  <li>Content (labels, empty states, error messages) is adopter-provided, so each jurisdiction supplies its own language.</li>
+  <li>All component styles use <strong>CSS logical properties</strong> (<code>padding-inline-start</code>, <code>margin-block-end</code>, <code>inset-inline-start</code>) and <code>:dir()</code> where direction matters — no hard-coded <code>left</code>/<code>right</code> meaning anywhere in the system.</li>
+  <li>Token and component naming is direction-agnostic: there is no <code>left</code>/<code>right</code> in any public API or token name to translate or mirror.</li>
+  <li>Components take text direction from the document or the nearest <code>dir</code> attribute — the same build serves LTR and RTL; there are no separate RTL artifacts.</li>
+  <li>Direction-dependent behavior follows the platform: for example, tabs and pagination arrow-key navigation reverses under <code>dir="rtl"</code>, reading from <code>getComputedStyle(...).direction</code>.</li>
 </ul>
-<p>To test, set <code>&lt;html lang="ar" dir="rtl"&gt;</code> and review any component in the Storybook.</p>
+<p>For a region whose language reads right-to-left inside a left-to-right page (or the reverse), wrap it in <code>&lt;civic-direction dir="rtl"&gt;</code>. Do <em>not</em> mirror layouts with transforms — text, focus order, and logical properties would stay in the old direction.</p>
+
+<h2>RTL mirroring, icons, and long strings</h2>
+<ul>
+  <li><strong>Mirroring:</strong> under <code>dir="rtl"</code>, inline layout, borders, and progress direction mirror automatically via logical properties. Components must pass mirrored RTL testing before release (quality gate 6).</li>
+  <li><strong>Icons:</strong> icons are evaluated for directional meaning, never mechanically mirrored. A "next" arrow mirrors; a play icon, a clock, or a logo usually does not. Icon semantics are paired with text so meaning survives mirroring decisions.</li>
+  <li><strong>Long strings:</strong> components must handle long translations (German-style compounds, or scripts that expand 50–100%) without fixed widths, truncation, or overflow. Nothing in the system assumes the English length of a label; layouts wrap or grow.</li>
+  <li><strong>Mixed direction:</strong> bidi handling of embedded numbers, Latin brand names, or code inside RTL text is the platform's; set <code>lang</code>/<code>dir</code> on the fragment rather than restyling.</li>
+</ul>
+
+<h2>Locale-aware content</h2>
+<p>Dates, numbers, currency, names, addresses, and phone formats are <strong>adopter-supplied and locale-aware</strong> — the components format nothing themselves and make no assumptions:</p>
+<table>
+  <caption>Who owns what</caption>
+  <thead><tr><th scope="col">Content</th><th scope="col">Rule</th></tr></thead>
+  <tbody>
+    <tr><td>Dates</td><td>Format with <code>Intl.DateTimeFormat</code> (or your framework's locale tooling). Date <em>input</em> uses structured, locale-appropriate fields (day/month/selectors) — never free-text parsing that assumes an order.</td></tr>
+    <tr><td>Numbers and currency</td><td><code>Intl.NumberFormat</code> with the display currency; currency is a display concern, the value stays a number.</td></tr>
+    <tr><td>Names and addresses</td><td>Do not assume a fixed field order or a single "last name". Address forms vary per country — model the fields per locale, not globally.</td></tr>
+    <tr><td><code>lang</code></td><td>Set <code>lang</code> on the page, and on fragments whose language differs from the page (quotes, terms, foreign-language content). Screen readers switch voice on it; WCAG 3.1.1/3.1.2.</td></tr>
+  </tbody>
+</table>
+
+<h2>The translation pipeline covers invisible text too</h2>
+<p>Accessible names, error messages, hints, and hidden labels go through the <strong>same translation pipeline as visible text</strong>. If they are hand-edited or hardcoded outside it, they drift and break:</p>
+<ul>
+  <li><strong>Accessible names</strong> (icon-button labels, "Change row 3" style actions, landmark labels) — translate them or screen-reader users get the source language while everyone else gets the target language.</li>
+  <li><strong>Errors and validation</strong> — translated with the same terminology as the visible flow, including the error summary text that links back to fields.</li>
+  <li><strong>Hidden labels and description text</strong> — visually-hidden guidance must still be translated and reviewed, or it ships stale.</li>
+  <li><strong>Plurals and grammatical gender</strong> — use your pipeline's plural/message formats rather than concatenating translated words; word order differs per language.</li>
+</ul>
+
+<h2>Language tiers and missing translations</h2>
+<p>Civic DS itself ships no strings, so the tier model is one adopters apply to their own content. A workable pattern:</p>
+<table>
+  <caption>Suggested language tiers</caption>
+  <thead><tr><th scope="col">Tier</th><th scope="col">Meaning</th><th scope="col">Expectation</th></tr></thead>
+  <tbody>
+    <tr><td>Tier 1</td><td>Fully supported languages</td><td>Human-translated and reviewed, RTL/format testing done, listed in the product's language support statement.</td></tr>
+    <tr><td>Tier 2</td><td>Machine-assisted</td><td>Translation available, human review pending; availability communicated to users.</td></tr>
+    <tr><td>Tier 3</td><td>Untranslated</td><td>The fallback language is shown, clearly labelled — never a silent gap.</td></tr>
+  </tbody>
+</table>
+<p><strong>Fallback rule:</strong> a missing translation must never produce blank or bracketed production text (no <code>[missing: de.welcome]</code>). Show the fallback language's string and communicate availability clearly — for example a notice that this content is available in another language. Blank output is both a usability and an accessibility failure: a screen reader announces nothing, and a required field with no label is unusable.</p>
+
+<h2>Testing RTL and long content in Storybook</h2>
+<p>Per-component and per-template checks to run before release (and periodically after):</p>
+<ol>
+  <li><strong>Direction:</strong> set <code>&lt;html lang="ar" dir="rtl"&gt;</code> and review every component, or wrap a mixed-direction region in <code>&lt;civic-direction dir="rtl"&gt;</code>. The Direction story in the <a href="${storybookBase}">Storybook</a> shows the pattern with real components (tabs, pagination) whose arrow keys reverse.</li>
+  <li><strong>Mirror check:</strong> layout, spacing, borders, chevrons, and progress flow mirror; icons that shouldn't mirror don't; focus order follows the reading order.</li>
+  <li><strong>Long strings:</strong> test with the longest realistic translations (German compounds, or Arabic term expansion) in buttons, labels, table cells, alerts, and error summaries — no clipping, overflow, or layout shift that hides content.</li>
+  <li><strong>Language change:</strong> switch language at runtime and confirm that visible text, accessible names, errors, and the <code>lang</code> attribute all update together.</li>
+  <li><strong>Formats:</strong> spot-check dates, numbers, currency, and address fields in your target locales.</li>
+</ol>
+<p>RTL, long-string, and language-change checks are part of each component's release quality gate, alongside the <a href="/accessibility/">accessibility</a> checks.</p>
 `,
 );
 
