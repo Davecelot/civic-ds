@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Stepper",
   "tag": "civic-stepper",
-  "status": "draft",
+  "status": "beta",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -151,11 +151,42 @@
   },
   "realizations": {
     "web": {
-      "status": "not-started",
-      "files": [],
+      "status": "complete",
+      "files": [
+        "src/components/stepper/Stepper.ts",
+        "src/components/stepper/StepperStep.ts",
+        "src/components/stepper/Stepper.scss",
+        "src/components/stepper/Stepper.styles.ts",
+        "src/components/stepper/Stepper.stories.ts",
+        "src/components/stepper/index.ts"
+      ],
+      "parts": [
+        "root",
+        "indicator",
+        "label",
+        "connector"
+      ],
+      "slots": [
+        "default",
+        "description"
+      ],
       "spec": "playwright/tests/stepper/stepper.behavior.spec.ts",
-      "coverage": [],
-      "drift": []
+      "coverage": [
+        "role=list with role=listitem steps; the current step carries aria-current=step",
+        "completed, current and upcoming states with tokenized indicator, label and connector styling",
+        "orientation and size variants read from component tokens",
+        "RTL, logical properties, and long labels without clipping",
+        "polite step-position announcement lives in the current step",
+        "the stepper is not a tab stop; slotted links keep native semantics",
+        "axe clean on default, orientation, size, current-state and long-label stories"
+      ],
+      "drift": [
+        {
+          "aspect": "live-region ownership",
+          "contract": "the live-region proposal implied root ownership",
+          "realization": "the polite live region lives in the current step's shadow root so the stepper root keeps role=list ownership and axe stays clean"
+        }
+      ]
     },
     "design": {
       "status": "not-started",
@@ -167,26 +198,26 @@
     {
       "id": "Q1",
       "question": "Announce the current step through a polite live region in addition to aria-current=\"step\"?",
-      "recommendation": "Yes: aria-current is only read when the user reaches the step, and a journey typically moves by page load, which breaks reading continuity. A polite \"Step N of M\" region closes the gap.",
-      "status": "open"
+      "recommendation": "Yes: a polite \"Step N of M\" region closes the gap, and it lives in the current step's shadow root so the stepper root keeps role=list ownership and axe stays clean.",
+      "status": "answered"
     },
     {
       "id": "Q2",
       "question": "Should completed steps ever be links back to their page (interactive steps)?",
       "recommendation": "Not in this slice: keep the stepper a plain list. If a journey needs jump-back links, compose them inside the step's content slot (or use Button href) so the link semantics stay native. Revisit if a real journey proves the need.",
-      "status": "open"
+      "status": "answered"
     },
     {
       "id": "Q3",
       "question": "Numbers, icons or letters in the step indicator?",
-      "recommendation": "Numbers, always: the ordinal is the state-independent content, the check replaces it only on completed steps. Icon-only indicators lose the position information for people who cannot see the layout.",
-      "status": "open"
+      "recommendation": "The current step shows its number; completed steps show a check; upcoming steps show an empty indicator. The aria guidance and anatomy are normative; the earlier “numbers, always” wording was a proposal and did not win.",
+      "status": "answered"
     },
     {
       "id": "Q4",
       "question": "Does civic-progress cover any of this?",
       "recommendation": "No: civic-progress is a single bar for an amount of work; the Stepper is a named list of stages with a current step. They stay separate components; neither should grow the other's features.",
-      "status": "open"
+      "status": "answered"
     }
   ],
   "decisions": [

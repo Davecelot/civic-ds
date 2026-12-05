@@ -1,0 +1,11 @@
+- list "Check your answers"
+  - heading "Personal details" [level=3]
+    - text "Name"
+    - text "Alex Doe"
+    - link "Change Name"
+    - text "Date of birth"
+    - text "1 January 1990"
+  - heading "Application" [level=3]
+    - text "Service requested"
+    - text "Waste permit"
+    - link "Change Service requested"

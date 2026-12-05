@@ -194,7 +194,7 @@
     {
       "name": "Stepper",
       "tier": 1,
-      "status": "draft",
+      "status": "beta",
       "tag": "civic-stepper",
       "path": "spec/components/stepper"
     },
@@ -215,7 +215,7 @@
     {
       "name": "Summary List",
       "tier": 1,
-      "status": "draft",
+      "status": "beta",
       "tag": "civic-summary-list",
       "path": "spec/components/summary-list"
     },

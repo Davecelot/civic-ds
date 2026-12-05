@@ -1,6 +1,6 @@
 ---
 component: Stepper
-status: draft
+status: beta
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -53,7 +53,7 @@ Body family; labels body weight (label weight on the current step); captions in 
 ## 9. Accessibility
 - Host role=list; each step role=listitem. No widget role, no tab stop: keyboard behavior is that of a non-interactive list. Interactive content a consumer places in a step keeps its native semantics.
 - The current step carries `aria-current="step"` (WAI-ARIA APG guidance).
-- When the current step changes, a visually hidden polite live region owned by the root announces "Step N of M: label" (proposal, Q1).
+- When the current step changes, a visually hidden polite live region in the current step announces "Step N of M: label"; the stepper root keeps `role=list` ownership.
 - RTL follows the writing direction (`:dir(rtl)`); long labels wrap; no hard-coded colors (all colors come through component tokens).
 - Contrast pairs are listed in contract.json (`accessibility.contrast`).
 
@@ -72,4 +72,4 @@ Not started. Planned files: `src/components/stepper/Stepper.ts`, `Stepper.scss`,
 Not drawn.
 
 ## Open questions
-Q1 announcement, Q2 interactive steps, Q3 numbers vs icons, Q4 relation to civic-progress — see contract.json.
+Q1 announcement (resolved), Q2 interactive steps, Q3 indicator content (resolved: number when current, check when completed, empty when upcoming), Q4 relation to civic-progress — see contract.json.

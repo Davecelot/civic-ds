@@ -1,0 +1,7 @@
+- list "Application steps"
+  - listitem [level=1]
+    - text "Application submitted"
+  - listitem [level=1]
+    - text "Supporting documents and identity verification"
+  - listitem [level=1]
+    - text "Payment and final confirmation"

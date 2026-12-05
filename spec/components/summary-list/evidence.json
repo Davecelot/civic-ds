@@ -2,10 +2,23 @@
   "red": {
     "on": "2026-12-05",
     "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
-    "impl": {},
-    "context": "sha256:539e30a1e28c561a44a4ac4d1a2e04a4f7791f0d0b845a507d7c27bcd4b3895c",
+    "impl": {
+      "src/components/summary-list/SummaryList.scss": "absent",
+      "src/components/summary-list/SummaryList.ts": "absent",
+      "src/components/summary-list/SummaryListGroup.ts": "absent",
+      "src/components/summary-list/SummaryListRow.ts": "absent",
+      "src/components/summary-list/index.ts": "sha256:8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    "context": "sha256:3f43be5bcdb8a3739a6cac45187a143855cb8553bdc5210163d40ee5c32111ab",
     "failed": 10,
     "total": 10
+  },
+  "stub": {
+    "on": "2026-12-05",
+    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
+    "failed": 10,
+    "total": 10,
+    "passing": []
   },
   "green": {
     "on": "2026-12-05",
@@ -17,15 +30,8 @@
       "src/components/summary-list/SummaryListRow.ts": "sha256:573106b9d5fed0ec5bedb5b25e7cd91fa63b385997f027e770f349dd095f469e",
       "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
     },
-    "context": "sha256:539e30a1e28c561a44a4ac4d1a2e04a4f7791f0d0b845a507d7c27bcd4b3895c",
+    "context": "sha256:3f43be5bcdb8a3739a6cac45187a143855cb8553bdc5210163d40ee5c32111ab",
     "failed": 0,
     "total": 10
-  },
-  "stub": {
-    "on": "2026-12-05",
-    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
-    "failed": 10,
-    "total": 10,
-    "passing": []
   }
 }

@@ -2,10 +2,22 @@
   "red": {
     "on": "2026-12-05",
     "spec": "sha256:75772d280d3e4f4d6391a331d97c099c5162426cde8561e393d7e9fb7024a9e5",
-    "impl": {},
-    "context": "sha256:385e576d4ef75a01f3fc052381e89861a4aba1c079cd1468424474dce7a47934",
+    "impl": {
+      "src/components/stepper/Stepper.scss": "absent",
+      "src/components/stepper/Stepper.ts": "absent",
+      "src/components/stepper/StepperStep.ts": "absent",
+      "src/components/stepper/index.ts": "sha256:8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    "context": "sha256:7bd77175ab1edeee7b4621c8422f028189dd8d4ca194e0ebe1413575307fd907",
     "failed": 11,
     "total": 11
+  },
+  "stub": {
+    "on": "2026-12-05",
+    "spec": "sha256:75772d280d3e4f4d6391a331d97c099c5162426cde8561e393d7e9fb7024a9e5",
+    "failed": 11,
+    "total": 11,
+    "passing": []
   },
   "green": {
     "on": "2026-12-05",
@@ -16,15 +28,8 @@
       "src/components/stepper/StepperStep.ts": "sha256:20f894a50890c78e7e3c27444b2d01d56598954360b96ec4774acf605a342092",
       "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301"
     },
-    "context": "sha256:385e576d4ef75a01f3fc052381e89861a4aba1c079cd1468424474dce7a47934",
+    "context": "sha256:7bd77175ab1edeee7b4621c8422f028189dd8d4ca194e0ebe1413575307fd907",
     "failed": 0,
     "total": 11
-  },
-  "stub": {
-    "on": "2026-12-05",
-    "spec": "sha256:75772d280d3e4f4d6391a331d97c099c5162426cde8561e393d7e9fb7024a9e5",
-    "failed": 11,
-    "total": 11,
-    "passing": []
   }
 }

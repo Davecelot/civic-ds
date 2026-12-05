@@ -1,0 +1,8 @@
+- list "Check your answers"
+  - listitem [level=1]
+    - text "What is the full registered address of the organisation applying for the permit, including any unit or suite number?"
+    - text "The Municipal Council Offices, Room 204B, 1284 Honourable Jubilee Parade, Springfield, Springshire, SP1NG 2AA, United Kingdom of Great Britain"
+    - link "Change What is the full registered address of the organisation applying for the permit, including any unit or suite number?"
+  - listitem [level=1]
+    - text "Evidence document link"
+    - text "https://example.gov/attachments/very-long-document-identifier/evidence-pack-2026-12-05-final-signed.pdf"

@@ -1,0 +1,7 @@
+- list "Check your answers"
+  - listitem [level=1]
+    - text "Reference number"
+    - text "SUB-2026-0142"
+  - listitem [level=1]
+    - text "Status"
+    - text "Received"

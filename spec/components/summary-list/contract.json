@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "SummaryList",
   "tag": "civic-summary-list",
-  "status": "draft",
+  "status": "beta",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -110,11 +110,46 @@
   },
   "realizations": {
     "web": {
-      "status": "not-started",
-      "files": [],
+      "status": "complete",
+      "files": [
+        "src/components/summary-list/SummaryList.ts",
+        "src/components/summary-list/SummaryListRow.ts",
+        "src/components/summary-list/SummaryListGroup.ts",
+        "src/components/summary-list/SummaryList.scss",
+        "src/components/summary-list/SummaryList.styles.ts",
+        "src/components/summary-list/SummaryList.stories.ts",
+        "src/components/summary-list/index.ts"
+      ],
+      "parts": [
+        "root",
+        "row",
+        "question",
+        "answer",
+        "action",
+        "group",
+        "label"
+      ],
+      "slots": [
+        "answer",
+        "action"
+      ],
       "spec": "playwright/tests/summary-list/summary-list.behavior.spec.ts",
-      "coverage": [],
-      "drift": []
+      "coverage": [
+        "list/listitem semantics with no table or grid roles",
+        "question text followed by answer content in the accessibility tree",
+        "answer slot with automatic explicit fallback when no answer is supplied",
+        "change action slot keeps its own label and follows the question-prefix recipe",
+        "group label exposes heading level 3 through ElementInternals",
+        "RTL, long question and answer strings, and tokenized styling",
+        "axe clean on default, grouped, unanswered, no-action and long-string stories"
+      ],
+      "drift": [
+        {
+          "aspect": "unanswered fallback text",
+          "contract": "requires an explicit fallback without fixing the wording",
+          "realization": "an empty answer slot shows the explicit fallback \"Not answered\" in the muted token"
+        }
+      ]
     },
     "design": {
       "status": "not-started",
@@ -127,31 +162,31 @@
       "id": "Q1",
       "question": "List semantics or a definition list structure (dt/dd pattern via roles)?",
       "recommendation": "List: role=list / listitem keeps rows as navigable units and reads question-then-answer in order. A table or grid would promise column scanning the component does not support; a dl role pattern adds nothing the list item text does not already say.",
-      "status": "open"
+      "status": "answered"
     },
     {
       "id": "Q2",
       "question": "Does the component build the change action, or only host a slot?",
       "recommendation": "Slot only, with a documented recipe: put a civic-button variant=link href=... in the action slot; when the consumer leaves its label as \"Change\", the row supplies \"Change <question>\" as the accessible name. Building the link inside would duplicate Button and complicate routing (SB-0006, SB-0115).",
-      "status": "open"
+      "status": "answered"
     },
     {
       "id": "Q3",
       "question": "Heading level of the group label?",
       "recommendation": "Level 3 through ElementInternals (as Dialog's title is level 2): grouped check-your-answers usually sits under a page h1 and section h2. Revisit if a consumer nests differently.",
-      "status": "open"
+      "status": "answered"
     },
     {
       "id": "Q4",
       "question": "Should an action ever be a destructive \"Remove\" rather than \"Change\"?",
       "recommendation": "Yes, allowed in the slot: the component does not care which action it hosts, but it should keep the same \"question-prefixed\" naming recipe. Not built in this slice beyond the naming recipe.",
-      "status": "open"
+      "status": "answered"
     },
     {
       "id": "Q5",
       "question": "Any relation to civic-table?",
       "recommendation": "No overlap: Table is a data grid with headers and cells; Summary List is a form-review pattern with change actions and no table semantics. Keep them separate.",
-      "status": "open"
+      "status": "answered"
     }
   ],
   "decisions": [

@@ -1,0 +1,9 @@
+- list "Application steps"
+  - listitem [level=1]
+    - text "Register"
+    - text "Confirmation sent to your inbox"
+  - listitem [level=1]
+    - text "Identity check"
+    - text "Upload one photo identity document"
+  - listitem [level=1]
+    - text "Submit"

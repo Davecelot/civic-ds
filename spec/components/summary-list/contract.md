@@ -1,6 +1,6 @@
 ---
 component: SummaryList
-status: draft
+status: beta
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
@@ -57,7 +57,7 @@ Body family and size; questions in label weight; group headings use the heading-
 ## 9. Accessibility
 - Host role=list, rows role=listitem, each row read as question then answer. The row's question names the row, so a screen-reader user can navigate the list by items.
 - Change actions keep their native link/button semantics. The recipe: `civic-button variant="link" href=...` in the action slot; when the consumer leaves the label as "Change", the row supplies the accessible name "Change <question>" (WCAG 2.4.4; Q2).
-- An unanswered row shows an explicit fallback text, never an empty region.
+- An unanswered row shows the explicit fallback text "Not answered" in the muted token, never an empty region.
 - Group labels are headings (level through ElementInternals; proposal, Q3).
 - No table or grid roles (Q1). Keyboard: only the actions are focusable; the component adds no key handling.
 

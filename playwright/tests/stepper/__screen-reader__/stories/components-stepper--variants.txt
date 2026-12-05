@@ -1,0 +1,56 @@
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"
+- list
+  - listitem [level=1]
+    - text "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"

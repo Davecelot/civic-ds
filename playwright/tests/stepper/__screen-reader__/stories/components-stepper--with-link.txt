@@ -1,0 +1,7 @@
+- list "Application steps"
+  - listitem [level=1]
+    - link "Register"
+  - listitem [level=1]
+    - text "Identity check"
+  - listitem [level=1]
+    - text "Submit"

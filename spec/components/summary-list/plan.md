@@ -1,10 +1,15 @@
 ---
-stage: ready
-next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
+stage: review
+next: Review behavior, accessibility and parity before moving the status on.
 approved-by: die
 approved-on: 2026-12-05
-approved-contract: sha256:20178218db9bac8005fa97a2137f0c0b08e2c7267ce2e439b5d8f679d9e3b9b6
+approved-contract: sha256:17f4f0b5404ce21535f527c901e2ffb0154ae8f1f3955472b6151e35c8636d18
 approved-plan: sha256:42212006045c3b8239a1ac4fefe5a849952077517422caa48259ea0b27081b72
+carried-by: triage
+carried-reason: Pin the unanswered fallback wording and beta realizations without changing scope
+carried-on: 2026-12-05
+carried-diff: sha256:fdf52bfe469f718ad98c630a3964c0c72a7bd9c9e1467dfc468b95ca4c26de67
+confirmed-by: die
 ---
 
 # Plan: Summary List (planning gate)

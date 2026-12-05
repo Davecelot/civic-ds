@@ -1,0 +1,8 @@
+- list "Check your answers"
+  - listitem [level=1]
+    - text "Name"
+    - text "Alex Doe"
+  - listitem [level=1]
+    - text "Address"
+    - text "Not answered"
+    - link "Change Address"

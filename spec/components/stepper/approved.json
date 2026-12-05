@@ -182,26 +182,26 @@
       {
         "id": "Q1",
         "question": "Announce the current step through a polite live region in addition to aria-current=\"step\"?",
-        "recommendation": "Yes: aria-current is only read when the user reaches the step, and a journey typically moves by page load, which breaks reading continuity. A polite \"Step N of M\" region closes the gap.",
-        "status": "open"
+        "recommendation": "Yes: a polite \"Step N of M\" region closes the gap, and it lives in the current step's shadow root so the stepper root keeps role=list ownership and axe stays clean.",
+        "status": "answered"
       },
       {
         "id": "Q2",
         "question": "Should completed steps ever be links back to their page (interactive steps)?",
         "recommendation": "Not in this slice: keep the stepper a plain list. If a journey needs jump-back links, compose them inside the step's content slot (or use Button href) so the link semantics stay native. Revisit if a real journey proves the need.",
-        "status": "open"
+        "status": "answered"
       },
       {
         "id": "Q3",
         "question": "Numbers, icons or letters in the step indicator?",
-        "recommendation": "Numbers, always: the ordinal is the state-independent content, the check replaces it only on completed steps. Icon-only indicators lose the position information for people who cannot see the layout.",
-        "status": "open"
+        "recommendation": "The current step shows its number; completed steps show a check; upcoming steps show an empty indicator. The aria guidance and anatomy are normative; the earlier “numbers, always” wording was a proposal and did not win.",
+        "status": "answered"
       },
       {
         "id": "Q4",
         "question": "Does civic-progress cover any of this?",
         "recommendation": "No: civic-progress is a single bar for an amount of work; the Stepper is a named list of stages with a current step. They stay separate components; neither should grow the other's features.",
-        "status": "open"
+        "status": "answered"
       }
     ],
     "platforms": [
@@ -290,5 +290,69 @@
       }
     }
   },
-  "plan": "# Plan: Stepper (planning gate)\n\nStatus: **draft**. Tests and code start only after approval (planning gate, then test-first).\n\n## Scope\n\nBuild `civic-stepper` and `civic-stepper-step` as Lit Web Components per `contract.json`: a non-interactive journey progress list with completed/current/upcoming states, `aria-current=\"step\"` on the current step, orientation and size variants, tokenized styling, RTL support. Out of scope: interactive steps (Q2), any progress-bar behavior (stays in `civic-progress`), animations beyond token durations.\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | `playwright/tests/stepper/stepper.behavior.spec.ts` (written first, must fail) |\n| 2 | `src/components/stepper/Stepper.scss` -> `Stepper.styles.ts` (generated) |\n| 3 | `src/components/stepper/Stepper.ts`, `StepperStep.ts` |\n| 4 | `src/components/stepper/index.ts` |\n| 5 | `src/components/stepper/Stepper.stories.ts` |\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/stepper/stepper.behavior.spec.ts`:\n\n1. Structure: host role=list, steps role=listitem; name from `label` / aria-label.\n2. States: each `state` sets its indicator look; `state=current` adds `aria-current=\"step\"`; completed shows the check icon (not color alone); last step has no connector.\n3. Non-interactive: no tab stop on the host or steps; a slotted link inside a step stays focusable and keeps link semantics.\n4. Announcement: changing the current step updates the live region text \"Step N of M: label\" (assert the region content; proposal per Q1).\n5. Orientation/size: horizontal and vertical render; compact sizes bind the small tokens.\n6. RTL: under `dir=rtl` the flow mirrors; long labels wrap without clipping.\n7. Tokens: colors resolve through component tokens (no literal colors in CSS; check T4).\n8. axe clean on default, vertical, compact, long-label, RTL and announcement stories.\n\n## Accessibility deviations from the references\n\n- The APG has no stepper pattern of its own; this follows its list guidance plus `aria-current=\"step\"`. No APG keyboard pattern applies because the component is non-interactive (a deviation from wizard-style steppers that use roving focus — deliberate, per the brief).\n- Proposal: polite live-region announcement of the current step (Q1). Marked `proposal`; needs the person's confirmation at review.\n\n## Open questions (recommendation first)\n\n- Q1 live-region announcement — recommendation: yes; needs confirmation.\n- Q2 interactive steps — recommendation: keep non-interactive this slice.\n- Q3 numbers vs icons in indicators — recommendation: numbers, check replaces number only when completed.\n- Q4 relation to civic-progress — recommendation: separate components; no overlap."
+  "plan": "# Plan: Stepper (planning gate)\n\nStatus: **draft**. Tests and code start only after approval (planning gate, then test-first).\n\n## Scope\n\nBuild `civic-stepper` and `civic-stepper-step` as Lit Web Components per `contract.json`: a non-interactive journey progress list with completed/current/upcoming states, `aria-current=\"step\"` on the current step, orientation and size variants, tokenized styling, RTL support. Out of scope: interactive steps (Q2), any progress-bar behavior (stays in `civic-progress`), animations beyond token durations.\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | `playwright/tests/stepper/stepper.behavior.spec.ts` (written first, must fail) |\n| 2 | `src/components/stepper/Stepper.scss` -> `Stepper.styles.ts` (generated) |\n| 3 | `src/components/stepper/Stepper.ts`, `StepperStep.ts` |\n| 4 | `src/components/stepper/index.ts` |\n| 5 | `src/components/stepper/Stepper.stories.ts` |\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/stepper/stepper.behavior.spec.ts`:\n\n1. Structure: host role=list, steps role=listitem; name from `label` / aria-label.\n2. States: each `state` sets its indicator look; `state=current` adds `aria-current=\"step\"`; completed shows the check icon (not color alone); last step has no connector.\n3. Non-interactive: no tab stop on the host or steps; a slotted link inside a step stays focusable and keeps link semantics.\n4. Announcement: changing the current step updates the live region text \"Step N of M: label\" (assert the region content; proposal per Q1).\n5. Orientation/size: horizontal and vertical render; compact sizes bind the small tokens.\n6. RTL: under `dir=rtl` the flow mirrors; long labels wrap without clipping.\n7. Tokens: colors resolve through component tokens (no literal colors in CSS; check T4).\n8. axe clean on default, vertical, compact, long-label, RTL and announcement stories.\n\n## Accessibility deviations from the references\n\n- The APG has no stepper pattern of its own; this follows its list guidance plus `aria-current=\"step\"`. No APG keyboard pattern applies because the component is non-interactive (a deviation from wizard-style steppers that use roving focus — deliberate, per the brief).\n- Proposal: polite live-region announcement of the current step (Q1). Marked `proposal`; needs the person's confirmation at review.\n\n## Open questions (recommendation first)\n\n- Q1 live-region announcement — recommendation: yes; needs confirmation.\n- Q2 interactive steps — recommendation: keep non-interactive this slice.\n- Q3 numbers vs icons in indicators — recommendation: numbers, check replaces number only when completed.\n- Q4 relation to civic-progress — recommendation: separate components; no overlap.",
+  "carries": [
+    {
+      "reason": "Resolve implementation ambiguities and pin beta wording without changing scope",
+      "on": "2026-12-05",
+      "contract": [
+        {
+          "key": "openQuestions",
+          "before": [
+            {
+              "id": "Q1",
+              "question": "Announce the current step through a polite live region in addition to aria-current=\"step\"?",
+              "recommendation": "Yes: aria-current is only read when the user reaches the step, and a journey typically moves by page load, which breaks reading continuity. A polite \"Step N of M\" region closes the gap.",
+              "status": "open"
+            },
+            {
+              "id": "Q2",
+              "question": "Should completed steps ever be links back to their page (interactive steps)?",
+              "recommendation": "Not in this slice: keep the stepper a plain list. If a journey needs jump-back links, compose them inside the step's content slot (or use Button href) so the link semantics stay native. Revisit if a real journey proves the need.",
+              "status": "open"
+            },
+            {
+              "id": "Q3",
+              "question": "Numbers, icons or letters in the step indicator?",
+              "recommendation": "Numbers, always: the ordinal is the state-independent content, the check replaces it only on completed steps. Icon-only indicators lose the position information for people who cannot see the layout.",
+              "status": "open"
+            },
+            {
+              "id": "Q4",
+              "question": "Does civic-progress cover any of this?",
+              "recommendation": "No: civic-progress is a single bar for an amount of work; the Stepper is a named list of stages with a current step. They stay separate components; neither should grow the other's features.",
+              "status": "open"
+            }
+          ],
+          "after": [
+            {
+              "id": "Q1",
+              "question": "Announce the current step through a polite live region in addition to aria-current=\"step\"?",
+              "recommendation": "Yes: a polite \"Step N of M\" region closes the gap, and it lives in the current step's shadow root so the stepper root keeps role=list ownership and axe stays clean.",
+              "status": "answered"
+            },
+            {
+              "id": "Q2",
+              "question": "Should completed steps ever be links back to their page (interactive steps)?",
+              "recommendation": "Not in this slice: keep the stepper a plain list. If a journey needs jump-back links, compose them inside the step's content slot (or use Button href) so the link semantics stay native. Revisit if a real journey proves the need.",
+              "status": "answered"
+            },
+            {
+              "id": "Q3",
+              "question": "Numbers, icons or letters in the step indicator?",
+              "recommendation": "The current step shows its number; completed steps show a check; upcoming steps show an empty indicator. The aria guidance and anatomy are normative; the earlier “numbers, always” wording was a proposal and did not win.",
+              "status": "answered"
+            },
+            {
+              "id": "Q4",
+              "question": "Does civic-progress cover any of this?",
+              "recommendation": "No: civic-progress is a single bar for an amount of work; the Stepper is a named list of stages with a current step. They stay separate components; neither should grow the other's features.",
+              "status": "answered"
+            }
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }
