@@ -122,6 +122,7 @@ test.describe('Stepper', () => {
     expect(rootGap).toBe(await tokenLength(host, '--civic-stepper-gap-sm'));
     expect(await stepPart(page, 'civic-stepper-step', 'indicator', 'width')).toBe(await tokenLength(host, '--civic-stepper-indicator-size-sm'));
     expect(await stepPart(page, 'civic-stepper-step', 'indicator', 'fontSize')).toBe(await tokenLength(host, '--civic-stepper-indicator-font-size-sm'));
+    expect(await stepPart(page, 'civic-stepper-step', 'label', 'fontSize')).toBe(await tokenLength(host, '--civic-stepper-font-size-sm'));
   });
 
   test('right-to-left mirrors the flow and long labels wrap without clipping', async ({ page }) => {

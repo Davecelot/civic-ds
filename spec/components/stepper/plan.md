@@ -1,15 +1,10 @@
 ---
 stage: review
 next: Review behavior, accessibility and parity before moving the status on.
-approved-by: die
-approved-on: 2026-12-05
+approved-by: Davecelot
+approved-on: 2026-12-07
 approved-contract: sha256:95a4e05962de4764477abba32f99050710bdc295564de24d3ca0de97f2dfc0c9
 approved-plan: sha256:8138e27a7823f2dffc0ad99f9dfb8c476f7d8f02adb11475f8633783ad9ffe1e
-carried-by: triage
-carried-reason: Resolve implementation ambiguities and pin beta wording without changing scope
-carried-on: 2026-12-05
-carried-diff: sha256:1ff88ab7e830d149a88a804e20975814fe8867dd6933a946ee3df9fe5f70ab30
-confirmed-by: die
 ---
 
 # Plan: Stepper (planning gate)

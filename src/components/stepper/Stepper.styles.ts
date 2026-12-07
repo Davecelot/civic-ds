@@ -8,7 +8,7 @@ export const stepperStyles = css`
 
 :host(civic-stepper) {
   font-family: var(--civic-stepper-font-family);
-  font-size: var(--civic-stepper-font-size);
+  font-size: var(--_stepper-font-size);
   font-weight: var(--civic-stepper-font-weight);
   line-height: var(--civic-stepper-line-height);
   overflow-wrap: break-word;
