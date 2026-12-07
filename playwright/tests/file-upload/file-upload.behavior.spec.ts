@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectSolidInvalidRing } from '../../helpers/a11y';
 import { formEntries, mountForm } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenNumber, tokenPx } from '../../helpers/tokens';
@@ -246,9 +246,7 @@ test.describe('FileUpload', () => {
   test('states and tokens: focus ring on the dropzone, disabled opacity, dragover border token', async ({ page }) => {
     await gotoStory(page, 'components-fileupload--default', TAG);
     await page.keyboard.press('Tab');
-    expect(
-      await dropzone(page).evaluate((el) => getComputedStyle(el).boxShadow),
-    ).not.toBe('none');
+    await expectFocusRing(dropzone(page), host(page), '--civic-file-upload-focus-ring-color', '--civic-file-upload-focus-ring-width');
     await gotoStory(page, 'components-fileupload--multiple', TAG);
     await dropzone(page).dispatchEvent('dragover');
     expect(await dropzone(page).evaluate((el) => getComputedStyle(el).borderColor)).toBe(

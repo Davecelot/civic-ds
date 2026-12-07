@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm, recordEntriesOnChange, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
@@ -81,7 +81,7 @@ test.describe('Switch', () => {
   test('shows a focus ring on keyboard focus', async ({ page }) => {
     await gotoStory(page, 'components-switch--default', TAG);
     await page.keyboard.press('Tab');
-    expect(await input(page).evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(input(page), host(page), '--civic-switch-focus-ring-color', '--civic-switch-focus-ring-width');
   });
 
   test('description and error are the accessible description; error marks it invalid', async ({ page }) => {

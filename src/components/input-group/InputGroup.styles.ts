@@ -32,24 +32,24 @@ export const inputGroupStyles = css`
 }
 [part=group][data-focused] {
   border-color: var(--civic-input-group-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-input-group-focus-ring-width) var(--civic-input-group-focus-ring-color);
+  outline: var(--civic-input-group-focus-ring-width) solid var(--civic-input-group-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=group][data-focused] {
-    outline: var(--civic-input-group-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=group][data-invalid] {
   border-color: var(--civic-input-group-border-invalid);
 }
 [part=group][data-invalid][data-focused] {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-input-group-focus-ring-width) var(--civic-input-group-border-invalid);
+  outline: var(--civic-input-group-focus-ring-width) solid var(--civic-input-group-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=group][data-invalid][data-focused] {
-    outline: var(--civic-input-group-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm, recordEntriesOnChange, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
@@ -46,7 +46,7 @@ test.describe('Checkbox', () => {
   test('shows a focus ring on keyboard focus', async ({ page }) => {
     await gotoStory(page, 'components-checkbox--default', TAG);
     await page.keyboard.press('Tab');
-    expect(await input(page).evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(input(page), host(page), '--civic-checkbox-focus-ring-color', '--civic-checkbox-focus-ring-width');
   });
 
   test('indeterminate is mixed and the first toggle clears it', async ({ page }) => {

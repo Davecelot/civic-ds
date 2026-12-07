@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, type AXNode } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, type AXNode } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenLength, tokenPx } from '../../helpers/tokens';
 
@@ -114,13 +114,11 @@ test.describe('Breadcrumb', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // no transition to wait out
     await gotoStory(page, 'components-breadcrumb--default', TAG);
     const home = page.getByRole('link', { name: 'Home' });
-    const ring = () => home.evaluate((el) => getComputedStyle(el).boxShadow);
     await home.click();
-    expect(await ring()).toBe('none');
+    await expectNoFocusRing(home);
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    await expect.poll(ring).toContain(await tokenLength(page.locator(TAG), '--civic-breadcrumb-focus-ring-width'));
-    await expect.poll(ring).toContain(await tokenColor(page.locator(TAG), '--civic-color-ring'));
+    await expectFocusRing(home, page.locator(TAG), '--civic-breadcrumb-focus-ring-color', '--civic-breadcrumb-focus-ring-width');
   });
 
   for (const mode of ['light', 'dark']) {

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
@@ -87,7 +87,7 @@ test.describe('Input', () => {
     await gotoStory(page, 'components-input--default', TAG);
     await page.keyboard.press('Tab');
     await expect(control(page)).toBeFocused();
-    expect(await control(page).evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(control(page), field(page), '--civic-input-focus-ring-color', '--civic-input-focus-ring-width');
   });
 
   test('takes part in forms: value, validity, reset and disabled', async ({ page }) => {

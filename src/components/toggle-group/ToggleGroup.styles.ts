@@ -158,22 +158,22 @@ export const toggleGroupStyles = css`
 }
 
 [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-toggle-group-focus-ring-width) var(--civic-toggle-group-focus-ring-color);
+  outline: var(--civic-toggle-group-focus-ring-width) solid var(--civic-toggle-group-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=button]:focus-visible {
-    outline: var(--civic-toggle-group-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
 [part=button][data-variant=tertiary]:not([data-joined]):focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-toggle-group-focus-ring-width) var(--civic-toggle-group-focus-ring-color);
+  outline: var(--civic-toggle-group-focus-ring-width) solid var(--civic-toggle-group-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=button][data-variant=tertiary]:not([data-joined]):focus-visible {
-    outline: var(--civic-toggle-group-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 `;

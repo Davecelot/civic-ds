@@ -45,12 +45,12 @@ export const toggleStyles = css`
   }
 }
 [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-toggle-focus-ring-width) var(--civic-toggle-focus-ring-color);
+  outline: var(--civic-toggle-focus-ring-width) solid var(--civic-toggle-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=button]:focus-visible {
-    outline: var(--civic-toggle-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=button]:hover:not(:disabled) {
@@ -74,12 +74,12 @@ export const toggleStyles = css`
 }
 
 :host([variant=tertiary]) [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-toggle-focus-ring-width) var(--civic-toggle-focus-ring-color);
+  outline: var(--civic-toggle-focus-ring-width) solid var(--civic-toggle-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host([variant=tertiary]) [part=button]:focus-visible {
-    outline: var(--civic-toggle-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

@@ -1,21 +1,25 @@
 {
   "red": {
     "on": "2026-12-07",
-    "spec": "sha256:1d62ef0a98cf5d5407214f2601f2c3916e232b07b657e2a6b03221e3d005e855",
-    "impl": {},
-    "context": "sha256:542036242110cf9b444cb4b404f3d4ac6b0a98b86a221b48c659bf9f77500647",
-    "failed": 14,
-    "total": 14
-  },
-  "green": {
-    "on": "2026-12-07",
-    "spec": "sha256:1d62ef0a98cf5d5407214f2601f2c3916e232b07b657e2a6b03221e3d005e855",
+    "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
     "impl": {
       "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
       "src/components/file-upload/FileUpload.ts": "sha256:101c752615b2e8738c4df785aba8699d99e28ac060fe604952894662f085b2aa",
       "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
     },
-    "context": "sha256:542036242110cf9b444cb4b404f3d4ac6b0a98b86a221b48c659bf9f77500647",
+    "context": "sha256:aa0092c06c9aec68bc04f5a83e9fc08c89e1b42664cad08cefb840069cbc3e91",
+    "failed": 2,
+    "total": 14
+  },
+  "green": {
+    "on": "2026-12-07",
+    "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
+    "impl": {
+      "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
+      "src/components/file-upload/FileUpload.ts": "sha256:101c752615b2e8738c4df785aba8699d99e28ac060fe604952894662f085b2aa",
+      "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
+    },
+    "context": "sha256:aa0092c06c9aec68bc04f5a83e9fc08c89e1b42664cad08cefb840069cbc3e91",
     "failed": 0,
     "total": 14
   }

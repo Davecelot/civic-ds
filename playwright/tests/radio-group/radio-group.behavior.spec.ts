@@ -2,11 +2,11 @@ import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
 import type { LitHost } from '../../helpers/elements';
-import { axeViolations, axTree, expectScreenReaderView, type AXNode } from '../../helpers/a11y';
+import { axeViolations, axTree, expectFocusRing, expectNoFocusRing, expectScreenReaderView, type AXNode } from '../../helpers/a11y';
 import { formEntries, mountForm, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
 import { pseudo } from '../../helpers/styles';
-import { tokenColor, tokenLength, tokenPx } from '../../helpers/tokens';
+import { tokenColor, tokenPx } from '../../helpers/tokens';
 
 const TAG = 'civic-radio-group';
 const ITEM = 'civic-radio-group-item';
@@ -154,13 +154,11 @@ test.describe('Radio Group', () => {
 
   test('the focus ring shows for keyboard focus only', async ({ page }) => {
     await gotoStory(page, 'components-radio-group--default', TAG);
-    const shadow = () => control(page, 'default').evaluate((el) => getComputedStyle(el).boxShadow);
-    const resting = await shadow();
     await control(page, 'default').click();
-    expect(await shadow()).toBe(resting);
+    await expectNoFocusRing(control(page, 'default'));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    await expect.poll(shadow).toContain(await tokenLength(item(page, 'default'), '--civic-radio-group-focus-ring-width'));
+    await expectFocusRing(control(page, 'default'), item(page, 'default'), '--civic-radio-group-focus-ring-color', '--civic-radio-group-focus-ring-width');
   });
 
   test('form: submits name and value, nothing when none selected, reset restores the initial value', async ({ page }) => {

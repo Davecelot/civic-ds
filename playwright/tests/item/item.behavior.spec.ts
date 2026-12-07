@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, type AXNode } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, type AXNode } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenLength, tokenLineHeight, tokenNumber, tokenPx } from '../../helpers/tokens';
 
@@ -126,15 +126,13 @@ test.describe('Item', () => {
   test('a linked row shows a solid focus ring for keyboard focus only', async ({ page }) => {
     await gotoStory(page, 'components-item--as-link', TAG);
     const link = page.getByRole('link', { name: /Quarterly plan/ });
-    const ring = () => link.evaluate((el) => ({ shadow: getComputedStyle(el).boxShadow, border: getComputedStyle(el).borderTopColor }));
     await link.click();
-    expect((await ring()).shadow).toBe('none');
+    await expectNoFocusRing(link);
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    const ringColor = await tokenColor(page.locator(TAG), '--civic-color-ring');
-    await expect.poll(async () => (await ring()).shadow).toContain(await tokenLength(page.locator(TAG), '--civic-item-focus-ring-width'));
-    await expect.poll(async () => (await ring()).shadow).toContain(ringColor);
-    await expect.poll(async () => (await ring()).border).toBe(ringColor);
+    await expectFocusRing(link, page.locator(TAG), '--civic-item-focus-ring-color', '--civic-item-focus-ring-width');
+    const ringColor = await tokenColor(page.locator(TAG), '--civic-item-focus-ring-color');
+    await expect.poll(() => link.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe(ringColor);
   });
 
   test('a linked row tints on hover; a plain row does not', async ({ page }) => {

@@ -176,21 +176,21 @@ export const sliderStyles = css`
   }
 }
 [part=thumb]:focus-visible::-webkit-slider-thumb {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-slider-focus-ring-width) var(--civic-slider-focus-ring-color);
+  outline: var(--civic-slider-focus-ring-width) solid var(--civic-slider-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=thumb]:focus-visible::-webkit-slider-thumb {
-    outline: var(--civic-slider-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=thumb]:focus-visible::-moz-range-thumb {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-slider-focus-ring-width) var(--civic-slider-focus-ring-color);
+  outline: var(--civic-slider-focus-ring-width) solid var(--civic-slider-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=thumb]:focus-visible::-moz-range-thumb {
-    outline: var(--civic-slider-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=thumb][aria-invalid=true]::-webkit-slider-thumb {

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, axNodes, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, axNodes, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
 import { tokenColor, tokenPx } from '../../helpers/tokens';
@@ -359,11 +359,10 @@ test.describe('Sidebar, wide viewport', () => {
     await open(page, 'default');
     const inner = page.locator('civic-sidebar-menu-button').nth(1).locator('[part="button"]');
     await inner.click();
-    expect(await inner.evaluate((el) => getComputedStyle(el).boxShadow)).toBe('none');
+    await expectNoFocusRing(inner);
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    const ring = await tokenColor(provider(page), '--civic-sidebar-focus-ring-color');
-    await expect.poll(() => inner.evaluate((el) => getComputedStyle(el).boxShadow)).toContain(ring);
+    await expectFocusRing(inner, provider(page), '--civic-sidebar-focus-ring-color', '--civic-sidebar-focus-ring-width');
   });
 
   test('hover and current page take the accent fill from tokens', async ({ page }) => {

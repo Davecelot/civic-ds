@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenPx } from '../../helpers/tokens';
 
@@ -47,10 +47,10 @@ test.describe('Button', () => {
     await gotoStory(page, 'components-button--default', TAG);
     const clicks = await countClicks(page);
     await inner(page).click();
-    expect(await style(page, 'box-shadow')).toBe('none');
+    await expectNoFocusRing(inner(page));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await style(page, 'box-shadow')).not.toBe('none');
+    await expectFocusRing(inner(page), page.locator(TAG), '--civic-button-focus-ring-color', '--civic-button-focus-ring-width');
     await page.keyboard.press('Enter');
     await page.keyboard.press('Space');
     expect(await clicks.evaluate((c) => c.n)).toBe(3);
@@ -90,11 +90,10 @@ test.describe('Button', () => {
       const root = document.querySelector('#storybook-root')!;
       root.innerHTML = ['primary', 'destructive', 'tertiary', 'secondary', 'ghost', 'link'].map((v) => `<civic-button variant="${v}">${v}</civic-button>`).join('');
     });
-    const ring = await tokenColor(page.locator(TAG).first(), '--civic-button-focus-ring-color');
     await page.locator(TAG).first().evaluate((el) => (el as HTMLElement).blur());
     for (let i = 0; i < 6; i++) {
       await page.keyboard.press('Tab');
-      expect(await style(page, 'box-shadow', i), `variant #${i}`).toContain(ring);
+      await expectFocusRing(inner(page, i), page.locator(TAG).nth(i), '--civic-button-focus-ring-color', '--civic-button-focus-ring-width', `variant #${i}`);
     }
   });
 

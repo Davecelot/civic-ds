@@ -67,12 +67,12 @@ export const breadcrumbStyles = css`
   color: var(--civic-breadcrumb-link-fg-hover);
 }
 [part=link]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-breadcrumb-focus-ring-width) var(--civic-breadcrumb-focus-ring-color);
+  outline: var(--civic-breadcrumb-focus-ring-width) solid var(--civic-breadcrumb-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=link]:focus-visible {
-    outline: var(--civic-breadcrumb-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

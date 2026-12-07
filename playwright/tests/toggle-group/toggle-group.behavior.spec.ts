@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
 import type { LitHost } from '../../helpers/elements';
-import { axeViolations, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
 import { tokenColor, tokenLength, tokenPx } from '../../helpers/tokens';
@@ -216,10 +216,9 @@ test.describe('Toggle Group', () => {
   test('a tertiary item with spacing shows the focus ring', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoStory(page, 'components-toggle-group--spacing', TAG);
-    const ring = await tokenColor(page.locator(TAG).first(), '--civic-toggle-group-focus-ring-color');
     await page.keyboard.press('Tab');
     const focused = page.locator(`${ITEM}:focus`).locator('[part="button"]');
-    expect(await focused.evaluate((el) => getComputedStyle(el).boxShadow)).toContain(ring);
+    await expectFocusRing(focused, page.locator(TAG).first(), '--civic-toggle-group-focus-ring-color', '--civic-toggle-group-focus-ring-width');
   });
 
   test('in forced colors a pressed item is filled with the system highlight', async ({ page }) => {
@@ -232,10 +231,10 @@ test.describe('Toggle Group', () => {
   test('the focus ring shows for keyboard focus only', async ({ page }) => {
     await gotoStory(page, 'components-toggle-group--default', TAG);
     await btn(page, 'bold').click();
-    expect(await btn(page, 'bold').evaluate((el) => getComputedStyle(el).boxShadow)).toBe('none');
+    await expectNoFocusRing(btn(page, 'bold'));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await btn(page, 'bold').evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(btn(page, 'bold'), page.locator(TAG).first(), '--civic-toggle-group-focus-ring-color', '--civic-toggle-group-focus-ring-width');
   });
 
   test('screen-reader view: arrows move focus without pressing, space presses the focused item', async ({ page }) => {

@@ -55,24 +55,24 @@ export const checkboxStyles = css`
 }
 [part=input]:focus-visible {
   border-color: var(--civic-checkbox-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-checkbox-focus-ring-width) var(--civic-checkbox-focus-ring-color);
+  outline: var(--civic-checkbox-focus-ring-width) solid var(--civic-checkbox-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=input]:focus-visible {
-    outline: var(--civic-checkbox-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=input][aria-invalid=true] {
   border-color: var(--civic-checkbox-border-invalid);
 }
 [part=input][aria-invalid=true]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-checkbox-focus-ring-width) var(--civic-checkbox-border-invalid);
+  outline: var(--civic-checkbox-focus-ring-width) solid var(--civic-checkbox-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=input][aria-invalid=true]:focus-visible {
-    outline: var(--civic-checkbox-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=input]:disabled {

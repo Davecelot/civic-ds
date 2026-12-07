@@ -23,12 +23,12 @@ export const scrollAreaStyles = css`
   outline: none;
 }
 [part=viewport]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-scroll-area-focus-ring-width) var(--civic-scroll-area-focus-ring-color);
+  outline: var(--civic-scroll-area-focus-ring-width) solid var(--civic-scroll-area-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=viewport]:focus-visible {
-    outline: var(--civic-scroll-area-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

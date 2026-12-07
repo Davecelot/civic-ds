@@ -1,13 +1,14 @@
 // Shared accessibility helpers. They take token variables as arguments, so component
 // stylesheets keep using only their own component tokens (check T4, D-011).
 
-// Visible ring on keyboard focus only; Windows High Contrast gets a real outline.
+// Visible ring on keyboard focus only, drawn as an outline with a gap so it never merges
+// into a filled control (SB-0137); Windows High Contrast gets a system-colour outline.
 @mixin focus-ring($color, $width) {
-  outline: none;
-  box-shadow: 0 0 0 $width $color;
+  outline: $width solid $color;
+  outline-offset: var(--civic-focus-ring-offset);
 
   @media (forced-colors: active) {
-    outline: $width solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

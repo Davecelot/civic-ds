@@ -67,12 +67,12 @@ export const paginationStyles = css`
   color: var(--civic-pagination-link-hover-fg);
 }
 [part=link]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-pagination-focus-ring-width) var(--civic-pagination-focus-ring-color);
+  outline: var(--civic-pagination-focus-ring-width) solid var(--civic-pagination-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=link]:focus-visible {
-    outline: var(--civic-pagination-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -99,12 +99,12 @@ export const paginationStyles = css`
   background: var(--civic-pagination-link-hover-bg);
 }
 :host([active]) [part=link]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-pagination-focus-ring-width) var(--civic-pagination-focus-ring-color);
+  outline: var(--civic-pagination-focus-ring-width) solid var(--civic-pagination-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host([active]) [part=link]:focus-visible {
-    outline: var(--civic-pagination-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

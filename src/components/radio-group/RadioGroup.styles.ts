@@ -80,12 +80,12 @@ export const radioGroupStyles = css`
   }
 }
 [part=control]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-radio-group-focus-ring-width) var(--civic-radio-group-focus-ring-color);
+  outline: var(--civic-radio-group-focus-ring-width) solid var(--civic-radio-group-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=control]:focus-visible {
-    outline: var(--civic-radio-group-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=control]:disabled {

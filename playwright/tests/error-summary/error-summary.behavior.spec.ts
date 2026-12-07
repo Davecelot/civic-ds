@@ -1,6 +1,6 @@
-import { expect, test } from '../../fixtures';import { axeViolations, axTree, type AXNode } from '../../helpers/a11y';
+import { expect, test } from '../../fixtures';import { axeViolations, axTree, expectFocusRing, type AXNode } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenPx } from '../../helpers/tokens';
+import { tokenColor } from '../../helpers/tokens';
 
 const TAG = 'civic-error-summary';
 
@@ -56,10 +56,7 @@ test.describe('ErrorSummary', () => {
     const host = page.locator(TAG).first();
     await page.getByRole('button', { name: 'Focus the summary' }).click();
     await expect(host).toBeFocused();
-    const ring = await host.evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(ring).toContain(await tokenColor(host, '--civic-error-summary-focus-ring-color'));
-    // The spread reads the width token: `0px 0px 0px 3px` in the default brand.
-    expect(parseFloat(ring.split(' ').at(-1)!)).toBe(await tokenPx(host, '--civic-error-summary-focus-ring-width'));
+    await expectFocusRing(host, host, '--civic-error-summary-focus-ring-color', '--civic-error-summary-focus-ring-width');
     expect(await host.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe(
       await tokenColor(host, '--civic-error-summary-focus-ring-color'),
     );

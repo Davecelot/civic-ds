@@ -1,24 +1,25 @@
 {
   "red": {
     "on": "2026-12-07",
-    "spec": "sha256:70388b984b6d75022719c1cc7d70cc1dd630999048825ec4a9580270798dadce",
-    "impl": {
-      "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
-      "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
-    },
-    "context": "sha256:5ce4975ac644a7448dbc5b8e228971046a33d603b516522c63d4889d452003f4",
-    "failed": 10,
-    "total": 10
-  },
-  "green": {
-    "on": "2026-12-07",
-    "spec": "sha256:70388b984b6d75022719c1cc7d70cc1dd630999048825ec4a9580270798dadce",
+    "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
     "impl": {
       "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
       "src/components/error-summary/ErrorSummary.ts": "sha256:afb875dce9c32e6fae42e43736697fb0522f137d546317b304746a6c75845ee4",
       "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
     },
-    "context": "sha256:5ce4975ac644a7448dbc5b8e228971046a33d603b516522c63d4889d452003f4",
+    "context": "sha256:bc183e4c2f4950769e5f156f4fcd6394e1e700a3c96450e4f8c03e1607c69ea1",
+    "failed": 1,
+    "total": 10
+  },
+  "green": {
+    "on": "2026-12-07",
+    "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
+    "impl": {
+      "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
+      "src/components/error-summary/ErrorSummary.ts": "sha256:afb875dce9c32e6fae42e43736697fb0522f137d546317b304746a6c75845ee4",
+      "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
+    },
+    "context": "sha256:bc183e4c2f4950769e5f156f4fcd6394e1e700a3c96450e4f8c03e1607c69ea1",
     "failed": 0,
     "total": 10
   }

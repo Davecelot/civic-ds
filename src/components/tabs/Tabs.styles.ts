@@ -161,12 +161,12 @@ export const tabsStyles = css`
 }
 
 :host([data-state]) [part=trigger]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-tabs-focus-ring-width) var(--civic-tabs-focus-ring-color);
+  outline: var(--civic-tabs-focus-ring-width) solid var(--civic-tabs-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host([data-state]) [part=trigger]:focus-visible {
-    outline: var(--civic-tabs-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -181,12 +181,12 @@ export const tabsStyles = css`
 }
 
 :host(civic-tabs-content:focus-visible) {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-tabs-focus-ring-width) var(--civic-tabs-focus-ring-color);
+  outline: var(--civic-tabs-focus-ring-width) solid var(--civic-tabs-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host(civic-tabs-content:focus-visible) {
-    outline: var(--civic-tabs-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 `;

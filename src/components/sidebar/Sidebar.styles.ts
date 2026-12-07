@@ -202,12 +202,12 @@ export const sidebarStyles = css`
   color: var(--civic-sidebar-menu-button-hover-fg);
 }
 [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-sidebar-focus-ring-width) var(--civic-sidebar-focus-ring-color);
+  outline: var(--civic-sidebar-focus-ring-width) solid var(--civic-sidebar-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=button]:focus-visible {
-    outline: var(--civic-sidebar-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -257,12 +257,12 @@ export const sidebarStyles = css`
   background: var(--civic-sidebar-trigger-hover-bg);
 }
 [part=trigger]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-sidebar-focus-ring-width) var(--civic-sidebar-focus-ring-color);
+  outline: var(--civic-sidebar-focus-ring-width) solid var(--civic-sidebar-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=trigger]:focus-visible {
-    outline: var(--civic-sidebar-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

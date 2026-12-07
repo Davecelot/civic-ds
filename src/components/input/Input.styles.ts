@@ -67,24 +67,24 @@ export const inputStyles = css`
 }
 [part=input]:focus-visible {
   border-color: var(--civic-input-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-input-focus-ring-width) var(--civic-input-focus-ring-color);
+  outline: var(--civic-input-focus-ring-width) solid var(--civic-input-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=input]:focus-visible {
-    outline: var(--civic-input-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=input][aria-invalid=true] {
   border-color: var(--civic-input-border-invalid);
 }
 [part=input][aria-invalid=true]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-input-focus-ring-width) var(--civic-input-border-invalid);
+  outline: var(--civic-input-focus-ring-width) solid var(--civic-input-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=input][aria-invalid=true]:focus-visible {
-    outline: var(--civic-input-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=input]:disabled {

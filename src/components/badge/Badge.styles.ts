@@ -47,12 +47,12 @@ a[part=badge] {
   min-height: var(--civic-badge-link-min-height);
 }
 a[part=badge]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-badge-focus-ring-width) var(--civic-badge-focus-ring-color);
+  outline: var(--civic-badge-focus-ring-width) solid var(--civic-badge-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   a[part=badge]:focus-visible {
-    outline: var(--civic-badge-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

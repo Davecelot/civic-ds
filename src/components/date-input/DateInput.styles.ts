@@ -92,12 +92,12 @@ export const dateInputStyles = css`
 }
 
 .subfield:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-date-input-focus-ring-width) var(--civic-date-input-focus-ring-color);
+  outline: var(--civic-date-input-focus-ring-width) solid var(--civic-date-input-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   .subfield:focus-visible {
-    outline: var(--civic-date-input-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -106,12 +106,12 @@ export const dateInputStyles = css`
 }
 
 .subfield[aria-invalid=true]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-date-input-focus-ring-width) var(--civic-date-input-border-invalid);
+  outline: var(--civic-date-input-focus-ring-width) solid var(--civic-date-input-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   .subfield[aria-invalid=true]:focus-visible {
-    outline: var(--civic-date-input-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

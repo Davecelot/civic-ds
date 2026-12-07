@@ -71,24 +71,24 @@ export const nativeSelectStyles = css`
 }
 [part=select]:focus-visible {
   border-color: var(--civic-native-select-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-native-select-focus-ring-width) var(--civic-native-select-focus-ring-color);
+  outline: var(--civic-native-select-focus-ring-width) solid var(--civic-native-select-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=select]:focus-visible {
-    outline: var(--civic-native-select-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=select][aria-invalid=true] {
   border-color: var(--civic-native-select-border-invalid);
 }
 [part=select][aria-invalid=true]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-native-select-focus-ring-width) var(--civic-native-select-border-invalid);
+  outline: var(--civic-native-select-focus-ring-width) solid var(--civic-native-select-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=select][aria-invalid=true]:focus-visible {
-    outline: var(--civic-native-select-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=select]:disabled {

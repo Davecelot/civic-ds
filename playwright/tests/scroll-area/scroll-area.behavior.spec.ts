@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor } from '../../helpers/tokens';
 
@@ -73,11 +73,11 @@ test.describe('Scroll Area', () => {
   test('Tab focuses the viewport and the arrow keys scroll it; the ring is keyboard-only', async ({ page }) => {
     await gotoStory(page, 'components-scroll-area--default', TAG);
     await viewport(page).click();
-    expect(await css(page, 'box-shadow')).toBe('none');
+    await expectNoFocusRing(viewport(page));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     await expect(viewport(page)).toBeFocused();
-    expect(await css(page, 'box-shadow')).toContain(await tokenColor(page.locator(TAG), '--civic-scroll-area-focus-ring-color'));
+    await expectFocusRing(viewport(page), page.locator(TAG), '--civic-scroll-area-focus-ring-color', '--civic-scroll-area-focus-ring-width');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('PageDown');
     await expect.poll(() => viewport(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(40);

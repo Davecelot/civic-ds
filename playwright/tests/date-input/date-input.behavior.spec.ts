@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing } from '../../helpers/a11y';
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
@@ -202,7 +202,7 @@ test.describe('DateInput', () => {
     // The first sub-field in DOM order takes focus (the story's "en" document
     // language resolves month/day/year) and shows the ring.
     await expect(sub(page, 'month')).toBeFocused();
-    expect(await sub(page, 'month').evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(sub(page, 'month'), host(page), '--civic-date-input-focus-ring-color', '--civic-date-input-focus-ring-width');
     // ...and the group border stays in the focus color while any subfield has focus.
     const ring = await tokenColor(sub(page, 'month'), '--civic-date-input-focus-ring-color');
     expect(await sub(page, 'day').evaluate((el) => getComputedStyle(el).borderColor)).toBe(ring);

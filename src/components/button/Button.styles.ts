@@ -45,12 +45,12 @@ export const buttonStyles = css`
   }
 }
 [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-button-focus-ring-width) var(--civic-button-focus-ring-color);
+  outline: var(--civic-button-focus-ring-width) solid var(--civic-button-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=button]:focus-visible {
-    outline: var(--civic-button-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -103,12 +103,12 @@ civic-spinner {
 }
 
 :host([variant=tertiary]) [part=button]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-button-focus-ring-width) var(--civic-button-focus-ring-color);
+  outline: var(--civic-button-focus-ring-width) solid var(--civic-button-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host([variant=tertiary]) [part=button]:focus-visible {
-    outline: var(--civic-button-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

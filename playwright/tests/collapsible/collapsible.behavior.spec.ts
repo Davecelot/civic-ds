@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenSeconds } from '../../helpers/tokens';
+import { tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-collapsible';
 const trigger = (page: Page) => page.locator('civic-collapsible-trigger').locator('[part="trigger"]');
@@ -89,10 +89,10 @@ test.describe('Collapsible', () => {
   test('the focus ring shows for keyboard focus only, in the token color', async ({ page }) => {
     await gotoStory(page, 'components-collapsible--default', TAG);
     await trigger(page).click();
-    expect(await style(page, 'box-shadow')).toBe('none');
+    await expectNoFocusRing(trigger(page));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await style(page, 'box-shadow')).toContain(await tokenColor(page.locator(TAG), '--civic-collapsible-focus-ring-color'));
+    await expectFocusRing(trigger(page), page.locator(TAG), '--civic-collapsible-focus-ring-color', '--civic-collapsible-focus-ring-width');
   });
 
   test('height animates with the motion token, and not with reduced motion', async ({ page }) => {

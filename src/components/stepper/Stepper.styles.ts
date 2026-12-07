@@ -130,12 +130,12 @@ export const stepperStyles = css`
 }
 
 :host(civic-stepper-step) ::slotted(a:focus-visible) {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-stepper-focus-ring-width) var(--civic-stepper-focus-ring-color);
+  outline: var(--civic-stepper-focus-ring-width) solid var(--civic-stepper-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host(civic-stepper-step) ::slotted(a:focus-visible) {
-    outline: var(--civic-stepper-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 

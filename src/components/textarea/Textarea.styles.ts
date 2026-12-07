@@ -69,24 +69,24 @@ export const textareaStyles = css`
 }
 [part=textarea]:focus-visible {
   border-color: var(--civic-textarea-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-textarea-focus-ring-width) var(--civic-textarea-focus-ring-color);
+  outline: var(--civic-textarea-focus-ring-width) solid var(--civic-textarea-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=textarea]:focus-visible {
-    outline: var(--civic-textarea-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=textarea][aria-invalid=true] {
   border-color: var(--civic-textarea-border-invalid);
 }
 [part=textarea][aria-invalid=true]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-textarea-focus-ring-width) var(--civic-textarea-border-invalid);
+  outline: var(--civic-textarea-focus-ring-width) solid var(--civic-textarea-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=textarea][aria-invalid=true]:focus-visible {
-    outline: var(--civic-textarea-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=textarea]:disabled {

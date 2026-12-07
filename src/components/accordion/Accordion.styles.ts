@@ -49,12 +49,12 @@ export const accordionStyles = css`
   text-decoration: underline;
 }
 [part=trigger]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-accordion-focus-ring-width) var(--civic-accordion-focus-ring-color);
+  outline: var(--civic-accordion-focus-ring-width) solid var(--civic-accordion-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=trigger]:focus-visible {
-    outline: var(--civic-accordion-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=trigger]:disabled {

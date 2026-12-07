@@ -1,6 +1,6 @@
 ---
-stage: review
-next: Review behavior, accessibility and parity before moving the status on.
+stage: implement
+next: Green passes after the shared focus-ring change (SB-0137) but C5 cannot attribute it: the change is in src/styles/_a11y.scss, outside the hashed implementation files (docs/engine-issues.md). Move to review once the engine tracks shared styles or the component code next changes.
 approved-by: owner
 approved-on: 2026-12-07
 approved-contract: sha256:3a0d501eb576538e37e07740687cada5e609a371a33e02e524056f844755ea16

@@ -368,7 +368,7 @@
   --civic-border-width-indicator: var(--civic-border-width-2);
   --civic-border-width-none: var(--civic-border-width-0);
   --civic-focus-ring-width: var(--civic-border-width-3);
-  --civic-focus-ring-offset: var(--civic-border-width-0);
+  --civic-focus-ring-offset: var(--civic-border-width-2);
   --civic-elevation-xs: var(--civic-shadow-xs);
   --civic-elevation-sm: var(--civic-shadow-sm);
   --civic-elevation-md: var(--civic-shadow-md);

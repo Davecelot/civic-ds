@@ -55,12 +55,12 @@ export const fileUploadStyles = css`
 }
 [part=dropzone]:focus-within {
   border-color: var(--civic-file-upload-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-file-upload-focus-ring-width) var(--civic-file-upload-focus-ring-color);
+  outline: var(--civic-file-upload-focus-ring-width) solid var(--civic-file-upload-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=dropzone]:focus-within {
-    outline: var(--civic-file-upload-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=dropzone][data-dragover] {
@@ -76,12 +76,12 @@ export const fileUploadStyles = css`
 }
 :host([aria-invalid=true]) [part=dropzone]:focus-within {
   border-color: var(--civic-file-upload-border-invalid);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-file-upload-focus-ring-width) var(--civic-file-upload-border-invalid);
+  outline: var(--civic-file-upload-focus-ring-width) solid var(--civic-file-upload-border-invalid);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host([aria-invalid=true]) [part=dropzone]:focus-within {
-    outline: var(--civic-file-upload-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
@@ -156,12 +156,12 @@ export const fileUploadStyles = css`
   text-decoration: underline;
 }
 [part=remove-action]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-file-upload-focus-ring-width) var(--civic-file-upload-focus-ring-color);
+  outline: var(--civic-file-upload-focus-ring-width) solid var(--civic-file-upload-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=remove-action]:focus-visible {
-    outline: var(--civic-file-upload-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=remove-action]:disabled {

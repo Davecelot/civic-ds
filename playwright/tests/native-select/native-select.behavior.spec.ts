@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInvalidRing } from '../../helpers/a11y';
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
@@ -78,7 +78,7 @@ test.describe('NativeSelect', () => {
     await gotoStory(page, 'components-nativeselect--default', TAG);
     await page.keyboard.press('Tab');
     await expect(select(page)).toBeFocused();
-    expect(await select(page).evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expectFocusRing(select(page), host(page), '--civic-native-select-focus-ring-color', '--civic-native-select-focus-ring-width');
   });
 
   test('hide-label keeps the accessible name', async ({ page }) => {

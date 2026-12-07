@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, axNodes, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, axNodes, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
@@ -224,14 +224,11 @@ test.describe('Tabs', () => {
 
   test('the focus ring shows for keyboard focus only, in the token color', async ({ page }) => {
     await gotoStory(page, 'components-tabs--default', TAG);
-    const ring = await tokenColor(page.locator(TAG), '--civic-tabs-focus-ring-color');
-    const shadow = () => tab(page, 1).evaluate((el) => getComputedStyle(el).boxShadow);
     await tab(page, 1).click();
-    await page.waitForTimeout(300);
-    expect(await shadow()).not.toContain(ring);
+    await expectNoFocusRing(tab(page, 1));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    await expect.poll(shadow).toContain(ring);
+    await expectFocusRing(tab(page, 1), page.locator(TAG), '--civic-tabs-focus-ring-color', '--civic-tabs-focus-ring-width');
   });
 
   test('screen-reader view: arrows move between tabs and select the panel, manual activation waits for enter', async ({ page }) => {

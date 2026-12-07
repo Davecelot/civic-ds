@@ -32,12 +32,12 @@ export const collapsibleStyles = css`
   cursor: pointer;
 }
 [part=trigger]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-collapsible-focus-ring-width) var(--civic-collapsible-focus-ring-color);
+  outline: var(--civic-collapsible-focus-ring-width) solid var(--civic-collapsible-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   [part=trigger]:focus-visible {
-    outline: var(--civic-collapsible-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 [part=trigger]:disabled {

@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenLength, tokenLineHeight, tokenNumber, tokenPx } from '../../helpers/tokens';
 
@@ -140,8 +140,7 @@ test.describe('Badge', () => {
     await page.keyboard.press('Tab');
     const first = variant(page, 'primary');
     expect(await first.evaluate((el) => el.matches(':focus-within') || el === document.activeElement)).toBe(true);
-    const ringColor = await tokenColor(first, '--civic-badge-focus-ring-color');
-    await expect.poll(async () => (await badge(first, ['box-shadow']))['box-shadow']).toContain(ringColor);
+    await expectFocusRing(first.locator('[part="badge"]'), first, '--civic-badge-focus-ring-color', '--civic-badge-focus-ring-width');
     await page.keyboard.press('Enter');
     expect(page.url()).toContain('#badges');
   });

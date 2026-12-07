@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, axNodes, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, axNodes, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
-import { tokenColor, tokenSeconds } from '../../helpers/tokens';
+import { tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-accordion';
 const trigger = (page: Page, nth: number) => page.locator('civic-accordion-trigger').nth(nth).locator('[part="trigger"]');
@@ -175,10 +175,10 @@ test.describe('Accordion', () => {
   test('the focus ring shows for keyboard focus only, in the token color', async ({ page }) => {
     await gotoStory(page, 'components-accordion--default', TAG);
     await trigger(page, 0).click();
-    expect(await trigger(page, 0).evaluate((el) => getComputedStyle(el).boxShadow)).toBe('none');
+    await expectNoFocusRing(trigger(page, 0));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await trigger(page, 0).evaluate((el) => getComputedStyle(el).boxShadow)).toContain(await tokenColor(page.locator(TAG), '--civic-accordion-focus-ring-color'));
+    await expectFocusRing(trigger(page, 0), page.locator(TAG), '--civic-accordion-focus-ring-color', '--civic-accordion-focus-ring-width');
   });
 
   test('height animates with the motion token, and not with reduced motion', async ({ page }) => {

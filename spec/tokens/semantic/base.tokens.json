@@ -495,7 +495,8 @@
         "$value": "{border.width.3}"
       },
       "offset": {
-        "$value": "{border.width.0}"
+        "$value": "{border.width.2}",
+        "$description": "Gap between a control and its focus ring, so the ring never merges into a filled control (SB-0137)."
       }
     }
   },

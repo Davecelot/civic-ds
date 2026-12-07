@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectSolidInvalidRing } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectSolidInvalidRing } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenLength, tokenNumber, tokenPx } from '../../helpers/tokens';
+import { tokenColor, tokenNumber, tokenPx } from '../../helpers/tokens';
 
 const TAG = 'civic-input-group';
 const shell = (page: Page) => page.locator(`${TAG} [part="group"]`).first();
@@ -50,23 +50,23 @@ test.describe('Input Group', () => {
 
   test('focus in the control rings the shell once; an addon button does not', async ({ page }) => {
     await gotoStory(page, 'components-input-group--with-button', TAG);
-    const resting = await shellStyle(page, 'box-shadow');
+    await expectNoFocusRing(shell(page));
     await page.locator('input').focus();
     await expect(shell(page)).toHaveAttribute('data-focused', '');
-    await expect.poll(() => shellStyle(page, 'box-shadow')).toContain(await tokenLength(page.locator(TAG), '--civic-input-group-focus-ring-width'));
+    await expectFocusRing(shell(page), page.locator(TAG), '--civic-input-group-focus-ring-color', '--civic-input-group-focus-ring-width');
+    await expectNoFocusRing(page.locator('input'));
     expect(await shellStyle(page, 'border-top-color')).toBe(await tokenColor(page.locator(TAG), '--civic-input-group-focus-ring-color'));
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Copy link' })).toBeFocused();
     await expect(shell(page)).not.toHaveAttribute('data-focused');
-    await expect.poll(() => shellStyle(page, 'box-shadow')).toBe(resting);
+    await expectNoFocusRing(shell(page));
   });
 
   test('a slotted civic-input shows no second ring when focused', async ({ page }) => {
     await gotoStory(page, 'components-input-group--default', TAG);
     await page.getByRole('textbox', { name: 'Search' }).focus();
     await expect(shell(page)).toHaveAttribute('data-focused', '');
-    const ring = await page.locator('civic-input [part="input"]').evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(ring === 'none' || /0px 0px 0px 0px\s*$|0px 0px 0px 0px/.test(ring)).toBe(true);
+    await expectNoFocusRing(page.locator('civic-input [part="input"]'));
   });
 
   test('validation error marks a slotted civic-input and civic-textarea invalid, not only by color', async ({ page }) => {
@@ -153,11 +153,11 @@ test.describe('Input Group', () => {
     const field = page.getByRole('textbox', { name: 'Message' });
     await field.focus();
     await expect(shell(page)).toHaveAttribute('data-focused', '');
-    await expect.poll(() => shellStyle(page, 'box-shadow')).toContain(await tokenLength(page.locator(TAG), '--civic-input-group-focus-ring-width'));
+    await expectFocusRing(shell(page), page.locator(TAG), '--civic-input-group-focus-ring-color', '--civic-input-group-focus-ring-width');
     const inner = page.locator('civic-textarea [part="textarea"]');
-    // The control's own border and ring fade out through its transition.
+    // The control's own border fades out through its transition, and it draws no ring of its own.
     await expect.poll(() => inner.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe('rgba(0, 0, 0, 0)');
-    await expect.poll(() => inner.evaluate((el) => getComputedStyle(el).boxShadow)).toMatch(/^none$|0px 0px 0px 0px/);
+    await expectNoFocusRing(inner);
     await field.blur();
     await expect(shell(page)).not.toHaveAttribute('data-focused');
     await page.locator('civic-input-group-text').click();

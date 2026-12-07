@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
-import { expect, type CDPSession, type Page } from '@playwright/test';
+import { expect, type CDPSession, type Locator, type Page } from '@playwright/test';
 
 import { gotoStory } from './storybook';
-import { tokenColor } from './tokens';
+import { tokenColor, tokenLength } from './tokens';
 
 // What Chrome sends as an AXValue for the properties read here is a primitive.
 type AXPrimitive = string | number | boolean;
@@ -152,14 +152,49 @@ export const axeViolations = async (page: Page, tagName: string, exclude: string
   );
 };
 
+// The shared focus ring (SB-0137): on keyboard focus the focused part draws a solid outline in the component's
+// focus-ring color and width, set off from the control by the semantic focus-ring offset so it never merges
+// into a filled control. Read from the computed outline, so it follows the brand's tokens.
+export interface FocusRing {
+  style: string;
+  width: string;
+  color: string;
+  offset: string;
+}
+
+export const focusRing = (el: Locator): Promise<FocusRing> =>
+  el.evaluate((node) => {
+    const s = getComputedStyle(node);
+    return { style: s.outlineStyle, width: s.outlineWidth, color: s.outlineColor, offset: s.outlineOffset };
+  });
+
+// No ring: no outline drawn, or one of zero width (a composed control whose shell draws the ring instead).
+export const hasFocusRing = (ring: FocusRing) => ring.style !== 'none' && parseFloat(ring.width) > 0;
+
+// The ring a component's tokens call for; `host` is where the tokens resolve (usually the component's host).
+export const expectedFocusRing = async (host: Locator, colorToken: string, widthToken: string): Promise<FocusRing> => ({
+  style: 'solid',
+  width: await tokenLength(host, widthToken),
+  color: await tokenColor(host, colorToken),
+  offset: await tokenLength(host, '--civic-focus-ring-offset'),
+});
+
+export async function expectFocusRing(el: Locator, host: Locator, colorToken: string, widthToken: string, message?: string) {
+  const expected = await expectedFocusRing(host, colorToken, widthToken);
+  await expect.poll(() => focusRing(el), { message }).toEqual(expected);
+}
+
+export async function expectNoFocusRing(el: Locator, message?: string) {
+  await expect.poll(async () => hasFocusRing(await focusRing(el)), { message }).toBe(false);
+}
+
 // Focus on an invalid control must look different from the invalid control at rest (WCAG 2.4.7, 1.4.11):
-// the ring is drawn solid in the invalid color, not as a faint tint of it.
+// the ring is drawn solid in the invalid color, not as a faint tint of it, at the component's ring width.
 export async function expectSolidInvalidRing(page: Page, story: string, tag: string, part: string, token: string) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await gotoStory(page, story, tag);
   const host = page.locator(tag).first();
   await page.keyboard.press('Shift');
   await host.locator('input, textarea, select').first().focus();
-  const ring = await host.locator(`[part="${part}"]`).evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(ring).toContain(await tokenColor(host, token));
+  await expectFocusRing(host.locator(`[part="${part}"]`), host, token, `--${tag}-focus-ring-width`);
 }

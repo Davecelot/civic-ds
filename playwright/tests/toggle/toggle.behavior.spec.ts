@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations, expectScreenReaderView } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
 import { tokenColor, tokenPx } from '../../helpers/tokens';
@@ -107,19 +107,18 @@ test.describe('Toggle', () => {
   test('the focus ring shows for keyboard focus only', async ({ page }) => {
     await gotoStory(page, 'components-toggle--default', TAG);
     await inner(page).click();
-    expect(await style(page, 'box-shadow')).toBe('none');
+    await expectNoFocusRing(inner(page));
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await style(page, 'box-shadow')).not.toBe('none');
+    await expectFocusRing(inner(page), page.locator(TAG).first(), '--civic-toggle-focus-ring-color', '--civic-toggle-focus-ring-width');
   });
 
   test('the tertiary variant shows the focus ring too', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoStory(page, 'components-toggle--default', TAG);
     await page.locator(TAG).first().evaluate((el) => el.setAttribute('variant', 'tertiary'));
-    const ring = await tokenColor(page.locator(TAG).first(), '--civic-toggle-focus-ring-color');
     await page.keyboard.press('Tab');
-    expect(await style(page, 'box-shadow')).toContain(ring);
+    await expectFocusRing(inner(page), page.locator(TAG).first(), '--civic-toggle-focus-ring-color', '--civic-toggle-focus-ring-width');
   });
 
   test('in forced colors the pressed toggle is filled with a system highlight', async ({ page }) => {

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../../fixtures';
-import { axeViolations } from '../../helpers/a11y';
+import { axeViolations, expectFocusRing, expectNoFocusRing } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
 import { tokenColor, tokenPx } from '../../helpers/tokens';
@@ -139,10 +139,10 @@ test.describe('Pagination', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // no transition to wait out
     await gotoStory(page, 'components-pagination--default', TAG);
     await link(page, 'civic-pagination-link', 0).click();
-    expect(await css(page, 'civic-pagination-link', 'box-shadow')).toBe('none');
+    await expectNoFocusRing(link(page, 'civic-pagination-link', 0));
     await page.keyboard.press('Tab');
     await expect(link(page, 'civic-pagination-link', 1)).toBeFocused();
-    await expect.poll(() => css(page, 'civic-pagination-link', 'box-shadow', 1)).toContain(await tokenColor(page.locator(TAG), '--civic-pagination-focus-ring-color'));
+    await expectFocusRing(link(page, 'civic-pagination-link', 1), page.locator(TAG), '--civic-pagination-focus-ring-color', '--civic-pagination-focus-ring-width');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await expect(link(page, 'civic-pagination-next')).toBeFocused();

@@ -541,7 +541,6 @@
         "contract:toggle-group",
         "contrast",
         "patterns",
-        "specs",
         "stories"
       ]
     },
@@ -669,6 +668,7 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
+        "specs",
         "stories"
       ]
     },

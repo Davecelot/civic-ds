@@ -56,12 +56,12 @@ export const itemStyles = css`
 
 :host(civic-item) a[part=item]:focus-visible {
   border-color: var(--civic-item-focus-ring-color);
-  outline: none;
-  box-shadow: 0 0 0 var(--civic-item-focus-ring-width) var(--civic-item-focus-ring-color);
+  outline: var(--civic-item-focus-ring-width) solid var(--civic-item-focus-ring-color);
+  outline-offset: var(--civic-focus-ring-offset);
 }
 @media (forced-colors: active) {
   :host(civic-item) a[part=item]:focus-visible {
-    outline: var(--civic-item-focus-ring-width) solid CanvasText;
+    outline-color: CanvasText;
   }
 }
 
