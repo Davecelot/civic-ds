@@ -1,0 +1,21 @@
+/* Stone-course edge (SB-0137): the one owned shape, where a colour band meets the page.
+   Put .civic-stone-edge on the band. The pseudo-element paints the band colour through the
+   edge tile as a mask, so the courses hang below the band and the page shows in the joints.
+   Tile: 128 x 16 units, two dry-stone courses with thin offset joints: an even upper course (depth 8) and an irregular lower one (depth 12.5-16), never square teeth; repeats horizontally every 128px at 16px tall (scale both together to keep the proportions). Decorative, at most once per view. */
+.civic-stone-edge {
+  position: relative;
+}
+
+.civic-stone-edge::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  block-size: 16px;
+  /* color.band-edge is the band in light and one step lighter in dark, so the edge stays visible on the page.
+     Override --civic-stone-edge-color for a band of another colour. */
+  background-color: var(--civic-stone-edge-color, var(--civic-color-band-edge, var(--civic-color-band)));
+  -webkit-mask: url("stone-course-edge.svg") repeat-x 0 0 / 128px 16px;
+  mask: url("stone-course-edge.svg") repeat-x 0 0 / 128px 16px;
+  pointer-events: none;
+}

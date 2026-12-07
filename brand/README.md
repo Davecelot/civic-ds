@@ -43,12 +43,13 @@ Use the stone courses quietly. They go behind the band in a hero or footer at lo
 
 ## Illustration
 
-Pictograms (L1) and spot illustrations (L2) live in [`illustration/`](illustration/README.md), drawn from the mark's horizon and stone courses and coloured only through the `illustration.*` tokens (SB-0137). Read its README before drawing or placing any artwork.
+Pictograms (L1) and spot illustrations (L2) live in the `illustration/` folder, drawn from the mark's horizon and stone courses and coloured only through the `illustration.*` tokens (SB-0137). Read its README before drawing or placing any artwork.
 
 ## Imagery
 
 - Prefer landscape, buildings, paths and hands at work over posed portraits. When you show people, show residents doing ordinary things, with consent recorded.
-- Use only photographs you own or that carry a clear CC0 or CC BY licence, and record each image's source next to the file. The demonstration ships no photographs. It uses the motif and flat colour fields where a photo would go.
+- Use only photographs you own or that carry a clear CC0 or CC BY licence, and record each image's source in the imagery ledger, `evidence/brand/imagery/SOURCES.md`. The demonstration ships four CC0 photographs from Wikimedia Commons in the `imagery/` folder, as WebP and AVIF. Where no photo fits, use the motif tile and flat colour fields.
+- Treat every photo the same way: about 10% desaturated (`imagery.saturation`), never text on top, and cut by the stone-course edge only at a hero (SB-0137).
 - Crop with Aspect Ratio (16:9 for heroes, 4:3 for cards). Alt text says what the image shows and why it is on the page. A purely decorative image takes an empty `alt`.
 
 ## Voice
