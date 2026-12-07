@@ -1,6 +1,10 @@
 ---
-stage: plan
-next: Approval recorded next; then token step 1 and test-first implementation.
+stage: test
+next: Write the behavior tests and confirm they fail for the intended reason.
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:643c654bdf344b417717d63aff5e9f6dc4ee3bc4e1e4249fee764ef652d8fcf6
+approved-plan: sha256:51e1c17c0bede7291c51eb1b1c6e11182619c7b2b90e10d2b289cb295bce25cd
 ---
 
 # Plan: Illustration (planning gate)
