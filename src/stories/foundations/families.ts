@@ -10,7 +10,7 @@ export const PAGES: FoundationPage[] = [
   { id: 'spacing', title: 'Spacing', prefixes: ['space'] },
   { id: 'radius', title: 'Radius', prefixes: ['radius'] },
   { id: 'border-width', title: 'Border width', prefixes: ['border', 'border-width', 'focus'] },
-  { id: 'opacity', title: 'Opacity', prefixes: ['opacity'] },
+  { id: 'opacity', title: 'Opacity', prefixes: ['opacity', 'imagery'] },
   { id: 'elevation', title: 'Elevation', prefixes: ['shadow', 'elevation'] },
   { id: 'motion', title: 'Motion', prefixes: ['duration', 'easing', 'motion'] },
   { id: 'density', title: 'Density', prefixes: ['size'] },

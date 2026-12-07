@@ -663,6 +663,31 @@
       "line-height": {
         "$value": "{font.line-height.body}"
       }
+    },
+    "media": {
+      "bg": {
+        "$value": "{illustration.surface}"
+      },
+      "motif": {
+        "$value": "{color.band-motif}"
+      },
+      "saturation": {
+        "$value": "{imagery.saturation}"
+      },
+      "credit": {
+        "fg": {
+          "$value": "{color.muted-foreground}"
+        },
+        "font-size": {
+          "$value": "{font.size.caption}"
+        },
+        "line-height": {
+          "$value": "{font.line-height.caption}"
+        },
+        "gap": {
+          "$value": "{space.stack.sm}"
+        }
+      }
     }
   },
   "checkbox": {

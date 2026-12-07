@@ -55,7 +55,9 @@ test.describe('Input Group', () => {
     await expect(shell(page)).toHaveAttribute('data-focused', '');
     await expectFocusRing(shell(page), page.locator(TAG), '--civic-input-group-focus-ring-color', '--civic-input-group-focus-ring-width');
     await expectNoFocusRing(page.locator('input'));
-    expect(await shellStyle(page, 'border-top-color')).toBe(await tokenColor(page.locator(TAG), '--civic-input-group-focus-ring-color'));
+    // The shell border eases to the ring colour over the control transition; read it once settled.
+    const ringColor = await tokenColor(page.locator(TAG), '--civic-input-group-focus-ring-color');
+    await expect.poll(() => shellStyle(page, 'border-top-color')).toBe(ringColor);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Copy link' })).toBeFocused();
     await expect(shell(page)).not.toHaveAttribute('data-focused');

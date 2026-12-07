@@ -231,7 +231,7 @@
   --civic-color-border: var(--civic-color-neutral-200);
   --civic-color-input: var(--civic-color-neutral-500); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11). */
   --civic-color-input-background: var(--civic-color-white);
-  --civic-color-ring: var(--civic-color-neutral-500); /** Deviation from shadcn (neutral-400 at 50%): the focus indicator needs 3:1 (WCAG 1.4.11, 2.4.13). */
+  --civic-color-ring: var(--civic-color-brand-600); /** Focus indicator (SB-0137): the brand slate, distinct from input borders and hint text; needs 3:1 against the surface (WCAG 1.4.11, 2.4.13). */
   --civic-color-sidebar: var(--civic-color-neutral-50);
   --civic-color-sidebar-foreground: var(--civic-color-neutral-950);
   --civic-color-sidebar-border: var(--civic-color-neutral-200);
@@ -243,6 +243,7 @@
   --civic-color-highlight-subtle-foreground: var(--civic-color-heather-700);
   --civic-color-landscape: var(--civic-color-moss-600);
   --civic-color-band-motif: var(--civic-color-brand-700);
+  --civic-color-band-edge: var(--civic-color-brand-800); /** Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text. */
   --civic-opacity-disabled: var(--civic-opacity-50);
   --civic-opacity-pulse: var(--civic-opacity-50);
   --civic-opacity-none: var(--civic-opacity-0); /** Zero, so a 0 in the design file is bound to a token instead of left unlinked. */
@@ -391,6 +392,7 @@
   --civic-layout-grid-columns: var(--civic-grid-columns);
   --civic-layout-grid-gutter: var(--civic-grid-gutter);
   --civic-layout-grid-margin: var(--civic-grid-margin);
+  --civic-imagery-saturation: var(--civic-opacity-90); /** Saturation factor for documentary photos inside saturate(): about 10% desaturation (SB-0137 point 4). Aliases the 0.9 number foundation; it is not an opacity. */
   --civic-illustration-surface: var(--civic-color-brand-100);
   --civic-illustration-ink: var(--civic-color-brand-800);
   --civic-illustration-fill-subtle: var(--civic-color-neutral-200);
@@ -605,6 +607,13 @@
   --civic-card-description-fg: var(--civic-color-muted-foreground);
   --civic-card-description-font-size: var(--civic-font-size-body);
   --civic-card-description-line-height: var(--civic-font-line-height-body);
+  --civic-card-media-bg: var(--civic-illustration-surface);
+  --civic-card-media-motif: var(--civic-color-band-motif);
+  --civic-card-media-saturation: var(--civic-imagery-saturation);
+  --civic-card-media-credit-fg: var(--civic-color-muted-foreground);
+  --civic-card-media-credit-font-size: var(--civic-font-size-caption);
+  --civic-card-media-credit-line-height: var(--civic-font-line-height-caption);
+  --civic-card-media-credit-gap: var(--civic-space-stack-sm);
   --civic-checkbox-font-family: var(--civic-font-family-body);
   --civic-checkbox-size: var(--civic-size-icon-default);
   --civic-checkbox-radius: var(--civic-radius-xsmall);
@@ -1417,7 +1426,7 @@
   --civic-color-border: var(--civic-color-neutral-800);
   --civic-color-input: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11); neutral.400 keeps the affordance visible in dark mode without reading as focus. */
   --civic-color-input-background: var(--civic-color-neutral-900);
-  --civic-color-ring: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-400 at 50%): the focus indicator needs 3:1 (WCAG 1.4.11, 2.4.13). */
+  --civic-color-ring: var(--civic-color-brand-300); /** Focus indicator (SB-0137): the brand slate, distinct from input borders and hint text; needs 3:1 against the surface (WCAG 1.4.11, 2.4.13). */
   --civic-color-sidebar: var(--civic-color-neutral-900);
   --civic-color-sidebar-foreground: var(--civic-color-neutral-50);
   --civic-color-sidebar-border: var(--civic-color-neutral-800);
@@ -1429,9 +1438,10 @@
   --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
   --civic-color-landscape: var(--civic-color-moss-300);
   --civic-color-band-motif: var(--civic-color-brand-800);
+  --civic-color-band-edge: var(--civic-color-brand-700); /** Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text. */
   --civic-illustration-surface: var(--civic-color-brand-900);
   --civic-illustration-ink: var(--civic-color-brand-200);
-  --civic-illustration-fill-subtle: var(--civic-color-brand-800);
+  --civic-illustration-fill-subtle: var(--civic-color-brand-700);
   --civic-illustration-fill-strong: var(--civic-color-brand-400);
   --civic-illustration-accent: var(--civic-color-heather-300);
   --civic-illustration-landscape: var(--civic-color-moss-400);
@@ -1465,7 +1475,7 @@
     --civic-color-border: var(--civic-color-neutral-800);
     --civic-color-input: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11); neutral.400 keeps the affordance visible in dark mode without reading as focus. */
     --civic-color-input-background: var(--civic-color-neutral-900);
-    --civic-color-ring: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-400 at 50%): the focus indicator needs 3:1 (WCAG 1.4.11, 2.4.13). */
+    --civic-color-ring: var(--civic-color-brand-300); /** Focus indicator (SB-0137): the brand slate, distinct from input borders and hint text; needs 3:1 against the surface (WCAG 1.4.11, 2.4.13). */
     --civic-color-sidebar: var(--civic-color-neutral-900);
     --civic-color-sidebar-foreground: var(--civic-color-neutral-50);
     --civic-color-sidebar-border: var(--civic-color-neutral-800);
@@ -1477,9 +1487,10 @@
     --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
     --civic-color-landscape: var(--civic-color-moss-300);
     --civic-color-band-motif: var(--civic-color-brand-800);
+    --civic-color-band-edge: var(--civic-color-brand-700); /** Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text. */
     --civic-illustration-surface: var(--civic-color-brand-900);
     --civic-illustration-ink: var(--civic-color-brand-200);
-    --civic-illustration-fill-subtle: var(--civic-color-brand-800);
+    --civic-illustration-fill-subtle: var(--civic-color-brand-700);
     --civic-illustration-fill-strong: var(--civic-color-brand-400);
     --civic-illustration-accent: var(--civic-color-heather-300);
     --civic-illustration-landscape: var(--civic-color-moss-400);

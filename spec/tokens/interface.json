@@ -159,7 +159,9 @@
       "type": "color",
       "in": "modes",
       "usedBy": [
-        "patterns"
+        "contract:card",
+        "patterns",
+        "specs"
       ]
     },
     "color.band-muted-foreground": {
@@ -753,6 +755,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -801,7 +804,9 @@
       "in": "base",
       "usedBy": [
         "contract:badge",
-        "contract:sidebar"
+        "contract:card",
+        "contract:sidebar",
+        "patterns"
       ]
     },
     "font.line-height.control": {
@@ -957,10 +962,12 @@
       "usedBy": [
         "contract:avatar",
         "contract:badge",
+        "contract:card",
         "contract:command",
         "contract:kbd",
         "contract:sidebar",
         "contract:stepper",
+        "patterns",
         "stories"
       ]
     },
@@ -1195,9 +1202,21 @@
       "type": "color",
       "in": "modes",
       "usedBy": [
+        "contract:card",
         "contract:illustration",
         "contrast",
+        "patterns",
+        "specs",
         "stories"
+      ]
+    },
+    "imagery.saturation": {
+      "type": "number",
+      "in": "base",
+      "usedBy": [
+        "contract:card",
+        "patterns",
+        "specs"
       ]
     },
     "layer.base": {
@@ -1211,7 +1230,8 @@
       "type": "number",
       "in": "base",
       "usedBy": [
-        "brand-links"
+        "brand-links",
+        "patterns"
       ]
     },
     "layer.modal": {
@@ -1268,7 +1288,8 @@
         "contract:tabs",
         "contract:textarea",
         "contract:toggle",
-        "contract:toggle-group"
+        "contract:toggle-group",
+        "patterns"
       ]
     },
     "motion.duration.instant": {
@@ -1307,7 +1328,8 @@
       "type": "duration",
       "in": "base",
       "usedBy": [
-        "brand-links"
+        "brand-links",
+        "patterns"
       ]
     },
     "motion.easing.enter": {
@@ -1325,6 +1347,13 @@
       "usedBy": [
         "brand-links",
         "contract:dialog"
+      ]
+    },
+    "motion.easing.expressive": {
+      "type": "cubicBezier",
+      "in": "base",
+      "usedBy": [
+        "patterns"
       ]
     },
     "motion.easing.linear": {
@@ -1362,7 +1391,8 @@
         "contract:tabs",
         "contract:textarea",
         "contract:toggle",
-        "contract:toggle-group"
+        "contract:toggle-group",
+        "patterns"
       ]
     },
     "opacity.disabled": {
@@ -2085,7 +2115,8 @@
         "contract:empty",
         "contract:error-summary",
         "contract:item",
-        "patterns"
+        "patterns",
+        "stories"
       ]
     },
     "space.stack.md": {

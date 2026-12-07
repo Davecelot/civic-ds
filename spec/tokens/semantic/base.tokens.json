@@ -603,5 +603,12 @@
         "$value": "{grid.margin}"
       }
     }
+  },
+  "imagery": {
+    "saturation": {
+      "$value": "{opacity.90}",
+      "$type": "number",
+      "$description": "Saturation factor for documentary photos inside saturate(): about 10% desaturation (SB-0137 point 4). Aliases the 0.9 number foundation; it is not an opacity."
+    }
   }
 }
