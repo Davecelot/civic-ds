@@ -7,6 +7,9 @@ import type { PhotoId } from './media';
 import markSvg from '../../../brand/saint-oradoux-mark.svg?raw';
 import coursesSvg from '../../../brand/stone-courses.svg?raw';
 import {
+  associations,
+  associationsIntro,
+  associationsOutro,
   civil,
   commune,
   CONTACT,
@@ -21,10 +24,12 @@ import {
   meetings,
   nearbyPlaces,
   news,
+  portal,
   serviceGroups,
   tasks,
   topics,
   waste,
+  weatherAlert,
 } from './content';
 import { PHOTOS, picture } from './media';
 
@@ -44,6 +49,8 @@ export type ShowcasePage =
   | 'civil'
   | 'waste'
   | 'mairie'
+  | 'portal'
+  | 'associations'
   | 'contact'
   | 'accessibility'
   | 'search'
@@ -82,6 +89,8 @@ const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'civil', title: 'Civil registry (état civil)' },
   { id: 'waste', title: 'Waste and recycling' },
   { id: 'mairie', title: 'Town hall and contacts' },
+  { id: 'portal', title: 'E-services portal', nav: 'Portal' },
+  { id: 'associations', title: 'Associations' },
   { id: 'contact', title: 'Contact the town hall', nav: 'Contact' },
   { id: 'accessibility', title: 'Accessibility statement' },
   { id: 'search', title: 'Search results' },
@@ -306,6 +315,12 @@ const home = (c: Ctx) => {
       <civic-input class="ms-search__input" type="search" name="q" label="Search the site" placeholder="For example: bins"></civic-input>
       <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#search"' : 'type="submit"'}>Search</civic-button>`;
   return `
+<div class="ms-wrap ms-section">
+  <civic-alert feedback="danger">
+    <civic-alert-title>${weatherAlert.title}</civic-alert-title>
+    <civic-alert-description>${weatherAlert.text}</civic-alert-description>
+  </civic-alert>
+</div>
 <section class="ms-hero civic-stone-edge" aria-labelledby="ms-hero-title">
   <div class="ms-wrap ms-hero__inner">
     <div class="ms-hero__copy">
@@ -747,6 +762,84 @@ ${pageHead(c, 'Town hall and contacts', 'Who to contact for what, opening hours,
   </aside>
 </div>`;
 
+/** E-services portal: a static sign-in demonstration like the contact form. The form submits
+ *  nowhere; the failed state is a second static panel (error summary + fields with error
+ *  messages) so both states can be seen at once, as the contact form shows its confirmation. */
+const portalPage = (c: Ctx) => `
+${pageHead(c, 'E-services portal', portal.lead)}
+<div class="ms-wrap ms-split">
+  <div class="ms-stack">
+    <section class="ms-section" aria-labelledby="ms-portal-signin">
+      <civic-typography kind="h2" id="ms-portal-signin">${portal.signin.legend}</civic-typography>
+      <civic-alert>
+        <civic-alert-title>${portal.demo.title}</civic-alert-title>
+        <civic-alert-description>${portal.demo.text}</civic-alert-description>
+      </civic-alert>
+      <form class="ms-form" action="${href(c, 'portal')}" onsubmit="return false">
+        <civic-field-set legend="Sign in">
+          <civic-field-group>
+            <civic-input id="portal-email" name="email" type="email" label="${portal.signin.email}" autocomplete="username" required></civic-input>
+            <civic-input id="portal-password" name="password" type="password" label="${portal.signin.password}" autocomplete="current-password" required></civic-input>
+            <civic-checkbox name="remember" label="${portal.signin.remember}"></civic-checkbox>
+          </civic-field-group>
+        </civic-field-set>
+        <civic-button type="submit">${portal.signin.submit}</civic-button>
+        <p class="ms-meta">${portal.signin.forgot}</p>
+      </form>
+    </section>
+    <section class="ms-section" aria-labelledby="ms-portal-failed">
+      <civic-typography kind="h2" id="ms-portal-failed">${portal.failed.intro}</civic-typography>
+      <p class="ms-meta">${portal.failed.note}</p>
+      <civic-error-summary heading="${portal.failed.heading}" description="${portal.failed.description}">
+        <li><a href="#portal-failed-email">Enter your email address</a></li>
+        <li><a href="#portal-failed-password">Enter your password</a></li>
+      </civic-error-summary>
+      <form class="ms-form" action="${href(c, 'portal')}" onsubmit="return false">
+        <civic-field-group>
+          <civic-input id="portal-failed-email" name="failed-email" type="email" label="${portal.signin.email}" error-message="${portal.failed.emailError}" required></civic-input>
+          <civic-input id="portal-failed-password" name="failed-password" type="password" label="${portal.signin.password}" error-message="${portal.failed.passwordError}" required></civic-input>
+        </civic-field-group>
+      </form>
+    </section>
+  </div>
+  <aside class="ms-section ms-aside" aria-labelledby="ms-portal-new">
+    <h2 id="ms-portal-new" class="ms-h2">${portal.account.title}</h2>
+    <civic-illustration asset="spot/first-use" size="small"></civic-illustration>
+    <civic-typography kind="p">${portal.account.text}</civic-typography>
+    <p><civic-button variant="secondary">${portal.account.button}</civic-button></p>
+    <h3 class="ms-h3">${portal.france.title}</h3>
+    <civic-typography kind="p">${portal.france.text}</civic-typography>
+    <p><civic-button variant="secondary">${portal.france.button}</civic-button></p>
+  </aside>
+</div>`;
+
+/** Associations directory: eight invented village associations as items, one pictogram each
+ *  (L1, never inside a link — the items themselves carry none), a fictional contact point and
+ *  the meeting cadence, and the event dates reused from the home page's data. */
+const associationsPage = (c: Ctx) => `
+${pageHead(c, 'Associations', 'The clubs and committees that run village life, where they meet and how to join.')}
+<div class="ms-wrap ms-stack">
+  <civic-typography kind="p">${associationsIntro}</civic-typography>
+  <section class="ms-section" aria-labelledby="ms-associations-list">
+    <civic-typography kind="h2" id="ms-associations-list">The associations</civic-typography>
+    <civic-item-group>
+      ${associations
+        .map(
+          (a) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/${a.pictogram}" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${a.name}</civic-item-title><civic-item-description>${a.activity}</civic-item-description><span class="ms-meta"><strong>Contact</strong> ${a.contact} · <strong>Meets</strong> ${a.meeting}</span></civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+  </section>
+  <civic-alert>
+    <civic-alert-title>${associationsOutro.title}</civic-alert-title>
+    <civic-alert-description>${associationsOutro.text}</civic-alert-description>
+    <civic-alert-action><civic-button size="small" variant="tertiary" href="${href(c, 'contact')}">${associationsOutro.action}</civic-button></civic-alert-action>
+  </civic-alert>
+</div>`;
+
 const contact = (c: Ctx) => `
 ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, or come to the counter. We reply to messages within five working days.')}
 <div class="ms-wrap ms-split">
@@ -860,6 +953,8 @@ const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   civil: civilPage,
   waste: wastePage,
   mairie: mairiePage,
+  portal: portalPage,
+  associations: associationsPage,
   contact,
   accessibility,
   search,
@@ -919,7 +1014,7 @@ const meta: Meta = {
       story: { inline: false, iframeHeight: 900 },
       description: {
         component:
-          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home, services, news, an article, council, official notices and documents, the civil registry, waste and recycling, town hall contacts, contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
+          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home with a seasonal weather-alert banner, services, news, an article, council, official notices and documents, the civil registry, waste and recycling, town hall contacts, a static e-services portal (sign-in demonstration with a FranceConnect-style aside and a failed-sign-in state), an associations directory, contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
       },
     },
   },
@@ -937,6 +1032,8 @@ export const Documents: Story = { name: 'Official notices and documents', render
 export const Civil: Story = { name: 'Civil registry (état civil)', render: () => renderShowcasePage('civil') };
 export const Waste: Story = { name: 'Waste and recycling', render: () => renderShowcasePage('waste') };
 export const Mairie: Story = { name: 'Town hall and contacts', render: () => renderShowcasePage('mairie') };
+export const Portal: Story = { name: 'E-services portal (sign in)', render: () => renderShowcasePage('portal') };
+export const Associations: Story = { render: () => renderShowcasePage('associations') };
 export const Contact: Story = { render: () => renderShowcasePage('contact') };
 export const AccessibilityStatement: Story = { render: () => renderShowcasePage('accessibility') };
 export const Search: Story = { name: 'Search (no results)', render: () => renderShowcasePage('search') };

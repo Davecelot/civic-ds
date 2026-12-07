@@ -71,7 +71,7 @@ export const localLife: string[] = [
   'The parish church is dedicated to Saint-Oradour.',
 ];
 
-type Task = { title: string; text: string; page: 'services' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'permit' };
+type Task = { title: string; text: string; page: 'services' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'associations' | 'permit' };
 
 export const tasks: Task[] = [
   { title: 'Book the village hall', text: 'Check free dates and reserve the salle des fêtes.', page: 'services' },
@@ -231,7 +231,7 @@ export const hours: [string, string][] = [
 type ServiceGroup = {
   title: string;
   id: string;
-  items: { title: string; text: string; badges: string[]; page: 'services' | 'news' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'permit' }[];
+  items: { title: string; text: string; badges: string[]; page: 'services' | 'news' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'associations' | 'permit' }[];
 };
 
 export const serviceGroups: ServiceGroup[] = [
@@ -338,6 +338,24 @@ export const serviceGroups: ServiceGroup[] = [
     ],
   },
   {
+    title: 'Associations and clubs',
+    id: 'associations',
+    items: [
+      {
+        title: 'Find a local association',
+        text: 'The comité des fêtes, the chasse, the parents d’élèves and the others: contacts and meeting times.',
+        badges: ['Information'],
+        page: 'associations',
+      },
+      {
+        title: 'Book the village hall for your association',
+        text: 'Meetings, loto evenings and the annual repas.',
+        badges: ['Online', 'At the counter'],
+        page: 'contact',
+      },
+    ],
+  },
+  {
     title: 'Nearby services',
     id: 'nearby',
     items: [
@@ -368,7 +386,7 @@ type Topic = {
   title: string;
   text: string;
   pictogram: string;
-  to: 'services' | 'waste' | 'mairie' | 'contact' | 'accessibility' | 'documents' | 'civil' | 'permit' | `#${string}`;
+  to: 'services' | 'waste' | 'mairie' | 'contact' | 'accessibility' | 'documents' | 'civil' | 'associations' | 'permit' | `#${string}`;
 };
 
 export const topics: Topic[] = [
@@ -395,6 +413,12 @@ export const topics: Topic[] = [
     text: 'Canteen, the village hall and the electoral roll.',
     pictogram: 'library',
     to: '#community',
+  },
+  {
+    title: 'Associations and clubs',
+    text: 'The comité des fêtes, the chasse, the parents d’élèves and the others.',
+    pictogram: 'library',
+    to: '#associations',
   },
   {
     title: 'Nearby services',
@@ -669,5 +693,154 @@ export const civil = {
    *  listed through nearbyPlaces at render time — never duplicated here. */
   domicileNote:
     'A certificate is delivered by the mairie of your domicile (or of the place of the event, for a birth or a death). If you live in one of the communes next door, your mairie handles it — they are listed with their services below.',
+};
+
+// ---------------------------------------------------------------------------
+// Home weather alert. A seasonal demonstration banner: the vigilance bulletin
+// itself is invented (a real site would republish Météo-France), dated inside
+// the December 2026 window and marked as a demonstration. The alert component
+// has no dismiss affordance, so the banner stays on the page by design.
+// ---------------------------------------------------------------------------
+
+export const weatherAlert = {
+  title: 'Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)',
+  text:
+    'This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall.',
+};
+
+// ---------------------------------------------------------------------------
+// Associations directory. Eight village associations, all invented: the names
+// of the people are fictional, the contact addresses are .example, and the
+// event dates are the ones already on the home page (never duplicated data).
+// ---------------------------------------------------------------------------
+
+export type Association = {
+  name: string;
+  pictogram: string;
+  activity: string;
+  contact: string;
+  meeting: string;
+};
+
+export const associations: Association[] = [
+  {
+    name: 'Comité des fêtes',
+    pictogram: 'news',
+    activity:
+      'Runs the village’s big days: the winter market indoors, the Feu de la Saint-Jean (23 June) and the summer brocante and vide-grenier (11 July).',
+    contact: 'Marlène Roux, president, via the town hall or fetes@saint-oradoux-pres-crocq.example',
+    meeting: 'First Monday of the month, 18:30, village hall',
+  },
+  {
+    name: 'Société de chasse La Plaine',
+    pictogram: 'park',
+    activity:
+      'Organises the hunting rounds on the communal woods and the neighbouring plots, keeps the grass strips cut along them, and shares the autumn firewood lots.',
+    contact: 'Émile Roussel, president, by phone through the town hall',
+    meeting: 'Second Friday of the month, 20:00, village hall, September to February',
+  },
+  {
+    name: 'Anciens combattants',
+    pictogram: 'document',
+    activity:
+      'Holds the remembrance ceremonies on 8 May and 11 November at the monument by the church, and keeps the commemorative register.',
+    contact: 'Henriette Lambert, president, via the town hall',
+    meeting: 'Four times a year, before each ceremony, at members’ homes',
+  },
+  {
+    name: 'Parents d’élèves',
+    pictogram: 'library',
+    activity:
+      'Raises money for the school bus to Crocq with the annual loto (the autumn one filled the village hall) and the February loto of the associations.',
+    contact: 'Claire Bonal, president, parents@saint-oradoux-pres-crocq.example',
+    meeting: 'Once a term, at the school in Crocq',
+  },
+  {
+    name: 'Comité de jumelage',
+    pictogram: 'transport',
+    activity:
+      'Keeps the address book of the former twinning with a small Bavarian commune, paused since 2019. It writes twice a year and hopes to find a new partner town.',
+    contact: 'Gilbert Fontane, secretary, via the town hall',
+    meeting: 'Twice a year, when the letters arrive',
+  },
+  {
+    name: 'Amicale bouliste',
+    pictogram: 'park',
+    activity:
+      'Plays pétanque on the terrain behind the village hall every fine evening from May, with a concours in July during the brocante.',
+    contact: 'Robert Dumas, president, at the terrain',
+    meeting: 'Thursday evenings from May to September, from 18:00',
+  },
+  {
+    name: 'Randonneurs du Chemin du Chanvre',
+    pictogram: 'park',
+    activity:
+      'Walks the 8 km marked footpath past the foulon, repainted the waymarkers with the commune in October, and keeps an eye on the stiles.',
+    contact: 'Léonie Bard, contact person, via the town hall',
+    meeting: 'One Sunday a month, 14:00, town hall car park',
+  },
+  {
+    name: 'Bibliothèque volunteers',
+    pictogram: 'library',
+    activity:
+      'Stuffs and opens the book cupboard at the back of the village hall — the small shelf of the intercommunal médiathèque — on Saturday mornings.',
+    contact: 'Marius Teillat, volunteer in charge, via the médiathèque at Crocq',
+    meeting: 'Saturday mornings, 10:00–12:00, book cupboard',
+  },
+];
+
+export const associationsIntro =
+  'In a commune of a hundred and nine inhabitants, the associations do a great deal of the work: the fêtes, the loto, the walks and the book cupboard. Every contact named below is a fictional person, as everywhere on this site, and the addresses are .example ones. To add your association or correct an entry, write to the town hall.';
+
+export const associationsOutro = {
+  title: 'Starting something new, or need a room?',
+  text:
+    'An association is declared at the mairie of the commune’s seat with a simple form — the town hall secretariat walks you through it. The village hall can be booked for meetings, loto evenings and the annual repas.',
+  action: 'Book the village hall',
+};
+
+// ---------------------------------------------------------------------------
+// E-services portal (sign in). A static demonstration: no authentication script
+// exists, so the form submits nowhere and the failed state is rendered as a
+// second, equally static panel. The real journeys it would open are the Permit
+// Journey and Report a problem patterns; they are linked in copy only.
+// ---------------------------------------------------------------------------
+
+export const portal = {
+  lead:
+    'One door for the online services: sign in to track your permit applications and follow the problems you have reported. Most town hall services stay open to everyone without an account.',
+  demo: {
+    title: 'Demonstration portal',
+    text:
+      'This portal is part of the fictional site, so nothing is sent and nothing is checked. The permit application and problem reports it would open are demonstrated in the Permit Journey and Report a problem patterns of the documentation.',
+  },
+  signin: {
+    legend: 'Sign in',
+    email: 'Email address',
+    password: 'Password',
+    remember: 'Remember me on this device',
+    submit: 'Sign in',
+    forgot: 'Forgot your password? Ask the town hall during opening hours.',
+  },
+  france: {
+    title: 'FranceConnect (demonstration)',
+    text:
+      'A real portal offers FranceConnect, the national identity service, so you can sign in with an account you already trust. This button is a stand-in: it opens nothing, and this fictional commune site is not connected to FranceConnect.',
+    button: 'Continue with FranceConnect',
+  },
+  account: {
+    title: 'New here?',
+    text:
+      'You do not need an account for most of what the town hall does: bin days, official documents and the civil registry are open to all. An account is only worth creating to track a permit application or a reported problem. In this demonstration there is no form behind the button; on a real site it would ask for your name, an email address and a proof of address.',
+    button: 'Create an account (demonstration)',
+  },
+  failed: {
+    intro: 'What a failed sign-in looks like',
+    note: 'Demonstration: the panel below is static. On a real portal, submitting an empty form would focus this error summary.',
+    heading: 'There is a problem',
+    description: 'Fix the two fields below and try again.',
+    emailError: 'Enter your email address, like prenom.nom@exemple.fr',
+    passwordError: 'Enter your password. It has not been checked — this is a demonstration.',
+  },
 };
 

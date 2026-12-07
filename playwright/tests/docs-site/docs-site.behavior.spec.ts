@@ -75,6 +75,8 @@ const PAGES = [
   '/showcase/contact/',
   '/showcase/waste/',
   '/showcase/mairie/',
+  '/showcase/portal/',
+  '/showcase/associations/',
 ];
 
 test.describe('Docs site expression layer (SB-0137)', () => {
@@ -196,7 +198,7 @@ test.describe('Docs site expression layer (SB-0137)', () => {
 
   test('new pages reflow at 320px without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const path of ['/', '/foundations/motion/', '/foundations/illustration/', '/foundations/imagery/', '/no-such-page/', '/showcase/', '/showcase/news/', '/showcase/services/', '/showcase/civil/', '/showcase/mairie/', '/showcase/confirmation/']) {
+    for (const path of ['/', '/foundations/motion/', '/foundations/illustration/', '/foundations/imagery/', '/no-such-page/', '/showcase/', '/showcase/news/', '/showcase/services/', '/showcase/civil/', '/showcase/mairie/', '/showcase/portal/', '/showcase/associations/', '/showcase/confirmation/']) {
       await open(page, path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
@@ -247,7 +249,7 @@ test.describe('Docs site expression layer (SB-0137)', () => {
   test('every showcase page sits in the same frame', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const edges = new Set<number>();
-    for (const slug of ['', 'services/', 'news/', 'news-article/', 'council/', 'documents/', 'civil/', 'waste/', 'mairie/', 'contact/', 'accessibility/', 'search/', 'confirmation/', 'not-found/', 'server-error/']) {
+    for (const slug of ['', 'services/', 'news/', 'news-article/', 'council/', 'documents/', 'civil/', 'waste/', 'mairie/', 'portal/', 'associations/', 'contact/', 'accessibility/', 'search/', 'confirmation/', 'not-found/', 'server-error/']) {
       await open(page, `/showcase/${slug}`);
       edges.add(await page.evaluate(() => Math.round(document.querySelector('main .ms-wrap')!.getBoundingClientRect().left)));
     }

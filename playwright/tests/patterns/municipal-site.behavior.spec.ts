@@ -13,6 +13,8 @@ const PAGES = [
   'civil',
   'waste',
   'mairie',
+  'portal',
+  'associations',
   'contact',
   'accessibility-statement',
   'search',
@@ -24,6 +26,7 @@ const id = (page: string) => `patterns-municipal-site--${page}`;
 // The first custom element to wait for: home has no Typography (its h1 is on the band).
 const FIRST: Record<string, string> = {
   home: 'civic-item',
+  portal: 'civic-input',
   confirmation: 'civic-illustration',
   'not-found': 'civic-illustration',
   'server-error': 'civic-button',
@@ -66,7 +69,7 @@ test.describe('Municipal site pattern', () => {
 
   test('home and contact reflow at 320px without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const name of ['home', 'contact']) {
+    for (const name of ['home', 'contact', 'portal', 'associations']) {
       await gotoPattern(page, id(name), first(name));
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -110,6 +113,46 @@ test.describe('Municipal site pattern', () => {
     await expect(alert).toContainText('service-public.fr');
     await expect(alert).toContainText('(demo link)');
     await expect(page.locator('section[aria-labelledby="ms-civil-domicile"]')).toContainText('Gendarmerie and bureau de poste');
+  });
+
+  test('the home page opens with a dated, demo weather alert', async ({ page }) => {
+    await gotoPattern(page, id('home'), 'civic-item');
+    const alert = page.locator('main > .ms-wrap civic-alert[feedback="danger"]');
+    await expect(alert).toContainText('Verglas warning above 700 m');
+    await expect(alert).toContainText('17 December 2026');
+    await expect(alert).toContainText('demonstration');
+  });
+
+  test('the portal signs in to nothing: labelled fields, a remember-me box and static failed state', async ({ page }) => {
+    await gotoPattern(page, id('portal'), 'civic-input');
+    for (const label of ['Email address', 'Password', 'Remember me on this device']) {
+      // Not exact: required fields add a visible marker after the label text.
+      await expect(page.getByLabel(label).first()).toBeVisible();
+    }
+    await expect(page.locator('civic-alert')).toContainText('nothing is sent and nothing is checked');
+    // The failed state is a second static panel: summary links point at the labelled fields.
+    const summary = page.locator('civic-error-summary');
+    await expect(summary).toBeVisible();
+    const links = summary.locator('a');
+    expect(await links.count()).toBe(2);
+    await expect(links.first()).toHaveAttribute('href', '#portal-failed-email');
+    await expect(page.locator('#portal-failed-email')).toBeVisible();
+    const before = page.url();
+    await page.locator('form.ms-form civic-button[type="submit"]').first().click();
+    expect(page.url()).toBe(before);
+  });
+
+  test('the associations page lists eight invented associations with contact points', async ({ page }) => {
+    await gotoPattern(page, id('associations'), 'civic-typography');
+    const items = page.locator('section[aria-labelledby="ms-associations-list"] civic-item');
+    expect(await items.count()).toBe(8);
+    await expect(items.first().locator('civic-item-title')).toContainText('Comité des fêtes');
+    for (const item of await items.all()) {
+      await expect(item.locator('.ms-meta')).toContainText('Contact');
+      await expect(item.locator('civic-illustration[asset^="pictogram/"]')).toHaveCount(1);
+      await expect(item.locator('a civic-illustration')).toHaveCount(0);
+    }
+    await expect(page.locator('main .ms-stack > civic-typography').first()).toContainText('fictional person');
   });
 
   test('the mairie page lists who to contact for what and reuses the nearby services', async ({ page }) => {

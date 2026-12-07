@@ -1,6 +1,6 @@
 {
   "name": "Municipal site",
-  "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; official notices and documents (a published-document table with a labelled demo filter and empty state, and arrêté notices); the civil registry (état civil démarches with their documents and the mairie-of-your-domicile note); waste and recycling (collection calendar, déchèterie directory, glass drop points and tips); the town hall contacts page; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice; plus a search page with its no-results state, a confirmation page, and 404 and 500 pages, with photos, pictograms and spot illustrations under the SB-0137 expression rules.",
+  "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with a seasonal weather-alert banner (a dated, marked-as-demo verglas warning), search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; official notices and documents (a published-document table with a labelled demo filter and empty state, and arrêté notices); the civil registry (état civil démarches with their documents and the mairie-of-your-domicile note); waste and recycling (collection calendar, déchèterie directory, glass drop points and tips); a static e-services portal (a labelled sign-in demonstration with a remember-me checkbox, a FranceConnect-style aside, a first-use spot and a failed-sign-in state shown statically with an error summary); an associations directory (eight invented village associations with fictional contact points and meeting cadences); the town hall contacts page; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice; plus a search page with its no-results state, a confirmation page, and 404 and 500 pages, with photos, pictograms and spot illustrations under the SB-0137 expression rules.",
   "components": [
     "civic-accordion",
     "civic-accordion-content",
@@ -34,6 +34,7 @@
     "civic-empty-header",
     "civic-empty-media",
     "civic-empty-title",
+    "civic-error-summary",
     "civic-field-group",
     "civic-field-set",
     "civic-illustration",
@@ -83,6 +84,7 @@
     "Band surfaces use color.band with band-foreground and band-muted-foreground, both declared as AA text pairs in spec/tokens/contrast.json.",
     "Plain links on band surfaces take a currentColor focus outline so focus stays visible on the dark band.",
     "Every form field has a visible label; the contact form is a labelled demonstration that sends nothing.",
+    "The portal sign-in is a labelled demonstration too: the failed state is shown statically with an error summary and error messages, the FranceConnect-style button is a marked stand-in, and the first-use spot illustration is decorative beside text that says the same thing.",
     "Dates use time elements with machine-readable datetime values.",
     "Popular tasks and home news are plain lists of links: one tab stop per item, the link text is the task or headline.",
     "Layout reflows to 320px: grids use minmax(min(100%, Nch), 1fr) and items may shrink below their min-content width.",
@@ -101,6 +103,8 @@
     "civil",
     "waste",
     "mairie",
+    "portal",
+    "associations",
     "contact",
     "accessibility-statement",
     "home-dark",
