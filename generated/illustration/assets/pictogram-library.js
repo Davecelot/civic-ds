@@ -1,0 +1,2 @@
+// GENERATED from brand/illustration by scripts/build-illustration-registry.mjs. Do not edit.
+export default "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.75 28.25h26.5\"/><path d=\"M5.25 28.25V7.75h5v20.5M10.25 28.25V11.75h5v16.5\"/><path d=\"M5.25 12.25h5\"/><path d=\"M17.25 28.25l2.6-18.6 4.95.7-2.6 18.6\"/></svg>";

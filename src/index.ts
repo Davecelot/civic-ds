@@ -18,6 +18,7 @@ export * from './components/empty/index.js';
 export * from './components/error-summary/index.js';
 export * from './components/field/index.js';
 export * from './components/file-upload/index.js';
+export * from './components/illustration/index.js';
 export * from './components/input/index.js';
 export * from './components/input-group/index.js';
 export * from './components/item/index.js';

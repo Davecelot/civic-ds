@@ -1,6 +1,6 @@
 ---
-stage: test
-next: Write the behavior tests and confirm they fail for the intended reason.
+stage: review
+next: Review behavior, accessibility and parity before moving the status on.
 approved-by: Davecelot
 approved-on: 2026-12-07
 approved-contract: sha256:1710828e0c6ca1a80f04b85e25312d1c59fc90c3ab1c506d97cf18d186dea6aa

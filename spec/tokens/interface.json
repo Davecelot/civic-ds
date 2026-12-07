@@ -1163,7 +1163,8 @@
       "in": "modes",
       "usedBy": [
         "contract:illustration",
-        "contrast"
+        "contrast",
+        "specs"
       ]
     },
     "illustration.fill.subtle": {
@@ -1178,7 +1179,8 @@
       "in": "modes",
       "usedBy": [
         "contract:illustration",
-        "contrast"
+        "contrast",
+        "specs"
       ]
     },
     "illustration.landscape": {
@@ -1194,7 +1196,8 @@
       "in": "modes",
       "usedBy": [
         "contract:illustration",
-        "contrast"
+        "contrast",
+        "stories"
       ]
     },
     "layer.base": {
@@ -1599,6 +1602,48 @@
         "brand-links",
         "contract:empty",
         "contract:stepper"
+      ]
+    },
+    "size.illustration.pictogram.large": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "size.illustration.pictogram.medium": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "size.illustration.pictogram.small": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "size.illustration.spot.large": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "size.illustration.spot.medium": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "size.illustration.spot.small": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:illustration"
       ]
     },
     "size.key": {

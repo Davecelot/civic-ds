@@ -173,6 +173,10 @@ export const EXAMPLES = {
   </civic-field-group>
 </civic-field-set>`,
   },
+  illustration: {
+    html: `<div class="ex-ground"><civic-illustration asset="pictogram/permit"></civic-illustration></div>
+<div class="ex-ground"><civic-illustration asset="spot/success" size="small" label="Application sent"></civic-illustration></div>`,
+  },
   input: {
     stage: true,
     html: `<civic-input name="email" type="email" label="Email address" description="We only use it to send your receipt." autocomplete="email"></civic-input>
@@ -344,6 +348,7 @@ export const EXAMPLES = {
 
 export const exampleCss = `
 .ex-fill { display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: var(--civic-radius-surface); background: var(--civic-color-band); color: var(--civic-color-band-foreground); font-weight: var(--civic-font-weight-heading); }
+.ex-ground { display: inline-block; padding: var(--civic-space-inset-md); background: var(--civic-illustration-surface); vertical-align: middle; }
 .ex-native { min-block-size: var(--civic-size-control-default); padding-inline: var(--civic-space-control-padding-x-field); border: var(--civic-border-width-default) solid var(--civic-color-input); border-radius: var(--civic-radius-control); background: var(--civic-color-input-background); color: inherit; font: inherit; }
 .ex-scroll { display: block; block-size: 9rem; border: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: var(--civic-radius-control); }
 .ex-list { margin: 0; padding: var(--civic-space-inset-md) var(--civic-space-inset-md) var(--civic-space-inset-md) var(--civic-space-prose-heading-3); }
