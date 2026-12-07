@@ -24,21 +24,35 @@
     - text "Works, council decisions and life in the commune. New items appear here first."
   - list
     - listitem [level=1]
-      - link "Rue du Muret reopens after wall repairs The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions. Works 2 December 2026"
-        - time
-          - text "2 December 2026"
+      - text "Photo: Renhour48, CC0, via Wikimedia Commons"
+      - text "Works"
+      - time
+        - text "2 December 2026"
+      - heading "Rue du Muret reopens after wall repairs" [level=2]
+        - link "Rue du Muret reopens after wall repairs"
+      - text "The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions."
     - listitem [level=1]
-      - link "Winter market moves indoors From December the Saturday market runs in the village hall, 9:00 to 12:30. Community 26 November 2026"
-        - time
-          - text "26 November 2026"
+      - text "Community"
+      - time
+        - text "26 November 2026"
+      - heading "Winter market moves indoors" [level=2]
+        - link "Winter market moves indoors"
+      - text "From December the Saturday market runs in the village hall, 9:00 to 12:30."
     - listitem [level=1]
-      - link "Summary of the November council meeting Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed. Council 18 November 2026"
-        - time
-          - text "18 November 2026"
+      - text "Council"
+      - time
+        - text "18 November 2026"
+      - heading "Summary of the November council meeting" [level=2]
+        - link "Summary of the November council meeting"
+      - text "Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed."
     - listitem [level=1]
-      - link "Firewood permits for the communal woods Residents can ask for one lot per household. Requests close on 15 January. Environment 7 November 2026"
-        - time
-          - text "7 November 2026"
+      - text "Photo: L'Agent 007, CC0, via Wikimedia Commons"
+      - text "Environment"
+      - time
+        - text "7 November 2026"
+      - heading "Firewood permits for the communal woods" [level=2]
+        - link "Firewood permits for the communal woods"
+      - text "Residents can ask for one lot per household. Requests close on 15 January."
   - navigation "News pages"
     - list
       - listitem [level=1]

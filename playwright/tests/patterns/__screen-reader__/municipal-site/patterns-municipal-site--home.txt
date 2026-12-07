@@ -22,6 +22,8 @@
       - searchbox "Search the site"
       - paragraph [live=polite]
       - link "Search"
+  - paragraph
+    - text "Photo: Renhour48, CC0, via Wikimedia Commons"
   - region "Popular tasks"
     - heading "Popular tasks" [level=2]
     - link "All services"

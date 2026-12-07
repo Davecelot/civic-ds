@@ -1,6 +1,6 @@
 # Municipal site
 
-A complete fictional municipal website for the Saint-Oradoux demonstration brand, composed from existing Civic DS components. It has a home page with search, popular tasks, news, opening hours and events. It also has a services index, a news list and an article, a council page, a contact form and an accessibility statement. Every page shares one branded header and footer and carries a visible demonstration notice (SB-0132).
+A complete fictional municipal website for the Saint-Oradoux demonstration brand, composed from existing Civic DS components. It has a home page with search, popular tasks, news, opening hours and events. It also has a services index, a news list and an article, a council page, a contact form, an accessibility statement, a search page, a confirmation page and 404 and 500 pages. Every page shares one branded header and footer and carries a visible demonstration notice (SB-0132).
 
 ## When to use
 
@@ -41,3 +41,15 @@ These were composed from plain HTML and kit CSS rather than invented as componen
 - `Contact`: demonstration notice, labelled form in field sets, other contact channels, opening hours.
 - `AccessibilityStatement`: status alert, statement details in a summary list, limitations, contact action.
 - `HomeDark`: the home page in dark mode.
+- `Search`: search results with the no-results empty state (spot `no-results`).
+- `Confirmation`: a success panel with the reference number (spot `success`, the page's one 300ms arrival).
+- `NotFound`: the 404 page (spot `not-found`), plain copy and ways on.
+- `ServerError`: the 500 page, text only (L0).
+
+## Expression (SB-0137)
+
+- One expression level per surface: the services directory uses pictograms (L1), the search, confirmation and 404 pages one spot each (L2), the home hero, news cards and the article photos (L3); the 500 page is text only.
+- Photos come from `brand/imagery/` through `media.ts` (`picture()`): AVIF with a WebP fallback, explicit size, `loading="lazy"` except the hero, `saturate(var(--civic-imagery-saturation))`, and a visible credit. Pass `assetBase` to `renderShowcasePage` for where `brand/` is served (`''` in Storybook, `/brand/` on the docs site).
+- News cards use `civic-card-media` (SB-0139); an item without a photo leaves the media empty for the motif.
+- The home hero band ends in the stone-course edge (`brand/illustration/edge/edge.css`, imported by the stylesheet), once per view, over the photo.
+- `renderShowcaseFragment(name, { level })` returns one piece (news cards, directory, no-results, success, 404, 500) without the shell, for documentation pages.

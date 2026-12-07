@@ -4,13 +4,28 @@ import './municipal-site.css';
 
 import markSvg from '../../../brand/saint-oradoux-mark.svg?raw';
 import coursesSvg from '../../../brand/stone-courses.svg?raw';
+import { PHOTOS, picture, type PhotoId } from './media';
 
 /**
  * Pages are plain HTML strings, not lit templates, so the docs site can import
  * this module in Node and publish the same markup at /showcase/ (SB-0132).
  */
 
-export type ShowcasePage = 'home' | 'services' | 'news' | 'news-article' | 'council' | 'contact' | 'accessibility';
+export type ShowcasePage =
+  | 'home'
+  | 'services'
+  | 'news'
+  | 'news-article'
+  | 'council'
+  | 'contact'
+  | 'accessibility'
+  | 'search'
+  | 'confirmation'
+  | 'not-found'
+  | 'server-error';
+
+/** Service-pattern pieces the docs site previews on its own pages (SB-0137 Phase 4). */
+export type ShowcaseFragment = 'news-cards' | 'directory' | 'no-results' | 'success' | 'not-found' | 'server-error';
 
 export type ShowcaseOptions = {
   /** '#' links pages as in-story anchors (Storybook); a path such as '/showcase/' links real pages. */
@@ -19,9 +34,16 @@ export type ShowcaseOptions = {
   permitHref?: string;
   /** Optional link back to the documentation, added to the demonstration notice. */
   docsHref?: string;
+  /** Where brand/ is served: '' in Storybook (staticDirs serves brand/ at the root), '/brand/' on the docs site. */
+  assetBase?: string;
 };
 
-type Ctx = { base: string; permitHref: string; docsHref?: string; current: ShowcasePage };
+type Ctx = { base: string; permitHref: string; docsHref?: string; assetBase: string; current: ShowcasePage };
+
+/** Heading level for a fragment: 1 on its own page, lower inside a documentation page. */
+type Level = 1 | 2 | 3 | 4;
+const h = (level: Level, className: string, text: string, id = '') =>
+  `<h${level}${id ? ` id="${id}"` : ''} class="${className}">${text}</h${level}>`;
 
 const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'home', title: 'Home' },
@@ -31,6 +53,10 @@ const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'council', title: 'Council and meetings', nav: 'Council' },
   { id: 'contact', title: 'Contact the town hall', nav: 'Contact' },
   { id: 'accessibility', title: 'Accessibility statement' },
+  { id: 'search', title: 'Search results' },
+  { id: 'confirmation', title: 'Message sent' },
+  { id: 'not-found', title: 'Page not found' },
+  { id: 'server-error', title: 'Sorry, there is a problem with the service' },
 ];
 
 const href = (c: Ctx, page: ShowcasePage) =>
@@ -47,6 +73,7 @@ const icons = {
   mail: icon('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/>'),
   arrow: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
 };
+const arrowIcon = icons.arrow.replace('<svg ', '<svg class="ms-arrow" ');
 
 const mark = (className: string) => markSvg.replace('<svg ', `<svg class="${className}" `);
 const coursesPath = coursesSvg.match(/<path[^>]*\/>/)?.[0] ?? '';
@@ -86,7 +113,7 @@ const tasks: { title: string; text: string; page: ShowcasePage | 'permit' }[] = 
   },
 ];
 
-const news: { date: string; iso: string; tag: string; title: string; text: string; page: ShowcasePage }[] = [
+const news: { date: string; iso: string; tag: string; title: string; text: string; page: ShowcasePage; photo?: PhotoId }[] = [
   {
     date: '2 December 2026',
     iso: '2026-12-02',
@@ -94,6 +121,7 @@ const news: { date: string; iso: string; tag: string; title: string; text: strin
     title: 'Rue du Muret reopens after wall repairs',
     text: 'The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions.',
     page: 'news-article',
+    photo: 'village-street',
   },
   {
     date: '26 November 2026',
@@ -118,6 +146,7 @@ const news: { date: string; iso: string; tag: string; title: string; text: strin
     title: 'Firewood permits for the communal woods',
     text: 'Residents can ask for one lot per household. Requests close on 15 January.',
     page: 'news',
+    photo: 'moorland',
   },
 ];
 
@@ -226,6 +255,16 @@ const serviceGroups: {
   },
 ];
 
+// Service directory (L1): one pictogram per topic, never inside the link (brand/illustration/README.md).
+const topics: { title: string; text: string; pictogram: string; to: ShowcasePage | 'permit' | `#${string}` }[] = [
+  { title: 'Planning and housing', text: 'Permits, certificates and what you may build.', pictogram: 'permit', to: '#planning' },
+  { title: 'Roads, water and waste', text: 'Report a problem, bin days, water meters.', pictogram: 'waste', to: '#roads' },
+  { title: 'Family, school and community', text: 'Canteen, the village hall and the electoral roll.', pictogram: 'library', to: '#community' },
+  { title: 'Pay a bill', text: 'Water, canteen and village hall invoices.', pictogram: 'payment', to: 'contact' },
+  { title: 'Book an appointment', text: 'See someone at the counter without waiting.', pictogram: 'appointment', to: 'contact' },
+  { title: 'Access to the town hall', text: 'Step-free entry, hearing loop and help on arrival.', pictogram: 'accessibility', to: 'accessibility' },
+];
+
 const councillors: { initials: string; name: string; role: string }[] = [
   { initials: 'CE', name: 'Camille Exemple', role: 'Mayor' },
   { initials: 'JD', name: 'Jules Démo', role: 'Deputy mayor, roads and water' },
@@ -312,6 +351,101 @@ const pageHead = (c: Ctx, title: string, lead: string, trail: [string, ShowcaseP
 
 const target = (c: Ctx, page: ShowcasePage | 'permit') => (page === 'permit' ? c.permitHref : href(c, page));
 
+/** A courtesy credit for a CC0 photo: small, visible text, never over the picture (SB-0137). */
+const credit = (id: PhotoId, className = 'ms-credit') => `<p class="${className}">${PHOTOS[id].credit}</p>`;
+
+// ---------------------------------------------------------------------------
+// Service-pattern pieces (SB-0137 Phase 4), shared by the pages and the docs site.
+// ---------------------------------------------------------------------------
+
+/** News as cards. A photo when the item has one (16:9, decorative next to the headline); otherwise the
+ *  news-placeholder spot (L2) on the illustration surface, never the motif in a content slot. */
+const newsCards = (c: Ctx, level: Level) => `
+<ul class="ms-cards">
+  ${news
+    .map(
+      (n) => `<li>
+    <civic-card class="ms-card">
+      <civic-card-media ratio="16/9">${
+        n.photo
+          ? `${picture(n.photo, { base: c.assetBase, alt: '', sizes: '(min-width: 64em) 36ch, (min-width: 40em) 50vw, 100vw' })}<span slot="credit">${PHOTOS[n.photo].credit}</span>`
+          : `<div class="ms-card__placeholder"><civic-illustration asset="spot/news-placeholder" size="small"></civic-illustration></div>`
+      }</civic-card-media>
+      <civic-card-header>
+        <p class="ms-meta"><civic-badge variant="secondary">${n.tag}</civic-badge><time datetime="${n.iso}">${n.date}</time></p>
+        <civic-card-title>${h(level, 'ms-card__title', `<a class="ms-card__link" href="${href(c, n.page)}">${n.title}</a>`)}</civic-card-title>
+        <civic-card-description>${n.text}</civic-card-description>
+      </civic-card-header>
+    </civic-card>
+  </li>`,
+    )
+    .join('')}
+</ul>`;
+
+/** Service directory: pictograms (L1), the whole tile is the link's target, the arrow stays put. */
+const directory = (c: Ctx) => `
+<ul class="ms-directory">
+  ${topics
+    .map(
+      (t) => `<li class="ms-directory__item">
+    <civic-illustration asset="pictogram/${t.pictogram}" size="small"></civic-illustration>
+    <span class="ms-directory__text"><a class="ms-directory__link" href="${t.to.startsWith('#') ? t.to : target(c, t.to as ShowcasePage | 'permit')}">${t.title}</a><span>${t.text}</span></span>
+    ${arrowIcon}
+  </li>`,
+    )
+    .join('')}
+</ul>`;
+
+/** Search with nothing found: a spot (L2), the reason in words, and a way on. */
+const noResults = (c: Ctx, query = 'sheep shearing') => `
+<civic-empty class="ms-empty">
+  <civic-empty-header>
+    <civic-empty-media><civic-illustration asset="spot/no-results" size="small"></civic-illustration></civic-empty-media>
+    <civic-empty-title>No pages match “${query}”</civic-empty-title>
+    <civic-empty-description>Check the spelling, or try a shorter word such as “sheep”. You can also <a href="${href(c, 'services')}">browse all services</a>.</civic-empty-description>
+  </civic-empty-header>
+  <civic-empty-content><civic-button variant="secondary" href="${href(c, 'contact')}">Ask the town hall</civic-button></civic-empty-content>
+</civic-empty>`;
+
+/** Confirmation panel: the success spot (L2) and the page's single 300ms arrival (arrive: false in previews). */
+const success = (c: Ctx, level: Level, arrive = true) => `
+<div class="ms-confirm${arrive ? ' ms-arrive' : ''}">
+  <civic-illustration asset="spot/success" size="small"></civic-illustration>
+  <div class="ms-confirm__text">
+    ${h(level, 'ms-title', 'Message sent')}
+    <p class="ms-confirm__ref">Your reference number<strong>SO-2026-0412</strong></p>
+  </div>
+</div>
+<div class="ms-confirm__next">
+  ${h(Math.min(level + 1, 4) as Level, 'ms-h2', 'What happens next')}
+  <p>We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days.</p>
+  <p>If it is urgent, call 00 00 00 00 00 during <a href="${href(c, 'contact')}">opening hours</a> and give your reference number.</p>
+  <p><civic-button variant="secondary" href="${href(c, 'home')}">Back to the home page</civic-button></p>
+</div>`;
+
+/** 404: plain words, no humour; a spot (L2) beside them; ways on. */
+const notFound = (c: Ctx, level: Level) => `
+<div class="ms-error">
+  <civic-illustration asset="spot/not-found" size="small"></civic-illustration>
+  <div class="ms-error__text">
+    ${h(level, 'ms-title', 'Page not found')}
+    <p>If you typed the web address, check it is correct.</p>
+    <p>If you pasted the web address, check you copied the entire address.</p>
+    <p>You can <a href="${href(c, 'search')}">search the site</a>, go to the <a href="${href(c, 'home')}">home page</a> or <a href="${href(c, 'services')}">browse all services</a>.</p>
+  </div>
+</div>`;
+
+/** 500: the most serious state stays text only (L0) and says what still works. */
+const serverError = (c: Ctx, level: Level) => `
+<div class="ms-error ms-error--text">
+  <div class="ms-error__text">
+    ${h(level, 'ms-title', 'Sorry, there is a problem with the service')}
+    <p>Try again later. Anything you were filling in has not been saved, so you will need to start again.</p>
+    <p>You can still call the town hall on 00 00 00 00 00 during <a href="${href(c, 'contact')}">opening hours</a>, or come to the counter on Place du Muret.</p>
+    <p><civic-button variant="secondary" href="${href(c, 'home')}">Go to the home page</civic-button></p>
+  </div>
+</div>`;
+
 const hoursCard = (title = 'Town hall opening hours') => `
 <civic-card class="ms-hours">
   <civic-card-header>
@@ -335,10 +469,9 @@ const hoursCard = (title = 'Town hall opening hours') => `
 const home = (c: Ctx) => {
   const searchFields = `
       <civic-input class="ms-search__input" type="search" name="q" label="Search the site" placeholder="For example: bins"></civic-input>
-      <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#services"' : 'type="submit"'}>Search</civic-button>`;
+      <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#search"' : 'type="submit"'}>Search</civic-button>`;
   return `
-<section class="ms-hero" aria-labelledby="ms-hero-title">
-  ${motif('ms-courses-hero')}
+<section class="ms-hero civic-stone-edge" aria-labelledby="ms-hero-title">
   <div class="ms-wrap ms-hero__inner">
     <div class="ms-hero__copy">
       <h1 id="ms-hero-title" class="ms-hero__title">What do you need from the town hall?</h1>
@@ -347,10 +480,14 @@ const home = (c: Ctx) => {
     ${
       c.base === '#'
         ? `<div class="ms-search" role="search" aria-label="Site">${searchFields}</div>`
-        : `<form class="ms-search" role="search" aria-label="Site" action="${href(c, 'services')}" method="get">${searchFields}</form>`
+        : `<form class="ms-search" role="search" aria-label="Site" action="${href(c, 'search')}" method="get">${searchFields}</form>`
     }
   </div>
 </section>
+<div class="ms-hero-photo">
+  ${picture('village-street', { base: c.assetBase, alt: '', sizes: '100vw', lazy: false, className: 'ms-photo' })}
+  <div class="ms-wrap">${credit('village-street')}</div>
+</div>
 
 <section class="ms-wrap ms-section" aria-labelledby="ms-tasks-title">
   <div class="ms-section__head">
@@ -405,12 +542,12 @@ const home = (c: Ctx) => {
 };
 
 const services = (c: Ctx) => `
-${pageHead(c, 'Services', 'What you can do online, by phone or at the town hall counter. Each service says how long it takes and what to bring.')}
-<div class="ms-wrap ms-columns">
-  <nav class="ms-toc" aria-label="Service categories">
-    <p class="ms-toc__title">Categories</p>
-    <ul>${serviceGroups.map((g) => `<li><a href="#${g.id}">${g.title}</a></li>`).join('')}</ul>
-  </nav>
+${pageHead(c, 'Services', 'What you can do online, by phone or at the town hall counter.')}
+<section class="ms-wrap ms-section" aria-labelledby="ms-topics-title">
+  <h2 id="ms-topics-title" class="ms-h2">Browse by topic</h2>
+  ${directory(c)}
+</section>
+<div class="ms-wrap">
   <div class="ms-stack">
     <civic-alert>
       <civic-alert-title>Building permits, step by step</civic-alert-title>
@@ -442,19 +579,7 @@ ${pageHead(c, 'Services', 'What you can do online, by phone or at the town hall 
 const newsPage = (c: Ctx) => `
 ${pageHead(c, 'News', 'Works, council decisions and life in the commune. New items appear here first.')}
 <div class="ms-wrap ms-stack">
-  <civic-item-group class="ms-news-list">
-    ${news
-      .map(
-        (n) => `<civic-item href="${href(c, n.page)}">
-      <civic-item-content>
-        <civic-item-title>${n.title}</civic-item-title>
-        <civic-item-description>${n.text}</civic-item-description>
-        <p class="ms-meta"><civic-badge variant="secondary">${n.tag}</civic-badge><time datetime="${n.iso}">${n.date}</time></p>
-      </civic-item-content>
-    </civic-item>`,
-      )
-      .join('<civic-item-separator></civic-item-separator>')}
-  </civic-item-group>
+  ${newsCards(c, 2)}
   <civic-pagination label="News pages">
     <civic-pagination-content>
       <civic-pagination-item><civic-pagination-previous href="${href(c, 'news')}"></civic-pagination-previous></civic-pagination-item>
@@ -469,7 +594,7 @@ const article = (c: Ctx) => {
   const n = news[0]!;
   return `
 <div class="ms-pagehead">
-  <div class="ms-wrap ms-measure">
+  <div class="ms-wrap"><div class="ms-measure">
     ${breadcrumb(
       c,
       [
@@ -481,9 +606,13 @@ const article = (c: Ctx) => {
     <p class="ms-meta"><civic-badge variant="secondary">${n.tag}</civic-badge><time datetime="${n.iso}">${n.date}</time></p>
     <h1 class="ms-title">${n.title}</h1>
     <civic-typography kind="lead">${n.text}</civic-typography>
-  </div>
+  </div></div>
 </div>
-<article class="ms-wrap ms-measure ms-article">
+<div class="ms-wrap"><article class="ms-measure ms-article">
+  <figure class="ms-figure">
+    ${picture('hands-mason', { base: c.assetBase, sizes: '(min-width: 48em) 76ch, 100vw', className: 'ms-photo' })}
+    <figcaption>Every stone is shaped and placed by hand.${credit('hands-mason')}</figcaption>
+  </figure>
   <civic-typography kind="h2">What was done</civic-typography>
   <civic-typography kind="p">Thirty metres of the wall along Rue du Muret had slumped onto the lane after the autumn storms. Over four weeks a local mason rebuilt it in the traditional way, without mortar, reusing the original granite.</civic-typography>
   <civic-typography kind="p">The lane was closed to traffic during the work. Residents of the three houses beyond the wall kept access on foot at all times.</civic-typography>
@@ -512,7 +641,7 @@ const article = (c: Ctx) => {
         .join('')}
     </civic-item-group>
   </section>
-</article>`;
+</article></div>`;
 };
 
 const council = (c: Ctx) => `
@@ -569,7 +698,7 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
     <civic-typography kind="h2" id="ms-contact-form">Send a message</civic-typography>
     <civic-alert>
       <civic-alert-title>Demonstration form</civic-alert-title>
-      <civic-alert-description>This form is part of a fictional site. It does not send or store anything.</civic-alert-description>
+      <civic-alert-description>This form is part of a fictional site. It does not send or store anything. <a href="${href(c, 'confirmation')}">See the confirmation page</a> a real form would lead to.</civic-alert-description>
     </civic-alert>
     <form class="ms-form" action="${href(c, 'contact')}" onsubmit="return false">
       <civic-field-set legend="About you">
@@ -635,6 +764,32 @@ ${pageHead(c, 'Accessibility statement', 'We want everyone to be able to use thi
   <p><civic-button variant="secondary" href="${href(c, 'contact')}">Contact the town hall</civic-button></p>
 </div></div>`;
 
+const search = (c: Ctx) => `
+${pageHead(c, 'Search results', 'Search every page of the town hall website.')}
+<div class="ms-wrap"><div class="ms-measure ms-stack">
+  <form class="ms-search ms-search--page" role="search" aria-label="Site" action="${href(c, 'search')}" method="get">
+    <civic-input class="ms-search__input" type="search" name="q" label="Search the site" value="sheep shearing"></civic-input>
+    <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#search"' : 'type="submit"'}>Search</civic-button>
+  </form>
+  <p class="ms-meta">Demonstration: this search does not index the site, so it always shows the empty state.</p>
+  ${noResults(c)}
+</div></div>`;
+
+const confirmation = (c: Ctx) => `
+<div class="ms-wrap"><div class="ms-measure ms-stack">
+  ${success(c, 1)}
+</div></div>`;
+
+const notFoundPage = (c: Ctx) => `
+<div class="ms-wrap"><div class="ms-measure ms-stack">
+  ${notFound(c, 1)}
+</div></div>`;
+
+const serverErrorPage = (c: Ctx) => `
+<div class="ms-wrap"><div class="ms-measure ms-stack">
+  ${serverError(c, 1)}
+</div></div>`;
+
 const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   home,
   services,
@@ -643,6 +798,10 @@ const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   council,
   contact,
   accessibility,
+  search,
+  confirmation,
+  'not-found': notFoundPage,
+  'server-error': serverErrorPage,
 };
 
 /** Every page in site order, with the title the docs site uses for <title>. */
@@ -651,19 +810,45 @@ export function showcasePageList() {
 }
 
 /** One complete page: demo notice, header, main, footer. */
+const context = (page: ShowcasePage, options: ShowcaseOptions): Ctx => ({
+  base: options.base ?? '#',
+  permitHref: options.permitHref ?? '#permit',
+  docsHref: options.docsHref,
+  assetBase: options.assetBase ?? '',
+  current: page,
+});
+
 export function renderShowcasePage(page: ShowcasePage, options: ShowcaseOptions = {}) {
-  const c: Ctx = {
-    base: options.base ?? '#',
-    permitHref: options.permitHref ?? '#permit',
-    docsHref: options.docsHref,
-    current: page,
-  };
+  const c = context(page, options);
   return `<div class="ms-site">${header(c)}<main id="main" class="ms-main" tabindex="-1">${RENDER[page](c)}</main>${footer(c)}</div>`;
+}
+
+/**
+ * One service-pattern piece without the site shell, for a documentation page: headings start at
+ * `level` and the success panel does not play its arrival. Wrap it in an element with class ms-site.
+ */
+export function renderShowcaseFragment(fragment: ShowcaseFragment, options: ShowcaseOptions & { level?: Level } = {}) {
+  const c = context('home', options);
+  const level = options.level ?? 3;
+  switch (fragment) {
+    case 'news-cards':
+      return newsCards(c, level);
+    case 'directory':
+      return directory(c);
+    case 'no-results':
+      return noResults(c);
+    case 'success':
+      return success(c, level, false);
+    case 'not-found':
+      return notFound(c, level);
+    case 'server-error':
+      return serverError(c, level);
+  }
 }
 
 const meta: Meta = {
   title: 'Patterns/Municipal Site',
-  excludeStories: ['renderShowcasePage', 'showcasePageList'],
+  excludeStories: ['renderShowcasePage', 'renderShowcaseFragment', 'showcasePageList'],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -686,6 +871,10 @@ export const NewsArticle: Story = { render: () => renderShowcasePage('news-artic
 export const Council: Story = { render: () => renderShowcasePage('council') };
 export const Contact: Story = { render: () => renderShowcasePage('contact') };
 export const AccessibilityStatement: Story = { render: () => renderShowcasePage('accessibility') };
+export const Search: Story = { name: 'Search (no results)', render: () => renderShowcasePage('search') };
+export const Confirmation: Story = { render: () => renderShowcasePage('confirmation') };
+export const NotFound: Story = { name: 'Not found (404)', render: () => renderShowcasePage('not-found') };
+export const ServerError: Story = { name: 'Server error (500)', render: () => renderShowcasePage('server-error') };
 export const HomeDark: Story = {
   name: 'Home (dark)',
   render: () => renderShowcasePage('home'),

@@ -1,5 +1,7 @@
 /* Semantic tokens only (check K1). Components style themselves; this file
    arranges them and draws the brand band, motif and plain-HTML chrome. */
+/* The stone-course edge (SB-0137): one per view, where the hero band meets its photo. */
+@import url('../../../brand/illustration/edge/edge.css');
 
 .ms-site {
   display: flex;
@@ -145,11 +147,12 @@
   pointer-events: none;
 }
 
-/* Home hero */
+/* Home hero: the band ends in the stone-course edge, which hangs over the page; the photo starts below it. */
 .ms-hero {
   position: relative;
-  overflow: hidden;
-  padding-block: var(--civic-space-inset-spacious) calc(var(--civic-space-inset-spacious) * 2);
+  /* Above the filtered photo below it, so the edge hangs over the picture (lowest layer above base). */
+  z-index: var(--civic-layer-dropdown);
+  padding-block: var(--civic-space-inset-spacious) var(--civic-space-prose-heading-2);
   border-block-start: var(--civic-border-width-default) solid var(--civic-color-band-motif);
   background: var(--civic-color-band);
   color: var(--civic-color-band-foreground);
@@ -461,56 +464,6 @@
   max-inline-size: 76ch;
 }
 
-.ms-columns {
-  display: grid;
-  gap: 0 var(--civic-space-prose-heading-3);
-}
-
-.ms-columns > .ms-stack .ms-section {
-  padding-block-start: var(--civic-space-stack-lg);
-}
-
-@media (min-width: 64em) {
-  .ms-columns {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  }
-}
-
-.ms-toc {
-  align-self: start;
-  padding-block: var(--civic-space-prose-heading-3);
-}
-
-@media (min-width: 64em) {
-  .ms-toc {
-    position: sticky;
-    inset-block-start: 0;
-  }
-}
-
-.ms-toc__title {
-  margin: 0 0 var(--civic-space-stack-sm);
-  font-weight: var(--civic-font-weight-heading);
-}
-
-.ms-toc ul {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ms-toc a {
-  display: block;
-  padding-block: var(--civic-space-stack-xs);
-  color: var(--civic-color-primary);
-  text-underline-offset: var(--civic-space-text-underline-offset);
-}
-
-.ms-toc a:hover {
-  text-decoration-thickness: var(--civic-border-width-thick);
-}
-
 .ms-badges {
   display: flex;
   flex-wrap: wrap;
@@ -659,4 +612,300 @@
 .ms-site civic-item-content,
 .ms-site civic-card {
   min-inline-size: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Expression layer (SB-0137): photos, cards, directory, empty, success, errors.
+   One expression level per surface; photos keep their colour, about 10% desaturated.
+   --------------------------------------------------------------------------- */
+
+.ms-photo img,
+.ms-card civic-card-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: saturate(var(--civic-imagery-saturation));
+}
+
+/* Colophon credit: small, visible, never over the picture. */
+.ms-credit {
+  margin: var(--civic-space-stack-sm) 0 0;
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-caption);
+  line-height: var(--civic-font-line-height-caption);
+}
+
+/* Home hero photo, 16:9 source cropped to a strip so the tasks stay above the fold. It starts below the
+   16px stone-course edge, so the courses read against the page and never bite into the picture. */
+.ms-hero-photo {
+  padding-block-start: var(--civic-space-stack-loose);
+}
+
+.ms-hero-photo .ms-photo img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 48em) {
+  .ms-hero-photo .ms-photo img {
+    aspect-ratio: 3 / 1;
+  }
+}
+
+/* News cards (civic-card-media, SB-0139). The picture is the media's slotted child. */
+.ms-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr));
+  gap: var(--civic-space-stack-loose);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-card {
+  position: relative;
+  block-size: 100%;
+}
+
+.ms-card civic-card-media picture,
+.ms-card civic-card-media img {
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.ms-card civic-card-media picture {
+  display: block;
+}
+
+/* News without a photo: the news-placeholder spot (L2), centred on the illustration surface. */
+.ms-card__placeholder {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  background: var(--civic-illustration-surface);
+}
+
+/* Until civic-card-media upgrades, hold its frame so the layout does not jump. */
+.ms-card civic-card-media:not(:defined) {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--civic-illustration-surface);
+}
+
+.ms-card civic-card-media:not(:defined) [slot='credit'] {
+  display: none;
+}
+
+.ms-card__title {
+  margin: 0;
+  font-size: var(--civic-font-size-large);
+  font-weight: var(--civic-font-weight-heading);
+  line-height: var(--civic-font-line-height-large);
+}
+
+.ms-card__link {
+  color: var(--civic-color-foreground);
+  text-decoration: none;
+}
+
+/* The whole card is the link's target; the headline stays the link text. */
+.ms-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ms-card:hover .ms-card__link,
+.ms-card__link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: var(--civic-border-width-thick);
+  text-underline-offset: var(--civic-space-text-underline-offset);
+}
+
+/* Service directory (L1 pictograms). Whole-tile hover fill, the arrow does not move. */
+.ms-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 34ch), 1fr));
+  gap: var(--civic-space-stack-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-directory__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--civic-space-stack-md);
+  padding: var(--civic-space-inset-md);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-color-card);
+  color: var(--civic-color-primary);
+  transition: background-color var(--civic-motion-duration-fast) var(--civic-motion-easing-standard);
+}
+
+.ms-directory__item:hover {
+  background: var(--civic-color-muted);
+}
+
+.ms-directory__item civic-illustration {
+  flex: none;
+}
+
+.ms-directory__text {
+  display: grid;
+  flex: 1;
+  gap: var(--civic-space-stack-2xs);
+  min-inline-size: 0;
+}
+
+.ms-directory__text > span {
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-body);
+}
+
+.ms-directory__link {
+  color: var(--civic-color-primary);
+  font-size: var(--civic-font-size-large);
+  font-weight: var(--civic-font-weight-label);
+  line-height: var(--civic-font-line-height-large);
+  text-decoration-thickness: var(--civic-border-width-default);
+  text-underline-offset: var(--civic-space-text-underline-offset);
+}
+
+.ms-directory__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ms-directory__item:hover .ms-directory__link {
+  text-decoration-thickness: var(--civic-border-width-thick);
+}
+
+.ms-arrow {
+  flex: none;
+  inline-size: var(--civic-size-icon-lg);
+  block-size: var(--civic-size-icon-lg);
+}
+
+.ms-arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Search page */
+.ms-search--page {
+  padding: 0;
+  background: none;
+}
+
+.ms-empty {
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+}
+
+/* Confirmation: the success spot and the reference, then what happens next. */
+.ms-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-loose) var(--civic-space-prose-heading-3);
+  padding: var(--civic-space-prose-heading-3);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-color-card);
+}
+
+.ms-confirm__text {
+  display: grid;
+  flex: 1;
+  gap: var(--civic-space-stack-md);
+  min-inline-size: min(100%, 24ch);
+}
+
+.ms-confirm__ref {
+  display: grid;
+  gap: var(--civic-space-stack-2xs);
+  margin: 0;
+  color: var(--civic-color-muted-foreground);
+}
+
+.ms-confirm__ref strong {
+  color: var(--civic-color-foreground);
+  font-family: var(--civic-font-family-code);
+  font-size: var(--civic-font-size-heading-3);
+  line-height: var(--civic-font-line-height-heading-3);
+}
+
+.ms-confirm__next {
+  display: grid;
+  gap: var(--civic-space-stack-md);
+}
+
+.ms-confirm__next p {
+  margin: 0;
+}
+
+/* The page's one arrival: 300ms on the expressive curve, transform and opacity only, once. */
+.ms-arrive {
+  animation: ms-arrive var(--civic-motion-duration-slow) var(--civic-motion-easing-expressive) both;
+}
+
+@keyframes ms-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--civic-space-stack-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-arrive {
+    animation: none;
+  }
+
+  .ms-directory__item {
+    transition: none;
+  }
+}
+
+/* Error pages */
+.ms-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--civic-space-stack-loose) var(--civic-space-prose-heading-3);
+  padding-block: var(--civic-space-prose-heading-3);
+}
+
+.ms-error__text {
+  display: grid;
+  flex: 1;
+  gap: var(--civic-space-stack-md);
+  min-inline-size: min(100%, 30ch);
+}
+
+.ms-error__text p {
+  margin: 0;
+}
+
+.ms-confirm__next a,
+.ms-error a,
+.ms-empty a,
+.ms-site civic-alert-description a {
+  color: var(--civic-color-primary);
+  text-underline-offset: var(--civic-space-text-underline-offset);
+}
+
+/* Article photo (L3 editorial) */
+.ms-figure {
+  margin: 0 0 var(--civic-space-stack-md);
+}
+
+.ms-figure figcaption {
+  margin-block-start: var(--civic-space-stack-sm);
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-body);
 }

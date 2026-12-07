@@ -27,6 +27,8 @@
     - status [live=polite]
       - text "Demonstration form"
       - text "This form is part of a fictional site. It does not send or store anything."
+      - link "See the confirmation page"
+      - text "a real form would lead to."
     - form
       - group "About you"
         - Legend

@@ -1,0 +1,51 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - heading "Message sent" [level=1]
+  - text "Your reference number"
+  - strong
+    - text "SO-2026-0412"
+  - heading "What happens next" [level=2]
+  - paragraph
+    - text "We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days."
+  - paragraph
+    - text "If it is urgent, call 00 00 00 00 00 during"
+    - link "opening hours"
+    - text "and give your reference number."
+  - paragraph
+    - link "Back to the home page"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "Place du Muret"
+    - text "Phone 00 00 00 00 00"
+    - text "contact@example.org"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

@@ -28,6 +28,12 @@
   - paragraph
     - text "The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions."
   - article
+    - figure
+      - image "A stonemason's hands holding a hammer and chisel against a pale stone block on a wooden workbench, with brushes beside it."
+      - Figcaption
+        - text "Every stone is shaped and placed by hand."
+        - paragraph
+          - text "Photo: IanVG, CC0, via Wikimedia Commons"
     - heading "What was done" [level=2]
     - paragraph
       - text "Thirty metres of the wall along Rue du Muret had slumped onto the lane after the autumn storms. Over four weeks a local mason rebuilt it in the traditional way, without mortar, reusing the original granite."

@@ -1,6 +1,6 @@
 {
   "name": "Municipal site",
-  "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice.",
+  "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice; plus a search page with its no-results state, a confirmation page, and 404 and 500 pages, with photos, pictograms and spot illustrations under the SB-0137 expression rules.",
   "components": [
     "civic-accordion",
     "civic-accordion-content",
@@ -25,10 +25,18 @@
     "civic-card-description",
     "civic-card-footer",
     "civic-card-header",
+    "civic-card-media",
     "civic-card-title",
     "civic-checkbox",
+    "civic-empty",
+    "civic-empty-content",
+    "civic-empty-description",
+    "civic-empty-header",
+    "civic-empty-media",
+    "civic-empty-title",
     "civic-field-group",
     "civic-field-set",
+    "civic-illustration",
     "civic-input",
     "civic-item",
     "civic-item-content",
@@ -77,7 +85,11 @@
     "Every form field has a visible label; the contact form is a labelled demonstration that sends nothing.",
     "Dates use time elements with machine-readable datetime values.",
     "Popular tasks and home news are plain lists of links: one tab stop per item, the link text is the task or headline.",
-    "Layout reflows to 320px: grids use minmax(min(100%, Nch), 1fr) and items may shrink below their min-content width."
+    "Layout reflows to 320px: grids use minmax(min(100%, Nch), 1fr) and items may shrink below their min-content width.",
+    "Expression levels (SB-0137): one per surface. The services directory uses pictograms (L1) outside the links; no-results, confirmation and 404 use one spot (L2); the home hero and news cards use photos (L3); the server-error page is text only (L0).",
+    "Illustrations and the home hero photo are decorative (civic-illustration without label, alt=\"\") next to text that says the same thing; the article photo has alt text from the imagery ledger. Photo credits are visible text under the picture, never on it.",
+    "The confirmation panel is the only 300ms arrival in the site (transform and opacity, expressive curve), and it does not play under prefers-reduced-motion.",
+    "The stone-course edge appears once, where the home hero band meets its photo."
   ],
   "states": [
     "home",
@@ -87,6 +99,10 @@
     "council",
     "contact",
     "accessibility-statement",
-    "home-dark"
+    "home-dark",
+    "search",
+    "confirmation",
+    "not-found",
+    "server-error"
   ]
 }

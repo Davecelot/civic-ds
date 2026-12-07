@@ -21,17 +21,28 @@
         - link "Services" [disabled]
   - heading "Services" [level=1]
   - paragraph
-    - text "What you can do online, by phone or at the town hall counter. Each service says how long it takes and what to bring."
-  - navigation "Service categories"
-    - paragraph
-      - text "Categories"
+    - text "What you can do online, by phone or at the town hall counter."
+  - region "Browse by topic"
+    - heading "Browse by topic" [level=2]
     - list
       - listitem [level=1]
         - link "Planning and housing"
+        - text "Permits, certificates and what you may build."
       - listitem [level=1]
         - link "Roads, water and waste"
+        - text "Report a problem, bin days, water meters."
       - listitem [level=1]
         - link "Family, school and community"
+        - text "Canteen, the village hall and the electoral roll."
+      - listitem [level=1]
+        - link "Pay a bill"
+        - text "Water, canteen and village hall invoices."
+      - listitem [level=1]
+        - link "Book an appointment"
+        - text "See someone at the counter without waiting."
+      - listitem [level=1]
+        - link "Access to the town hall"
+        - text "Step-free entry, hearing loop and help on arrival."
   - status [live=polite]
     - text "Building permits, step by step"
     - text "The permit service is shown in full in the Permit Journey pattern: eligibility, application, payment and confirmation."
