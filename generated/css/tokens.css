@@ -409,6 +409,12 @@
   --civic-illustration-art-accent: var(--civic-illustration-accent);
   --civic-illustration-art-landscape: var(--civic-illustration-landscape);
   --civic-illustration-art-surface: var(--civic-illustration-surface);
+  --civic-illustration-box-pictogram-small: var(--civic-size-illustration-pictogram-small);
+  --civic-illustration-box-pictogram-medium: var(--civic-size-illustration-pictogram-medium);
+  --civic-illustration-box-pictogram-large: var(--civic-size-illustration-pictogram-large);
+  --civic-illustration-box-spot-small: var(--civic-size-illustration-spot-small);
+  --civic-illustration-box-spot-medium: var(--civic-size-illustration-spot-medium);
+  --civic-illustration-box-spot-large: var(--civic-size-illustration-spot-large);
   --civic-accordion-font-family: var(--civic-font-family-body);
   --civic-accordion-font-size: var(--civic-font-size-body);
   --civic-accordion-trigger-font-weight: var(--civic-font-weight-control);

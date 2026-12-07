@@ -1492,6 +1492,26 @@
       "surface": {
         "$value": "{illustration.surface}"
       }
+    },
+    "box": {
+      "pictogram-small": {
+        "$value": "{size.illustration.pictogram.small}"
+      },
+      "pictogram-medium": {
+        "$value": "{size.illustration.pictogram.medium}"
+      },
+      "pictogram-large": {
+        "$value": "{size.illustration.pictogram.large}"
+      },
+      "spot-small": {
+        "$value": "{size.illustration.spot.small}"
+      },
+      "spot-medium": {
+        "$value": "{size.illustration.spot.medium}"
+      },
+      "spot-large": {
+        "$value": "{size.illustration.spot.large}"
+      }
     }
   },
   "input": {

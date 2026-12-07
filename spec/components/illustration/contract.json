@@ -95,7 +95,13 @@
     "illustration.art.fill-strong": "{illustration.fill.strong}",
     "illustration.art.accent": "{illustration.accent}",
     "illustration.art.landscape": "{illustration.landscape}",
-    "illustration.art.surface": "{illustration.surface}"
+    "illustration.art.surface": "{illustration.surface}",
+    "illustration.box.pictogram-small": "{size.illustration.pictogram.small}",
+    "illustration.box.pictogram-medium": "{size.illustration.pictogram.medium}",
+    "illustration.box.pictogram-large": "{size.illustration.pictogram.large}",
+    "illustration.box.spot-small": "{size.illustration.spot.small}",
+    "illustration.box.spot-medium": "{size.illustration.spot.medium}",
+    "illustration.box.spot-large": "{size.illustration.spot.large}"
   },
   "realizations": {
     "web": {

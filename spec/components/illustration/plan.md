@@ -3,7 +3,7 @@ stage: test
 next: Write the behavior tests and confirm they fail for the intended reason.
 approved-by: Davecelot
 approved-on: 2026-12-07
-approved-contract: sha256:643c654bdf344b417717d63aff5e9f6dc4ee3bc4e1e4249fee764ef652d8fcf6
+approved-contract: sha256:1710828e0c6ca1a80f04b85e25312d1c59fc90c3ab1c506d97cf18d186dea6aa
 approved-plan: sha256:51e1c17c0bede7291c51eb1b1c6e11182619c7b2b90e10d2b289cb295bce25cd
 ---
 
