@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui (visual reference and names), WAI-ARIA APG Accordion pattern
 ---
 
@@ -38,8 +38,10 @@ Text `foreground`, item divider `border`, chevron `muted-foreground`, focus ring
 ## 6. States
 open (chevron rotated, panel visible), hover (underlined trigger text), focus-visible (3px solid ring), disabled (opacity 0.5).
 
+**Motion (SB-0137 amendment, 2026-12-07).** The chevron rotation (transform) is synced with the existing height animation (grid-template-rows, a kept exception to transform-and-opacity-only): same duration and curve, so they start and end together; closing is shorter than opening. Under `prefers-reduced-motion: reduce` both change at once.
+
 ## 7. Dimensions and layout
-Trigger padding 16px vertical, gap 16px, label left and chevron right (16px). Item has a 1px bottom border, none on the last item. Panel has 16px bottom padding. Height animates over `motion.duration.normal`; reduced motion turns it off.
+Trigger padding 16px vertical, gap 16px, label left and chevron right (16px). Item has a 1px bottom border, none on the last item. Panel has 16px bottom padding. Height and chevron animate together: opening over `accordion.transition-duration` (`motion.duration.normal`), closing over `accordion.exit-duration` (`motion.duration.fast`), both on `motion.easing.standard` (SB-0137 amendment, 2026-12-07; the curve was `motion.easing.enter`); reduced motion turns both off.
 
 ## 8. Typography
 14px body, trigger weight 500.
@@ -54,6 +56,7 @@ Trigger padding 16px vertical, gap 16px, label left and chevron right (16px). It
 - Arrow Up/Down, Home and End move focus between enabled triggers; every enabled trigger also stays in the tab order (APG).
 - A single, non-collapsible accordion marks the open trigger `aria-disabled="true"`.
 - Closed panels are `visibility: hidden`, so they leave the tab order and the accessibility tree.
+- Motion is presentational; `aria-expanded` and visibility change with the state; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior

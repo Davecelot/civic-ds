@@ -61,7 +61,8 @@
       "an authored role attribute is never overwritten",
       "icon is decorative: authors mark it aria-hidden",
       "civic-alert-title is a plain block, not a heading; use a real heading element inside it when the alert belongs in the document outline",
-      "data-has-icon and data-has-action are presentation-only host attributes set from slotchange"
+      "data-has-icon and data-has-action are presentation-only host attributes set from slotchange",
+      "motion (SB-0137): the enter animation never delays the live region: the role is set before first render as before and the text is in the tree from the first frame; data-enter is presentation-only; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [
       "role=alert (danger): assertive; announced when inserted with content or when its content changes",
@@ -89,6 +90,7 @@
       "1.3.1",
       "1.4.1",
       "1.4.3",
+      "2.3.3",
       "4.1.3"
     ]
   },
@@ -110,7 +112,19 @@
     "alert.title.font-weight": "{font.weight.label}",
     "alert.description.fg": "{color.muted-foreground}",
     "alert.description.gap": "{space.stack.tight}",
-    "alert.destructive.fg": "{color.destructive}"
+    "alert.destructive.fg": "{color.destructive}",
+    "alert.enter-duration": {
+      "value": "{motion.duration.fast}",
+      "description": "SB-0137 one-time enter (Q3): only for an alert whose first connection comes after the page's first paint; opacity 0 to 1 plus a rise from alert.enter-offset, once, through a presentation-only data-enter host attribute. Never on page load; no replay on move or re-render; no exit motion; none under reduced motion."
+    },
+    "alert.enter-easing": {
+      "value": "{motion.easing.enter}",
+      "description": "Curve of the one-time enter (SB-0137)."
+    },
+    "alert.enter-offset": {
+      "value": "{space.stack.tight}",
+      "description": "Start offset of the one-time enter: translateY 4px to 0 (SB-0137)."
+    }
   },
   "realizations": {
     "web": {
@@ -196,6 +210,14 @@
       "status": "answered",
       "answer": "Dropped; logged as drift.",
       "answeredOn": "2026-11-08"
+    },
+    {
+      "id": "Q3",
+      "question": "SB-0137 alert enter: how does an alert tell a script insertion from page load?",
+      "recommendation": "A module-level flag set on the first animation frame after the module is evaluated (or after DOMContentLoaded if the document is still loading). Alerts in the initial HTML, or rendered in the same task as the upgrade, connect before that frame and do not animate; an alert whose first connection comes later gets data-enter and animates once. No new attribute; an explicit opt-in attribute is the alternative if a single-page app needs control.",
+      "status": "answered",
+      "answer": "A module-level flag set on the first animation frame after the module is evaluated (or after DOMContentLoaded if the document is still loading). Alerts in the initial HTML, or rendered in the same task as the upgrade, connect before that frame and do not animate; an alert whose first connection comes later gets data-enter and animates once. No new attribute; an explicit opt-in attribute is the alternative if a single-page app needs control. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Button]
-last_updated: 2026-11-12
+last_updated: 2026-12-07
 source: shadcn/ui Dialog (visual reference and names), WAI-ARIA APG Dialog (Modal) pattern
 ---
 
@@ -46,7 +46,7 @@ The surface itself has no hover, focus or disabled state; controls inside show t
 - The close button sits 16px from the top and inline-end edges (mirrors in right-to-left), after the content in focus order. While it is shown, the header keeps 32px clear at its inline end (`dialog.header.close-space`), so a long title wraps before the button. It scrolls away with long content, since sticky regions are deferred (Q2).
 - Header: 8px between title and description. Centered on narrow screens, start-aligned from 40em.
 - Footer: 8px between actions. Narrow screens stack the actions full width in DOM order, so the visual order matches the focus order (WCAG 1.3.2, 2.4.3; the visual reference puts the last one on top); from 40em they sit in a row aligned to the end.
-- No enter or exit animation in this version (Q2). Any animation added later is removed under reduced motion.
+- Motion (SB-0137 amendment, 2026-12-07, Q7): on open the backdrop fades in and the surface rises from `dialog.enter-offset` (8px) while fading in, over `dialog.enter-duration` (`motion.duration.normal`) on `motion.easing.enter`, through `@starting-style`; on close both fade out over `dialog.exit-duration` (`motion.duration.fast`) on `motion.easing.exit`, kept in the top layer with `transition-behavior: allow-discrete`. Focus moves and returns at once. Removed under reduced motion.
 
 ## 8. Typography
 Body font. Title 18px (`heading-lg`), semibold, line height none. Description 14px body, muted.
@@ -65,6 +65,7 @@ Body font. Title 18px (`heading-lg`), semibold, line height none. Description 14
 - **Narrow viewports and zoom**: the surface never exceeds the viewport and scrolls inside, so content reflows at 320px wide (WCAG 1.4.10).
 - **Forced colors**: the surface keeps a visible border.
 - Contrast pairs: text and description on the surface.
+- Motion never delays focus moving in or returning; a closing dialog is no longer modal while it fades; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -143,6 +144,7 @@ Complete. src/components/dialog/Dialog.ts, src/components/dialog/DialogTrigger.t
 
 ## Open questions
 All answered by the owner (2026-11-12, contract.json `openQuestions`): Q1 `color.overlay` and `size.dialog.max-width` added and used; Q2 non-modal, alert dialog, sheet, animation and sticky regions deferred; Q3 built-in close button with `hideCloseButton` and `closeLabel`; Q4 native Tab behavior, revised by the owner on 2026-11-16 to wrap inside the page; Q5 Command composes as is (autofocus on its host, never consumes Escape); Q6 the manual screen-reader pass is replaced by the automated screen-reader views (SB-0113), stored in playwright/tests/dialog/__screen-reader__/*.txt.
+- Q7 (answered, accepted by Davecelot 2026-12-07, SB-0137 amendment; Q1 to Q6 above stay answered): enter and exit motion as above, without the reference's zoom (recommendation: yes; Firefox closes at once without `overlay` support).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-dialog-*` variables (check T4). Tests first (rule test-first).

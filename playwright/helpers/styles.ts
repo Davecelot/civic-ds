@@ -16,3 +16,22 @@ export const systemColor = (page: Page, keyword: string) =>
     probe.remove();
     return value;
   }, keyword);
+
+// The transition that applies to one property of an element (or its pseudo-element), read from the computed lists:
+// duration in seconds and the timing function. A property that is not transitioned reports 0 and null.
+export const transitionFor = (el: Locator, property: string, which: '' | '::before' | '::after' = '') =>
+  el.evaluate(
+    (node, [p, w]) => {
+      const s = getComputedStyle(node, w || null);
+      const split = (v: string) => v.split(/,(?![^(]*\))/).map((x) => x.trim());
+      const props = split(s.transitionProperty);
+      const durations = split(s.transitionDuration);
+      const easings = split(s.transitionTimingFunction);
+      let i = props.indexOf(p);
+      if (i < 0) i = props.indexOf('all');
+      if (i < 0) return { duration: 0, easing: null as string | null };
+      const d = durations[i % durations.length] ?? '0s';
+      return { duration: parseFloat(d) * (d.endsWith('ms') ? 0.001 : 1), easing: easings[i % easings.length] ?? null };
+    },
+    [property, which] as const,
+  );

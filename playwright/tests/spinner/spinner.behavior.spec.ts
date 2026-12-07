@@ -37,14 +37,16 @@ test.describe('Spinner', () => {
     expect(await host.boundingBox()).toMatchObject({ width: 24, height: 24 });
   });
 
-  test('spins, and spins slower with reduced motion', async ({ page }) => {
+  test('spins, and stops with reduced motion (SB-0137)', async ({ page }) => {
     await gotoStory(page, 'components-spinner--default', TAG);
     const normal = await icon(page);
     expect(normal.animationName).not.toBe('none');
     const loop = await tokenSeconds(page.locator(TAG).first(), '--civic-spinner-duration');
     expect(parseFloat(normal.duration)).toBeCloseTo(loop, 3);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(parseFloat((await icon(page)).duration)).toBeCloseTo(loop * 2, 3);
+    expect((await icon(page)).animationName).toBe('none');
+    // The arc stays drawn as a static indicator.
+    expect(await page.locator(TAG).first().locator('[part="icon"]').isVisible()).toBe(true);
   });
 
   test('takes its color from the surrounding text', async ({ page }) => {
@@ -75,3 +77,5 @@ test.describe('Spinner', () => {
     expect(await axeViolations(page, TAG)).toEqual([]);
   });
 });
+
+

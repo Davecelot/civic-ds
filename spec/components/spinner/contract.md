@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui Spinner (UI and API), harness process (contract-first standard)
 ---
 
@@ -31,7 +31,7 @@ None. Size follows `--civic-spinner-size` (16px by default).
 Inherits `color` from its container (`currentColor`), so it matches the text it sits next to.
 
 ## 6. States
-Spinning. Under `prefers-reduced-motion: reduce` it keeps spinning at double duration (essential state, WCAG 2.2.2).
+Spinning. SB-0137 amendment, 2026-12-07 (Q2): under `prefers-reduced-motion: reduce` it stops and the arc stays still as a static indicator; the label (or the host control's `aria-busy`) carries the state. This replaces the double-duration rule of Q1.
 
 ## 7. Dimensions and layout
 16 × 16px (`size.icon.default`), inline-flex, does not shrink.
@@ -42,7 +42,7 @@ None.
 ## 9. Accessibility
 - `role="status"` and `aria-label` from `label` are set on the host before the first render; the label is also visually hidden text inside it. Inserted spinners are announced politely (WCAG 4.1.3).
 - `decorative` sets `aria-hidden="true"` on the host and drops the role, the label and the label text, for containers that already announce busy (Button sets `aria-busy`).
-- Reduced motion: keeps spinning at double duration (essential state, WCAG 2.2.2).
+- Reduced motion: no rotation; a static arc, with the state carried by the label or `aria-busy` (SB-0137 amendment, Q2; WCAG 2.2.2, 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -72,6 +72,7 @@ Complete. Files: `src/components/spinner/Spinner.ts`, `Spinner.scss`, `Spinner.s
 
 ## Open questions
 - Q1 (answered): keep spinning under `prefers-reduced-motion`? Yes, at double duration.
+- Q2 (answered, accepted by Davecelot 2026-12-07): stop under reduced motion and show the arc still (recommendation: yes, per SB-0137 point 5; supersedes Q1 once approved).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-spinner-*` variables (check T4). Tests first.

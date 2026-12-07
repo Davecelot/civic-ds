@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui (visual reference and names), WAI-ARIA APG Disclosure pattern
 ---
 
@@ -34,8 +34,10 @@ The trigger inherits text color and font; only the focus ring has a token (`ring
 ## 6. States
 open (height animates 0 to natural), closed (content `visibility: hidden`), focus-visible (3px solid ring), disabled (opacity 0.5).
 
+**Motion (SB-0137 amendment, 2026-12-07).** `civic-collapsible-trigger` reflects `data-state` (open or closed) on its host and turns a direct slotted child marked `data-indicator` (for example a chevron svg) 180 degrees (transform), synced with the height: opening over `collapsible.transition-duration`, closing over `collapsible.exit-duration`, both on `motion.easing.standard`. Unmarked content never rotates. Under `prefers-reduced-motion: reduce` height and indicator change at once.
+
 ## 7. Dimensions and layout
-`civic-collapsible` and its content are `display: block`. The trigger is at least 24px square (`size.control.xs`). Content height animates with `grid-template-rows` 0fr to 1fr over `motion.duration.normal`; `prefers-reduced-motion` turns the animation off.
+`civic-collapsible` and its content are `display: block`. The trigger is at least 24px square (`size.control.xs`). Content height animates with `grid-template-rows` 0fr to 1fr over `motion.duration.normal` when opening and `collapsible.exit-duration` (`motion.duration.fast`) when closing (SB-0137 amendment); `prefers-reduced-motion` turns the animation off.
 
 ## 8. Typography
 Inherited from the page.
@@ -47,6 +49,7 @@ Inherited from the page.
 - Closed content is `visibility: hidden` once the animation ends, so it leaves the tab order and the accessibility tree.
 - The content is not a landmark: the disclosure pattern has no role for it.
 - `aria-label` on `civic-collapsible-trigger` is forwarded to the button (icon-only triggers).
+- `data-state` and the indicator rotation are presentational; `aria-expanded` stays the state source.
 
 ## 10. Usage
 ### Behavior
@@ -83,6 +86,7 @@ Complete. src/components/collapsible/Collapsible.ts, src/components/collapsible/
 - Q1: aria-controls across shadow roots (recommendation: `ariaControlsElements`).
 - Q2: root events (recommendation: `toggle`).
 - Q3: content landmark (recommendation: none).
+- Q4 (answered, accepted by Davecelot 2026-12-07): how a slotted chevron rotates (recommendation: opt-in `data-indicator` on a direct slotted child, driven by `data-state` on the trigger host).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-collapsible-*` variables (check T4). Tests first (rule test-first).

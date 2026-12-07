@@ -10,8 +10,9 @@ export const dialogStyles = css`
   display: none;
 }
 
-[part=dialog]:modal {
-  display: grid;
+[part=dialog] {
+  position: fixed;
+  inset-block: 0;
   gap: var(--civic-dialog-gap);
   box-sizing: border-box;
   width: var(--civic-dialog-max-width);
@@ -26,17 +27,75 @@ export const dialogStyles = css`
   box-shadow: var(--civic-dialog-shadow);
   color: var(--civic-dialog-fg);
   font-family: var(--civic-dialog-font-family);
+  opacity: 0;
+  transform: translateY(var(--civic-dialog-enter-offset));
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--civic-dialog-exit-duration);
+  transition-timing-function: var(--civic-dialog-exit-easing);
+  transition-behavior: allow-discrete;
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=dialog] {
+    transition: none;
+    animation: none;
+  }
 }
 @media (forced-colors: active) {
-  [part=dialog]:modal {
+  [part=dialog] {
     border-color: CanvasText;
+  }
+}
+
+[part=dialog][open] {
+  display: grid;
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--civic-dialog-enter-duration);
+  transition-timing-function: var(--civic-dialog-enter-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=dialog][open] {
+    transition: none;
+    animation: none;
   }
 }
 
 [part=dialog]::backdrop {
   background: var(--civic-dialog-backdrop);
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: var(--civic-dialog-exit-duration);
+  transition-timing-function: var(--civic-dialog-exit-easing);
+  transition-behavior: allow-discrete;
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=dialog]::backdrop {
+    transition: none;
+    animation: none;
+  }
 }
 
+[part=dialog][open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--civic-dialog-enter-duration);
+  transition-timing-function: var(--civic-dialog-enter-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=dialog][open]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}
+
+@starting-style {
+  [part=dialog][open] {
+    opacity: 0;
+    transform: translateY(var(--civic-dialog-enter-offset));
+  }
+  [part=dialog][open]::backdrop {
+    opacity: 0;
+  }
+}
 [part=close] {
   position: absolute;
   inset-block-start: var(--civic-dialog-close-inset);

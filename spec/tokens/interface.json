@@ -1247,10 +1247,14 @@
       "in": "base",
       "usedBy": [
         "brand-links",
+        "contract:accordion",
+        "contract:alert",
         "contract:badge",
         "contract:breadcrumb",
         "contract:button",
         "contract:checkbox",
+        "contract:collapsible",
+        "contract:dialog",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -1265,6 +1269,15 @@
         "contract:textarea",
         "contract:toggle",
         "contract:toggle-group"
+      ]
+    },
+    "motion.duration.instant": {
+      "type": "duration",
+      "in": "base",
+      "usedBy": [
+        "contract:button",
+        "contract:checkbox",
+        "contract:radio-group"
       ]
     },
     "motion.duration.loop": {
@@ -1284,6 +1297,7 @@
         "brand-links",
         "contract:accordion",
         "contract:collapsible",
+        "contract:dialog",
         "contract:progress",
         "contract:sidebar",
         "specs"
@@ -1301,14 +1315,16 @@
       "in": "base",
       "usedBy": [
         "brand-links",
-        "contract:accordion"
+        "contract:alert",
+        "contract:dialog"
       ]
     },
     "motion.easing.exit": {
       "type": "cubicBezier",
       "in": "base",
       "usedBy": [
-        "brand-links"
+        "brand-links",
+        "contract:dialog"
       ]
     },
     "motion.easing.linear": {
@@ -1324,6 +1340,7 @@
       "in": "base",
       "usedBy": [
         "brand-links",
+        "contract:accordion",
         "contract:badge",
         "contract:breadcrumb",
         "contract:button",

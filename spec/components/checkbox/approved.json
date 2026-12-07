@@ -10,7 +10,8 @@
         "aria-invalid=\"true\" when invalid",
         "indeterminate: native input.indeterminate exposes aria-checked=\"mixed\"",
         "required: native required; the asterisk is aria-hidden",
-        "errorMessage: sets a customError validity, so the form blocks submission"
+        "errorMessage: sets a customError validity, so the form blocks submission",
+        "motion (SB-0137): the mark animation is presentational; the checked and mixed states change at once in the accessibility tree; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
       ],
       "contrast": [
         {
@@ -74,6 +75,7 @@
         "1.4.3",
         "1.4.11",
         "2.1.1",
+        "2.3.3",
         "2.4.7",
         "2.5.8",
         "3.3.1",
@@ -235,6 +237,14 @@
         "id": "Q2",
         "question": "Is label required?",
         "status": "answered"
+      },
+      {
+        "answer": "Fade and scale (opacity plus transform from 0.5): SB-0137 point 5 allows transform and opacity only, and stroke-dashoffset is neither. The 0.5 start scale is a literal with sketchbook-allow-literal until a semantic scale token exists. Accepted by Davecelot, 2026-12-07.",
+        "answeredOn": "2026-12-07",
+        "id": "Q3",
+        "question": "SB-0137 check mark: draw it in with stroke-dashoffset (EXPRESSION-LAYER-PLAN) or fade and scale it in?",
+        "recommendation": "Fade and scale (opacity plus transform from 0.5): SB-0137 point 5 allows transform and opacity only, and stroke-dashoffset is neither. The 0.5 start scale is a literal with sketchbook-allow-literal until a semantic scale token exists.",
+        "status": "answered"
       }
     ],
     "platforms": [
@@ -327,19 +337,24 @@
         "trigger": "pointer over an enabled checkbox"
       },
       "indeterminate": {
-        "note": "Same fill as checked, dash instead of check.",
+        "note": "Same fill as checked, dash instead of check. SB-0137: the dash fades and scales in like the check mark, and swapping between check and dash is the same enter. Reduced motion (prefers-reduced-motion: reduce): instant.",
         "tokens": [
           "checkbox.checked.bg",
           "checkbox.checked.border",
-          "checkbox.checked.fg"
+          "checkbox.checked.fg",
+          "checkbox.indicator.duration",
+          "checkbox.indicator.easing"
         ],
         "trigger": "indeterminate"
       },
       "selected": {
+        "note": "SB-0137: the check mark fades in (opacity 0 to 1) and scales from 0.5 to 1 (transform) over checkbox.indicator.duration on the standard curve; on uncheck it disappears at once (exit shorter than enter). The box fill keeps its existing colour transition. Reduced motion (prefers-reduced-motion: reduce): the mark appears and disappears at once, without scale.",
         "tokens": [
           "checkbox.checked.bg",
           "checkbox.checked.border",
-          "checkbox.checked.fg"
+          "checkbox.checked.fg",
+          "checkbox.indicator.duration",
+          "checkbox.indicator.easing"
         ],
         "trigger": "selected"
       }
@@ -364,6 +379,8 @@
       "checkbox.focus-ring.width": "{focus.ring.width}",
       "checkbox.font-family": "{font.family.body}",
       "checkbox.gap": "{space.field.gap}",
+      "checkbox.indicator.duration": "{motion.duration.instant}",
+      "checkbox.indicator.easing": "{motion.easing.standard}",
       "checkbox.label.fg": "{color.foreground}",
       "checkbox.label.font-size": "{font.size.control}",
       "checkbox.label.font-weight": "{font.weight.label}",
@@ -375,5 +392,5 @@
       "checkbox.transition-easing": "{motion.easing.standard}"
     }
   },
-  "plan": "# Plan: Checkbox (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-checkbox` according to `spec/components/checkbox/contract.json`: A checkbox with its label, description and error laid out beside it, taking part in forms.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/checkbox/contract.json` |\n| 2 | `src/components/checkbox/Checkbox.ts` |\n| 3 | `src/components/checkbox/Checkbox.scss` |\n| 4 | `src/components/checkbox/Checkbox.styles.ts` |\n| 5 | `src/components/checkbox/Checkbox.stories.ts` |\n| 6 | `src/components/checkbox/index.ts` |\n| 7 | `playwright/tests/checkbox/checkbox.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/checkbox/checkbox.behavior.spec.ts`.\n\n- label is the name; label click toggles; box 16px beside the label\n- Space toggles; keyboard focus ring\n- indeterminate is mixed and cleared by the first toggle; selected paints differently\n- description and error in the accessible description; aria-invalid\n- required: native required, aria-hidden asterisk, invalid after blur\n- hide-label keeps the name\n- input and change composed, once per toggle\n- disabled cannot toggle\n- form value only while checked, custom value, reset to attribute default, validity, disabled fieldset, errorMessage customError, label for\n- Enter submits the form (implicit submission)\n- axe clean on all stories\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: checkbox.\n- Native approach: input type=checkbox.\n- Accessible name: The label prop, through a native <label for> in the same shadow root..\n- Keyboard `Tab`: move focus to and from the checkbox.\n- Keyboard `Space`: toggles checked (native).\n- Keyboard `Enter`: submits the form (implicit submission; the control has no form owner in its shadow root, SB-0009).\n- ARIA: aria-describedby -> description and error ids (same root).\n- ARIA: aria-invalid=\"true\" when invalid.\n- ARIA: indeterminate: native input.indeterminate exposes aria-checked=\"mixed\".\n- ARIA: required: native required; the asterisk is aria-hidden.\n- ARIA: errorMessage: sets a customError validity, so the form blocks submission.\n- WCAG references: 1.3.1, 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 3.3.1, 4.1.2, 4.1.3.\n\n## Risks and known drift\n\n- API shape: the reference implementation composes Field parts around Checkbox; shadow DOM requires them inside\n- border color: the reference implementation default border-input is neutral-200; changed for WCAG 1.4.11\n- focus ring: the reference implementation uses ring/50, below 3:1 (WCAG 1.4.11)\n- selected state: not reflected: the attribute is the default restored by form reset\n\n## Open questions\n\n- Q0 (answered): Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)? Answer/recommendation: Yes: APG checkbox pattern, label row beside the box..\n- Q1 (answered): Is selected reflected to an attribute? Answer/recommendation: No. The attribute is the default that form reset restores (like native defaultChecked); selected is a property and attribute both read it at start..\n- Q2 (answered): Is label required? Answer/recommendation: Yes, like Input. hide-label keeps it as the accessible name..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Checkbox (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-checkbox` according to `spec/components/checkbox/contract.json`: A checkbox with its label, description and error laid out beside it, taking part in forms.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/checkbox/contract.json` |\n| 2 | `src/components/checkbox/Checkbox.ts` |\n| 3 | `src/components/checkbox/Checkbox.scss` |\n| 4 | `src/components/checkbox/Checkbox.styles.ts` |\n| 5 | `src/components/checkbox/Checkbox.stories.ts` |\n| 6 | `src/components/checkbox/index.ts` |\n| 7 | `playwright/tests/checkbox/checkbox.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/checkbox/checkbox.behavior.spec.ts`.\n\n- label is the name; label click toggles; box 16px beside the label\n- Space toggles; keyboard focus ring\n- indeterminate is mixed and cleared by the first toggle; selected paints differently\n- description and error in the accessible description; aria-invalid\n- required: native required, aria-hidden asterisk, invalid after blur\n- hide-label keeps the name\n- input and change composed, once per toggle\n- disabled cannot toggle\n- form value only while checked, custom value, reset to attribute default, validity, disabled fieldset, errorMessage customError, label for\n- Enter submits the form (implicit submission)\n- axe clean on all stories\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: checkbox.\n- Native approach: input type=checkbox.\n- Accessible name: The label prop, through a native <label for> in the same shadow root..\n- Keyboard `Tab`: move focus to and from the checkbox.\n- Keyboard `Space`: toggles checked (native).\n- Keyboard `Enter`: submits the form (implicit submission; the control has no form owner in its shadow root, SB-0009).\n- ARIA: aria-describedby -> description and error ids (same root).\n- ARIA: aria-invalid=\"true\" when invalid.\n- ARIA: indeterminate: native input.indeterminate exposes aria-checked=\"mixed\".\n- ARIA: required: native required; the asterisk is aria-hidden.\n- ARIA: errorMessage: sets a customError validity, so the form blocks submission.\n- WCAG references: 1.3.1, 1.4.1, 1.4.3, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 3.3.1, 4.1.2, 4.1.3.\n\n## Risks and known drift\n\n- API shape: the reference implementation composes Field parts around Checkbox; shadow DOM requires them inside\n- border color: the reference implementation default border-input is neutral-200; changed for WCAG 1.4.11\n- focus ring: the reference implementation uses ring/50, below 3:1 (WCAG 1.4.11)\n- selected state: not reflected: the attribute is the default restored by form reset\n\n## Open questions\n\n- Q0 (answered): Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)? Answer/recommendation: Yes: APG checkbox pattern, label row beside the box..\n- Q1 (answered): Is selected reflected to an attribute? Answer/recommendation: No. The attribute is the default that form reset restores (like native defaultChecked); selected is a property and attribute both read it at start..\n- Q2 (answered): Is label required? Answer/recommendation: Yes, like Input. hide-label keeps it as the accessible name..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.\n\n## Amendment 2026-12-07 (SB-0137 micro-interactions)\n\nStatus: **proposed; needs the owner's approval** (`sketchbook approve checkbox --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.\n\n### Scope\nThe check and dash icons stay rendered (no longer `display: none`) and are hidden with `opacity: 0; transform: scale(0.5)`; checked or indeterminate shows the matching icon at `opacity: 1; transform: none`, transitioned over `checkbox.indicator.duration` on `checkbox.indicator.easing`. The unchecked state has a 0s duration, so the mark leaves at once (exit shorter than enter). Reduced motion: no transition. No stroke-dashoffset draw (SB-0137 allows transform and opacity only; contract Q3).\n\n### Files (in order)\n1. `spec/components/checkbox/contract.json`, `contract.md` (this amendment)\n2. `playwright/tests/checkbox/checkbox.behavior.spec.ts` (new motion tests; record red)\n3. `src/components/checkbox/Checkbox.scss` (icon visibility via opacity and transform, `/* sketchbook-allow-literal */` for 0.5)\n4. `npm run generate` (rebuilds `src/components/checkbox/Checkbox.styles.ts` and token CSS)\n5. `src/components/checkbox/Checkbox.stories.ts` (a story or play step that shows the motion, if the existing stories do not)\n\n### Tokens\nAdds `checkbox.indicator.duration` → `{motion.duration.instant}` and `checkbox.indicator.easing` → `{motion.easing.standard}`.\n\n### Test plan (behavior spec, written first)\n- after checking, the check icon has `transition-duration` 100ms for opacity and transform and ends at opacity 1, transform none\n- after unchecking, the check icon is at opacity 0 at once (transition-duration 0s)\n- indeterminate shows the dash with the same enter; check and dash are never both visible\n- `page.emulateMedia({ reducedMotion: 'reduce' })`: transition-duration is `0s` and the mark is at its end state immediately\n- forced colors: the mark stays visible when checked (existing check still passes)\n- existing coverage (form value, validity, axe, screen-reader views) still passes\n\n### Risks\n- Icons that are always rendered must stay `aria-hidden` and pointer-transparent (they already are).\n- Screen-reader snapshot files should not change; re-check `__screen-reader__` views.\n\n### Open questions\n- Q3 (contract, answered 2026-12-07): stroke-dashoffset versus fade and scale. Recommendation: fade and scale. Accepted by Davecelot, 2026-12-07."
 }

@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: [Spinner]
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui Button (UI and API), contract-first standard (contract and build process)
 ---
 
@@ -46,6 +46,8 @@ Start an action in the current view (save, send, create, confirm, cancel), or su
 ## 6. States
 hover, focus-visible (3px solid ring in `ring`), disabled (opacity 0.5), loading (spinner, opacity 0.5, still focusable). Disabled wins over loading.
 
+**Motion (SB-0137 amendment, 2026-12-07).** active (pressed): on `:active` the button scales to 0.98 (transform only) over `button.press.duration` (`motion.duration.instant`, 100ms) on `motion.easing.standard`, and returns over the same duration; not while disabled or loading, not for `variant=link`. loading: the spinner fades in over `button.transition-duration` (fast) in place of the leading icon, which leaves at once; the label does not move. Under `prefers-reduced-motion: reduce` there is no scale and no fade.
+
 ## 7. Dimensions and layout
 Heights 24 / 32 / 36 / 40px for tiny / small / medium / large (`size.control.*`, density in brand.config); icon sizes are squares of the same heights. Padding-x and gap shrink per size, and padding-x reduces further when an icon is present. Icons are 16px (12px at tiny and icon-tiny). Radius `radius.control` (8px). Inline-flex, no wrapping.
 
@@ -59,6 +61,7 @@ Heights 24 / 32 / 36 / 40px for tiny / small / medium / large (`size.control.*`,
 - Focus ring on `:focus-visible`, 3px, solid `ring` color (deviation from the visual reference's translucent ring, which falls below 3:1).
 - With `href`: native `<a>`; disabled gives `role="link"` without href and `aria-disabled="true"`.
 - Target size at least 24px in every size (WCAG 2.5.8). Form-associated through ElementInternals: submit calls `form.requestSubmit()`, reset calls `form.reset()`. A custom element is never the form's default button, so the first `type=submit` civic-button handles Enter in a native text field of its form (implicit submission), once, with its name and value, and not while disabled or loading; a native submit button in the form keeps that role.
+- Motion is presentational and never delays activation, focus or `aria-busy`; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -102,6 +105,7 @@ Complete. Files: `src/components/button/Button.ts`, `Button.scss`, `Button.style
 - Q2 (answered): loading keeps the label with a spinner, dimmed, still focusable, with `aria-busy` and `aria-disabled`.
 - Q3 (answered): sizes are medium, tiny, small, large, icon, icon-tiny, icon-small, icon-large (SB-0006).
 - Q4 (answered): yes, `href` renders `<a part="button">` and links keep link semantics (SB-0006).
+- Q5 (answered, accepted by Davecelot 2026-12-07): the 0.98 press scale has no semantic token (recommendation: a literal with `sketchbook-allow-literal` now; a `motion.scale.press` token when a second component needs it).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-button-*` variables (check T4). Tests first (rule test-first). Variant hover uses `color-mix(in oklab, <bg> 90%, transparent)` (80% for secondary).

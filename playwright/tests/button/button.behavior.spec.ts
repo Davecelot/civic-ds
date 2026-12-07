@@ -3,7 +3,8 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '../../fixtures';
 import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenPx } from '../../helpers/tokens';
+import { transitionFor } from '../../helpers/styles';
+import { tokenColor, tokenEasing, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-button';
 const inner = (page: Page, nth = 0) => page.locator(TAG).nth(nth).locator('[part="button"]');
@@ -242,4 +243,63 @@ test('href: javascript:, vbscript: and data: URLs are not rendered, other URLs a
     [tags, urls] as const,
   );
   expect(rendered).toEqual(tags.flatMap(() => [null, null, null, null, ...urls.slice(4)]));
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07).
+test.describe('Button motion', () => {
+  const pressed = async (page: Page) => {
+    const box = (await inner(page).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+  };
+  // The spinner's opacity one frame after loading starts.
+  const spinnerOpacityAfterLoading = (page: Page) =>
+    page.locator(TAG).first().evaluate(async (el) => {
+      (el as HTMLElement & { loading: boolean }).loading = true;
+      await (el as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+      await new Promise((r) => requestAnimationFrame(r));
+      return Number(getComputedStyle(el.shadowRoot!.querySelector('[part="spinner"]')!).opacity);
+    });
+
+  test('pressing scales the button to 0.98 over the instant duration on the standard curve, and releasing restores it', async ({ page }) => {
+    await gotoStory(page, 'components-button--default', TAG);
+    await pressed(page);
+    await expect.poll(() => style(page, 'transform')).toBe('matrix(0.98, 0, 0, 0.98, 0, 0)');
+    const t = await transitionFor(inner(page), 'transform');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-button-press-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(page.locator(TAG).first(), '--civic-button-press-easing'));
+    await page.mouse.up();
+    await expect.poll(() => style(page, 'transform')).toBe('none');
+  });
+
+  for (const story of ['disabled', 'loading', 'as-link']) {
+    test(`no press scale: ${story}`, async ({ page }) => {
+      await gotoStory(page, `components-button--${story}`, TAG);
+      await pressed(page);
+      await page.waitForTimeout(200);
+      expect(await style(page, 'transform')).toBe('none');
+      await page.mouse.up();
+    });
+  }
+
+  test('when loading starts the spinner fades in over the transition duration', async ({ page }) => {
+    await gotoStory(page, 'components-button--default', TAG);
+    expect(await spinnerOpacityAfterLoading(page)).toBeLessThan(1);
+    const spinner = page.locator(TAG).first().locator('[part="spinner"]');
+    const t = await transitionFor(spinner, 'opacity');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-button-transition-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(page.locator(TAG).first(), '--civic-button-transition-easing'));
+    await expect.poll(() => spinner.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  });
+
+  test('with reduced motion there is no press scale and the spinner appears at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-button--default', TAG);
+    await pressed(page);
+    await page.waitForTimeout(200);
+    expect(await style(page, 'transform')).toBe('none');
+    expect((await transitionFor(inner(page), 'transform')).duration).toBe(0);
+    await page.mouse.up();
+    expect(await spinnerOpacityAfterLoading(page)).toBe(1);
+  });
 });

@@ -1,3 +1,5 @@
+@use 'a11y';
+
 :host {
   display: contents;
 }
@@ -6,8 +8,10 @@
   display: none;
 }
 
-[part='dialog']:modal {
-  display: grid;
+// Layout lives on the element, not on :modal, so it holds while the closing fade runs after :modal is gone.
+[part='dialog'] {
+  position: fixed;
+  inset-block: 0;
   gap: var(--civic-dialog-gap);
   box-sizing: border-box;
   width: var(--civic-dialog-max-width);
@@ -23,13 +27,57 @@
   color: var(--civic-dialog-fg);
   font-family: var(--civic-dialog-font-family);
 
+  // Closing (SB-0137): fade out, back toward the offset, over the shorter exit duration; display and overlay
+  // switch at the end so the surface stays in the top layer until the fade is done.
+  opacity: 0;
+  transform: translateY(var(--civic-dialog-enter-offset));
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--civic-dialog-exit-duration);
+  transition-timing-function: var(--civic-dialog-exit-easing);
+  transition-behavior: allow-discrete;
+  @include a11y.respect-reduced-motion;
+
   @media (forced-colors: active) {
     border-color: CanvasText;
   }
 }
 
+// Opening (SB-0137): fade in and rise from the offset over the enter duration.
+[part='dialog'][open] {
+  display: grid;
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--civic-dialog-enter-duration);
+  transition-timing-function: var(--civic-dialog-enter-easing);
+  @include a11y.respect-reduced-motion;
+}
+
 [part='dialog']::backdrop {
   background: var(--civic-dialog-backdrop);
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: var(--civic-dialog-exit-duration);
+  transition-timing-function: var(--civic-dialog-exit-easing);
+  transition-behavior: allow-discrete;
+  @include a11y.respect-reduced-motion;
+}
+
+[part='dialog'][open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--civic-dialog-enter-duration);
+  transition-timing-function: var(--civic-dialog-enter-easing);
+  @include a11y.respect-reduced-motion;
+}
+
+@starting-style {
+  [part='dialog'][open] {
+    opacity: 0;
+    transform: translateY(var(--civic-dialog-enter-offset));
+  }
+
+  [part='dialog'][open]::backdrop {
+    opacity: 0;
+  }
 }
 
 [part='close'] {

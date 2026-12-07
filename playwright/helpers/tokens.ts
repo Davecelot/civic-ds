@@ -68,3 +68,15 @@ export const tokenSeconds = (el: Locator, token: string, factor = 1) =>
     },
     [token, factor] as const,
   );
+
+// An easing token resolved to its computed timing function (transition-timing-function probe), to compare with a
+// component's computed curve.
+export const tokenEasing = (el: Locator, token: string) =>
+  el.evaluate((node, name) => {
+    const probe = document.createElement('span');
+    probe.style.transitionTimingFunction = `var(${name})`;
+    node.after(probe);
+    const value = getComputedStyle(probe).transitionTimingFunction;
+    probe.remove();
+    return value;
+  }, token);

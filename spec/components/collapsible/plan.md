@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:f7df5cc307d63fe86e3cdc27f1fd39661422beebcf75a57c5eb361f06cc8adfc
-approved-plan: sha256:60eeb79c78aabe2a623d9dca019f97aba8aabb3bc945c49325f44a628f093aeb
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:3e4ca74ffdf81724f467e022c513e239e994f64ccae00da9d8ccd07b5930b67f
+approved-plan: sha256:6657e65dbcc064030a9f411c1bf654f18d6938d3781f243695d1b9f37132e2f6
 ---
 
 # Plan: Collapsible (retrospective, pre-record)
@@ -82,3 +83,35 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve collapsible --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+(contract Q4, accepted) `civic-collapsible-trigger` reflects `data-state` (open or closed) on its host, like the accordion trigger; a direct slotted child marked `data-indicator` gets `transition: transform` and `rotate(180deg)` when open, with the collapsible tokens, so it turns in sync with the content height. Closing uses `collapsible.exit-duration` (fast) for the content and the indicator. No built-in chevron. Reduced motion: no transition.
+
+### Files (in order)
+1. `spec/components/collapsible/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/collapsible/collapsible.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/collapsible/CollapsibleTrigger.ts` (reflect `data-state` from the context)
+4. `src/components/collapsible/Collapsible.scss` (`::slotted([data-indicator])` rotation, closed-state duration)
+5. `npm run generate` (rebuilds `src/components/collapsible/Collapsible.styles.ts` and token CSS)
+6. `src/components/collapsible/Collapsible.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `collapsible.exit-duration` → `{motion.duration.fast}`; the indicator reuses `collapsible.transition-duration` (normal) and `collapsible.transition-easing` (standard).
+
+### Test plan (behavior spec, written first)
+- trigger host `data-state` follows `expanded` (closed, open, closed)
+- a slotted `svg[data-indicator]` ends at rotate(180deg) when open and none when closed, with transition-duration 200ms opening and 150ms closing, equal to the content's
+- a slotted svg without `data-indicator` never gets a transform
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: indicator and content transition-duration `0s`
+- existing coverage (aria-expanded, aria-controls, visibility, axe) still passes
+
+### Risks
+- `::slotted()` only reaches direct children; a chevron nested in a wrapper will not rotate (documented in content notes).
+- `data-state` on the trigger host is a new presentation attribute; it must not be read as API.
+
+### Open questions
+- Q4 (contract, answered 2026-12-07): opt-in `data-indicator` versus a built-in chevron. Recommendation: opt-in. Accepted by Davecelot, 2026-12-07.

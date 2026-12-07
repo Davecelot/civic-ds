@@ -55,9 +55,10 @@
       "trigger": "expanded attribute",
       "tokens": [
         "collapsible.transition-duration",
-        "collapsible.transition-easing"
+        "collapsible.transition-easing",
+        "collapsible.exit-duration"
       ],
-      "note": "Content height animates from 0 to its natural height."
+      "note": "Content height animates from 0 to its natural height. (SB-0137) civic-collapsible-trigger reflects data-state=open|closed on its host, and a slotted element marked data-indicator (for example a chevron svg) turns 180 degrees (transform) in sync with the height: opening over collapsible.transition-duration (normal), closing over collapsible.exit-duration (fast, exit shorter than enter), both on the standard curve. Content without data-indicator never rotates. Reduced motion (prefers-reduced-motion: reduce): height and indicator change at once."
     },
     "focus-visible": {
       "trigger": "keyboard focus on the trigger",
@@ -89,7 +90,8 @@
       "trigger button: aria-controls points to the civic-collapsible-content host through the ariaControlsElements property, which resolves from a shadow root to an element in the light DOM above it (Chromium exposes it in the accessibility tree only when the target has an accessibility node, and the plain content host has none); with no support for the property, aria-controls is omitted and aria-expanded still carries the state",
       "closed content is visibility:hidden after the animation, so it is neither focusable nor read",
       "prefers-reduced-motion removes the height animation",
-      "aria-controls is re-resolved when content is added or removed after the trigger"
+      "aria-controls is re-resolved when content is added or removed after the trigger",
+      "motion (SB-0137): data-state on the trigger host and the indicator rotation are presentational; aria-expanded stays the state source"
     ],
     "announcements": [],
     "contrast": [
@@ -116,7 +118,8 @@
     "collapsible.radius": "{radius.control}",
     "collapsible.fg": "{color.foreground}",
     "collapsible.trigger-min-size": "{size.control.xs}",
-    "collapsible.disabled-opacity": "{opacity.disabled}"
+    "collapsible.disabled-opacity": "{opacity.disabled}",
+    "collapsible.exit-duration": "{motion.duration.fast}"
   },
   "elements": [
     {
@@ -137,7 +140,7 @@
         "default": {
           "required": true,
           "multiple": true,
-          "notes": "Text and decorative icons only; the trigger is already a button, so do not nest another control."
+          "notes": "Text and decorative icons only; the trigger is already a button, so do not nest another control. (SB-0137) mark a direct slotted chevron with data-indicator to have it turn with the open state; symmetric icons (chevrons-up-down) stay unmarked."
         }
       },
       "events": {
@@ -290,6 +293,14 @@
       "status": "answered",
       "answeredOn": "2026-11-08",
       "answer": "No: the WAI-ARIA disclosure pattern needs no role, and many collapsibles on a page would add landmark noise."
+    },
+    {
+      "id": "Q4",
+      "question": "SB-0137 chevron: the trigger slots arbitrary content and draws no chevron. How should an indicator rotate with the open state?",
+      "recommendation": "Opt-in: the trigger reflects data-state on its host and rotates a direct slotted child marked data-indicator, with the collapsible motion tokens. No built-in chevron (the trigger stays content-agnostic) and no consumer-written motion CSS.",
+      "status": "answered",
+      "answer": "Opt-in: the trigger reflects data-state on its host and rotates a direct slotted child marked data-indicator, with the collapsible motion tokens. No built-in chevron (the trigger stays content-agnostic) and no consumer-written motion CSS. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

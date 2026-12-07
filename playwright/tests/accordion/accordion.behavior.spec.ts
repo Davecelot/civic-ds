@@ -5,7 +5,8 @@ import { axeViolations, axNodes, expectFocusRing, expectNoFocusRing, expectScree
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
 import { systemColor } from '../../helpers/styles';
-import { tokenSeconds } from '../../helpers/tokens';
+import { transitionFor } from '../../helpers/styles';
+import { tokenEasing, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-accordion';
 const trigger = (page: Page, nth: number) => page.locator('civic-accordion-trigger').nth(nth).locator('[part="trigger"]');
@@ -183,14 +184,25 @@ test.describe('Accordion', () => {
 
   test('height animates with the motion token, and not with reduced motion', async ({ page }) => {
     await gotoStory(page, 'components-accordion--default', TAG);
-    const panel = () => page.locator('civic-accordion-content').first().locator('[part="content"]').evaluate((el) => {
-      const s = getComputedStyle(el);
-      return { property: s.transitionProperty, duration: s.transitionDuration };
-    });
-    expect((await panel()).property).toContain('grid-template-rows');
-    expect(parseFloat((await panel()).duration)).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-accordion-transition-duration'), 3);
+    // SB-0137: chevron, height and visibility share one curve; opening takes the transition duration, closing the shorter exit duration.
+    const parts = () => [
+      transitionFor(page.locator('civic-accordion-content').first().locator('[part="content"]'), 'grid-template-rows'),
+      transitionFor(page.locator('civic-accordion-content').first(), 'visibility'),
+      transitionFor(page.locator('civic-accordion-trigger').first().locator('[part="chevron"]'), 'transform'),
+    ];
+    const root = page.locator(TAG).first();
+    const easing = await tokenEasing(root, '--civic-accordion-transition-easing');
+    for (const t of await Promise.all(parts())) {
+      expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-accordion-exit-duration'), 3);
+      expect(t.easing).toBe(easing);
+    }
+    await trigger(page, 0).click();
+    for (const t of await Promise.all(parts())) {
+      expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-accordion-transition-duration'), 3);
+      expect(t.easing).toBe(easing);
+    }
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect((await panel()).duration).toBe('0s');
+    for (const t of await Promise.all(parts())) expect(t.duration).toBe(0);
   });
 
   test('screen-reader view: enter opens an item, arrow and enter move to the next and swap the open panel', async ({ page }) => {
@@ -278,3 +290,5 @@ test.describe('Accordion', () => {
     expect(chevron).toBe(await systemColor(page, 'ButtonText'));
   });
 });
+
+

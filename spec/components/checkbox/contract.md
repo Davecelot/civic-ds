@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: visual reference (look and sizes), WAI-ARIA APG, contract-first standard (contract and build process)
 ---
 
@@ -40,6 +40,8 @@ Box border `input`, background `input-background`; checked fill and border `prim
 ## 6. States
 focus-visible (3px ring, border in `ring`), checked, indeterminate, invalid (border `destructive`; a solid 3px `destructive` ring on keyboard focus), disabled (opacity 0.5, not-allowed cursor).
 
+**Motion (SB-0137 amendment, 2026-12-07).** The check mark and the dash fade in and scale from 0.5 to 1 (opacity and transform only) over `checkbox.indicator.duration` (`motion.duration.instant`, 100ms) on `motion.easing.standard`; on uncheck the mark disappears at once. Under `prefers-reduced-motion: reduce` the mark appears and disappears at once.
+
 ## 7. Dimensions and layout
 Box 16px, radius 4px, 1px border, shadow-xs. 12px gap to the label; 6px between label and description.
 
@@ -51,6 +53,7 @@ Label 14px, weight 500, line-height 1.43; description and error 14px, line-heigh
 - Native `<input type="checkbox">` with a native `<label for>` in one shadow root. Space toggles. Indeterminate is exposed natively as mixed.
 - Description and error through `aria-describedby`; `aria-invalid` when invalid; the error is a persistent polite live region.
 - Border at 3:1 and a solid focus ring (deviation from the visual reference, WCAG 1.4.11). The 16px box relies on the label row and the 12px gap for WCAG 2.5.8.
+- The mark animation is presentational: checked and mixed states change at once; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -86,7 +89,7 @@ Complete. `src/components/checkbox/Checkbox.ts`; parts `field`, `control`, `inpu
 - checked state: not reflected: the attribute is the default restored by form reset
 
 ## Open questions
-None open.
+- Q3 (answered, accepted by Davecelot 2026-12-07): check mark draw-in with `stroke-dashoffset` or fade and scale (recommendation: fade and scale; SB-0137 allows transform and opacity only).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-checkbox-*` variables (check T4). Tests first. Use `FormAssociated` + `NativeControl`.

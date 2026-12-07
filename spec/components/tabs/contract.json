@@ -72,9 +72,11 @@
         "tabs.trigger.active.bg",
         "tabs.trigger.active.fg",
         "tabs.trigger.active.shadow",
-        "tabs.indicator.color"
+        "tabs.indicator.color",
+        "tabs.transition-duration",
+        "tabs.transition-easing"
       ],
-      "note": "The line variant shows an indicator bar instead of a filled tab."
+      "note": "The line variant shows an indicator bar instead of a filled tab. SB-0137: in the line variant the selected tab's indicator fades in (opacity 0 to 1) over tabs.transition-duration (fast) on the standard curve; the previous tab's indicator disappears at once. The primary variant keeps its colour, background and shadow fade. No sliding indicator (Q5). Reduced motion (prefers-reduced-motion: reduce): the indicator and fill change at once."
     },
     "focus-visible": {
       "trigger": "keyboard focus on a tab or panel",
@@ -116,7 +118,8 @@
       "inactive panels are display:none",
       "references between tabs and panels (aria-controls, ariaLabelledByElements) are re-resolved whenever tabs or panels are added, removed or change value",
       "a value that names no enabled tab (empty, unknown, disabled) selects the first enabled tab",
-      "forced colors: the selected tab of the primary variant is Highlight on HighlightText; the line variant draws its indicator in Highlight"
+      "forced colors: the selected tab of the primary variant is Highlight on HighlightText; the line variant draws its indicator in Highlight",
+      "motion (SB-0137): the indicator fade is presentational; aria-selected and the panel switch change at once; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [],
     "contrast": [
@@ -156,6 +159,7 @@
       "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.3.3",
       "2.4.3",
       "2.4.7",
       "2.5.8",
@@ -452,6 +456,14 @@
       "status": "answered",
       "answeredOn": "2026-11-08",
       "answer": "value-change, so native change events from controls inside a panel are not confused with it."
+    },
+    {
+      "id": "Q5",
+      "question": "SB-0137 tabs indicator: one shared indicator that slides between tabs (EXPRESSION-LAYER-PLAN), or a per-tab indicator that fades in?",
+      "recommendation": "Fade in per tab now. Each tab renders in its own shadow root, so a shared sliding bar in civic-tabs-list needs script that measures the selected tab and re-measures on resize, font load, orientation, RTL and slot changes, plus a new part; CSS anchor positioning does not reach into other shadow roots. Revisit if a later decision wants the slide.",
+      "status": "answered",
+      "answer": "Fade in per tab now. Each tab renders in its own shadow root, so a shared sliding bar in civic-tabs-list needs script that measures the selected tab and re-measures on resize, font load, orientation, RTL and slot changes, plus a new part; CSS anchor positioning does not reach into other shadow roots. Revisit if a later decision wants the slide. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

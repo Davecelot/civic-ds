@@ -34,9 +34,9 @@ export const buttonStyles = css`
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  transition-property: background-color, color, box-shadow, opacity;
-  transition-duration: var(--civic-button-transition-duration);
-  transition-timing-function: var(--civic-button-transition-easing);
+  transition-property: background-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--civic-button-transition-duration), var(--civic-button-transition-duration), var(--civic-button-transition-duration), var(--civic-button-transition-duration), var(--civic-button-press-duration);
+  transition-timing-function: var(--civic-button-transition-easing), var(--civic-button-transition-easing), var(--civic-button-transition-easing), var(--civic-button-transition-easing), var(--civic-button-press-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   [part=button] {
@@ -206,5 +206,27 @@ civic-spinner {
 
 :host([loading]:not([disabled])) [part=button] {
   cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host(:not([variant=link], [disabled], [loading])) [part=button]:active {
+    /* sketchbook-allow-literal: press scale; no semantic scale token yet (contract Q5) */
+    transform: scale(0.98);
+  }
+}
+civic-spinner {
+  transition: opacity var(--civic-button-transition-duration) var(--civic-button-transition-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  civic-spinner {
+    transition: none;
+    animation: none;
+  }
+}
+
+@starting-style {
+  civic-spinner {
+    opacity: 0;
+  }
 }
 `;

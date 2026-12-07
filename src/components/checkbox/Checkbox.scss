@@ -67,16 +67,25 @@
     cursor: not-allowed;
   }
 
+  // The mark fades and scales in (SB-0137); the unchecked state has no transition, so it leaves at once.
   &:checked:not(:indeterminate) ~ [data-icon='check'],
   &:indeterminate ~ [data-icon='indeterminate'] {
-    display: block;
+    opacity: 1;
+    transform: none;
+    transition-property: opacity, transform;
+    transition-duration: var(--civic-checkbox-indicator-duration);
+    transition-timing-function: var(--civic-checkbox-indicator-easing);
+    @include a11y.respect-reduced-motion;
   }
 }
 
 [data-icon] {
   position: absolute;
   inset: 0;
-  display: none;
+  display: block;
+  opacity: 0;
+  /* sketchbook-allow-literal: start scale of the mark's enter; no semantic scale token yet (contract Q3) */
+  transform: scale(0.5);
   width: 100%;
   height: 100%;
   pointer-events: none;

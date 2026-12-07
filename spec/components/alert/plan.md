@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-12-05
-approved-contract: sha256:0a5498b5bb6dddf5a107eb515646acf8ab76e4760b2a22e73baf270bda219887
-approved-plan: sha256:932ea3dc13cdcd48a7b9f86e532dd3afd5a8a69193149a186ee5b5256004be3e
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:a058841b84ac3a3f12dd00023f40fe8023c660af364fa247ec829e9376c0c90d
+approved-plan: sha256:31e9dadbee05a2c9341416d48721916f4a675c0f66edc8fb972287efca2e343a
 ---
 
 # Plan: Alert (retrospective, pre-record)
@@ -81,3 +82,36 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve alert --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+One enter per alert, only when inserted after the page has painted (contract Q3): the Alert module sets a flag on the first animation frame after it is evaluated (after DOMContentLoaded when the document is still loading). In `connectedCallback`, an alert connecting for the first time while the flag is set gets the presentation-only `data-enter` host attribute, which runs a keyframe animation (opacity 0 to 1, translateY(`alert.enter-offset`) to 0) over `alert.enter-duration` on `alert.enter-easing`, once; the attribute is removed on `animationend`. Alerts in the initial HTML or rendered in the same task as the upgrade never animate; moving or re-rendering an alert that has appeared does not replay it. No exit motion. Role handling is unchanged. Reduced motion: no animation.
+
+### Files (in order)
+1. `spec/components/alert/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/alert/alert.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/alert/Alert.ts` (page-painted flag, first-connection `data-enter`)
+4. `src/components/alert/Alert.scss` (`:host([data-enter])` animation)
+5. `npm run generate` (rebuilds `src/components/alert/Alert.styles.ts` and token CSS)
+6. `src/components/alert/Alert.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `alert.enter-duration` → `{motion.duration.fast}`, `alert.enter-easing` → `{motion.easing.enter}`, `alert.enter-offset` → `{space.stack.tight}` (4px).
+
+### Test plan (behavior spec, written first)
+- an alert present at page load has no `data-enter` and `animation-name` none
+- an alert appended after load gets `data-enter`, `animation-name` set and `animation-duration` 150ms; the attribute is gone after `animationend`
+- removing and re-appending the same alert element does not replay the animation
+- the role (status or alert) is on the host before the first render and the text is readable during the animation (existing live-region checks)
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: an inserted alert has `animation-name` none (or duration 0s)
+- existing coverage (roles, slots, axe) still passes
+
+### Risks
+- Single-page apps that render their first alerts in a later task will see them animate; the explicit opt-in attribute is the fallback (Q3).
+- Storybook renders stories after load, so stories show the enter; the test must build its own load-time case.
+
+### Open questions
+- Q3 (contract, answered 2026-12-07): detection rule. Recommendation: first-frame flag, no new attribute. Accepted by Davecelot, 2026-12-07.

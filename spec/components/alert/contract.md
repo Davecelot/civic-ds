@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: visual reference (shadcn/ui Alert), harness process (contract-first standard)
 ---
 
@@ -34,7 +34,9 @@ Tell people something important that stays on screen: a result, a warning, an er
 | danger | `card`, 1px `border` | `destructive` | `destructive` |
 
 ## 6. States
-None: the alert is not interactive. An action control inside has its own states.
+None interactive: an action control inside has its own states.
+
+**One-time enter (SB-0137 amendment, 2026-12-07; motion, not a state).** An alert whose first connection comes after the page's first paint (inserted by script) plays one enter: opacity 0 to 1 and a 4px rise (`alert.enter-offset`) over `alert.enter-duration` (`motion.duration.fast`) on `motion.easing.enter`, through a presentation-only `data-enter` host attribute. An alert present at load never animates; moving or re-rendering does not replay it; removal is instant. Under `prefers-reduced-motion: reduce` it appears at once.
 
 ## 7. Dimensions and layout
 Grid with columns icon (16px) / content / action. With no icon the first column is 0 wide and the gap disappears. Padding 12px block, 16px inline; radius `radius.surface` (10px); row gap 2px, column gap 12px. The icon sits 2px lower to align with the title's first line.
@@ -48,6 +50,7 @@ Grid with columns icon (16px) / content / action. With no icon the first column 
 - Color is not the only signal: danger alerts should say what went wrong in the title or description (WCAG 1.4.1).
 - `civic-alert-title` is a visual title, not a heading element. Put a real heading inside it when the alert belongs in the document outline.
 - Title is not truncated and the description is not tinted at 90% (WCAG 1.4.10, 1.4.3).
+- The enter animation never delays the live region: the role is set before first render and the text is in the tree from the first frame; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -73,7 +76,8 @@ Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements
 - Action is a grid column, not absolutely positioned.
 
 ## Open questions
-None open (Q1, Q2 answered in the contract).
+Q1, Q2 answered in the contract.
+- Q3 (answered, accepted by Davecelot 2026-12-07): how an insertion is told apart from page load (recommendation: a module flag set on the first animation frame after the upgrade; alerts connected before it do not animate).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-alert-*` variables (check T4). Tests first.

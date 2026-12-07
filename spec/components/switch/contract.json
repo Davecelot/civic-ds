@@ -172,9 +172,11 @@
       "trigger": "selected",
       "tokens": [
         "switch.checked.bg",
-        "switch.thumb.checked.bg"
+        "switch.thumb.checked.bg",
+        "switch.transition-duration",
+        "switch.transition-easing"
       ],
-      "note": "Track in primary; thumb moves to the end."
+      "note": "Track in primary; thumb moves to the end. SB-0137: the thumb slides with transform only over switch.transition-duration (motion.duration.fast, 150ms) on the standard curve, the same in both directions (already the case; no change). Reduced motion (prefers-reduced-motion: reduce): the thumb jumps at once."
     },
     "error": {
       "trigger": "error-message set, or required and off after blur or a submit attempt",
@@ -210,7 +212,8 @@
       "role=\"switch\" on the native checkbox; its checked state is the on state (no aria-checked: ARIA in HTML forbids it on a checkbox)",
       "aria-describedby -> description and error ids (same root)",
       "aria-invalid=\"true\" when invalid",
-      "required: native required; the asterisk is aria-hidden"
+      "required: native required; the asterisk is aria-hidden",
+      "motion (SB-0137): the thumb slide is presentational; the on state changes at once; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [
       "error text is announced once when it appears (persistent aria-live=polite region)"
@@ -273,6 +276,7 @@
       "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.3.3",
       "2.4.7",
       "2.5.8",
       "3.3.1",

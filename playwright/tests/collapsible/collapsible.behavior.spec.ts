@@ -4,7 +4,8 @@ import { expect, test } from '../../fixtures';
 import { axeViolations, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenSeconds } from '../../helpers/tokens';
+import { transitionFor } from '../../helpers/styles';
+import { tokenEasing, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-collapsible';
 const trigger = (page: Page) => page.locator('civic-collapsible-trigger').locator('[part="trigger"]');
@@ -97,15 +98,15 @@ test.describe('Collapsible', () => {
 
   test('height animates with the motion token, and not with reduced motion', async ({ page }) => {
     await gotoStory(page, 'components-collapsible--default', TAG);
-    const inner = () => content(page).locator('[part="content"]').evaluate((el) => {
-      const s = getComputedStyle(el);
-      return { property: s.transitionProperty, duration: s.transitionDuration };
-    });
-    const animated = await inner();
-    expect(animated.property).toContain('grid-template-rows');
-    expect(parseFloat(animated.duration)).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-collapsible-transition-duration'), 3);
+    // SB-0137: opening takes the transition duration, closing the shorter exit duration.
+    const inner = () => transitionFor(content(page).locator('[part="content"]'), 'grid-template-rows');
+    const root = page.locator(TAG).first();
+    expect((await inner()).duration).toBeCloseTo(await tokenSeconds(root, '--civic-collapsible-exit-duration'), 3);
+    await trigger(page).click();
+    expect((await inner()).duration).toBeCloseTo(await tokenSeconds(root, '--civic-collapsible-transition-duration'), 3);
+    expect((await inner()).easing).toBe(await tokenEasing(root, '--civic-collapsible-transition-easing'));
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect((await inner()).duration).toBe('0s');
+    expect((await inner()).duration).toBe(0);
   });
 
   test('an icon-only trigger is named by the forwarded aria-label', async ({ page }) => {
@@ -150,5 +151,55 @@ test.describe('Collapsible', () => {
         }),
       )
       .toBe(true);
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07, Q4).
+test.describe('Collapsible indicator', () => {
+  const addIndicator = (page: Page) =>
+    page.locator('civic-collapsible-trigger').evaluate((el) => {
+      el.insertAdjacentHTML('beforeend', '<svg data-indicator width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>');
+    });
+  const indicator = (page: Page) => page.locator('civic-collapsible-trigger svg[data-indicator]');
+  const unmarked = (page: Page) => page.locator('civic-collapsible-trigger svg:not([data-indicator])').first();
+
+  test('the trigger host reflects data-state', async ({ page }) => {
+    await gotoStory(page, 'components-collapsible--default', TAG);
+    const host = page.locator('civic-collapsible-trigger');
+    await expect(host).toHaveAttribute('data-state', 'closed');
+    await trigger(page).click();
+    await expect(host).toHaveAttribute('data-state', 'open');
+    await trigger(page).click();
+    await expect(host).toHaveAttribute('data-state', 'closed');
+  });
+
+  test('a slotted data-indicator turns with the open state in sync with the height; unmarked content does not', async ({ page }) => {
+    await gotoStory(page, 'components-collapsible--default', TAG);
+    await addIndicator(page);
+    const root = page.locator(TAG).first();
+    const easing = await tokenEasing(root, '--civic-collapsible-transition-easing');
+    const inner = content(page).locator('[part="content"]');
+    let t = await transitionFor(indicator(page), 'transform');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-collapsible-exit-duration'), 3);
+    expect(t.easing).toBe(easing);
+    expect((await transitionFor(inner, 'grid-template-rows')).duration).toBeCloseTo(t.duration, 3);
+    await trigger(page).click();
+    await expect.poll(() => indicator(page).evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(-1, 0, 0, -1, 0, 0)');
+    t = await transitionFor(indicator(page), 'transform');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-collapsible-transition-duration'), 3);
+    expect(t.easing).toBe(easing);
+    expect((await transitionFor(inner, 'grid-template-rows')).duration).toBeCloseTo(t.duration, 3);
+    expect(await unmarked(page).evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+    await trigger(page).click();
+    await expect.poll(() => indicator(page).evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+  });
+
+  test('with reduced motion the indicator turns at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-collapsible--default', TAG);
+    await addIndicator(page);
+    await trigger(page).click();
+    expect((await transitionFor(indicator(page), 'transform')).duration).toBe(0);
+    expect(await indicator(page).evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(-1, 0, 0, -1, 0, 0)');
   });
 });

@@ -25,6 +25,11 @@ export class CivicCollapsibleTrigger extends LitElement {
     if (FORWARDED_ARIA.includes(name)) this.requestUpdate();
   }
 
+  protected override willUpdate() {
+    // Presentation only: lets the trigger turn a slotted data-indicator with the open state.
+    this.dataset.state = this.#state.value?.expanded ? 'open' : 'closed';
+  }
+
   protected override updated() {
     // An element reference resolves from this shadow root to the light DOM above it; an ID would not.
     const button = this.shadowRoot?.querySelector('button');

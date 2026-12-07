@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui (visual reference, names), WAI-ARIA APG radio group, the reference implementation radio-button and radio-group (form association, roving tab stop), contract-first standard (contract and build process)
 ---
 
@@ -39,6 +39,8 @@ Control: `input-background` fill, 1px `input` border, `primary` dot, `elevation.
 ## 6. States
 checked, focus-visible (3px solid `ring`), disabled (opacity 0.5).
 
+**Motion (SB-0137 amendment, 2026-12-07).** The selected dot scales in from 0 to 1 (transform only) over `radio-group.dot-duration` (`motion.duration.instant`, 100ms) on `motion.easing.standard`; the dot of the item losing selection disappears at once. Under `prefers-reduced-motion: reduce` the dot appears at once.
+
 ## 7. Dimensions and layout
 16px circle (`size.icon.default`), dot half its size. Items are a row of control and label, gap 8px. Vertical groups stack with a 12px gap; horizontal groups use 24px.
 
@@ -53,6 +55,7 @@ checked, focus-visible (3px solid `ring`), disabled (opacity 0.5).
 - One tab stop, on the selected item, else the first enabled. Arrows (all four, RTL aware) wrap, skip disabled items, and select as they move (selection follows focus). Home and End jump. Space selects.
 - Form: the group is the field (`FormAssociated`): `name`/`value`, `form.reset()` restores the initial `value`, `<fieldset disabled>` disables it, `required` gives a localized `valueMissing`, and `reportValidity()` focuses the first enabled radio.
 - Focus ring on `:focus-visible`, 3px solid `ring`. The 16px control and its 20px label row are one target; the 12px (vertical) or 24px (horizontal) gap between items satisfies the WCAG 2.5.8 spacing exception.
+- The dot animation is presentational: selection and focus move at once; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior

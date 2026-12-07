@@ -220,6 +220,14 @@
       ],
       "note": "primary, destructive and secondary darken by mixing their background (90%, 90%, 80%)."
     },
+    "active": {
+      "trigger": ":active on an enabled button (pointer down, or Enter/Space held); not while disabled or loading, not for variant=link",
+      "tokens": [
+        "button.press.duration",
+        "button.press.easing"
+      ],
+      "note": "SB-0137: the button scales to 0.98 (transform only) over button.press.duration on the standard curve and returns over the same duration on release. Reduced motion (prefers-reduced-motion: reduce): no scale and no transition; colour feedback is unchanged."
+    },
     "focus-visible": {
       "trigger": "keyboard focus",
       "tokens": [
@@ -237,9 +245,11 @@
     "loading": {
       "trigger": "loading attribute",
       "tokens": [
-        "button.disabled-opacity"
+        "button.disabled-opacity",
+        "button.transition-duration",
+        "button.transition-easing"
       ],
-      "note": "Looks disabled with a spinner; remains focusable."
+      "note": "Looks disabled with a spinner; remains focusable. SB-0137: the spinner fades in (opacity 0 to 1) over button.transition-duration on the standard curve when loading starts, in place of the leading icon, which leaves at once; the label does not move or change. Reduced motion (prefers-reduced-motion: reduce): the spinner appears at once."
     }
   },
   "accessibility": {
@@ -263,7 +273,8 @@
       "disabled: native disabled; as a link, role=\"link\" without href and aria-disabled=\"true\"",
       "disabled wins over loading: no spinner, not busy",
       "icons and spinner are aria-hidden",
-      "host.click() activates the inner control and is ignored while disabled or loading"
+      "host.click() activates the inner control and is ignored while disabled or loading",
+      "motion (SB-0137): the press scale and the spinner fade are presentational only and never delay activation, focus or aria-busy; under prefers-reduced-motion: reduce neither runs (WCAG 2.3.3)"
     ],
     "announcements": [],
     "contrast": [
@@ -312,6 +323,7 @@
       "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.3.3",
       "2.4.7",
       "2.4.11",
       "2.5.8",
@@ -364,7 +376,9 @@
     "button.gap.xs": "{space.control.gap.xs}",
     "button.font-size-xs": "{font.size.control-xs}",
     "button.icon-size-xs": "{size.icon.sm}",
-    "button.link.underline-offset": "{space.text.underline-offset}"
+    "button.link.underline-offset": "{space.text.underline-offset}",
+    "button.press.duration": "{motion.duration.instant}",
+    "button.press.easing": "{motion.easing.standard}"
   },
   "aiHints": {
     "category": "atom",
@@ -523,6 +537,14 @@
       "status": "answered",
       "answer": "Yes (SB-0006): href renders <a part=\"button\">; links keep link semantics.",
       "answeredOn": "2026-11-08"
+    },
+    {
+      "id": "Q5",
+      "question": "SB-0137 press feedback: the 0.98 scale has no semantic token. Use a literal with a sketchbook-allow-literal comment, or add a semantic motion.scale.press token first?",
+      "recommendation": "Literal with sketchbook-allow-literal now (a T5 warning); add a semantic token only when a second component uses a press scale.",
+      "status": "answered",
+      "answer": "Literal with sketchbook-allow-literal now (a T5 warning); add a semantic token only when a second component uses a press scale. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

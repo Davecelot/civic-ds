@@ -70,9 +70,18 @@ export const radioGroupStyles = css`
   min-height: 50%;
   border-radius: inherit;
   background: transparent;
+  transform: scale(0);
 }
 [part=control]:checked::before {
   background: var(--civic-radio-group-dot);
+  transform: none;
+  transition: transform var(--civic-radio-group-dot-duration) var(--civic-radio-group-dot-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=control]:checked::before {
+    transition: none;
+    animation: none;
+  }
 }
 @media (forced-colors: active) {
   [part=control]:checked::before {

@@ -18,7 +18,7 @@ export const spinnerStyles = css`
 
 @media (prefers-reduced-motion: reduce) {
   [part=icon] {
-    animation-duration: calc(var(--civic-spinner-duration) * 2);
+    animation: none;
   }
 }
 @keyframes civic-spin {

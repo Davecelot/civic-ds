@@ -5,7 +5,8 @@ import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInva
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm, recordEntriesOnChange, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenPx } from '../../helpers/tokens';
+import { transitionFor } from '../../helpers/styles';
+import { tokenColor, tokenEasing, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-switch';
 const host = (page: Page) => page.locator(TAG).first();
@@ -206,5 +207,21 @@ test.describe('Switch', () => {
 
   test('keyboard focus on an invalid control shows a solid ring in the invalid color', async ({ page }) => {
     await expectSolidInvalidRing(page, 'components-switch--with-error', 'civic-switch', 'input', '--civic-switch-border-invalid');
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07): documents the existing thumb motion.
+test.describe('Switch motion', () => {
+  test('the thumb slides with transform over the fast duration on the standard curve', async ({ page }) => {
+    await gotoStory(page, 'components-switch--default', TAG);
+    const t = await transitionFor(thumb(page), 'transform');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(host(page), '--civic-switch-transition-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(host(page), '--civic-switch-transition-easing'));
+  });
+
+  test('with reduced motion the thumb jumps at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-switch--default', TAG);
+    expect((await transitionFor(thumb(page), 'transform')).duration).toBe(0);
   });
 });

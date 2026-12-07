@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:6945139592ef5c46af917e911e67d436c959e323f4ecc39594d79d7d21a0f4e5
-approved-plan: sha256:bdbd8afdd784204b9eece712d4941d475f077a865d2c54c0304073d831a19ee6
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:7f7dd328a716f11ee6affca98a0115ea59c52d61ffd04bc857e9cd3ad719ca70
+approved-plan: sha256:cc1e77e94fb5a6b3da52fb4ea3468d052272da2e573a671a95206595652dedff
 ---
 
 # Plan: Tabs (retrospective, pre-record)
@@ -103,3 +104,33 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve tabs --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+Line variant only: the selected trigger's `::after` indicator fades in (opacity 0 to 1) over `tabs.transition-duration` on `tabs.transition-easing`; the inactive state has a 0s opacity duration so the previous indicator disappears at once. The primary variant keeps its existing colour, background and shadow fade. No shared sliding indicator: each tab lives in its own shadow root, so sliding one bar needs a new part in civic-tabs-list plus script that measures the selected tab and re-measures on resize, font load, orientation, RTL and slot changes; that is a structural change out of proportion with a micro-interaction (contract Q5). Reduced motion: no transition.
+
+### Files (in order)
+1. `spec/components/tabs/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/tabs/tabs.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/tabs/Tabs.scss` (indicator opacity transition)
+4. `npm run generate` (rebuilds `src/components/tabs/Tabs.styles.ts` and token CSS)
+5. `src/components/tabs/Tabs.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+No new tokens: `tabs.transition-duration` (`motion.duration.fast`) and `tabs.transition-easing` (`motion.easing.standard`) already exist; the selected state now lists them.
+
+### Test plan (behavior spec, written first)
+- line variant: after selecting a tab, its `::after` has opacity transition-duration 150ms and ends at opacity 1
+- the previously selected tab's `::after` is at opacity 0 at once
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: `::after` transition-duration `0s` (extends the existing reduced-motion test)
+- forced colors: the indicator is drawn in Highlight (existing)
+- existing coverage (roving focus, panels, axe) still passes
+
+### Risks
+- Pseudo-element computed style is read through `getComputedStyle(el, '::after')` inside the shadow root.
+
+### Open questions
+- Q5 (contract, answered 2026-12-07): sliding indicator versus fade. Recommendation: fade now. Accepted by Davecelot, 2026-12-07.

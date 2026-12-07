@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:5d8d93b9cfae466f340974a8d21aeb1fcd635fb391c942615550ed247d131e0f
-approved-plan: sha256:89014935092eeb1cfe22bb70d436a516b94b12870e6ef543fea7d8dda1549efc
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:45c6b86760d342acbde76aa006c375a58730aada21d96853170a6b55f5fdb015
+approved-plan: sha256:a12a6d8c1183eac2776b5e0b232ade353d910acfedb16f9973d1d47b9bd9eb23
 ---
 
 # Plan: Dialog (retrospective, pre-record)
@@ -129,3 +130,35 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve dialog --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+Enter and exit motion (contract Q7, revisiting the deferral in Q2): `[part=dialog]` and its `::backdrop` move from `opacity: 0` (surface also `translateY(dialog.enter-offset)`) to rest when `[open]`, through `@starting-style`, over `dialog.enter-duration` on `dialog.enter-easing`; on close they return to the start values over `dialog.exit-duration` on `dialog.exit-easing`, with `transition-behavior: allow-discrete` on `display` and `overlay` so the surface stays in the top layer until the fade ends. The `:modal` layout rules move to `[part=dialog]` so the layout holds while closing. Focus handling, inert and scroll lock are unchanged and not delayed. Reduced motion: no transition. No zoom.
+
+### Files (in order)
+1. `spec/components/dialog/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/dialog/dialog.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/dialog/Dialog.scss` (open and closed values, `@starting-style`, allow-discrete)
+4. `npm run generate` (rebuilds `src/components/dialog/Dialog.styles.ts` and token CSS)
+5. `src/components/dialog/Dialog.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `dialog.enter-duration` → `{motion.duration.normal}`, `dialog.enter-easing` → `{motion.easing.enter}`, `dialog.exit-duration` → `{motion.duration.fast}`, `dialog.exit-easing` → `{motion.easing.exit}`, `dialog.enter-offset` → `{space.stack.sm}` (8px; no semantic motion-distance token exists).
+
+### Test plan (behavior spec, written first)
+- open: the surface reports transition-duration 200ms with the enter curve and ends at opacity 1, transform none; the backdrop ends at opacity 1
+- focus is on the expected element immediately after open (no wait for the transition)
+- close: transition-duration 150ms with the exit curve; focus is back on the trigger immediately; the dialog is gone from the top layer after the fade
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: transition-duration `0s`; open and close take effect at once
+- existing coverage (focus order and wrap, Escape, backdrop press, scroll lock, nested dialogs, axe, screen-reader views) still passes, with waits on state rather than fixed delays
+
+### Risks
+- Existing tests that assert the dialog is hidden right after close may need to wait for the end of the 150ms fade (or use reduced motion).
+- Firefox does not support `overlay`, so close is instant there; enter still animates. Acceptable.
+- A backdrop press during the closing fade must not reopen or double-close; covered by the existing backdrop test.
+
+### Open questions
+- Q7 (contract, answered 2026-12-07): adopt the motion without zoom. Recommendation: yes. Accepted by Davecelot, 2026-12-07.

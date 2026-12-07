@@ -71,9 +71,10 @@
       "trigger": "item value is in the accordion value",
       "tokens": [
         "accordion.transition-duration",
-        "accordion.transition-easing"
+        "accordion.transition-easing",
+        "accordion.exit-duration"
       ],
-      "note": "Content height animates; the chevron turns 180 degrees."
+      "note": "Content height animates; the chevron turns 180 degrees. SB-0137: the chevron rotation (transform) and the height (grid-template-rows) share one duration and curve so they start and end together: opening over accordion.transition-duration (normal, 200ms), closing over accordion.exit-duration (fast, 150ms, exit shorter than enter), both on the standard curve. Reduced motion (prefers-reduced-motion: reduce): height and chevron change at once."
     },
     "hover": {
       "trigger": "pointer over an enabled trigger",
@@ -119,7 +120,8 @@
       "aria-controls and the region's aria-labelledby are re-resolved when a trigger or content is added or removed later",
       "heading level is clamped to 2-6 (a non-number falls back to 3)",
       "item values must not contain whitespace (the accordion value is space-separated); a console warning fires once per item otherwise",
-      "forced colors: the chevron takes ButtonText"
+      "forced colors: the chevron takes ButtonText",
+      "motion (SB-0137): the height animation is a kept exception to transform-and-opacity-only (it predates SB-0137 and carries the disclosure); under prefers-reduced-motion: reduce height, chevron and visibility change at once"
     ],
     "announcements": [],
     "contrast": [
@@ -169,7 +171,8 @@
     "accordion.focus-ring.width": "{focus.ring.width}",
     "accordion.disabled-opacity": "{opacity.disabled}",
     "accordion.transition-duration": "{motion.duration.normal}",
-    "accordion.transition-easing": "{motion.easing.enter}"
+    "accordion.transition-easing": "{motion.easing.standard}",
+    "accordion.exit-duration": "{motion.duration.fast}"
   },
   "elements": [
     {

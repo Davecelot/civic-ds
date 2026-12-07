@@ -154,8 +154,11 @@
     forced-color-adjust: var(--_active-adjust, auto);
   }
 
+  // The indicator fades in (SB-0137); an unselected tab has no transition, so the previous one leaves at once.
   &::after {
     opacity: 1;
+    transition: opacity var(--civic-tabs-transition-duration) var(--civic-tabs-transition-easing);
+    @include a11y.respect-reduced-motion;
   }
 }
 

@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '../../fixtures';
 import { axeViolations, axNodes } from '../../helpers/a11y';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenColor, tokenLength, tokenPx } from '../../helpers/tokens';
+import { tokenColor, tokenLength, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-alert';
 const TAGS = [TAG, 'civic-alert-title', 'civic-alert-description', 'civic-alert-action'];
@@ -173,5 +173,60 @@ test.describe('Alert', () => {
       await gotoStory(page, `components-alert--${id}`, TAG);
       expect(await axeViolations(page, TAG, ['civic-button'])).toEqual([]);
     }
+  });
+});
+
+// SB-0137 one-time enter (amendment 2026-12-07, Q3).
+test.describe('Alert enter', () => {
+  // Appends a new alert (or re-appends an existing one) and reads its state one frame later.
+  const insert = (page: Page, reuse = false) =>
+    page.evaluate(async (again) => {
+      let el = document.querySelector<HTMLElement>('#inserted');
+      if (!again || !el) {
+        el = document.createElement('civic-alert');
+        el.id = 'inserted';
+        el.innerHTML = '<civic-alert-title>Saved</civic-alert-title>';
+      } else el.remove();
+      document.body.append(el);
+      await (el as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+      await new Promise((r) => requestAnimationFrame(r));
+      const s = getComputedStyle(el);
+      return { enter: el.hasAttribute('data-enter'), name: s.animationName, duration: s.animationDuration, opacity: Number(s.opacity), role: el.getAttribute('role') };
+    }, reuse);
+
+  test('an alert present when the story loads does not animate', async ({ page }) => {
+    await gotoStory(page, 'components-alert--default', TAG);
+    const host = page.locator(TAG).first();
+    await expect(host).not.toHaveAttribute('data-enter');
+    expect(await host.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  });
+
+  test('an alert inserted later plays one enter over the enter duration, with its role from the start', async ({ page }) => {
+    await gotoStory(page, 'components-alert--default', TAG);
+    const state = await insert(page);
+    expect(state.enter).toBe(true);
+    expect(state.name).not.toBe('none');
+    expect(parseFloat(state.duration)).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-alert-enter-duration'), 3);
+    expect(state.opacity).toBeLessThan(1);
+    expect(state.role).toBe('status');
+    await expect(page.locator('#inserted')).not.toHaveAttribute('data-enter');
+    expect(await page.locator('#inserted').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  });
+
+  test('moving an alert that has appeared does not replay the enter', async ({ page }) => {
+    await gotoStory(page, 'components-alert--default', TAG);
+    await insert(page);
+    await expect(page.locator('#inserted')).not.toHaveAttribute('data-enter');
+    const again = await insert(page, true);
+    expect(again.enter).toBe(false);
+    expect(again.name).toBe('none');
+  });
+
+  test('with reduced motion an inserted alert appears at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-alert--default', TAG);
+    const state = await insert(page);
+    expect(state.name).toBe('none');
+    expect(state.opacity).toBe(1);
   });
 });

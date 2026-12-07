@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-12-05
-approved-contract: sha256:a838c4983dee2e4790e64ce7f5005927e4e40ffa1a572b8bb16a706b73bd4e01
-approved-plan: sha256:18e25a945d2d4bd5137637be08cf0206f81035121b87af73415806cc068b6740
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:d46c4873bf7c130cb4dfe563d01308a93a983ed1f4d8a7c565bd59c6c861f1e5
+approved-plan: sha256:b9eee388dcd053b00d2d5c537cb3101384f1b4ebbdb46a6c6d4eddcb8ba81804
 ---
 
 # Plan: Switch (retrospective, pre-record)
@@ -81,3 +82,26 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve switch --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+No style change: the thumb already moves with `transform` over `switch.transition-duration` (`motion.duration.fast`, 150ms) on `switch.transition-easing` (`motion.easing.standard`) and has no transition under reduced motion, which meets SB-0137. This amendment documents it in the contract and adds the missing tests. EXPRESSION-LAYER-PLAN suggested an expressive-enter ease for the thumb; not taken, because SB-0137 keeps controls on the standard curve.
+
+### Files (in order)
+1. `spec/components/switch/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/switch/switch.behavior.spec.ts` (new motion tests; they should pass at once: record them as coverage of existing behaviour, not as red)
+
+### Tokens
+No new tokens. The selected state now lists `switch.transition-duration` and `switch.transition-easing`.
+
+### Test plan (behavior spec, written first)
+- thumb computed `transition-duration` is 150ms and `transition-property` includes `transform`; the easing resolves to the `motion.easing.standard` curve
+- on toggle, the thumb ends at the translated position (existing check)
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: thumb transition-duration is `0s`
+
+### Risks
+- Test-first does not produce a red run for documentation of existing behaviour; record this as a coverage addition in the evidence note.
+- Out of scope but noticed: the thumb is placed with `left` and a positive `translateX`, which may not mirror under `dir=rtl`; check separately.

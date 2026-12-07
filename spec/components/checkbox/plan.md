@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-12-05
-approved-contract: sha256:f34ebcc9cc746e6fff7b6db4b167ea31376ca4587cf9c6b5555e735a6cd21158
-approved-plan: sha256:7857f3ff608ba83ca1aef7b15e5f5d4f86b1a732234d4452a0e6579668db4cda
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:6fc63a093ceefe6d424d145bab04940391b177f56a2d57ae0a6da4dd6966ac93
+approved-plan: sha256:e03d5484d78a15baad20f039b4c688452ed4a87d8854fd79d8d1b85cfd2d9cce
 ---
 
 # Plan: Checkbox (retrospective, pre-record)
@@ -80,3 +81,35 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve checkbox --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+The check and dash icons stay rendered (no longer `display: none`) and are hidden with `opacity: 0; transform: scale(0.5)`; checked or indeterminate shows the matching icon at `opacity: 1; transform: none`, transitioned over `checkbox.indicator.duration` on `checkbox.indicator.easing`. The unchecked state has a 0s duration, so the mark leaves at once (exit shorter than enter). Reduced motion: no transition. No stroke-dashoffset draw (SB-0137 allows transform and opacity only; contract Q3).
+
+### Files (in order)
+1. `spec/components/checkbox/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/checkbox/checkbox.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/checkbox/Checkbox.scss` (icon visibility via opacity and transform, `/* sketchbook-allow-literal */` for 0.5)
+4. `npm run generate` (rebuilds `src/components/checkbox/Checkbox.styles.ts` and token CSS)
+5. `src/components/checkbox/Checkbox.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `checkbox.indicator.duration` → `{motion.duration.instant}` and `checkbox.indicator.easing` → `{motion.easing.standard}`.
+
+### Test plan (behavior spec, written first)
+- after checking, the check icon has `transition-duration` 100ms for opacity and transform and ends at opacity 1, transform none
+- after unchecking, the check icon is at opacity 0 at once (transition-duration 0s)
+- indeterminate shows the dash with the same enter; check and dash are never both visible
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: transition-duration is `0s` and the mark is at its end state immediately
+- forced colors: the mark stays visible when checked (existing check still passes)
+- existing coverage (form value, validity, axe, screen-reader views) still passes
+
+### Risks
+- Icons that are always rendered must stay `aria-hidden` and pointer-transparent (they already are).
+- Screen-reader snapshot files should not change; re-check `__screen-reader__` views.
+
+### Open questions
+- Q3 (contract, answered 2026-12-07): stroke-dashoffset versus fade and scale. Recommendation: fade and scale. Accepted by Davecelot, 2026-12-07.

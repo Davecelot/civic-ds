@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-12-05
-approved-contract: sha256:eb85e2c35f63bc7ddd7e05672485216037fec8a26412bb196fc63c9cc069e963
-approved-plan: sha256:afba6ce0a89e3dc75db7c751ec6f639531801c4b914dc17d01c4d74c1bff9e21
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:943df46437ce27c75140c46e1b57a76153b1d2e1b11386df21c8f676f7d277db
+approved-plan: sha256:e2b736766fa8adf91bcf94abb2a12ec48b4e630089660371b70a33948bc3a990
 ---
 
 # Plan: Button (retrospective, pre-record)
@@ -82,3 +83,35 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve button --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+Pressed feedback: `transform: scale(0.98)` on `[part=button]:active` for enabled, non-loading, non-link buttons, transitioned over `button.press.duration` on `button.press.easing`, back over the same duration on release. Loading: the spinner fades in (opacity, `@starting-style`) over `button.transition-duration`; the leading icon leaves at once; the label does not move. Reduced motion: no scale, no fade (`a11y.respect-reduced-motion` plus the scale rule inside `prefers-reduced-motion: no-preference`). `transform` is added to the existing transition list only for the press.
+
+### Files (in order)
+1. `spec/components/button/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/button/button.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/button/Button.scss` (press rule with `/* sketchbook-allow-literal */` for 0.98, spinner fade)
+4. `npm run generate` (rebuilds `src/components/button/Button.styles.ts` and token CSS)
+5. `src/components/button/Button.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `button.press.duration` → `{motion.duration.instant}` and `button.press.easing` → `{motion.easing.standard}`. The spinner fade reuses `button.transition-duration` / `button.transition-easing` (fast, standard).
+
+### Test plan (behavior spec, written first)
+- while the mouse is held down on a primary button (`page.mouse.down()`), computed `transform` is `matrix(0.98, 0, 0, 0.98, 0, 0)` and `transition-duration` for transform resolves to 100ms (the `motion.duration.instant` value)
+- no scale while `disabled`, while `loading`, or for `variant=link`
+- setting `loading` gives the spinner part a running opacity transition (or `@starting-style` start of 0) with the fast duration; the label box does not move (bounding box unchanged)
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: transform stays `none` while pressed and transition-duration is `0s`; the spinner is at opacity 1 at once
+- existing coverage (activation, focus, aria-busy, axe) still passes
+
+### Risks
+- A scale on `:active` can blur text for a frame on some displays; 0.98 is small and transform-only (no layout).
+- Keyboard: `:active` on a held Space applies the scale too; activation timing is unchanged.
+- The literal 0.98 raises a T5 warning until a semantic token exists (Q5).
+
+### Open questions
+- Q5 (contract, answered 2026-12-07): literal versus a semantic `motion.scale.press` token. Recommendation: literal now. Accepted by Davecelot, 2026-12-07.

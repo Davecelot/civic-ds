@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:609038176edf29e335605001b044bd898b4c023389fbb72d2cc7dff08427e7d5
-approved-plan: sha256:a8aa690aa51a573e4afd07bfa1a2dcb64b39da6a310423ad32e26bed64253d4d
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:5a17e563785b05690e671aaf0a7edbb9104038f1f305b50531f7093ebfbd7de3
+approved-plan: sha256:743ad9fdb634f7fa7239adf6ffaf9b2d65e0ae4d43b87bb4c75f262c54cb04e6
 ---
 
 # Plan: RadioGroup (retrospective, pre-record)
@@ -97,3 +98,30 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve radio-group --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+The `::before` dot always carries the dot colour and sits at `transform: scale(0)`; `:checked::before` is `scale(1)`, transitioned over `radio-group.dot-duration` on `radio-group.dot-easing`. The unchecked state has a 0s duration, so the dot leaves at once. Forced colors keep `CanvasText` for the checked dot. Reduced motion: no transition.
+
+### Files (in order)
+1. `spec/components/radio-group/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/radio-group/radio-group.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/radio-group/RadioGroup.scss` (dot scale)
+4. `npm run generate` (rebuilds `src/components/radio-group/RadioGroup.styles.ts` and token CSS)
+5. `src/components/radio-group/RadioGroup.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Adds `radio-group.dot-duration` → `{motion.duration.instant}` and `radio-group.dot-easing` → `{motion.easing.standard}`.
+
+### Test plan (behavior spec, written first)
+- after selecting an item with the arrow keys, its control `::before` has transform transition-duration 100ms and ends at scale 1 (computed transform `none` or identity matrix)
+- the previously selected item's dot is at scale 0 at once
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: transition-duration `0s`; the dot is at scale 1 immediately
+- forced colors: the checked dot is still drawn
+- existing coverage (roving focus, form value, axe) still passes
+
+### Risks
+- An unchecked dot at scale(0) must not be visible in forced colors (it carries a background); scale(0) hides it.

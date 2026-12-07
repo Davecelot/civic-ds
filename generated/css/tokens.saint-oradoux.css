@@ -434,7 +434,8 @@
   --civic-accordion-focus-ring-width: var(--civic-focus-ring-width);
   --civic-accordion-disabled-opacity: var(--civic-opacity-disabled);
   --civic-accordion-transition-duration: var(--civic-motion-duration-normal);
-  --civic-accordion-transition-easing: var(--civic-motion-easing-enter);
+  --civic-accordion-transition-easing: var(--civic-motion-easing-standard);
+  --civic-accordion-exit-duration: var(--civic-motion-duration-fast);
   --civic-alert-font-family: var(--civic-font-family-body);
   --civic-alert-font-size: var(--civic-font-size-body);
   --civic-alert-line-height: var(--civic-font-line-height-control);
@@ -453,6 +454,9 @@
   --civic-alert-description-fg: var(--civic-color-muted-foreground);
   --civic-alert-description-gap: var(--civic-space-stack-tight);
   --civic-alert-destructive-fg: var(--civic-color-destructive);
+  --civic-alert-enter-duration: var(--civic-motion-duration-fast); /** SB-0137 one-time enter (Q3): only for an alert whose first connection comes after the page's first paint; opacity 0 to 1 plus a rise from alert.enter-offset, once, through a presentation-only data-enter host attribute. Never on page load; no replay on move or re-render; no exit motion; none under reduced motion. */
+  --civic-alert-enter-easing: var(--civic-motion-easing-enter); /** Curve of the one-time enter (SB-0137). */
+  --civic-alert-enter-offset: var(--civic-space-stack-tight); /** Start offset of the one-time enter: translateY 4px to 0 (SB-0137). */
   --civic-avatar-font-family: var(--civic-font-family-body);
   --civic-avatar-size: var(--civic-size-media-default);
   --civic-avatar-size-sm: var(--civic-size-media-sm);
@@ -567,6 +571,8 @@
   --civic-button-transition-easing: var(--civic-motion-easing-standard);
   --civic-button-font-size-xs: var(--civic-font-size-control-xs);
   --civic-button-icon-size-xs: var(--civic-size-icon-sm);
+  --civic-button-press-duration: var(--civic-motion-duration-instant);
+  --civic-button-press-easing: var(--civic-motion-easing-standard);
   --civic-button-group-radius: var(--civic-radius-control);
   --civic-button-group-border-width: var(--civic-border-width-default);
   --civic-button-group-separator-bg: var(--civic-color-input);
@@ -626,6 +632,8 @@
   --civic-checkbox-disabled-opacity: var(--civic-opacity-disabled);
   --civic-checkbox-transition-duration: var(--civic-motion-duration-fast);
   --civic-checkbox-transition-easing: var(--civic-motion-easing-standard);
+  --civic-checkbox-indicator-duration: var(--civic-motion-duration-instant);
+  --civic-checkbox-indicator-easing: var(--civic-motion-easing-standard);
   --civic-collapsible-transition-duration: var(--civic-motion-duration-normal);
   --civic-collapsible-transition-easing: var(--civic-motion-easing-standard);
   --civic-collapsible-focus-ring-color: var(--civic-color-ring);
@@ -634,6 +642,7 @@
   --civic-collapsible-fg: var(--civic-color-foreground);
   --civic-collapsible-trigger-min-size: var(--civic-size-control-xs);
   --civic-collapsible-disabled-opacity: var(--civic-opacity-disabled);
+  --civic-collapsible-exit-duration: var(--civic-motion-duration-fast);
   --civic-command-font-family: var(--civic-font-family-body);
   --civic-command-font-size: var(--civic-font-size-control);
   --civic-command-line-height: var(--civic-font-line-height-control);
@@ -723,6 +732,11 @@
   --civic-dialog-description-fg: var(--civic-color-muted-foreground);
   --civic-dialog-description-font-size: var(--civic-font-size-body);
   --civic-dialog-description-line-height: var(--civic-font-line-height-body);
+  --civic-dialog-enter-duration: var(--civic-motion-duration-normal);
+  --civic-dialog-enter-easing: var(--civic-motion-easing-enter);
+  --civic-dialog-exit-duration: var(--civic-motion-duration-fast);
+  --civic-dialog-exit-easing: var(--civic-motion-easing-exit);
+  --civic-dialog-enter-offset: var(--civic-space-stack-sm);
   --civic-empty-font-family: var(--civic-font-family-body);
   --civic-empty-padding: var(--civic-space-inset-surface);
   --civic-empty-padding-lg: var(--civic-space-inset-spacious);
@@ -1026,6 +1040,8 @@
   --civic-radio-group-disabled-opacity: var(--civic-opacity-disabled);
   --civic-radio-group-transition-duration: var(--civic-motion-duration-fast);
   --civic-radio-group-transition-easing: var(--civic-motion-easing-standard);
+  --civic-radio-group-dot-duration: var(--civic-motion-duration-instant);
+  --civic-radio-group-dot-easing: var(--civic-motion-easing-standard);
   --civic-scroll-area-thumb: var(--civic-color-input);
   --civic-scroll-area-focus-ring-color: var(--civic-color-ring);
   --civic-scroll-area-focus-ring-width: var(--civic-focus-ring-width);

@@ -14,10 +14,10 @@
   animation: civic-spin var(--civic-spinner-duration) var(--civic-spinner-easing) infinite;
 }
 
-// Essential state indicator: it keeps moving with reduced motion, at half speed (WCAG 2.2.2).
+// With reduced motion the arc stays still (SB-0137); the label or the host's aria-busy carries the state.
 @media (prefers-reduced-motion: reduce) {
   [part='icon'] {
-    animation-duration: calc(var(--civic-spinner-duration) * 2);
+    animation: none;
   }
 }
 

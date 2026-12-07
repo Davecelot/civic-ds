@@ -63,10 +63,15 @@
     min-height: 50%;
     border-radius: inherit;
     background: transparent;
+    transform: scale(0);
   }
 
+  // The dot scales in (SB-0137); the unchecked state has no transition, so it leaves at once.
   &:checked::before {
     background: var(--civic-radio-group-dot);
+    transform: none;
+    transition: transform var(--civic-radio-group-dot-duration) var(--civic-radio-group-dot-easing);
+    @include a11y.respect-reduced-motion;
 
     // Forced colors drop backgrounds to Canvas, which would hide the selection.
     @media (forced-colors: active) {

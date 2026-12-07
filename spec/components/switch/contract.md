@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: visual reference (look and sizes), WAI-ARIA APG, contract-first standard (contract and build process)
 ---
 
@@ -38,7 +38,7 @@ A setting that is on or off and usually applies at once (notifications, dark mod
 Track off `input`, on `primary`; thumb off `background`, on `primary-foreground`; label `foreground`; description `muted-foreground`; error and invalid border `destructive`; focus ring `ring`.
 
 ## 6. States
-focus-visible (3px ring), checked, invalid (border `destructive`; a solid 3px `destructive` ring on keyboard focus), disabled (opacity 0.5, not-allowed cursor). The thumb slides over the fast motion duration, off under reduced motion.
+focus-visible (3px ring), checked, invalid (border `destructive`; a solid 3px `destructive` ring on keyboard focus), disabled (opacity 0.5, not-allowed cursor). The thumb slides (transform only) over `switch.transition-duration` (`motion.duration.fast`, 150ms) on `motion.easing.standard`, the same in both directions; under reduced motion it jumps at once. This already meets SB-0137 (amendment 2026-12-07 adds tests only).
 
 ## 7. Dimensions and layout
 Track 32×20 (small 24×16), pill radius, shadow-xs, 2px thumb inset. 12px gap to the label.
@@ -51,6 +51,7 @@ Label 14px, weight 500, line-height 1.43; description and error 14px, line-heigh
 - Native `<input type="checkbox" role="switch">` with a native `<label for>` in one shadow root; Space toggles; checked is the on state, with no `aria-checked`.
 - State is never conveyed by color alone: the thumb position changes too (WCAG 1.4.1).
 - Track at 3:1 against the background and a solid focus ring (deviation from the visual reference, WCAG 1.4.11). Track and thumb sizes snap to the foundation scale (20 and 16 px high instead of 18.4 and 14).
+- The thumb slide is presentational: the on state changes at once; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior

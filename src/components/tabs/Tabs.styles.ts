@@ -158,6 +158,13 @@ export const tabsStyles = css`
 }
 :host([data-state=active]) [part=trigger]::after {
   opacity: 1;
+  transition: opacity var(--civic-tabs-transition-duration) var(--civic-tabs-transition-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state=active]) [part=trigger]::after {
+    transition: none;
+    animation: none;
+  }
 }
 
 :host([data-state]) [part=trigger]:focus-visible {

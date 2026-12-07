@@ -60,9 +60,14 @@
       "tokens": [
         "dialog.bg",
         "dialog.shadow",
-        "dialog.backdrop"
+        "dialog.backdrop",
+        "dialog.enter-duration",
+        "dialog.enter-easing",
+        "dialog.exit-duration",
+        "dialog.exit-easing",
+        "dialog.enter-offset"
       ],
-      "note": "The surface shows over a dimmed backdrop; the rest of the page is inert and does not scroll."
+      "note": "The surface shows over a dimmed backdrop; the rest of the page is inert and does not scroll. SB-0137: on open the backdrop fades in (opacity) and the surface goes from opacity 0 and translateY(dialog.enter-offset, 8px) to rest over dialog.enter-duration (normal) on the enter curve, through @starting-style; on close both fade out, the surface back toward the offset, over dialog.exit-duration (fast) on the exit curve, with transition-behavior: allow-discrete on display and overlay so it stays in the top layer until done. Focus moves and returns at once; the motion never delays them. Reduced motion (prefers-reduced-motion: reduce): opens and closes at once."
     }
   },
   "accessibility": {
@@ -91,7 +96,8 @@
       "the backdrop is presentational; a press and release both on it close the dialog, a drag that starts inside the surface does not",
       "the trigger and close wrappers add no role: the slotted control keeps its own role and name",
       "while open, the page behind does not scroll; nested dialogs keep it locked until the last one closes",
-      "forced colors: the surface keeps a visible border"
+      "forced colors: the surface keeps a visible border",
+      "motion (SB-0137): the enter and exit motion is presentational; the dialog is modal, focus moves on open and returns on close at once, and a closing dialog is no longer modal while it fades; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [
       "Opening announces the dialog role, its name and its description (from the screen reader, no live region)."
@@ -114,6 +120,7 @@
       "1.4.10",
       "2.1.1",
       "2.1.2",
+      "2.3.3",
       "2.4.3",
       "2.4.7",
       "2.5.8",
@@ -142,7 +149,12 @@
     "dialog.title.line-height": "{font.line-height.heading}",
     "dialog.description.fg": "{color.muted-foreground}",
     "dialog.description.font-size": "{font.size.body}",
-    "dialog.description.line-height": "{font.line-height.body}"
+    "dialog.description.line-height": "{font.line-height.body}",
+    "dialog.enter-duration": "{motion.duration.normal}",
+    "dialog.enter-easing": "{motion.easing.enter}",
+    "dialog.exit-duration": "{motion.duration.fast}",
+    "dialog.exit-easing": "{motion.easing.exit}",
+    "dialog.enter-offset": "{space.stack.sm}"
   },
   "elements": [
     {
@@ -463,8 +475,8 @@
         },
         {
           "aspect": "motion",
-          "contract": "no enter or exit animation in this version",
-          "realization": "The reference fades and zooms; deferred (Q2)."
+          "contract": "enter and exit motion: fade plus an 8px rise in, a shorter fade out (SB-0137, Q7)",
+          "realization": "The reference fades and zooms; Civic fades and rises without zoom. Not built yet (pending approval of the SB-0137 amendment)."
         }
       ]
     },
@@ -529,6 +541,14 @@
       "status": "answered",
       "answeredOn": "2026-11-12",
       "answer": "The manual pass is replaced by the automated screen-reader views (SB-0113): playwright/tests/dialog/__screen-reader__/dialog-closed.txt and dialog-open.txt, plus the story views in playwright/tests/dialog/__screen-reader__/stories/."
+    },
+    {
+      "id": "Q7",
+      "question": "SB-0137 revisits the animation deferred in Q2: fade the backdrop and move the surface in (opacity plus 8px rise, normal, enter curve) and out (fast, exit curve) with @starting-style and transition-behavior: allow-discrete?",
+      "recommendation": "Yes, without the reference's zoom. Browsers without allow-discrete for overlay (Firefox) close at once, which is acceptable. The 8px rise reuses space.stack.sm until a semantic motion distance token exists.",
+      "status": "answered",
+      "answer": "Yes, without the reference's zoom. Browsers without allow-discrete for overlay (Firefox) close at once, which is acceptable. The 8px rise reuses space.stack.sm until a semantic motion distance token exists. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

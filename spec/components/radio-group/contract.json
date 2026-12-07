@@ -84,6 +84,15 @@
       "tokens": [
         "radio-group.disabled-opacity"
       ]
+    },
+    "selected": {
+      "trigger": "the item's value is the group value (native checked)",
+      "tokens": [
+        "radio-group.dot",
+        "radio-group.dot-duration",
+        "radio-group.dot-easing"
+      ],
+      "note": "SB-0137: the dot scales in from 0 to 1 (transform only) over radio-group.dot-duration on the standard curve; the dot of the item that loses selection disappears at once (exit shorter than enter). Reduced motion (prefers-reduced-motion: reduce): the dot appears at once."
     }
   },
   "accessibility": {
@@ -112,7 +121,8 @@
       "group: role=\"radiogroup\" with the forwarded aria-label and aria-required when required",
       "items: native input type=radio, each with aria-posinset and aria-setsize so the set reads as N of M although every radio lives in its own shadow root",
       "roving tab stop: one item has tabindex 0, the rest -1; selection follows focus",
-      "disabled items are skipped by the arrows and are not focusable"
+      "disabled items are skipped by the arrows and are not focusable",
+      "motion (SB-0137): the dot animation is presentational; selection and focus move at once; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [],
     "contrast": [
@@ -142,6 +152,7 @@
       "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.3.3",
       "2.4.7",
       "2.5.8",
       "3.3.2",
@@ -168,7 +179,9 @@
     "radio-group.focus-ring.width": "{focus.ring.width}",
     "radio-group.disabled-opacity": "{opacity.disabled}",
     "radio-group.transition-duration": "{motion.duration.fast}",
-    "radio-group.transition-easing": "{motion.easing.standard}"
+    "radio-group.transition-easing": "{motion.easing.standard}",
+    "radio-group.dot-duration": "{motion.duration.instant}",
+    "radio-group.dot-easing": "{motion.easing.standard}"
   },
   "elements": [
     {

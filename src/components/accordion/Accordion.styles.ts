@@ -67,7 +67,7 @@ export const accordionStyles = css`
   width: var(--civic-accordion-chevron-size);
   height: var(--civic-accordion-chevron-size);
   color: var(--civic-accordion-chevron-color);
-  transition: transform var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  transition: transform var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   [part=chevron] {
@@ -83,11 +83,18 @@ export const accordionStyles = css`
 
 :host([data-state=open]) [part=chevron] {
   transform: rotate(180deg);
+  transition-duration: var(--civic-accordion-transition-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state=open]) [part=chevron] {
+    transition: none;
+    animation: none;
+  }
 }
 
 :host(civic-accordion-content) {
   visibility: hidden;
-  transition: visibility var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  transition: visibility var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   :host(civic-accordion-content) {
@@ -98,12 +105,19 @@ export const accordionStyles = css`
 
 :host(civic-accordion-content[data-state=open]) {
   visibility: visible;
+  transition-duration: var(--civic-accordion-transition-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host(civic-accordion-content[data-state=open]) {
+    transition: none;
+    animation: none;
+  }
 }
 
 [part=content] {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  transition: grid-template-rows var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   [part=content] {
@@ -114,6 +128,13 @@ export const accordionStyles = css`
 
 :host([data-state=open]) [part=content] {
   grid-template-rows: 1fr;
+  transition-duration: var(--civic-accordion-transition-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state=open]) [part=content] {
+    transition: none;
+    animation: none;
+  }
 }
 
 [part=inner] {

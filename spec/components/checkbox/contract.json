@@ -161,17 +161,22 @@
       "tokens": [
         "checkbox.checked.bg",
         "checkbox.checked.border",
-        "checkbox.checked.fg"
-      ]
+        "checkbox.checked.fg",
+        "checkbox.indicator.duration",
+        "checkbox.indicator.easing"
+      ],
+      "note": "SB-0137: the check mark fades in (opacity 0 to 1) and scales from 0.5 to 1 (transform) over checkbox.indicator.duration on the standard curve; on uncheck it disappears at once (exit shorter than enter). The box fill keeps its existing colour transition. Reduced motion (prefers-reduced-motion: reduce): the mark appears and disappears at once, without scale."
     },
     "indeterminate": {
       "trigger": "indeterminate",
       "tokens": [
         "checkbox.checked.bg",
         "checkbox.checked.border",
-        "checkbox.checked.fg"
+        "checkbox.checked.fg",
+        "checkbox.indicator.duration",
+        "checkbox.indicator.easing"
       ],
-      "note": "Same fill as checked, dash instead of check."
+      "note": "Same fill as checked, dash instead of check. SB-0137: the dash fades and scales in like the check mark, and swapping between check and dash is the same enter. Reduced motion (prefers-reduced-motion: reduce): instant."
     },
     "error": {
       "trigger": "error-message set, or required and unchecked after blur or a submit attempt",
@@ -208,7 +213,8 @@
       "aria-invalid=\"true\" when invalid",
       "indeterminate: native input.indeterminate exposes aria-checked=\"mixed\"",
       "required: native required; the asterisk is aria-hidden",
-      "errorMessage: sets a customError validity, so the form blocks submission"
+      "errorMessage: sets a customError validity, so the form blocks submission",
+      "motion (SB-0137): the mark animation is presentational; the checked and mixed states change at once in the accessibility tree; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [
       "error text is announced once when it appears (persistent aria-live=polite region)"
@@ -261,6 +267,7 @@
       "1.4.3",
       "1.4.11",
       "2.1.1",
+      "2.3.3",
       "2.4.7",
       "2.5.8",
       "3.3.1",
@@ -294,7 +301,9 @@
     "checkbox.focus-ring.width": "{focus.ring.width}",
     "checkbox.disabled-opacity": "{opacity.disabled}",
     "checkbox.transition-duration": "{motion.duration.fast}",
-    "checkbox.transition-easing": "{motion.easing.standard}"
+    "checkbox.transition-easing": "{motion.easing.standard}",
+    "checkbox.indicator.duration": "{motion.duration.instant}",
+    "checkbox.indicator.easing": "{motion.easing.standard}"
   },
   "aiHints": {
     "category": "molecule",
@@ -427,6 +436,14 @@
       "status": "answered",
       "answer": "Yes, like Input. hide-label keeps it as the accessible name.",
       "answeredOn": "2026-11-08"
+    },
+    {
+      "id": "Q3",
+      "question": "SB-0137 check mark: draw it in with stroke-dashoffset (EXPRESSION-LAYER-PLAN) or fade and scale it in?",
+      "recommendation": "Fade and scale (opacity plus transform from 0.5): SB-0137 point 5 allows transform and opacity only, and stroke-dashoffset is neither. The 0.5 start scale is a literal with sketchbook-allow-literal until a semantic scale token exists.",
+      "status": "answered",
+      "answer": "Fade and scale (opacity plus transform from 0.5): SB-0137 point 5 allows transform and opacity only, and stroke-dashoffset is neither. The 0.5 start scale is a literal with sketchbook-allow-literal until a semantic scale token exists. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [

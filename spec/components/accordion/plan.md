@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Approval of the SB-0137 amendment, then test-first.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:cd5be2c1e53b2a05403954969c36408535dcb782921fbfbfdb37502e43457158
-approved-plan: sha256:7d1a7e4ccb9f6db288dbf6d4d9899de899aa3c17edc585b96da5bfbbfe721557
+approved-by: Davecelot
+approved-on: 2026-12-07
+approved-contract: sha256:992a7006efc14a8fda2b64e274bf791ad37e6e5be226c93f8800e283f3754ed5
+approved-plan: sha256:0895c2f2521b734dd37e5e2aee7e4d04ae724e486259829322811529148ed4d6
 ---
 
 # Plan: Accordion (retrospective, pre-record)
@@ -99,3 +100,31 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 micro-interactions)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve accordion --by <name>`). Basis: SB-0137 point 5 (controls 100–150ms on `motion.easing.standard`; transform and opacity only; exit shorter than enter; reduced motion makes every change instant) and the Phase 1 inventory in `evidence/design/EXPRESSION-LAYER-PLAN.md`. Test-first: red against the current implementation, then green.
+
+### Scope
+Keep the chevron rotation and the height animation on the same tokens so they stay in sync; change `accordion.transition-easing` from `motion.easing.enter` to `motion.easing.standard`; closing (item without `data-state=open`) uses `accordion.exit-duration` (fast) for the chevron, the height and the visibility switch, opening uses `accordion.transition-duration` (normal). The height animation (`grid-template-rows`) predates SB-0137 and stays as a recorded exception to transform-and-opacity-only. Reduced motion: unchanged (all three off).
+
+### Files (in order)
+1. `spec/components/accordion/contract.json`, `contract.md` (this amendment)
+2. `playwright/tests/accordion/accordion.behavior.spec.ts` (new motion tests; record red)
+3. `src/components/accordion/Accordion.scss` (closed-state durations from `accordion.exit-duration`)
+4. `npm run generate` (rebuilds `src/components/accordion/Accordion.styles.ts` and token CSS)
+5. `src/components/accordion/Accordion.stories.ts` (a story or play step that shows the motion, if the existing stories do not)
+
+### Tokens
+Changes `accordion.transition-easing` → `{motion.easing.standard}` (was `{motion.easing.enter}`); adds `accordion.exit-duration` → `{motion.duration.fast}`.
+
+### Test plan (behavior spec, written first)
+- open item: chevron and `[part=content]` report the same transition-duration (200ms) and timing function (the standard curve)
+- closed item: chevron, content and content host report 150ms
+- chevron ends at rotate(180deg) when open and none when closed (existing)
+- `page.emulateMedia({ reducedMotion: 'reduce' })`: chevron, content and host transition-duration `0s`
+- existing coverage (keyboard, heading levels, visibility after close, axe) still passes
+
+### Risks
+- The visibility switch at the end of close now waits 150ms instead of 200ms; tests that wait on visibility use the token, not a fixed delay.
+- Changing the curve from enter to standard makes opening start slightly slower; the owner should confirm the feel in Storybook.

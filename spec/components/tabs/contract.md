@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: shadcn/ui (visual reference and names), WAI-ARIA APG Tabs pattern
 ---
 
@@ -38,6 +38,8 @@ Track `muted`; inactive tab text `muted-foreground`; selected tab `background` w
 ## 6. States
 selected, hover (text moves toward `foreground`), focus-visible (3px solid ring on a tab or on a panel), disabled (opacity 0.5).
 
+**Motion (SB-0137 amendment, 2026-12-07).** Line variant: the selected tab's indicator fades in (opacity) over `tabs.transition-duration` (`motion.duration.fast`) on `motion.easing.standard`; the previous indicator disappears at once. Primary variant: the existing colour, background and shadow fade is unchanged. No sliding indicator (Q5). Under `prefers-reduced-motion: reduce` the change is instant.
+
 ## 7. Dimensions and layout
 List height 36px with a 3px inset, track radius 10px, tab radius 8px, tab padding 8px by 4px, icon 16px. The root stacks list and panel with an 8px gap (a row when vertical).
 
@@ -51,6 +53,7 @@ List height 36px with a 3px inset, track radius 10px, tab radius 8px, tab paddin
 - References between tabs and panels are re-resolved when tabs or panels are added, removed or change `value`. A `value` that names no enabled tab selects the first enabled tab.
 - Forced colors: the selected tab of the primary variant is `Highlight` on `HighlightText`; the line variant draws its indicator in `Highlight`.
 - The panel is focusable (`tabindex="0"`); inactive panels are `display: none`.
+- The indicator fade is presentational: `aria-selected` and the panel switch change at once; none under reduced motion (WCAG 2.3.3).
 
 ## 10. Usage
 ### Behavior
@@ -91,7 +94,8 @@ Complete. src/components/tabs/Tabs.ts, src/components/tabs/TabsList.ts, src/comp
 - roles: aria-label copy of the tab text where the property is unsupported
 
 ## Open questions
-All answered; see contract.json.
+Q1 to Q4 answered; see contract.json.
+- Q5 (answered, accepted by Davecelot 2026-12-07): sliding shared indicator or per-tab fade (recommendation: per-tab fade; a sliding bar across shadow roots needs measuring script).
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-tabs-*` variables (check T4). Tests first (rule test-first).

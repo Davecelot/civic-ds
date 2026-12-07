@@ -4,8 +4,8 @@ import { expect, test } from '../../fixtures';
 import { axeViolations, axNodes, axTree, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
-import { systemColor } from '../../helpers/styles';
-import { tokenColor, tokenLength, tokenNumber, tokenPx } from '../../helpers/tokens';
+import { systemColor, transitionFor } from '../../helpers/styles';
+import { tokenColor, tokenEasing, tokenLength, tokenNumber, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-dialog';
 type Host = HTMLElement & { open: boolean };
@@ -702,5 +702,64 @@ test.describe('Dialog', () => {
       expect(await desc.evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(h, '--civic-dialog-description-fg'));
       expect(await desc.evaluate((el) => getComputedStyle(el).fontSize)).toBe(await tokenLength(h, '--civic-dialog-description-font-size'));
     });
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07, Q7).
+test.describe('Dialog motion', () => {
+  const backdropOpacity = (page: Page) => surface(page).evaluate((el) => Number(getComputedStyle(el, '::backdrop').opacity));
+  // Opens or closes from code and reads the surface a moment later (one frame, plus `ms`), before the motion ends.
+  const oneFrameAfter = (page: Page, open: boolean, ms = 0) =>
+    host(page).evaluate(async (el, [o, wait]) => {
+      (el as HTMLElement & { open: boolean }).open = o;
+      await new Promise((r) => requestAnimationFrame(r));
+      await new Promise((r) => setTimeout(r, wait));
+      const dialog = el.querySelector('civic-dialog-content')!.shadowRoot!.querySelector('[part="dialog"]')!;
+      const s = getComputedStyle(dialog);
+      return { opacity: Number(s.opacity), display: s.display };
+    }, [open, ms] as const);
+
+  test('opening fades the backdrop and the surface in and raises the surface over the enter duration and curve', async ({ page }) => {
+    await go(page, 'default');
+    const root = host(page);
+    expect((await oneFrameAfter(page, true)).opacity).toBeLessThan(1);
+    for (const property of ['opacity', 'transform']) {
+      const t = await transitionFor(surface(page), property);
+      expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-dialog-enter-duration'), 3);
+      expect(t.easing).toBe(await tokenEasing(root, '--civic-dialog-enter-easing'));
+    }
+    await expect.poll(() => surface(page).evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await surface(page).evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+    expect(await backdropOpacity(page)).toBe(1);
+  });
+
+  test('closing fades out over the shorter exit duration and curve; focus returns at once', async ({ page }) => {
+    await go(page, 'default');
+    await openWithTrigger(page);
+    await expect.poll(() => surface(page).evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    await page.keyboard.press('Escape');
+    await expect(triggerButton(page)).toBeFocused();
+    const root = host(page);
+    const t = await transitionFor(surface(page), 'opacity');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(root, '--civic-dialog-exit-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(root, '--civic-dialog-exit-easing'));
+    await expect.poll(() => surface(page).evaluate((el) => getComputedStyle(el).display)).toBe('none');
+  });
+
+  test('the surface stays drawn while it fades out', async ({ page }) => {
+    await go(page, 'open');
+    await expect.poll(() => surface(page).evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    const closing = await oneFrameAfter(page, false, 50);
+    expect(closing.display).toBe('grid');
+    expect(closing.opacity).toBeLessThan(1);
+  });
+
+  test('with reduced motion the dialog opens and closes at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await go(page, 'default');
+    expect((await oneFrameAfter(page, true)).opacity).toBe(1);
+    expect((await transitionFor(surface(page), 'opacity')).duration).toBe(0);
+    expect(await backdropOpacity(page)).toBe(1);
+    expect((await oneFrameAfter(page, false)).display).toBe('none');
   });
 });

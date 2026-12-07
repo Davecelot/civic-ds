@@ -80,13 +80,26 @@ export const checkboxStyles = css`
   cursor: not-allowed;
 }
 [part=input]:checked:not(:indeterminate) ~ [data-icon=check], [part=input]:indeterminate ~ [data-icon=indeterminate] {
-  display: block;
+  opacity: 1;
+  transform: none;
+  transition-property: opacity, transform;
+  transition-duration: var(--civic-checkbox-indicator-duration);
+  transition-timing-function: var(--civic-checkbox-indicator-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  [part=input]:checked:not(:indeterminate) ~ [data-icon=check], [part=input]:indeterminate ~ [data-icon=indeterminate] {
+    transition: none;
+    animation: none;
+  }
 }
 
 [data-icon] {
   position: absolute;
   inset: 0;
-  display: none;
+  display: block;
+  opacity: 0;
+  /* sketchbook-allow-literal: start scale of the mark's enter; no semantic scale token yet (contract Q3) */
+  transform: scale(0.5);
   width: 100%;
   height: 100%;
   pointer-events: none;

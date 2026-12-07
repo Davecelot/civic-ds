@@ -5,7 +5,8 @@ import { axeViolations, expectFocusRing, expectScreenReaderView, expectSolidInva
 import { countHostChanges, countHostInputs } from '../../helpers/events';
 import { formEntries, mountForm, recordEntriesOnChange, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
-import { tokenPx } from '../../helpers/tokens';
+import { transitionFor } from '../../helpers/styles';
+import { tokenEasing, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-checkbox';
 const host = (page: Page) => page.locator(TAG).first();
@@ -196,5 +197,51 @@ test.describe('Checkbox', () => {
 
   test('keyboard focus on an invalid control shows a solid ring in the invalid color', async ({ page }) => {
     await expectSolidInvalidRing(page, 'components-checkbox--with-error', 'civic-checkbox', 'input', '--civic-checkbox-border-invalid');
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07).
+test.describe('Checkbox motion', () => {
+  const icon = (page: Page, which: 'check' | 'indeterminate') => host(page).locator(`[data-icon="${which}"]`);
+  // Toggles the box and reads the icon's opacity in the same frame, before any transition has run.
+  const opacityRightAfterToggle = (page: Page, which: 'check' | 'indeterminate') =>
+    host(page).evaluate(async (el, w) => {
+      el.shadowRoot!.querySelector<HTMLInputElement>('[part="input"]')!.click();
+      await (el as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+      return Number(getComputedStyle(el.shadowRoot!.querySelector(`[data-icon="${w}"]`)!).opacity);
+    }, which);
+
+  test('the check mark fades and scales in over the instant duration on the standard curve', async ({ page }) => {
+    await gotoStory(page, 'components-checkbox--default', TAG);
+    expect(await opacityRightAfterToggle(page, 'check')).toBeLessThan(1);
+    for (const property of ['opacity', 'transform']) {
+      const t = await transitionFor(icon(page, 'check'), property);
+      expect(t.duration).toBeCloseTo(await tokenSeconds(host(page), '--civic-checkbox-indicator-duration'), 3);
+      expect(t.easing).toBe(await tokenEasing(host(page), '--civic-checkbox-indicator-easing'));
+    }
+    await expect.poll(() => icon(page, 'check').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    await expect.poll(() => icon(page, 'check').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+  });
+
+  test('unchecking removes the mark at once', async ({ page }) => {
+    await gotoStory(page, 'components-checkbox--checked', TAG);
+    await expect.poll(() => icon(page, 'check').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await opacityRightAfterToggle(page, 'check')).toBe(0);
+  });
+
+  test('indeterminate shows the dash with the same enter and hides the check', async ({ page }) => {
+    await gotoStory(page, 'components-checkbox--indeterminate', TAG);
+    await expect.poll(() => icon(page, 'indeterminate').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await icon(page, 'check').evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+    const t = await transitionFor(icon(page, 'indeterminate'), 'opacity');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(host(page), '--civic-checkbox-indicator-duration'), 3);
+  });
+
+  test('with reduced motion the mark appears at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-checkbox--default', TAG);
+    expect(await opacityRightAfterToggle(page, 'check')).toBe(1);
+    expect((await transitionFor(icon(page, 'check'), 'opacity')).duration).toBe(0);
+    expect(await icon(page, 'check').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
   });
 });

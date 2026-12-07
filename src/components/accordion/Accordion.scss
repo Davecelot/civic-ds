@@ -63,7 +63,8 @@
   width: var(--civic-accordion-chevron-size);
   height: var(--civic-accordion-chevron-size);
   color: var(--civic-accordion-chevron-color);
-  transition: transform var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  // Closing takes the shorter exit duration; the open state below sets the opening one (SB-0137).
+  transition: transform var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
   @include a11y.respect-reduced-motion;
 
   @media (forced-colors: active) {
@@ -73,28 +74,34 @@
 
 :host([data-state='open']) [part='chevron'] {
   transform: rotate(180deg);
+  transition-duration: var(--civic-accordion-transition-duration);
+  @include a11y.respect-reduced-motion;
 }
 
 // Hidden at the host so a closed panel's region leaves the accessibility tree too.
 :host(civic-accordion-content) {
   visibility: hidden;
-  transition: visibility var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  transition: visibility var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
   @include a11y.respect-reduced-motion;
 }
 
 :host(civic-accordion-content[data-state='open']) {
   visibility: visible;
+  transition-duration: var(--civic-accordion-transition-duration);
+  @include a11y.respect-reduced-motion;
 }
 
 [part='content'] {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--civic-accordion-transition-duration) var(--civic-accordion-transition-easing);
+  transition: grid-template-rows var(--civic-accordion-exit-duration) var(--civic-accordion-transition-easing);
   @include a11y.respect-reduced-motion;
 }
 
 :host([data-state='open']) [part='content'] {
   grid-template-rows: 1fr;
+  transition-duration: var(--civic-accordion-transition-duration);
+  @include a11y.respect-reduced-motion;
 }
 
 [part='inner'] {

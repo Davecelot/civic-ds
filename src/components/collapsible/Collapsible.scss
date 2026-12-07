@@ -46,7 +46,8 @@
   grid-template-rows: 0fr;
   visibility: hidden;
   transition-property: grid-template-rows, visibility;
-  transition-duration: var(--civic-collapsible-transition-duration);
+  // Closing takes the shorter exit duration; the open state sets the opening one (SB-0137).
+  transition-duration: var(--civic-collapsible-exit-duration);
   transition-timing-function: var(--civic-collapsible-transition-easing);
   @include a11y.respect-reduced-motion;
 }
@@ -54,6 +55,20 @@
 :host([data-state='open']) [part='content'] {
   grid-template-rows: 1fr;
   visibility: visible;
+  transition-duration: var(--civic-collapsible-transition-duration);
+  @include a11y.respect-reduced-motion;
+}
+
+// A direct slotted child marked data-indicator (a chevron) turns with the open state, in sync with the height (SB-0137).
+::slotted([data-indicator]) {
+  transition: transform var(--civic-collapsible-exit-duration) var(--civic-collapsible-transition-easing);
+  @include a11y.respect-reduced-motion;
+}
+
+:host([data-state='open']) ::slotted([data-indicator]) {
+  transform: rotate(180deg);
+  transition-duration: var(--civic-collapsible-transition-duration);
+  @include a11y.respect-reduced-motion;
 }
 
 [part='inner'] {

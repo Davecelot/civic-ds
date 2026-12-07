@@ -1,3 +1,5 @@
+@use 'a11y';
+
 :host([hidden]) {
   display: none;
 }
@@ -18,6 +20,19 @@
   font-family: var(--civic-alert-font-family);
   font-size: var(--civic-alert-font-size);
   line-height: var(--civic-alert-line-height);
+}
+
+// One enter for an alert inserted after the page has painted (SB-0137); never on load, no exit motion.
+:host(civic-alert[data-enter]) {
+  animation: civic-alert-enter var(--civic-alert-enter-duration) var(--civic-alert-enter-easing);
+  @include a11y.respect-reduced-motion;
+}
+
+@keyframes civic-alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--civic-alert-enter-offset));
+  }
 }
 
 :host(civic-alert[data-has-icon]) {

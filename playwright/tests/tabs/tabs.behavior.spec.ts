@@ -4,8 +4,8 @@ import { expect, test } from '../../fixtures';
 import { axeViolations, axNodes, expectFocusRing, expectNoFocusRing, expectScreenReaderView } from '../../helpers/a11y';
 import { recordHostEvents } from '../../helpers/events';
 import { gotoStory } from '../../helpers/storybook';
-import { systemColor } from '../../helpers/styles';
-import { tokenColor, tokenLength } from '../../helpers/tokens';
+import { systemColor, transitionFor } from '../../helpers/styles';
+import { tokenColor, tokenEasing, tokenLength, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-tabs';
 const tab = (page: Page, nth: number) => page.locator('civic-tabs-trigger').nth(nth).locator('[part="trigger"]');
@@ -288,5 +288,46 @@ test.describe('Tabs', () => {
     expect(line).toEqual({ bg: await systemColor(page, 'Highlight'), opacity: '1' });
     const lineBg = await page.locator('civic-tabs-trigger').nth(1).evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('button')!).backgroundColor);
     expect(lineBg).not.toBe(await systemColor(page, 'Highlight'));
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07).
+test.describe('Tabs motion', () => {
+  const indexes = (page: Page) =>
+    page.locator('civic-tabs-trigger').evaluateAll((els) => ({
+      selected: els.findIndex((e) => e.getAttribute('data-state') === 'active'),
+      next: els.findIndex((e) => e.getAttribute('data-state') !== 'active' && !e.hasAttribute('disabled')),
+    }));
+  // Selects one tab and reads the opacity of both indicators in the same frame.
+  const opacitiesRightAfterSelect = (page: Page, next: number, previous: number) =>
+    page.evaluate(
+      async ({ n, p }) => {
+        const tabs = [...document.querySelectorAll('civic-tabs-trigger')];
+        const button = (i: number) => tabs[i]!.shadowRoot!.querySelector('button')!;
+        button(n).click();
+        await Promise.all(tabs.map((t) => (t as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete));
+        return { next: Number(getComputedStyle(button(n), '::after').opacity), previous: Number(getComputedStyle(button(p), '::after').opacity) };
+      },
+      { n: next, p: previous },
+    );
+
+  test('line variant: the selected indicator fades in over the fast duration; the previous one leaves at once', async ({ page }) => {
+    await gotoStory(page, 'components-tabs--line', TAG);
+    const { selected, next } = await indexes(page);
+    const now = await opacitiesRightAfterSelect(page, next, selected);
+    expect(now.next).toBeLessThan(1);
+    expect(now.previous).toBe(0);
+    const t = await transitionFor(tab(page, next), 'opacity', '::after');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-tabs-transition-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(page.locator(TAG).first(), '--civic-tabs-transition-easing'));
+    await expect.poll(() => tab(page, next).evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+  });
+
+  test('with reduced motion the indicator changes at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-tabs--line', TAG);
+    const { selected, next } = await indexes(page);
+    expect(await opacitiesRightAfterSelect(page, next, selected)).toEqual({ next: 1, previous: 0 });
+    expect((await transitionFor(tab(page, next), 'opacity', '::after')).duration).toBe(0);
   });
 });

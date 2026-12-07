@@ -24,6 +24,22 @@ export const alertStyles = css`
   line-height: var(--civic-alert-line-height);
 }
 
+:host(civic-alert[data-enter]) {
+  animation: civic-alert-enter var(--civic-alert-enter-duration) var(--civic-alert-enter-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host(civic-alert[data-enter]) {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes civic-alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--civic-alert-enter-offset));
+  }
+}
 :host(civic-alert[data-has-icon]) {
   --_cols: var(--civic-alert-icon-size) 1fr;
   column-gap: var(--civic-alert-column-gap);

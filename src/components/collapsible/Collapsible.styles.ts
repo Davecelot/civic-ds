@@ -50,7 +50,7 @@ export const collapsibleStyles = css`
   grid-template-rows: 0fr;
   visibility: hidden;
   transition-property: grid-template-rows, visibility;
-  transition-duration: var(--civic-collapsible-transition-duration);
+  transition-duration: var(--civic-collapsible-exit-duration);
   transition-timing-function: var(--civic-collapsible-transition-easing);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -63,6 +63,34 @@ export const collapsibleStyles = css`
 :host([data-state=open]) [part=content] {
   grid-template-rows: 1fr;
   visibility: visible;
+  transition-duration: var(--civic-collapsible-transition-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state=open]) [part=content] {
+    transition: none;
+    animation: none;
+  }
+}
+
+::slotted([data-indicator]) {
+  transition: transform var(--civic-collapsible-exit-duration) var(--civic-collapsible-transition-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::slotted([data-indicator]) {
+    transition: none;
+    animation: none;
+  }
+}
+
+:host([data-state=open]) ::slotted([data-indicator]) {
+  transform: rotate(180deg);
+  transition-duration: var(--civic-collapsible-transition-duration);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state=open]) ::slotted([data-indicator]) {
+    transition: none;
+    animation: none;
+  }
 }
 
 [part=inner] {

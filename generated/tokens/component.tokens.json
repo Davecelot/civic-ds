@@ -64,7 +64,10 @@
       "$value": "{motion.duration.normal}"
     },
     "transition-easing": {
-      "$value": "{motion.easing.enter}"
+      "$value": "{motion.easing.standard}"
+    },
+    "exit-duration": {
+      "$value": "{motion.duration.fast}"
     }
   },
   "alert": {
@@ -127,6 +130,18 @@
       "fg": {
         "$value": "{color.destructive}"
       }
+    },
+    "enter-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "SB-0137 one-time enter (Q3): only for an alert whose first connection comes after the page's first paint; opacity 0 to 1 plus a rise from alert.enter-offset, once, through a presentation-only data-enter host attribute. Never on page load; no replay on move or re-render; no exit motion; none under reduced motion."
+    },
+    "enter-easing": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Curve of the one-time enter (SB-0137)."
+    },
+    "enter-offset": {
+      "$value": "{space.stack.tight}",
+      "$description": "Start offset of the one-time enter: translateY 4px to 0 (SB-0137)."
     }
   },
   "avatar": {
@@ -529,6 +544,14 @@
     },
     "icon-size-xs": {
       "$value": "{size.icon.sm}"
+    },
+    "press": {
+      "duration": {
+        "$value": "{motion.duration.instant}"
+      },
+      "easing": {
+        "$value": "{motion.easing.standard}"
+      }
     }
   },
   "button-group": {
@@ -730,6 +753,14 @@
     },
     "transition-easing": {
       "$value": "{motion.easing.standard}"
+    },
+    "indicator": {
+      "duration": {
+        "$value": "{motion.duration.instant}"
+      },
+      "easing": {
+        "$value": "{motion.easing.standard}"
+      }
     }
   },
   "collapsible": {
@@ -758,6 +789,9 @@
     },
     "disabled-opacity": {
       "$value": "{opacity.disabled}"
+    },
+    "exit-duration": {
+      "$value": "{motion.duration.fast}"
     }
   },
   "command": {
@@ -1078,6 +1112,21 @@
       "line-height": {
         "$value": "{font.line-height.body}"
       }
+    },
+    "enter-duration": {
+      "$value": "{motion.duration.normal}"
+    },
+    "enter-easing": {
+      "$value": "{motion.easing.enter}"
+    },
+    "exit-duration": {
+      "$value": "{motion.duration.fast}"
+    },
+    "exit-easing": {
+      "$value": "{motion.easing.exit}"
+    },
+    "enter-offset": {
+      "$value": "{space.stack.sm}"
     }
   },
   "empty": {
@@ -2170,6 +2219,12 @@
       "$value": "{motion.duration.fast}"
     },
     "transition-easing": {
+      "$value": "{motion.easing.standard}"
+    },
+    "dot-duration": {
+      "$value": "{motion.duration.instant}"
+    },
+    "dot-easing": {
       "$value": "{motion.easing.standard}"
     }
   },

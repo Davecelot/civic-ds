@@ -5,8 +5,8 @@ import type { LitHost } from '../../helpers/elements';
 import { axeViolations, axTree, expectFocusRing, expectNoFocusRing, expectScreenReaderView, type AXNode } from '../../helpers/a11y';
 import { formEntries, mountForm, submitsOnDispatchedEnter, submitsOnEnter } from '../../helpers/forms';
 import { gotoStory } from '../../helpers/storybook';
-import { pseudo } from '../../helpers/styles';
-import { tokenColor, tokenPx } from '../../helpers/tokens';
+import { pseudo, transitionFor } from '../../helpers/styles';
+import { tokenColor, tokenEasing, tokenPx, tokenSeconds } from '../../helpers/tokens';
 
 const TAG = 'civic-radio-group';
 const ITEM = 'civic-radio-group-item';
@@ -273,5 +273,45 @@ test.describe('Radio Group', () => {
       await frames();
     });
     expect(warnings).toHaveLength(1);
+  });
+});
+
+// SB-0137 micro-interactions (amendment 2026-12-07).
+test.describe('Radio Group motion', () => {
+  const dot = (page: Page, value: string) => pseudo(control(page, value), '::before', 'transform');
+  // Selects one item and reads another item's dot in the same frame.
+  const dotRightAfterSelect = (page: Page, select: string, read: string) =>
+    page.evaluate(
+      async ({ s, r }) => {
+        const item = (v: string) => document.querySelector(`civic-radio-group-item[value="${v}"]`)!;
+        item(s).shadowRoot!.querySelector<HTMLInputElement>('input')!.click();
+        await (document.querySelector('civic-radio-group') as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+        await (item(r) as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+        return getComputedStyle(item(r).shadowRoot!.querySelector('input')!, '::before').transform;
+      },
+      { s: select, r: read },
+    );
+
+  test('the selected dot scales in over the instant duration on the standard curve', async ({ page }) => {
+    await gotoStory(page, 'components-radio-group--default', TAG);
+    expect(await dot(page, 'comfortable')).toBe('matrix(0, 0, 0, 0, 0, 0)');
+    expect(await dotRightAfterSelect(page, 'comfortable', 'comfortable')).not.toBe('none');
+    const t = await transitionFor(control(page, 'comfortable'), 'transform', '::before');
+    expect(t.duration).toBeCloseTo(await tokenSeconds(page.locator(TAG).first(), '--civic-radio-group-dot-duration'), 3);
+    expect(t.easing).toBe(await tokenEasing(page.locator(TAG).first(), '--civic-radio-group-dot-easing'));
+    await expect.poll(() => dot(page, 'comfortable')).toBe('none');
+  });
+
+  test('the dot of the item losing selection disappears at once', async ({ page }) => {
+    await gotoStory(page, 'components-radio-group--preselected', TAG);
+    await expect.poll(() => dot(page, 'comfortable')).toBe('none');
+    expect(await dotRightAfterSelect(page, 'default', 'comfortable')).toBe('matrix(0, 0, 0, 0, 0, 0)');
+  });
+
+  test('with reduced motion the dot appears at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gotoStory(page, 'components-radio-group--default', TAG);
+    expect(await dotRightAfterSelect(page, 'compact', 'compact')).toBe('none');
+    expect((await transitionFor(control(page, 'compact'), 'transform', '::before')).duration).toBe(0);
   });
 });
