@@ -18,7 +18,6 @@ export const brandPage = layout({
   title: 'Brand',
   description: 'The Saint-Oradoux demonstration brand: mark, motif, colour roles, imagery and voice, and how an adopter replaces them.',
   active: '/brand/',
-  wide: true,
   content: `
 ${pagehead({
   eyebrow: 'Brand',

@@ -27,12 +27,13 @@ ${body}
 
 export const showcasePages = kit.showcasePageList().map(({ id, title }) => ({
   slug: id === 'home' ? '' : id,
-  html: shell(title, kit.renderShowcasePage(id, { base: '/showcase/', permitHref: '/patterns/permit-journey/', docsHref: '/' })),
+  html: shell(title, kit.renderShowcasePage(id, { base: '/showcase/', permitHref: '/patterns/permit-journey/', docsHref: '/', assetBase: '/brand/' })),
 }));
 
 export const showcaseCss = `
-html, body { margin: 0; min-block-size: 100%; }
-body { display: flex; flex-direction: column; background: var(--civic-color-background); }
+html, body { margin: 0; }
+/* Every page fills the viewport, so the footer layer sits at the bottom of short pages too. */
+body { display: flex; flex-direction: column; min-block-size: 100dvh; background: var(--civic-color-background); }
 body > .ms-site { flex: 1; }
 .showcase-skip { position: absolute; inset-inline-start: var(--civic-space-stack-md); inset-block-start: -10rem; z-index: var(--civic-layer-toast); padding: var(--civic-space-inset-sm) var(--civic-space-inset-md); background: var(--civic-color-primary); color: var(--civic-color-primary-foreground); }
 .showcase-skip:focus { inset-block-start: 0; }

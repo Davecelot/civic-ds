@@ -29,7 +29,21 @@ const openSearch = () => {
   search.open = true;
   requestAnimationFrame(() => search.querySelector('civic-command-input')?.focus());
 };
-for (const button of document.querySelectorAll('[data-open-search]')) button.addEventListener('click', openSearch);
+// Delegated, so search buttons inside swapped-in page content (the 404 page) work too.
+// The showcase is a separate site: entries marked data-new-tab open it in a new tab. Plain links use target="_blank";
+// the sidebar menu button renders its own link, so its plain clicks are routed here. Modified clicks keep the browser default.
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const host = event.composedPath().find((node) => node instanceof Element && node.hasAttribute('data-new-tab'));
+  const href = host?.getAttribute('href');
+  if (!href) return;
+  event.preventDefault();
+  window.open(href, '_blank', 'noopener');
+});
+
+document.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('[data-open-search]')) openSearch();
+});
 
 const typing = (target) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.tagName.startsWith('CIVIC-INPUT') || target.tagName.startsWith('CIVIC-COMMAND'));
 addEventListener('keydown', (event) => {
@@ -43,7 +57,9 @@ addEventListener('keydown', (event) => {
 
 search?.addEventListener('civic-select', (event) => {
   const href = event.detail?.value;
-  if (typeof href === 'string' && href.startsWith('/')) location.assign(href);
+  if (typeof href !== 'string' || !href.startsWith('/')) return;
+  if (href.startsWith('/showcase/')) window.open(href, '_blank', 'noopener');
+  else location.assign(href);
 });
 
 // Every page is a full document load, which would reset the sidebar to the top. Carry its scroll
@@ -78,6 +94,116 @@ if (navScroller) {
   });
   addEventListener('pagehide', save);
 }
+
+// In-place feedback (SB-0137): no motion, the text changes where the person is looking.
+const announcer = document.getElementById('docs-announcer');
+const announce = (message) => {
+  if (!announcer) return;
+  announcer.textContent = '';
+  // A fresh text node after a tick, so the same message is read again on a second copy.
+  setTimeout(() => {
+    announcer.textContent = message;
+  }, 50);
+};
+
+const COPY_RESET_MS = 2000;
+const copyButton = () => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'docs-copy';
+  button.dataset.copy = '';
+  button.innerHTML = '<span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span>';
+  return button;
+};
+
+const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Clipboard API refused (insecure context or permission): fall back to a hidden selection.
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.className = 'visually-hidden';
+    document.body.append(area);
+    area.select();
+    let ok;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+};
+
+document.addEventListener('click', async (event) => {
+  const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+  if (!button) return;
+  const text = button.dataset.copy || button.closest('.docs-code')?.querySelector('pre')?.innerText || '';
+  if (!(await copyText(text.trimEnd()))) {
+    announce('Copy failed. Select the code and copy it with your keyboard.');
+    return;
+  }
+  button.dataset.state = 'copied';
+  announce('Copied to the clipboard');
+  clearTimeout(Number(button.dataset.timer));
+  button.dataset.timer = String(
+    setTimeout(() => {
+      delete button.dataset.state;
+    }, COPY_RESET_MS),
+  );
+});
+
+// Motion page demos: each press runs the dots to the other end (instant under reduced motion).
+document.addEventListener('click', (event) => {
+  const play = event.target instanceof Element ? event.target.closest('[data-motion-play]') : null;
+  play?.closest('[data-motion-demo]')?.toggleAttribute('data-playing');
+});
+
+const FEEDBACK_KEY = 'civic-docs-feedback:';
+const showThanks = (widget, { focus }) => {
+  const thanks = widget.querySelector('.docs-feedback__thanks');
+  widget.toggleAttribute('data-answered', true);
+  thanks?.removeAttribute('hidden');
+  // The buttons disappear, so focus moves to the message that replaced them and it is read out.
+  if (focus) thanks?.focus();
+};
+
+document.addEventListener('click', (event) => {
+  const answer = event.target instanceof Element ? event.target.closest('[data-feedback-answer]') : null;
+  const widget = answer?.closest('[data-feedback]');
+  if (!answer || !widget) return;
+  try {
+    localStorage.setItem(FEEDBACK_KEY + location.pathname, answer.dataset.feedbackAnswer);
+  } catch {
+    // Storage can be unavailable; the thank-you still shows for this visit.
+  }
+  showThanks(widget, { focus: true });
+});
+
+/** Add copy buttons to code blocks and restore an earlier page-feedback answer. */
+function enhance(scope) {
+  if (!scope) return;
+  for (const pre of scope.querySelectorAll('pre')) {
+    if (pre.parentElement?.classList.contains('docs-code')) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'docs-code';
+    pre.replaceWith(wrap);
+    wrap.append(pre, copyButton());
+  }
+  const widget = scope.querySelector('[data-feedback]');
+  let stored = null;
+  try {
+    stored = localStorage.getItem(FEEDBACK_KEY + location.pathname);
+  } catch {
+    // Ignore: see above.
+  }
+  if (widget && stored) showThanks(widget, { focus: false });
+}
+enhance(document.getElementById('main'));
 
 // Soft navigation: fetch the next docs page and swap only what differs (main content, topbar section,
 // the sidebar's current item), so the sidebar, theme and search stay put and nothing flashes. Anything
@@ -128,6 +254,7 @@ const applyPage = (doc, url, { scroll, push }) => {
     } else {
       scrollTo(0, scroll);
     }
+    enhance(current);
     current.focus({ preventScroll: true });
   };
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

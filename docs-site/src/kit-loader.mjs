@@ -11,6 +11,10 @@ registerHooks({
       const { url } = next(specifier.slice(0, -4), context);
       return { url: `${url}?raw`, shortCircuit: true };
     }
+    // Bundler resolution: a kit's extensionless relative import of a sibling TypeScript module.
+    if (specifier.startsWith('.') && !/\.\w+$/.test(specifier) && context.parentURL?.endsWith('.ts')) {
+      return next(`${specifier}.ts`, context);
+    }
     return next(specifier, context);
   },
   load(url, context, next) {

@@ -15,6 +15,8 @@ const types = {
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
   '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
 };
 
 const server = createServer(async (req, res) => {
@@ -32,8 +34,15 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] ?? 'application/octet-stream' });
     res.end(data);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not found');
+    // The site's own 404 page, with the status a crawler or a test expects.
+    try {
+      const page = await readFile(path.join(dist, '404.html'));
+      res.writeHead(404, { 'Content-Type': types['.html'] });
+      res.end(page);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+    }
   }
 });
 

@@ -1,4 +1,4 @@
-import { layout } from '../layout.mjs';
+import { layout, NEW_TAB, NEW_TAB_ATTRS } from '../layout.mjs';
 import { storybookBase } from '../data.mjs';
 
 const page = (title, description, active, content) => layout({ title, description, active, content });
@@ -341,7 +341,7 @@ ${head('Guidance', 'Theming', 'How jurisdictions theme Civic DS through tokens, 
   <li><strong>Brand expression:</strong> replace the <code>brand/</code> folder (mark, motif, imagery and voice). See <a href="/brand/">Brand</a>.</li>
   <li><strong>Icons:</strong> swap the icon set through configuration; the core does not bundle government marks or unverified assets.</li>
 </ul>
-<p>The design intent: a small city and a national portal run the same components with their own token layers. The <a href="/showcase/">Saint-Oradoux showcase</a> is the worked example: a whole municipal site whose identity comes only from <code>brand.config.json</code>, a handful of brand-expression tokens and the <code>brand/</code> folder.</p>
+<p>The design intent: a small city and a national portal run the same components with their own token layers. The <a href="/showcase/"${NEW_TAB_ATTRS}>Saint-Oradoux showcase${NEW_TAB}</a> is the worked example: a whole municipal site whose identity comes only from <code>brand.config.json</code>, a handful of brand-expression tokens and the <code>brand/</code> folder.</p>
 `,
 );
 

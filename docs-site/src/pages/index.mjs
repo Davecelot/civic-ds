@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { layout, icons } from '../layout.mjs';
+import { layout, icons, NEW_TAB, NEW_TAB_ATTRS } from '../layout.mjs';
 import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -10,6 +10,8 @@ const registry = await loadRegistry();
 const patterns = await loadPatterns();
 const coursesSvg = await readFile(path.join(root, 'brand', 'stone-courses.svg'), 'utf8');
 const wordmarkSvg = await readFile(path.join(root, 'brand', 'saint-oradoux-wordmark.svg'), 'utf8');
+// L3 scene, inlined so its classes read the --civic-illustration-* tokens in light and dark.
+const heroScene = await readFile(path.join(root, 'brand', 'illustration', 'scenes', 'commune-hero.svg'), 'utf8');
 
 const coursesPath = coursesSvg.match(/<path[^>]*\/>/)?.[0] ?? '';
 export const motif = (id, className = 'home-motif') =>
@@ -49,8 +51,7 @@ const index = layout({
   active: '/',
   flush: true,
   content: `
-<section class="home-hero" aria-labelledby="home-title">
-  ${motif('home-courses')}
+<section class="home-hero civic-stone-edge" aria-labelledby="home-title">
   <div class="home-hero__inner">
     <div class="home-hero__copy">
       <p class="home-hero__eyebrow">Open-source municipal design system</p>
@@ -58,13 +59,10 @@ const index = layout({
       <p class="home-hero__lead">Civic DS is ${registry.length} web components, design tokens and service patterns for government and municipal sites. A brand layer themes them, so a village and a national portal share the same parts.</p>
       <p class="home-hero__actions">
         <civic-button variant="secondary" size="large" href="/getting-started/">Get started</civic-button>
-        <a class="home-hero__link" href="/showcase/">Visit the showcase site ${icons.arrow}</a>
+        <a class="home-hero__link" href="/showcase/"${NEW_TAB_ATTRS}>Visit the showcase site${NEW_TAB}</a>
       </p>
     </div>
-    <figure class="home-frame">
-      <div class="home-frame__viewport"><iframe src="/showcase/" title="Live preview of the Saint-Oradoux demonstration home page" loading="lazy" tabindex="-1"></iframe></div>
-      <figcaption>The <a href="/showcase/">Saint-Oradoux showcase</a>: a fictional commune, built only from Civic DS.</figcaption>
-    </figure>
+    <div class="home-hero__art">${heroScene.replace('<svg ', '<svg class="home-scene" ')}</div>
   </div>
 </section>
 
@@ -89,7 +87,7 @@ const index = layout({
 
   <section aria-labelledby="home-live-title">
     <h2 id="home-live-title">The components on this page are live</h2>
-    <p>They load from the same bundle you install. Tab through the form, or switch the theme in the top bar.</p>
+    <p>They load from the same bundle you install. Tab through the form, flip the switch, open the dialog, or switch the theme in the top bar.</p>
     <div class="home-sampler">
       <civic-card class="home-sampler__card">
         <civic-card-header>
@@ -122,6 +120,22 @@ const index = layout({
           </civic-item>
         </civic-item-group>
         <p class="meta-row"><civic-badge>Open</civic-badge><civic-badge variant="secondary">Online</civic-badge><civic-badge variant="ghost">No fee</civic-badge></p>
+        <div class="home-sampler__try">
+          <civic-switch name="sms" label="Text me the day before collection"></civic-switch>
+          <civic-dialog>
+            <civic-dialog-trigger><civic-button variant="tertiary">Withdraw application</civic-button></civic-dialog-trigger>
+            <civic-dialog-content>
+              <civic-dialog-header>
+                <civic-dialog-title>Withdraw this application?</civic-dialog-title>
+                <civic-dialog-description>Your answers will be deleted. You can start a new application at any time.</civic-dialog-description>
+              </civic-dialog-header>
+              <civic-dialog-footer>
+                <civic-dialog-close><civic-button variant="tertiary">Keep application</civic-button></civic-dialog-close>
+                <civic-dialog-close><civic-button variant="destructive">Withdraw</civic-button></civic-dialog-close>
+              </civic-dialog-footer>
+            </civic-dialog-content>
+          </civic-dialog>
+        </div>
       </div>
     </div>
   </section>
@@ -147,18 +161,31 @@ const index = layout({
 export const homeCss = `
 .home-hero {
   position: relative;
-  overflow: hidden;
-  padding: var(--civic-space-inset-spacious) var(--civic-space-inset-surface) calc(var(--civic-space-inset-spacious) * 2);
+  padding: var(--civic-space-inset-spacious) var(--civic-space-inset-surface);
   background: var(--civic-color-band);
   color: var(--civic-color-band-foreground);
 }
 .home-motif { position: absolute; inset: auto 0 0; inline-size: 100%; block-size: var(--civic-space-inset-spacious); color: var(--civic-color-band-motif); pointer-events: none; }
+/* L3 scene on its illustration ground; the stone-course edge closes the band below it (SB-0137). */
+.home-hero__art {
+  overflow: hidden;
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-illustration-surface);
+  color: var(--civic-illustration-ink);
+  /* The page's one arrival: 300ms, expressive curve, transform and opacity only, on first paint. */
+  animation: home-arrive var(--civic-motion-duration-slow) var(--civic-motion-easing-expressive) both;
+}
+.home-scene { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; }
+@keyframes home-arrive {
+  from { opacity: 0; transform: translateY(var(--civic-space-stack-md)); }
+}
 .home-hero__inner {
   position: relative;
   display: grid;
   gap: var(--civic-space-inset-spacious);
   align-items: center;
-  max-inline-size: 132ch;
+  /* The welcome page's own frame (--docs-frame-home), minus the hero's inset; its body and footer share it. */
+  max-inline-size: calc(var(--docs-frame-home) - 2 * var(--civic-space-inset-surface));
   margin-inline: auto;
 }
 .home-hero__eyebrow {
@@ -185,17 +212,11 @@ export const homeCss = `
 .home-hero__link { display: inline-flex; align-items: center; gap: var(--civic-space-stack-sm); color: var(--civic-color-band-foreground); font-weight: var(--civic-font-weight-label); }
 .home-hero__link svg { inline-size: var(--civic-size-icon-default); block-size: var(--civic-size-icon-default); }
 .home-hero a:focus-visible { outline-color: currentColor; }
-.home-frame { display: none; margin: 0; }
-.home-frame figcaption { margin-block-start: var(--civic-space-stack-md); color: var(--civic-color-band-muted-foreground); font-size: var(--civic-font-size-body); }
-.home-frame figcaption a { color: var(--civic-color-band-foreground); }
-.home-frame__viewport { overflow: hidden; inline-size: 34rem; block-size: 25.5rem; border: var(--civic-border-width-default) solid var(--civic-color-band-motif); border-radius: var(--civic-radius-surface); background: var(--civic-color-background); }
-.home-frame__viewport iframe { inline-size: 1280px; block-size: 960px; border: 0; transform: scale(0.425); transform-origin: 0 0; pointer-events: none; }
-@media (min-width: 84em) {
-  .home-hero__inner { grid-template-columns: minmax(0, 1fr) auto; }
-  .home-frame { display: block; }
+@media (min-width: 64em) {
+  .home-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-.home-body { max-inline-size: 132ch; margin-inline: auto; padding: 0 var(--civic-space-inset-surface) var(--civic-space-inset-spacious); }
+.home-body { max-inline-size: var(--docs-frame-home); margin-inline: auto; padding: 0 var(--civic-space-inset-surface) var(--civic-space-inset-spacious); }
 .home-body > section { margin-block-start: var(--civic-space-inset-spacious); }
 .home-body h2 { margin-block-start: 0; padding-block-start: 0; border: 0; }
 .home-split { display: grid; gap: var(--civic-space-prose-heading-3); align-items: center; }
@@ -229,6 +250,7 @@ export const homeCss = `
 .home-sampler__actions { display: flex; flex-wrap: wrap; gap: var(--civic-space-stack-sm); }
 .home-sampler__side { display: grid; gap: var(--civic-space-stack-loose); }
 .home-sampler__side .meta-row { margin: 0; }
+.home-sampler__try { display: grid; gap: var(--civic-space-stack-loose); justify-items: start; padding-block-start: var(--civic-space-stack-loose); border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); }
 .home-principles { display: grid; margin: 0; border-block-end: var(--civic-border-width-default) solid var(--civic-color-border); }
 .home-principles > div { display: grid; gap: var(--civic-space-stack-xs) var(--civic-space-prose-heading-3); padding-block: var(--civic-space-stack-loose); border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); }
 @media (min-width: 48em) { .home-principles > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }

@@ -18,7 +18,7 @@ export const NAV = [
     items: [
       { href: '/', label: 'Overview' },
       { href: '/getting-started/', label: 'Getting started' },
-      { href: '/showcase/', label: 'Showcase site' },
+      { href: '/showcase/', label: 'Showcase site', newTab: true },
     ],
   },
   {
@@ -26,6 +26,9 @@ export const NAV = [
     items: [
       { href: '/brand/', label: 'Brand' },
       { href: '/foundations/', label: 'Foundations' },
+      { href: '/foundations/motion/', label: 'Motion' },
+      { href: '/foundations/illustration/', label: 'Illustration' },
+      { href: '/foundations/imagery/', label: 'Imagery' },
       { href: '/components/', label: 'Components' },
       { href: '/patterns/', label: 'Patterns' },
       { href: '/patterns/service-patterns/', label: 'Service patterns' },
@@ -72,6 +75,10 @@ export const icons = {
 export const civicMark = (className = 'docs-mark') =>
   `<svg class="${className}" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor"><rect x="2" y="6" width="12" height="5"/><rect x="16" y="6" width="14" height="5"/><rect x="2" y="13.5" width="6" height="5"/><rect x="10" y="13.5" width="12" height="5"/><rect x="24" y="13.5" width="6" height="5"/><rect x="2" y="21" width="16" height="5"/><rect x="20" y="21" width="10" height="5"/></svg>`;
 
+// The showcase is a separate (fictional) site: it opens in a new tab, and says so.
+export const NEW_TAB_ATTRS = ' target="_blank" rel="noopener"';
+export const NEW_TAB = `<span class="docs-new-tab" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>`;
+
 const sectionOf = (active) => {
   if (active?.startsWith('/components/') && active !== '/components/') return 'Components';
   for (const group of NAV) for (const item of group.items) if (item.href === active) return group.label;
@@ -82,7 +89,7 @@ const menu = (items, active) =>
   `<civic-sidebar-menu>${items
     .map(
       (item) =>
-        `<civic-sidebar-menu-item><civic-sidebar-menu-button href="${item.href}"${item.href === active ? ' active' : ''}>${item.label}</civic-sidebar-menu-button></civic-sidebar-menu-item>`,
+        `<civic-sidebar-menu-item><civic-sidebar-menu-button href="${item.href}"${item.href === active ? ' active' : ''}${item.newTab ? ' data-new-tab' : ''}>${item.label}${item.newTab ? NEW_TAB : ''}</civic-sidebar-menu-button></civic-sidebar-menu-item>`,
     )
     .join('')}</civic-sidebar-menu>`;
 
@@ -107,7 +114,7 @@ const sidebar = (active) => `
 </civic-sidebar>`;
 
 const footerNav = NAV.flatMap((g) => g.items)
-  .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
+  .map((item) => `<li><a href="${item.href}"${item.newTab ? NEW_TAB_ATTRS : ''}>${item.label}${item.newTab ? NEW_TAB : ''}</a></li>`)
   .join('');
 
 export function pagehead({ eyebrow, title, lead }) {
@@ -119,7 +126,22 @@ export function pagehead({ eyebrow, title, lead }) {
 </div>`;
 }
 
-export function layout({ title, description, content, active, wide = false, flush = false, html = '' }) {  return `<!doctype html>
+/**
+ * Page feedback (SB-0137 micro-interaction): Yes / No turns into a thank-you in place. There is no
+ * feedback service, so site.js keeps the answer in this browser only.
+ */
+export const feedbackWidget = `
+<section class="docs-feedback" aria-labelledby="docs-feedback-title" data-feedback>
+  <h2 id="docs-feedback-title" class="docs-feedback__title">Was this page useful?</h2>
+  <div class="docs-feedback__ask">
+    <civic-button variant="secondary" size="small" data-feedback-answer="yes">Yes</civic-button>
+    <civic-button variant="secondary" size="small" data-feedback-answer="no">No</civic-button>
+  </div>
+  <p class="docs-feedback__thanks" tabindex="-1" hidden>Thank you for telling us. Your answer stays in this browser: this pre-release site does not send feedback anywhere.</p>
+</section>`;
+
+// One page frame for every docs page (78ch, centred); only the welcome page is flush. Templates vary the content, never the frame.
+export function layout({ title, description, content, active, flush = false, feedback = !flush, html = '' }) {  return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -131,6 +153,7 @@ export function layout({ title, description, content, active, wide = false, flus
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/brand/illustration/edge/edge.css">
 <script type="module" src="/assets/sketchbook.js"></script>
 <script type="module" src="/assets/site.js"></script>
 </head>
@@ -144,17 +167,20 @@ export function layout({ title, description, content, active, wide = false, flus
       <a class="docs-topbar__brand" href="/">${civicMark()}<span>Civic DS</span></a>
       <span class="docs-topbar__section">${sectionOf(active)}</span>
       <span class="docs-topbar__spacer"></span>
-      <button type="button" class="docs-search-button" data-open-search aria-label="Search the docs" aria-keyshortcuts="Control+K Meta+K">
-        ${icons.search}<span>Search the docs</span><kbd>⌘K</kbd>
+      <button type="button" class="docs-search-button" data-open-search aria-keyshortcuts="Control+K Meta+K">
+        ${icons.search}<span>Search the docs</span><kbd aria-hidden="true">⌘K</kbd>
       </button>
       <civic-toggle id="docs-theme" variant="ghost" aria-label="Dark mode">${icons.moon}</civic-toggle>
     </header>
-    <main id="main" class="docs-content${wide ? ' docs-content--wide' : ''}${flush ? ' docs-content--flush' : ''}" tabindex="-1">
+    <main id="main" class="docs-content${flush ? ' docs-content--flush' : ''}" tabindex="-1">
 ${content}
+${feedback ? feedbackWidget : ''}
     </main>
     <footer class="docs-footer">
+      <div class="docs-frame">
       <nav aria-label="All sections"><ul>${footerNav}</ul></nav>
       <p>Civic DS is open source and jurisdiction-neutral. Pre-release documentation: nothing here is a published stable API yet. Shown in the fictional Saint-Oradoux demonstration brand.</p>
+      </div>
     </footer>
   </div>
 </civic-sidebar-provider>
@@ -173,6 +199,7 @@ ${content}
     </civic-command>
   </civic-dialog-content>
 </civic-dialog>
+<p class="visually-hidden" aria-live="polite" id="docs-announcer"></p>
 ${html}
 </body>
 </html>
@@ -268,24 +295,31 @@ a:hover { text-decoration-thickness: var(--civic-border-width-thick); }
 @media (max-width: 47.99em) {
   .docs-topbar__brand { display: inline-flex; }
   .docs-topbar__section { display: none; }
-  .docs-search-button span, .docs-search-button kbd { display: none; }
+  .docs-search-button kbd { display: none; }
+  /* The visible label hides, but stays the button's accessible name (label in name, WCAG 2.5.3). */
+  .docs-search-button span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .docs-search-button { min-inline-size: 0; }
 }
 .docs-search { inline-size: min(100%, 40rem); }
 .docs-search civic-command { margin-block-start: var(--civic-space-stack-md); }
 
+/* One frame width for every docs page and its footer, in rem so text size inside never shifts the edges. */
+:root { --docs-frame: 46.75rem; --docs-frame-home: 82.5rem; }
 .docs-content {
   inline-size: 100%;
-  max-inline-size: 78ch;
+  max-inline-size: var(--docs-frame);
   margin-inline: auto;
   padding: var(--civic-space-prose-heading-3) var(--civic-space-inset-surface) var(--civic-space-inset-spacious);
   outline: none;
 }
-.docs-content--wide { max-inline-size: 132ch; }
 .docs-content--flush { max-inline-size: none; padding: 0; }
+/* The page frame shared by the content and the footer: one width, one inset, centred. */
+.docs-frame { max-inline-size: var(--docs-frame); margin-inline: auto; padding-inline: var(--civic-space-inset-surface); }
+/* The welcome page (flush) keeps its own wider frame; its footer follows it. */
+.docs-content--flush ~ .docs-footer .docs-frame { max-inline-size: var(--docs-frame-home); }
 .docs-footer {
   margin-block-start: auto;
-  padding: var(--civic-space-prose-heading-3) var(--civic-space-inset-surface);
+  padding: var(--civic-space-prose-heading-3) 0;
   border-block-start: var(--civic-border-width-default) solid var(--civic-color-border);
   background: var(--civic-color-muted);
   color: var(--civic-color-muted-foreground);
@@ -356,8 +390,9 @@ code {
   font-size: 0.875em;
   overflow-wrap: anywhere;
 }
+/* Code wraps inside the one page frame rather than scrolling sideways: no hidden scroll regions, readable at 320px. */
 pre {
-  overflow-x: auto;
+  white-space: pre-wrap;
   padding: var(--civic-space-inset-md);
   border: var(--civic-border-width-default) solid var(--civic-color-border);
   border-radius: var(--civic-radius-control);
@@ -365,7 +400,9 @@ pre {
   font-size: var(--civic-font-size-body);
   line-height: var(--civic-font-line-height-body);
 }
-pre code { padding: 0; background: none; overflow-wrap: normal; }
+pre code { padding: 0; background: none; overflow-wrap: anywhere; }
+/* Long file paths and token names in running text wrap instead of widening the page at 320px. */
+.docs-content :is(p, li, dd) code { overflow-wrap: anywhere; }
 table { inline-size: 100%; border-collapse: collapse; font-size: var(--civic-font-size-body); }
 caption { margin-block-end: var(--civic-space-stack-sm); color: var(--civic-color-muted-foreground); text-align: start; }
 th, td { padding: var(--civic-space-stack-sm) var(--civic-space-stack-md); border-block-end: var(--civic-border-width-default) solid var(--civic-color-border); text-align: start; vertical-align: top; }
@@ -404,6 +441,60 @@ ul.tag-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(-
 .preview__code pre { margin: 0; border: 0; border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: 0; }
 .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--civic-space-stack-sm); margin-block: 0 var(--civic-space-stack-loose); color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); }
 .link-row { display: flex; flex-wrap: wrap; gap: var(--civic-space-stack-md); margin-block: 0 var(--civic-space-prose-flow); }
+
+.docs-new-tab { margin-inline-start: var(--civic-space-stack-xs); }
+[dir='rtl'] .docs-new-tab { display: inline-block; transform: scaleX(-1); }
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Code blocks: site.js adds a Copy button that turns into "Copied" in place (SB-0137). */
+.docs-code { position: relative; margin-block: 0 var(--civic-space-stack-loose); }
+.docs-code > pre { margin: 0; padding-inline-end: calc(var(--civic-space-inset-spacious) + var(--civic-space-inset-md)); }
+.docs-copy {
+  position: absolute;
+  inset-block-start: var(--civic-space-stack-sm);
+  inset-inline-end: var(--civic-space-stack-sm);
+  display: inline-grid;
+  min-block-size: var(--civic-size-control-sm);
+  padding-inline: var(--civic-space-stack-md);
+  align-items: center;
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-control);
+  background: var(--civic-color-background);
+  color: var(--civic-color-foreground);
+  font: inherit;
+  font-size: var(--civic-font-size-caption);
+  font-weight: var(--civic-font-weight-label);
+  cursor: pointer;
+  transition: border-color var(--civic-motion-duration-fast) var(--civic-motion-easing-standard);
+}
+.docs-copy:hover { border-color: var(--civic-color-primary); }
+/* Both labels share one grid cell, so the button keeps the width of the longer one. */
+.docs-copy > span { grid-area: 1 / 1; text-align: center; }
+.docs-copy__done, .docs-copy[data-state="copied"] .docs-copy__idle { visibility: hidden; }
+.docs-copy[data-state="copied"] .docs-copy__done { visibility: visible; }
+.preview__code .docs-code { margin: 0; }
+
+/* Page feedback (SB-0137): answers stay in this browser. */
+.docs-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-sm) var(--civic-space-stack-lg);
+  margin-block-start: var(--civic-space-prose-heading-2);
+  padding-block-start: var(--civic-space-stack-lg);
+  border-block-start: var(--civic-border-width-default) solid var(--civic-color-border);
+}
+.docs-feedback__title { margin: 0; padding: 0; border: 0; font-size: var(--civic-font-size-prose); line-height: var(--civic-font-line-height-body); }
+.docs-feedback__ask { display: flex; gap: var(--civic-space-stack-sm); }
+.docs-feedback__thanks { margin: 0; color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); }
+.docs-feedback[data-answered] .docs-feedback__ask { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

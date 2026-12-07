@@ -1,4 +1,4 @@
-import { layout, statusBadge, icons, pagehead } from '../layout.mjs';
+import { layout, statusBadge, icons, pagehead, NEW_TAB, NEW_TAB_ATTRS } from '../layout.mjs';
 import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
 
 const registry = await loadRegistry();
@@ -26,7 +26,6 @@ export const componentsPage = (entries = registry) => {
     title: 'Components',
     description: `Index of the ${entries.length} Civic DS components: names, tags, lifecycle status, and links to generated documentation pages and Storybook.`,
     active: '/components/',
-    wide: true,
     content: `
 ${pagehead({
   eyebrow: 'Component index',
@@ -66,7 +65,6 @@ export const patternsPage = layout({
   title: 'Patterns',
   description: 'Composed civic journeys and page templates built from Civic DS components: the Municipal site, the Permit Journey, and the journeys that follow.',
   active: '/patterns/',
-  wide: true,
   content: `
 ${pagehead({
   eyebrow: 'Composed patterns',
@@ -76,7 +74,7 @@ ${pagehead({
 <ul class="card-grid">
 ${patternCards}
 </ul>
-<p>Each pattern is a Storybook story set and an installable kit (<code>npx sketchbook kits add &lt;kit&gt;</code>). The Municipal site is also published as browsable pages: see the <a href="/showcase/">showcase site</a>. Interactive demos: <a href="${storybookBase}">Storybook</a>.</p>
+<p>Each pattern is a Storybook story set and an installable kit (<code>npx sketchbook kits add &lt;kit&gt;</code>). The Municipal site is also published as browsable pages: see the <a href="/showcase/"${NEW_TAB_ATTRS}>showcase site${NEW_TAB}</a>. Interactive demos: <a href="${storybookBase}">Storybook</a>.</p>
 `,
 });
 
