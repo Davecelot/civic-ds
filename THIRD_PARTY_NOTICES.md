@@ -26,3 +26,10 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 ## CLI-Anything (conventions only)
 The `sketchbook` CLI adapts conventions (one command registry, read-only introspection before mutation, a JSON result envelope) from CLI-Anything by HKUDS (https://github.com/HKUDS/CLI-Anything), Apache License 2.0. No code is used.
+
+## ibelick/skills (agent skills, vendored)
+The agent skills `extract-taste`, `create-canvas`, `improve-ui`, `baseline-ui` and `fixing-motion-performance` under `.agents/skills/` are copied unmodified from ibelick/skills (https://github.com/ibelick/skills, commit aa3806d9817883d1c9d7a0a31d14d22d2da06571). They are development tooling only and are not shipped in the library. Each folder carries the original LICENSE.
+
+MIT License
+
+Copyright (c) 2026 Julien Thibeaut
