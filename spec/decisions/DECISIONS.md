@@ -3,12 +3,19 @@
 Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
 
 ## Index
-- Brand and outputs: SB-0133, SB-0132, SB-0131
+- Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0130, SB-0129
 - Components: SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0137 · 2026-12-07 · Expression layer: illustration, imagery, motion and state craft
+**Status:** proposed
+**Context:** SB-0133 added a mark, a motif, imagery rules and a voice, but surfaces still ship no illustrations, no photographs and colour-only motion; the empty state is a 40px icon on a muted tile and focus shares one grey with input borders. A benchmark of seven reference systems (Carbon, Helsinki HDS and hel.fi, GOV.UK, USWDS, NL Design System, Canada.ca) and a baseline canvas of our own site are recorded in `evidence/research/personality-benchmark.md`.
+**Decision:** PROPOSAL: extend the SB-0133 expression layer without changing foundation values. (1) Expression levels L0 text, L1 pictogram (48–96px, 32-unit grid, 1.5-unit monoline), L2 spot illustration (160–240px), L3 scene or photo (16:9), chosen per surface by how serious the moment is; one level per surface. (2) An illustration language drawn from the mark: flat granite tints and slate, one outline colour, heather at most 5% and only on success moments, moss only in landscape, no gradients or soft shadows, no drawn controls that look clickable; artwork themed through a semantic `illustration.*` token group with 3:1 non-text pairs in light and dark. (3) The stone-course edge as the one owned shape, used only where colour changes or across a hero picture, at most once per view. (4) Imagery: owned or CC0/CC BY documentary photos with a recorded source, about 10% desaturation, cut by the stone edge, never text over photos, a motif tile when no image exists. (5) Motion: controls move 100–150ms on the standard curve (add `motion.duration.instant` 100ms); at most one 300ms arrival per page on the expressive curve (add one `motion.easing.expressive`), only for success or first paint; no loops beyond progress indicators; reduced motion makes every change instant. (6) State craft: a dedicated focus token distinct from input borders and hint text, and small in-place feedback (Copied, Sending…, per-file status, page feedback) instead of decorative motion.
+**Why:** PROPOSAL: every reference carries personality through one disciplined owned shape, flat colour blocks and state craft rather than animation; civic users meet these surfaces in stressful tasks, so expression is rationed by context.
+**Watch out:** PROPOSAL: component changes (Illustration component, Card media, motion per component) still need their own contracts, plans and human approval; the illustration set is hand-authored SVG to the spec and may be replaced by a commissioned set; Unsplash-licensed and AI-generated photographs stay excluded unless a later decision allows them.
 
 ### SB-0136 · 2026-12-07 · Add FileUpload
 **Status:** proposed
