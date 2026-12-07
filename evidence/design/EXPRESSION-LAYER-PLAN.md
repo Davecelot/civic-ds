@@ -232,3 +232,14 @@ Research done; see [`../research/personality-benchmark.md`](../research/personal
 - **Phase 2:** pictograms on a 32-unit grid with a 1.5-unit stroke; the stone-course **edge** (fixed courses, only where colour changes, max one per view) replaces the decorative strip; expression levels L0–L3 govern where art appears.
 - **Phase 3:** photos cut by the stone edge, ≈10% desaturation, motif tile when a news item has no image.
 - Micro-interactions favour in-place feedback (Copied, Sending…, per-file status, page feedback) over motion.
+
+## Focus ring proposal (SB-0137 point 6) — needs a cross-component plan and approval
+
+Finding (2026-12-07): `color.ring` is neutral-500 (light) / neutral-400 (dark) — the same value as `color.input` and `color.muted-foreground`. The ring is drawn by `src/styles/_a11y.scss` `focus-ring($color, $width)` as a flush `box-shadow: 0 0 0 $width $color`; the semantic `ring.offset` token exists but is `{border.width.0}` and no component reads it. A slate ring would therefore merge into slate primary buttons and selected toggles — the reason the grey was chosen.
+
+Proposal (recommended):
+1. Mixin draws a gap then the ring: `box-shadow: 0 0 0 var(--civic-ring-offset) var(--civic-color-background), 0 0 0 calc(var(--civic-ring-offset) + $width) $color` (forced-colors branch unchanged). Set `ring.offset` to `{border.width.2}`.
+2. `color.ring` → brand ramp (light `brand-600`, dark `brand-300`), contrast pair vs background kept at 3:1 (ui); the gap guarantees separation from any fill.
+3. Rollout: one plan covering every component that includes the mixin (25 contracts reference `color.ring` through their focus tokens); re-record test evidence where focus specs assert values (breadcrumb, item); screenshots light/dark for button, input, checkbox, tabs.
+
+Alternative: keep the neutral ring and only add the gap (lower risk, less personality).
