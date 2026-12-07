@@ -5,7 +5,7 @@
 export type FoundationPage = { id: string; title: string; prefixes: string[] };
 
 export const PAGES: FoundationPage[] = [
-  { id: 'color', title: 'Color', prefixes: ['color'] },
+  { id: 'color', title: 'Color', prefixes: ['color', 'illustration'] },
   { id: 'typography', title: 'Typography', prefixes: ['font'] },
   { id: 'spacing', title: 'Spacing', prefixes: ['space'] },
   { id: 'radius', title: 'Radius', prefixes: ['radius'] },

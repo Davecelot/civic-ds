@@ -8,16 +8,15 @@
     "web",
     "design"
   ],
-  "summary": "PROPOSAL: Shows one brand pictogram (L1) or spot illustration (L2) by name, inlined so it follows the illustration.* tokens in light and dark; decorative unless given a label.",
+  "summary": "Shows one brand pictogram (L1) or spot illustration (L2) by asset id, inlined so it follows the illustration.* tokens in light and dark; decorative unless given a label.",
   "dependsOn": [],
   "props": {
-    "name": {
+    "asset": {
       "type": "text",
       "default": null,
       "required": true,
       "reflect": true,
-      "note": "PROPOSAL: asset id from the registry generated from brand/illustration, written as <kind>/<id> (pictogram/permit, spot/no-results). The kind fixes the level and the size scale. An unknown name renders nothing and logs one console warning (Q3).",
-      "proposal": true
+      "note": "Asset id from the registry generated from brand/illustration, written as <kind>/<id> (pictogram/permit, spot/no-results). The kind fixes the level and the size scale. An unknown asset renders an empty box of the requested size and logs one console warning (Q3). Named asset, not name, because the shared vocabulary reserves name for form submission (Q7; extension in spec/api.json)."
     },
     "size": {
       "type": "variant",
@@ -29,14 +28,12 @@
       ],
       "default": "medium",
       "reflect": true,
-      "note": "PROPOSAL: pictograms small 48px, medium 64px, large 96px; spots small 160px, medium 200px, large 240px wide (height from the viewBox). fluid fills the container width up to the large size of its kind. Size values need new size tokens (Q2).",
-      "proposal": true
+      "note": "Pictograms small 48px, medium 64px, large 96px; spots small 160px, medium 200px, large 240px wide (height from the viewBox), from the semantic tokens size.illustration.{pictogram,spot}.{small,medium,large} through illustration.box.* (Q2). fluid fills the container width up to the large size of its kind."
     },
     "label": {
       "type": "text",
       "default": null,
-      "note": "PROPOSAL: optional accessible name. Without it the art is decorative (aria-hidden). With it the host takes role=img and aria-label. Use it only when the art says something the surrounding text does not.",
-      "proposal": true
+      "note": "Optional accessible name. Without it the art is decorative (aria-hidden). With it the host takes role=img and aria-label. Use it only when the art says something the surrounding text does not."
     }
   },
   "anatomy": [
@@ -45,33 +42,33 @@
       "role": "container",
       "parent": null,
       "part": "root",
-      "notes": "PROPOSAL: inline-block box sized by size and kind; carries role=img and aria-label only when label is set."
+      "notes": "inline-block box sized by size and kind (illustration.box.*); carries role=img and aria-label only when label is set. Paints no ground: the container owns illustration.surface (Q4)."
     },
     {
       "name": "art",
       "role": "other",
       "parent": "root",
       "part": "art",
-      "notes": "PROPOSAL: the inlined SVG from the asset registry, always aria-hidden and focusable=false; mirrored under dir=rtl when the asset root carries data-flip-rtl."
+      "notes": "the inlined SVG from the generated asset registry, always aria-hidden and focusable=false; mirrored under dir=rtl when the asset root carries data-flip-rtl."
     }
   ],
   "content": {},
   "events": {},
   "states": {
     "loading": {
-      "trigger": "PROPOSAL: the asset module for name is being imported",
-      "note": "PROPOSAL: the box keeps its final size and stays empty while the asset module loads (no spinner, no layout shift)"
+      "trigger": "the asset module for asset is being imported",
+      "note": "the box keeps its final size and stays empty while the asset module loads (no spinner, no layout shift)"
     }
   },
   "accessibility": {
-    "role": "PROPOSAL: none when decorative (host aria-hidden=true); img when label is set",
-    "accessibleNameSource": "PROPOSAL: the label prop via aria-label; never the asset file or its name",
+    "role": "none when decorative (host aria-hidden=true); img when label is set",
+    "accessibleNameSource": "the label prop via aria-label; never the asset file or its id",
     "targetSize": "Not interactive.",
     "keyboard": {},
     "aria": [
-      "PROPOSAL: decorative by default: aria-hidden=true on the host, no focus stop",
-      "PROPOSAL: with label: role=img and aria-label on the host; the inner SVG stays aria-hidden",
-      "PROPOSAL: never a link or button target; art must not look clickable (SB-0137)"
+      "decorative by default: aria-hidden=true on the host, no focus stop",
+      "with label: role=img and aria-label on the host; the inner SVG stays aria-hidden",
+      "never a link or button target; art must not look clickable (SB-0137)"
     ],
     "announcements": [],
     "contrast": [
@@ -119,43 +116,57 @@
       "id": "Q1",
       "question": "How are assets loaded and themed?",
       "recommendation": "A build step turns brand/illustration/**/*.svg into a generated registry of lazy imports (one module per asset); the component inlines the SVG string into its shadow root so var(--civic-illustration-*) reaches it. No <img> (variables would not apply) and no runtime fetch (CSP, offline).",
-      "status": "open"
+      "status": "answered",
+      "answer": "A build step turns brand/illustration/**/*.svg into a generated registry of lazy imports (one module per asset); the component inlines the SVG string into its shadow root so var(--civic-illustration-*) reaches it. No <img> and no runtime fetch. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q2",
       "question": "Where do the size values come from?",
       "recommendation": "Add semantic size.illustration.{pictogram,spot}.{sm,md,lg} tokens; foundation size stops at 56px, so 64/96/160/200/240 need foundation values through brand.config.json first (a separate token change).",
-      "status": "open"
+      "status": "answered",
+      "answer": "Semantic size.illustration.{pictogram,spot}.{small,medium,large} (48/64/96 and 160/200/240px), with the missing foundation sizes added through brand.config.json, as a separate token change (plan step 1) before implementation; component tokens illustration.box.* reference them. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q3",
-      "question": "What happens with an unknown or missing name?",
+      "question": "What happens with an unknown or missing asset?",
       "recommendation": "Render an empty box of the requested size and log one console warning naming the bad id; never throw and never show a broken-image glyph.",
-      "status": "open"
+      "status": "answered",
+      "answer": "Render an empty box of the requested size and log one console warning naming the bad id; never throw and never show a broken-image glyph. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q4",
       "question": "Does the component paint illustration.surface behind the art?",
       "recommendation": "No by default: the container owns the ground (Empty, Card). Expose the colour tokens only; reconsider a surface variant if adopters repeat the pattern.",
-      "status": "open"
+      "status": "answered",
+      "answer": "No: the container owns the ground (Empty, Card). Only the colour tokens are exposed; a surface variant is reconsidered if adopters repeat the pattern. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q5",
-      "question": "Is name one attribute (kind/id) or two (kind + name)?",
+      "question": "Is asset one attribute (kind/id) or two (kind + id)?",
       "recommendation": "One attribute, kind/id, so the level is explicit at the point of use and one registry key maps to one file.",
-      "status": "open"
+      "status": "answered",
+      "answer": "One attribute, kind/id (asset=\"pictogram/permit\"), so the level is explicit at the point of use and one registry key maps to one file. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q6",
       "question": "How does the component name its own tokens, given that the semantic group is also called illustration.* (both map to --civic-illustration-*)?",
       "recommendation": "Component tokens live under illustration.art.* (--civic-illustration-art-*), which cannot collide with the semantic illustration.* variables the asset files read; the shadow root re-points nothing unless a consumer overrides illustration.art.* (to decide at implementation: whether the SVG style block reads the art.* or semantic variables).",
-      "status": "open"
+      "status": "answered",
+      "answer": "Component colour tokens live under illustration.art.* (aliasing the semantic illustration.* colour group) and sizes under illustration.box.*; never illustration.<colour> at component level. Whether the SVG style block reads art.* or the semantic variables is settled at implementation. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     },
     {
       "id": "Q7",
       "question": "Should the asset prop be called name?",
-      "recommendation": "Rename it to asset (registered as an illustration extension in spec/api.json): the shared vocabulary defines name as the form submission name, and label as visible text, so asset and an a11y-only label avoid two meanings. Kept as name in this draft because the brief asked for it.",
-      "status": "open"
+      "recommendation": "Rename it to asset (registered as an illustration extension in spec/api.json): the shared vocabulary defines name as the form submission name, and label as visible text, so asset and an a11y-only label avoid two meanings.",
+      "status": "answered",
+      "answer": "The prop is asset, registered as an illustration extension in spec/api.json; name stays the form submission name and label an accessible name only. Accepted by Davecelot, 2026-12-07.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [
@@ -175,11 +186,11 @@
     "useCases": [
       {
         "when": "A service directory or onboarding step needs a visual anchor",
-        "use": "civic-illustration name=pictogram/<id> size=md, decorative"
+        "use": "civic-illustration asset=pictogram/<id> size=medium, decorative"
       },
       {
         "when": "First use, no results, offline or success moment",
-        "use": "civic-illustration name=spot/<id> inside civic-empty-media, decorative"
+        "use": "civic-illustration asset=spot/<id> inside civic-empty-media, decorative"
       }
     ],
     "antiPatterns": [
