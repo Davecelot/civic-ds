@@ -106,6 +106,7 @@
     "sidebar.collapsible": { "reason": "How the panel hides on wide viewports: slides out of the layout (offcanvas) or never (none).", "values": ["offcanvas", "none"] },
     "label.htmlFor": { "reason": "The id of the control a label names." },
     "aspect-ratio.ratio": { "reason": "Width over height of the box." },
+    "card-media.ratio": { "reason": "Width over height of the card media frame, limited to the brand crops 4/3 and 16/9 (SB-0139 proposal).", "values": ["4/3", "16/9"] },
     "toggle-group.spacing": { "reason": "Gap between the toggles, in the spacing scale." },
     "dialog-content.hideCloseButton": { "reason": "Hides the built-in close button when another visible close control is provided." },
     "dialog-content.closeLabel": { "reason": "Translatable accessible name of the built-in close button." },

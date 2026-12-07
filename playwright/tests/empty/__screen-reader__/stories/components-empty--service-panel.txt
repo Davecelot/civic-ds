@@ -1,0 +1,3 @@
+- text "No permits on file"
+- text "Building and roadworks permits you apply for will be listed here."
+- button "Apply for a permit"

@@ -4,4 +4,5 @@ export * from './CardContent';
 export * from './CardDescription';
 export * from './CardFooter';
 export * from './CardHeader';
+export * from './CardMedia';
 export * from './CardTitle';

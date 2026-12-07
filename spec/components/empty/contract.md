@@ -4,7 +4,7 @@ status: code-only
 version: 0.1.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 source: visual reference (shadcn/ui Empty), harness process (contract-first standard)
 ---
 
@@ -50,10 +50,24 @@ Title 18px, weight 500. Description and content 14px. Text is centered and balan
 Static.
 ### Composition
 Icon media + title + description, then one primary `civic-button` and an optional link in `civic-empty-content`.
+
+With an illustration (SB-0137, SB-0138): put one `civic-illustration` in `civic-empty-media` with the default `primary` variant, never in `variant="icon"` (its 24px svg rule is for UI icons). Choose one expression level for the surface:
+
+| Moment | Level | Markup |
+| --- | --- | --- |
+| First use of a whole region or page | L2 spot | `<civic-illustration asset="spot/first-use" size="small">` (160px) |
+| No results filling a page region | L2 spot | `asset="spot/no-results" size="small"` |
+| Success that ends a task | L2 spot | `asset="spot/success"`: the only art that may use heather |
+| A region that cannot load (offline) | L2 spot | `asset="spot/error-offline"`, next to an Alert that carries the announced message; never coloured red |
+| In-page or panel empty state tied to a service | L1 pictogram | `<civic-illustration asset="pictogram/permit" size="medium">` (64px) |
+| Tables, cards, tiles, dashboards, frequent filter results | L0 text | no media, or `variant="icon"` with a UI icon |
+
+The art is decorative: leave `label` unset so it stays `aria-hidden`; the title and description carry the message. One level per surface: no illustration in an Empty that sits inside a card with `civic-card-media` or next to another illustration.
 ### Choosing the props
-`variant="icon"` for a quiet icon tile; the primary variant for illustrations, images or avatar groups.
+`variant="icon"` for a quiet icon tile; the primary variant for illustrations (`civic-illustration`), images or avatar groups.
 ### Do / Don't
 - Do say what to do next. Don't leave people at a dead end.
+- Do pair the art with a title that says the same thing. Don't let the art carry the message, label it, or use it for an error the page must announce (use Alert).
 
 ## Realizations
 ### Figma
@@ -61,7 +75,7 @@ Deferred (SB-0129). The active coded-output scope does not claim a Figma realiza
 ### Web
 Complete. `src/components/empty/`: `Empty.ts` (`civic-empty`), `EmptyHeader.ts`, `EmptyMedia.ts`, `EmptyTitle.ts`, `EmptyDescription.ts`, `EmptyContent.ts`; one shared `Empty.scss`.
 ### Coverage
-Behavior spec `playwright/tests/empty/empty.behavior.spec.ts`: all six elements registered; centered column, gap, padding 24px / 48px from 768px, radius; balanced text; header and content max 48ch, centered, gaps; icon media: 40px muted rounded square, 24px svg; primary media has no box; variant reflects and updates; title and description typography and colors in light and dark; description links underlined, primary on hover; no roles or ARIA; axe clean (all stories).
+Behavior spec `playwright/tests/empty/empty.behavior.spec.ts`: all six elements registered; centered column, gap, padding 24px / 48px from 768px, radius; balanced text; header and content max 48ch, centered, gaps; icon media: 40px muted rounded square, 24px svg; primary media has no box; variant reflects and updates; title and description typography and colors in light and dark; description links underlined, primary on hover; no roles or ARIA; axe clean (all stories). Illustration composition: first use, no results, success, offline (beside an Alert) with a 160px spot and a service panel with a 64px pictogram; the art is `aria-hidden` with no role or label, drawn at its box size in the primary media (no box, margin above the title kept); axe clean in light and dark.
 ### Known drift
 - Description line-height 1.5 (visual reference 1.625).
 - No tracking-tight (no token).

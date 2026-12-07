@@ -12,8 +12,13 @@ export class CivicCard extends LitElement {
 
   @property({ reflect: true }) size: CardSize = 'medium';
 
+  // Media comes first and runs to the border: the card marks itself so CSS can drop the top padding.
+  #syncMedia = () => {
+    this.toggleAttribute('data-has-media', this.firstElementChild?.localName === 'civic-card-media');
+  };
+
   protected override render() {
-    return html`<slot></slot>`;
+    return html`<slot @slotchange=${this.#syncMedia}></slot>`;
   }
 }
 

@@ -1,0 +1,8 @@
+- image "A low dry-stone wall of rough grey granite blocks along a grassy path, half covered by shrubs."
+- text "Photo:"
+- link "Alan Mattingly"
+- text ", CC0, via Wikimedia Commons"
+- text "Wall repairs on the Railleu path"
+- text "Volunteers meet at the town hall on Saturday at 9:00."
+- text "Bring gloves and sturdy shoes. Tools are provided."
+- button "Join the work day"

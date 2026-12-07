@@ -8,7 +8,7 @@
     "web",
     "design"
   ],
-  "summary": "A surface that groups related content and actions: header, title, description, action, content and footer (a family of Web Components).",
+  "summary": "A surface that groups related content and actions: optional media, header, title, description, action, content and footer (a family of Web Components).",
   "dependsOn": [],
   "props": {
     "size": {
@@ -34,7 +34,7 @@
     "default": {
       "required": false,
       "multiple": true,
-      "notes": "civic-card-header, civic-card-content and civic-card-footer, in reading order."
+      "notes": "An optional civic-card-media first, then civic-card-header, civic-card-content and civic-card-footer, in reading order."
     }
   },
   "events": {},
@@ -45,7 +45,8 @@
     "keyboard": {},
     "aria": [
       "no roles or ARIA on any card element: content keeps its own semantics",
-      "civic-card-header sets data-has-action (presentation only)"
+      "civic-card-header sets data-has-action (presentation only)",
+      "civic-card sets data-has-media (presentation only) when its first element child is civic-card-media (PROPOSAL, SB-0139)"
     ],
     "announcements": [],
     "targetSize": "Card itself is not interactive; controls placed in it follow their own components.",
@@ -57,6 +58,11 @@
       },
       {
         "fg": "card.description.fg",
+        "bg": "card.bg",
+        "kind": "text"
+      },
+      {
+        "fg": "card.media.credit.fg",
         "bg": "card.bg",
         "kind": "text"
       }
@@ -85,7 +91,14 @@
     "card.title.line-height": "{font.line-height.heading}",
     "card.description.fg": "{color.muted-foreground}",
     "card.description.font-size": "{font.size.body}",
-    "card.description.line-height": "{font.line-height.body}"
+    "card.description.line-height": "{font.line-height.body}",
+    "card.media.bg": "{illustration.surface}",
+    "card.media.motif": "{color.band-motif}",
+    "card.media.saturation": "{imagery.saturation}",
+    "card.media.credit.fg": "{color.muted-foreground}",
+    "card.media.credit.font-size": "{font.size.caption}",
+    "card.media.credit.line-height": "{font.line-height.caption}",
+    "card.media.credit.gap": "{space.stack.sm}"
   },
   "realizations": {
     "web": {
@@ -98,6 +111,7 @@
         "src/components/card/CardAction.ts",
         "src/components/card/CardContent.ts",
         "src/components/card/CardFooter.ts",
+        "src/components/card/CardMedia.ts",
         "src/components/card/Card.scss",
         "src/components/card/Card.styles.ts",
         "src/components/card/Card.stories.ts",
@@ -117,7 +131,17 @@
         "data-has-action set and cleared with slotchange; action at the end spanning both rows",
         "no roles or ARIA on any part",
         "content in reading order",
-        "axe clean (default, with action, small, content only)"
+        "axe clean (default, with action, small, content only)",
+        "civic-card-media registered; ratio reflects, defaults to 4/3; frame aspect-ratio 4/3 and 16/9",
+        "frame, motif and credit parts",
+        "full-bleed: data-has-media set and cleared with slotchange, only when the media is first; top padding 0; frame at the inner border edge; top corners card radius minus border width, bottom corners square",
+        "media ground, motif, credit color, size and line-height from card.media tokens in light and dark",
+        "credit under the frame at the credit gap, inset like the header; hidden when empty",
+        "slotted picture and img desaturated with card.media.saturation (imagery.saturation); img covers the frame",
+        "motif drawn and aria-hidden only when no media is slotted",
+        "decorative img alt=\"\" stays out of the accessibility tree; photo alt kept; reading order media, credit, header",
+        "no roles or ARIA on civic-card-media",
+        "axe clean with media (photo 4/3, photo 16/9 with credit, motif) in light and dark"
       ],
       "drift": [
         {
@@ -154,11 +178,69 @@
       "status": "answered",
       "answer": "Out of scope for v1.",
       "answeredOn": "2026-11-08"
+    },
+    {
+      "id": "Q3",
+      "question": "Prop name for the crop: aspect (as briefed) or ratio?",
+      "recommendation": "ratio, as a variant 4/3 | 16/9: the word civic-aspect-ratio already registers (spec/api.json extension card-media.ratio), so one idea keeps one name.",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. ratio, a variant 4/3 | 16/9.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q4",
+      "question": "What does civic-card-media show with no image?",
+      "recommendation": "The motif tile: card.media.bg ground with the stone-courses motif inlined (aria-hidden) in card.media.motif, so a grid with missing photos stays even without a logo placeholder (SB-0137 point 4; benchmark Aurora counter-example).",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. The motif tile on card.media.bg, stroked in card.media.motif, aria-hidden.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q5",
+      "question": "How is the imagery treatment (about 10% desaturation) tokenised, given the token pipeline has no filter $type (T1 accepts color, dimension, fontFamily, fontWeight, duration, cubicBezier, number, shadow)?",
+      "recommendation": "A semantic number token imagery.saturation = 0.9 in base.tokens.json, aliased by card.media.saturation and used as filter: saturate(var(--civic-card-media-saturation)) on slotted img and video only. No literal and no sketchbook-allow-literal needed; an already graded image opts out by setting the variable to 1. Rejected: a string imagery.filter token (unknown $type, fails T1).",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. Semantic number token imagery.saturation = 0.9, aliased by card.media.saturation, used inside saturate() on slotted img and video only.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q6",
+      "question": "Default ratio?",
+      "recommendation": "4/3, the brand card crop (brand/README.md); 16/9 for wide or featured cards. The news-card benchmark used 16:9, but the brand rule takes precedence.",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. 4/3.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q7",
+      "question": "civic-aspect-ratio inside civic-card-media, or CSS aspect-ratio on the frame?",
+      "recommendation": "CSS aspect-ratio on the frame: one element fewer and no dependency; civic-aspect-ratio would add only the same property. Card keeps dependsOn empty.",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. CSS aspect-ratio on the frame; Card keeps dependsOn empty.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q8",
+      "question": "Should the credit be a figure and figcaption?",
+      "recommendation": "No: plain visible text under the media, no roles. Figure naming across a shadow boundary needs ID references (SB-0009), and the credit is attribution, not a caption of the card's content.",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. Plain visible text under the media, no figure or figcaption.",
+      "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q9",
+      "question": "When do the media tokens enter contract.json and the semantic files?",
+      "recommendation": "Add them (contract.json tokens and contrast pair, semantic imagery.saturation) before approval, in one change followed by npm run generate once the concurrent motion work has regenerated; then the approval covers them. They are not in contract.json yet because adding them makes check G1 stale until a regenerate. The exact list is in contract.md section 5 and the plan amendment.",
+      "status": "answered",
+      "answer": "Accepted by Davecelot, 2026-12-07. Added before approval: media tokens and contrast pair in contract.json, imagery.saturation in base.tokens.json, then npm run generate.",
+      "answeredOn": "2026-12-07"
     }
   ],
   "decisions": [
     "SB-0007",
-    "SB-0011"
+    "SB-0011",
+    "SB-0137",
+    "SB-0139"
   ],
   "variantMatrix": {
     "dimensions": {
@@ -169,6 +251,58 @@
     }
   },
   "elements": [
+    {
+      "tag": "civic-card-media",
+      "summary": "PROPOSAL (SB-0139): an image or civic-illustration at the top of the card, full-bleed to the card edge, cropped to a brand ratio, with an optional visible credit line under it.",
+      "props": {
+        "ratio": {
+          "type": "variant",
+          "values": [
+            "4/3",
+            "16/9"
+          ],
+          "default": "4/3",
+          "reflect": true,
+          "note": "Width over height of the media frame, applied with CSS aspect-ratio. 4/3 is the brand card crop, 16/9 the hero crop (brand/README.md Imagery). Named ratio to match civic-aspect-ratio (Q3). No free ratio: use civic-aspect-ratio inside civic-card-content for anything else."
+        }
+      },
+      "anatomy": [
+        {
+          "name": "frame",
+          "role": "container",
+          "parent": null,
+          "part": "frame",
+          "notes": "Box at the ratio, no inner padding, painted with card.media.bg; clips its top corners to the card radius minus the border width. A slotted img or video fills it with object-fit: cover and gets the imagery treatment (saturate from card.media.saturation); a slotted civic-illustration is centred and never filtered."
+        },
+        {
+          "name": "motif",
+          "role": "other",
+          "parent": "frame",
+          "part": "motif",
+          "notes": "Drawn only when the default slot is empty: the stone-courses motif (brand/stone-courses.svg) inlined and aria-hidden, stroked in card.media.motif. SB-0137 point 4: a motif tile when no image exists (Q4)."
+        },
+        {
+          "name": "credit",
+          "role": "other",
+          "parent": null,
+          "part": "credit",
+          "notes": "Wraps the credit slot under the frame, inset by the card padding, caption size in card.media.credit.fg. Hidden when the slot is empty."
+        }
+      ],
+      "content": {
+        "default": {
+          "required": false,
+          "multiple": false,
+          "notes": "One img (with srcset and sizes), video or civic-illustration. alt is consumer-owned: say what the photo shows and why it is there, or alt=\"\" when decorative. Never text over the photo."
+        },
+        "credit": {
+          "required": false,
+          "multiple": false,
+          "notes": "Visible attribution text in slot=credit, for example \"Photo: Author, CC BY 4.0\" linking source and licence. The licence requires it for CC BY images."
+        }
+      },
+      "notes": "PROPOSAL (SB-0139). Put it as the first child of civic-card; the card sets data-has-media from slotchange (as the header sets data-has-action) and drops its top padding so the media is flush with the border. No role or ARIA of its own: the image keeps its own semantics."
+    },
     {
       "tag": "civic-card-header",
       "summary": "Groups title, description and an optional action. A civic-card-action child moves the action to the end of the header.",
@@ -245,7 +379,11 @@
       "panel",
       "container",
       "header",
-      "footer"
+      "footer",
+      "media",
+      "image",
+      "photo",
+      "news card"
     ],
     "useCases": [
       {
@@ -255,6 +393,10 @@
       {
         "when": "A dense list of cards or a sidebar panel",
         "use": "size=small"
+      },
+      {
+        "when": "A news, place or service card with a documentary photo or a spot illustration",
+        "use": "civic-card-media ratio=4/3 as the first child (16/9 for a wide card); credit in slot=credit for CC BY photos (PROPOSAL, SB-0139)"
       }
     ],
     "antiPatterns": [
@@ -267,6 +409,21 @@
         "pattern": "Using a card as the only way to group a whole page",
         "why": "A page-wide card adds a border without grouping anything",
         "alternative": "Plain layout"
+      },
+      {
+        "pattern": "Text over the photo in civic-card-media",
+        "why": "Contrast varies with the image and SB-0137 forbids text on photos",
+        "alternative": "Title and meta in civic-card-header below the media"
+      },
+      {
+        "pattern": "A logo or repeated placeholder image when there is no photo",
+        "why": "It reads as decoration and repeats across a grid",
+        "alternative": "Leave civic-card-media empty to get the motif tile, or drop the media"
+      },
+      {
+        "pattern": "Media in dense cards, tables or tiles",
+        "why": "One expression level per surface; repeated imagery adds load (SB-0137 point 1)",
+        "alternative": "Text-only card (L0)"
       }
     ]
   }

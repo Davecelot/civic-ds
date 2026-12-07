@@ -126,3 +126,53 @@ test.describe('Empty', () => {
     }
   });
 });
+
+// Illustration composition (SB-0137, SB-0138): one decorative civic-illustration in the primary media, at the level the moment calls for.
+const ILLUSTRATED = [
+  { id: 'first-use', asset: 'spot/first-use', size: 'small', box: '--civic-illustration-box-spot-small' },
+  { id: 'no-results', asset: 'spot/no-results', size: 'small', box: '--civic-illustration-box-spot-small' },
+  { id: 'success', asset: 'spot/success', size: 'small', box: '--civic-illustration-box-spot-small' },
+  { id: 'offline', asset: 'spot/error-offline', size: 'small', box: '--civic-illustration-box-spot-small' },
+  { id: 'service-panel', asset: 'pictogram/permit', size: 'medium', box: '--civic-illustration-box-pictogram-medium' },
+];
+
+test.describe('Empty with an illustration', () => {
+  for (const { id, asset, size, box } of ILLUSTRATED) {
+    test(`${id}: ${asset} is decorative, drawn at its size in the primary media`, async ({ page }) => {
+      await gotoStory(page, `components-empty--${id}`, TAG);
+      const media = page.locator('civic-empty-media');
+      await expect(media).not.toHaveAttribute('variant', 'icon');
+      const art = media.locator('civic-illustration');
+      await expect(art).toHaveCount(1);
+      await expect(art).toHaveAttribute('asset', asset);
+      await expect(art).toHaveAttribute('size', size);
+      await expect(art).toHaveAttribute('aria-hidden', 'true');
+      await expect(art).not.toHaveAttribute('role', /.*/);
+      await expect(art).not.toHaveAttribute('aria-label', /.*/);
+      await expect(art.locator('svg[part="art"]')).toBeAttached();
+      expect(Math.abs((await art.boundingBox())!.width - (await tokenPx(art, box)))).toBeLessThanOrEqual(1);
+      // Primary media puts no box around the art, and keeps its gap above the title.
+      expect(await css(page, 'civic-empty-media', ['background-color', 'margin-bottom'])).toEqual({
+        'background-color': 'rgba(0, 0, 0, 0)',
+        'margin-bottom': await tokenLength(media, '--civic-empty-media-margin-bottom'),
+      });
+      await expect(page.locator(TAG).getByRole('img')).toHaveCount(0);
+    });
+  }
+
+  test('offline sits beside an Alert that carries the message', async ({ page }) => {
+    await gotoStory(page, 'components-empty--offline', TAG);
+    await expect(page.locator('civic-alert')).toBeVisible();
+  });
+
+  test('has no axe violations with illustrations, in light and dark', async ({ page }) => {
+    for (const { id } of ILLUSTRATED) {
+      for (const mode of ['light', 'dark']) {
+        await gotoStory(page, `components-empty--${id}`, TAG);
+        await page.evaluate((m) => document.documentElement.setAttribute('data-theme', m), mode);
+        await expect(page.locator('civic-illustration svg[part="art"]')).toBeAttached();
+        expect(await axeViolations(page, TAG, ['civic-button'])).toEqual([]);
+      }
+    }
+  });
+});

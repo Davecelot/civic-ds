@@ -23,6 +23,61 @@
   padding-block: var(--civic-card-padding-sm);
 }
 
+:host(civic-card[data-has-media]) {
+  padding-block-start: 0;
+}
+
+:host(civic-card-media) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--civic-card-media-credit-gap);
+}
+
+[part='frame'] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-start-start-radius: calc(var(--civic-card-radius) - var(--civic-card-border-width));
+  border-start-end-radius: calc(var(--civic-card-radius) - var(--civic-card-border-width));
+  background: var(--civic-card-media-bg);
+}
+
+:host(civic-card-media[ratio='16/9']) [part='frame'] {
+  aspect-ratio: 16 / 9;
+}
+
+// Photos fill the frame and take the imagery treatment; a <picture> is filtered whole (its inner img sizes itself).
+::slotted(img),
+::slotted(video),
+::slotted(picture) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(var(--civic-card-media-saturation));
+}
+
+[part='motif'] {
+  position: absolute;
+  inset: 0;
+  color: var(--civic-card-media-motif);
+}
+
+[part='credit'] {
+  padding-inline: var(--_inset, var(--civic-card-padding));
+  color: var(--civic-card-media-credit-fg);
+  font-size: var(--civic-card-media-credit-font-size);
+  line-height: var(--civic-card-media-credit-line-height);
+}
+
+[part='credit'][hidden] {
+  display: none;
+}
+
 :host(civic-card-header),
 :host(civic-card-content),
 :host(civic-card-footer) {

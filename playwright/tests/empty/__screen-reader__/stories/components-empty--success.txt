@@ -1,0 +1,3 @@
+- text "Your request is sent"
+- text "We will reply by email within five working days. You can follow it in your requests."
+- button "See my requests"

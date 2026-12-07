@@ -1,11 +1,12 @@
 ---
 stage: review
+next: Review the illustration stories (copy, dark mode, RTL) and confirm the editorial amendment; red (7 new tests failing before the stories) and green (18 of 18) recorded by hand.
 basis: SB-0011
 test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-12-05
+approved-by: Davecelot
+approved-on: 2026-12-07
 approved-contract: sha256:019b0373b35f21031e6c33ac0194c5005fd3ab661b5d4a333b2fb1f123fcc0f7
-approved-plan: sha256:6fba2a010548af43ed050deb6050c4592c731f77c74d952a8d0b9e3e1fcd613c
+approved-plan: sha256:975ad8f848477c9ac96c70436fcc07e6feaf962e11b1eeee803b4c191c7fd066
 ---
 
 # Plan: Empty (retrospective, pre-record)
@@ -77,3 +78,34 @@ No original red record is claimed. For any future substantive change, the normal
 - Original approval: SB-0011 (owner pre-approval for all waves).
 - Registry recovery: SB-0129 (Figma deferred; coded outputs first).
 - Reconstructed retrospectively on 2026-12-05.
+
+## Amendment 2026-12-07 (SB-0137 illustration composition)
+
+Status: **proposed; needs the owner's approval** (`sketchbook approve empty --by <name>`). Basis: SB-0137 point 1 (levels L0–L3, one level per surface) and point 2 (illustration language); SB-0138 (`civic-illustration`); the empty-state recommendation in `evidence/research/personality-patterns-benchmark.md` section 1. No change to `contract.json`: `civic-empty-media` with `variant="primary"` already takes any media with no box, so the illustration is composition, documented in `contract.md` section 10.
+
+### Scope
+Document and demonstrate `civic-illustration` inside `civic-empty-media`:
+- L2 spot, `size="small"` (160px): `spot/first-use` (first use of a region), `spot/no-results` (no results filling a region), `spot/success` (task complete; heather only here), `spot/error-offline` (a region that cannot load, always beside an Alert).
+- L1 pictogram, `size="medium"` (64px), for in-page or panel empty states tied to a service (`pictogram/permit` and the other seven).
+- L0 text only in tables, cards, tiles, dashboards and frequent filter results.
+- Decorative art (`label` unset); one level per surface; never in `variant="icon"`.
+
+### Files (in order)
+1. `spec/components/empty/contract.md` (this amendment: composition table, do/don't)
+2. `src/components/empty/Empty.stories.ts` (stories: first use with spot, no results with spot, panel with pictogram, text-only in a card; dark and RTL)
+3. `playwright/tests/empty/empty.behavior.spec.ts` (only if the existing "axe clean (all stories)" loop does not pick the new stories up)
+
+No new tokens, props or elements. If the owner wants the guidance in `aiHints` (a use case per level), that is a later editorial change to `contract.json`.
+
+### Test plan
+- the existing spec stays green; axe clean on every new story (art `aria-hidden`, no `role=img`)
+- primary media has no box around the illustration; the illustration keeps its own size (160px spot, 64px pictogram), 8px above the title
+- dark mode: art ink and strong fill readable on the page background (the illustration contrast pairs are defined against `illustration.surface`, so check the page background too)
+- `dir="rtl"`: only `data-flip-rtl` assets mirror
+
+### Risks
+- The illustration contrast pairs are measured on `illustration.surface`; Empty paints no ground, so the art sits on `background`. Verify in both modes; if a pair fails, the consumer wraps the Empty or a later change gives the media a ground.
+- Stories must import `civic-illustration`, which lazy-loads assets; visual snapshots wait for the asset (Illustration `loading` state).
+
+### Open questions
+None: composition only, within the approved API and SB-0137.

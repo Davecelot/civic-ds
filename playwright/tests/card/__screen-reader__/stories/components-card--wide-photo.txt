@@ -1,0 +1,7 @@
+- image "A narrow lane between old rubble-stone houses with slate roofs and red shutters, seen through an open iron gate in a low stone wall."
+- text "Photo:"
+- link "Renhour48"
+- text ", CC0, via Wikimedia Commons"
+- text "The old lanes reopen to walkers"
+- text "News, 12 January 2027"
+- text "The paving work is finished. Cars stay out of the lanes from 10:00 to 18:00."

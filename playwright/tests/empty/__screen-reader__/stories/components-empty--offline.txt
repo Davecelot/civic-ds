@@ -1,0 +1,6 @@
+- status [live=polite]
+  - text "You are offline"
+  - text "The opening hours could not load. Check your connection, then try again."
+- text "Opening hours are not available"
+- text "The town hall is open Monday to Friday. Call the counter if you need today's hours."
+- button "Try again"
