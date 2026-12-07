@@ -222,7 +222,7 @@ export const homeCss = `
   padding: var(--civic-space-prose-heading-3);
   border: var(--civic-border-width-default) solid var(--civic-color-border);
   border-radius: var(--civic-radius-surface);
-  background: var(--civic-color-muted);
+  background: var(--civic-color-background);
 }
 @media (min-width: 64em) { .home-sampler { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
 .home-sampler__form { display: grid; gap: var(--civic-space-stack-lg); }

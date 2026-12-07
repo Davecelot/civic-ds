@@ -65,7 +65,7 @@ export const foundationsCss = `
 .fd-type__meta code { padding: 0; background: none; color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-caption); }
 .fd-space { display: grid; gap: var(--civic-space-stack-sm); margin-block-end: var(--civic-space-stack-loose); }
 .fd-space__row { display: grid; grid-template-columns: 28ch minmax(0, 1fr); align-items: center; gap: var(--civic-space-stack-md); }
-.fd-space__bar { block-size: var(--civic-space-stack-md); border-radius: var(--civic-radius-small); background: var(--civic-color-highlight); }
+.fd-space__bar { block-size: var(--civic-space-stack-md); border-radius: var(--civic-radius-small); background: var(--civic-color-primary); }
 .fd-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16ch), 1fr)); gap: var(--civic-space-stack-lg); padding: 0; list-style: none; }
 .fd-boxes li { display: grid; gap: var(--civic-space-stack-sm); justify-items: start; margin: 0; }
 .fd-box { inline-size: 5rem; block-size: 4rem; border: var(--civic-border-width-thick) solid var(--civic-color-primary); background: var(--civic-color-muted); }
