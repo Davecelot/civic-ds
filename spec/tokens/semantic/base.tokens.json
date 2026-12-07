@@ -239,6 +239,36 @@
         "$value": "{breakpoint.md}",
         "$type": "dimension"
       }
+    },
+    "illustration": {
+      "pictogram": {
+        "small": {
+          "$value": "{size.48}",
+          "$type": "dimension"
+        },
+        "medium": {
+          "$value": "{size.64}",
+          "$type": "dimension"
+        },
+        "large": {
+          "$value": "{size.96}",
+          "$type": "dimension"
+        }
+      },
+      "spot": {
+        "small": {
+          "$value": "{size.160}",
+          "$type": "dimension"
+        },
+        "medium": {
+          "$value": "{size.200}",
+          "$type": "dimension"
+        },
+        "large": {
+          "$value": "{size.240}",
+          "$type": "dimension"
+        }
+      }
     }
   },
   "space": {

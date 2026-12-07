@@ -146,6 +146,11 @@
   --civic-size-48: 48px;
   --civic-size-52: 52px;
   --civic-size-56: 56px;
+  --civic-size-64: 64px;
+  --civic-size-96: 96px;
+  --civic-size-160: 160px;
+  --civic-size-200: 200px;
+  --civic-size-240: 240px;
   --civic-size-list-max-height: 300px;
   --civic-size-dialog-max-width: 512px;
   --civic-size-sidebar-width: 256px;
@@ -271,6 +276,12 @@
   --civic-size-media-lg: var(--civic-size-40);
   --civic-size-track-default: var(--civic-space-2);
   --civic-size-breakpoint-narrow: var(--civic-breakpoint-md);
+  --civic-size-illustration-pictogram-small: var(--civic-size-48);
+  --civic-size-illustration-pictogram-medium: var(--civic-size-64);
+  --civic-size-illustration-pictogram-large: var(--civic-size-96);
+  --civic-size-illustration-spot-small: var(--civic-size-160);
+  --civic-size-illustration-spot-medium: var(--civic-size-200);
+  --civic-size-illustration-spot-large: var(--civic-size-240);
   --civic-space-control-padding-x-sm: var(--civic-space-3);
   --civic-space-control-padding-x-default: var(--civic-space-4);
   --civic-space-control-padding-x-lg: var(--civic-space-6);

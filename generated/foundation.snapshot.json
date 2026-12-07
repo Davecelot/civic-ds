@@ -178,7 +178,12 @@
     "size.44": "\"44px\"",
     "size.48": "\"48px\"",
     "size.52": "\"52px\"",
-    "size.56": "\"56px\""
+    "size.56": "\"56px\"",
+    "size.64": "\"64px\"",
+    "size.96": "\"96px\"",
+    "size.160": "\"160px\"",
+    "size.200": "\"200px\"",
+    "size.240": "\"240px\""
   },
   "shadow": {
     "shadow.xs": "{\"color\":\"#0000000D\",\"offsetX\":\"0px\",\"offsetY\":\"1px\",\"blur\":\"2px\",\"spread\":\"0px\"}",

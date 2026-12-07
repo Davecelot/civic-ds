@@ -84,7 +84,16 @@
     "style": "sharp",
     "base": 6
   },
-  "density": "comfortable",
+  "density": {
+    "preset": "comfortable",
+    "height": {
+      "illustration-pictogram-medium": 64,
+      "illustration-pictogram-large": 96,
+      "illustration-spot-small": 160,
+      "illustration-spot-medium": 200,
+      "illustration-spot-large": 240
+    }
+  },
   "breakpoints": {
     "preset": "tailwind"
   },
