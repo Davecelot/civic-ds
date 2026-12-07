@@ -8,6 +8,9 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-05 | [`2026-12-05.md`](2026-12-05.md) | Research, scaffold, theme, first component slice, Permit Journey, docs-site, and Figma preparation |
 | 2026-12-05 | [`2026-12-05-coding-recovery.md`](2026-12-05-coding-recovery.md) | Figma deferral, coded-output rebaseline, retrospective plan/approval recovery, full harness activation, CI and contributor infrastructure |
 | 2026-12-05 | [`2026-12-05-evidence-move.md`](2026-12-05-evidence-move.md) | Merging the separate evidence workspace into `evidence/` under SB-0130 |
+| 2026-12-05 | [`2026-12-05-brand-docs-showcase.md`](2026-12-05-brand-docs-showcase.md) | Brand expression layer, dogfooded docs site, Saint-Oradoux municipal showcase (SB-0131–0133 proposed) |
+| 2026-12-06 | [`2026-12-06.md`](2026-12-06.md) | Sketchbook 0.12.0 → 0.12.1 upgrade checkpoint: kit index fix, local customizations kept, upstream engine issues recorded, local sites verified |
+| 2026-12-07 | [`2026-12-07.md`](2026-12-07.md) | Service-pattern reference synthesis, Report-a-problem pattern slice, shared form contracts drafted, visual critique fixes; 0.2.0 local pre-release registration |
 
 ## Rules
 
