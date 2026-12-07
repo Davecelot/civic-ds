@@ -2,13 +2,36 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 
 import './municipal-site.css';
 
+import type { PhotoId } from './media';
+
 import markSvg from '../../../brand/saint-oradoux-mark.svg?raw';
 import coursesSvg from '../../../brand/stone-courses.svg?raw';
-import { PHOTOS, picture, type PhotoId } from './media';
+import {
+  civil,
+  commune,
+  CONTACT,
+  contacts,
+  councillors,
+  documents,
+  events,
+  franceServices,
+  hours,
+  localLife,
+  mayor,
+  meetings,
+  nearbyPlaces,
+  news,
+  serviceGroups,
+  tasks,
+  topics,
+  waste,
+} from './content';
+import { PHOTOS, picture } from './media';
 
 /**
  * Pages are plain HTML strings, not lit templates, so the docs site can import
  * this module in Node and publish the same markup at /showcase/ (SB-0132).
+ * The content lives in ./content.ts so it can be read and reviewed on its own.
  */
 
 export type ShowcasePage =
@@ -17,6 +40,10 @@ export type ShowcasePage =
   | 'news'
   | 'news-article'
   | 'council'
+  | 'documents'
+  | 'civil'
+  | 'waste'
+  | 'mairie'
   | 'contact'
   | 'accessibility'
   | 'search'
@@ -51,6 +78,10 @@ const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'news', title: 'News', nav: 'News' },
   { id: 'news-article', title: 'Rue du Muret reopens after wall repairs' },
   { id: 'council', title: 'Council and meetings', nav: 'Council' },
+  { id: 'documents', title: 'Official notices and documents' },
+  { id: 'civil', title: 'Civil registry (état civil)' },
+  { id: 'waste', title: 'Waste and recycling' },
+  { id: 'mairie', title: 'Town hall and contacts' },
   { id: 'contact', title: 'Contact the town hall', nav: 'Contact' },
   { id: 'accessibility', title: 'Accessibility statement' },
   { id: 'search', title: 'Search results' },
@@ -79,204 +110,6 @@ const mark = (className: string) => markSvg.replace('<svg ', `<svg class="${clas
 const coursesPath = coursesSvg.match(/<path[^>]*\/>/)?.[0] ?? '';
 const motif = (id: string) =>
   `<svg class="ms-motif" aria-hidden="true" focusable="false"><defs><pattern id="${id}" width="96" height="48" patternUnits="userSpaceOnUse" fill="none" stroke="currentColor" stroke-width="1">${coursesPath}</pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`;
-
-// ---------------------------------------------------------------------------
-// Synthetic content. Every name, date and figure is invented.
-// ---------------------------------------------------------------------------
-
-const tasks: { title: string; text: string; page: ShowcasePage | 'permit' }[] = [
-  {
-    title: 'Book the village hall',
-    text: 'Check free dates and reserve the salle des fêtes.',
-    page: 'services',
-  },
-  {
-    title: 'Report a problem on a road',
-    text: 'Potholes, fallen branches, broken lights.',
-    page: 'contact',
-  },
-  { title: 'Bin and recycling days', text: 'Collection calendar for each hamlet.', page: 'services' },
-  {
-    title: 'Apply for a building permit',
-    text: 'Sheds, extensions, terraces and fences.',
-    page: 'permit',
-  },
-  {
-    title: 'Register to vote',
-    text: 'Join the electoral roll before 31 December.',
-    page: 'services',
-  },
-  {
-    title: 'School canteen and transport',
-    text: 'Enrol, pay and see this term’s menus.',
-    page: 'services',
-  },
-];
-
-const news: { date: string; iso: string; tag: string; title: string; text: string; page: ShowcasePage; photo?: PhotoId }[] = [
-  {
-    date: '2 December 2026',
-    iso: '2026-12-02',
-    tag: 'Works',
-    title: 'Rue du Muret reopens after wall repairs',
-    text: 'The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions.',
-    page: 'news-article',
-    photo: 'village-street',
-  },
-  {
-    date: '26 November 2026',
-    iso: '2026-11-26',
-    tag: 'Community',
-    title: 'Winter market moves indoors',
-    text: 'From December the Saturday market runs in the village hall, 9:00 to 12:30.',
-    page: 'news',
-  },
-  {
-    date: '18 November 2026',
-    iso: '2026-11-18',
-    tag: 'Council',
-    title: 'Summary of the November council meeting',
-    text: 'Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed.',
-    page: 'council',
-  },
-  {
-    date: '7 November 2026',
-    iso: '2026-11-07',
-    tag: 'Environment',
-    title: 'Firewood permits for the communal woods',
-    text: 'Residents can ask for one lot per household. Requests close on 15 January.',
-    page: 'news',
-    photo: 'moorland',
-  },
-];
-
-const events: { day: string; month: string; iso: string; title: string; text: string }[] = [
-  { day: '12', month: 'Dec', iso: '2026-12-12', title: 'Winter market', text: 'Saturday · Village hall · 9:00–12:30' },
-  {
-    day: '16',
-    month: 'Dec',
-    iso: '2026-12-16',
-    title: 'Council meeting, open to the public',
-    text: 'Wednesday · Council room · 20:00',
-  },
-  {
-    day: '9',
-    month: 'Jan',
-    iso: '2027-01-09',
-    title: 'New Year gathering',
-    text: 'Saturday · Village hall · 18:00 · All residents welcome',
-  },
-];
-
-const hours: [string, string][] = [
-  ['Monday', '9:00–12:00 and 14:00–17:00'],
-  ['Tuesday', '9:00–12:00'],
-  ['Wednesday', 'Closed'],
-  ['Thursday', '9:00–12:00 and 14:00–17:00'],
-  ['Friday', '9:00–12:00'],
-];
-
-const serviceGroups: {
-  title: string;
-  id: string;
-  items: { title: string; text: string; badges: string[]; page: ShowcasePage | 'permit' }[];
-}[] = [
-  {
-    title: 'Planning and housing',
-    id: 'planning',
-    items: [
-      {
-        title: 'Apply for a building permit',
-        text: 'Garden sheds, extensions, terraces and fences.',
-        badges: ['Online'],
-        page: 'permit',
-      },
-      {
-        title: 'Ask for a certificate of urbanism',
-        text: 'Find out what can be built on a plot before you buy.',
-        badges: ['Online', 'At the counter'],
-        page: 'contact',
-      },
-    ],
-  },
-  {
-    title: 'Roads, water and waste',
-    id: 'roads',
-    items: [
-      {
-        title: 'Report a problem on a road or path',
-        text: 'Tell us where it is; add a photo if you can.',
-        badges: ['Online'],
-        page: 'contact',
-      },
-      {
-        title: 'Bin and recycling days',
-        text: 'Collection days for the village and each hamlet.',
-        badges: ['Information'],
-        page: 'services',
-      },
-      {
-        title: 'Water supply and meter readings',
-        text: 'Report a leak, give a meter reading, pay your bill.',
-        badges: ['Online', 'By phone'],
-        page: 'contact',
-      },
-      {
-        title: 'Firewood from the communal woods',
-        text: 'One lot per household each winter.',
-        badges: ['At the counter'],
-        page: 'news',
-      },
-    ],
-  },
-  {
-    title: 'Family, school and community',
-    id: 'community',
-    items: [
-      {
-        title: 'School canteen and transport',
-        text: 'Enrol your child, pay for meals and see the menus.',
-        badges: ['Online'],
-        page: 'contact',
-      },
-      {
-        title: 'Book the village hall',
-        text: 'For residents and local associations.',
-        badges: ['Online', 'At the counter'],
-        page: 'contact',
-      },
-      {
-        title: 'Register to vote',
-        text: 'Join the electoral roll or update your address.',
-        badges: ['At the counter'],
-        page: 'contact',
-      },
-    ],
-  },
-];
-
-// Service directory (L1): one pictogram per topic, never inside the link (brand/illustration/README.md).
-const topics: { title: string; text: string; pictogram: string; to: ShowcasePage | 'permit' | `#${string}` }[] = [
-  { title: 'Planning and housing', text: 'Permits, certificates and what you may build.', pictogram: 'permit', to: '#planning' },
-  { title: 'Roads, water and waste', text: 'Report a problem, bin days, water meters.', pictogram: 'waste', to: '#roads' },
-  { title: 'Family, school and community', text: 'Canteen, the village hall and the electoral roll.', pictogram: 'library', to: '#community' },
-  { title: 'Pay a bill', text: 'Water, canteen and village hall invoices.', pictogram: 'payment', to: 'contact' },
-  { title: 'Book an appointment', text: 'See someone at the counter without waiting.', pictogram: 'appointment', to: 'contact' },
-  { title: 'Access to the town hall', text: 'Step-free entry, hearing loop and help on arrival.', pictogram: 'accessibility', to: 'accessibility' },
-];
-
-const councillors: { initials: string; name: string; role: string }[] = [
-  { initials: 'CE', name: 'Camille Exemple', role: 'Mayor' },
-  { initials: 'JD', name: 'Jules Démo', role: 'Deputy mayor, roads and water' },
-  { initials: 'IM', name: 'Inès Modèle', role: 'Deputy mayor, school and community' },
-  { initials: 'PS', name: 'Paul Spécimen', role: 'Councillor, woods and environment' },
-];
-
-const meetings: [string, string, string][] = [
-  ['16 December 2026', 'Budget direction for 2027, snow clearing, village hall rates', 'Agenda published'],
-  ['27 January 2027', 'Communal woods plan, school transport', 'Agenda in January'],
-  ['24 March 2027', 'Vote on the 2027 budget', 'Agenda in March'],
-];
 
 // ---------------------------------------------------------------------------
 // Shell
@@ -309,7 +142,7 @@ const footer = (c: Ctx) => `
   <div class="ms-wrap ms-footer__grid">
     <div class="ms-footer__brand">
       <p class="ms-footer__name">${mark('ms-footer__mark')} Saint-Oradoux</p>
-      <p>Town hall (fictional)<br>Place du Muret<br>Phone 00 00 00 00 00<br>contact@example.org</p>
+      <p>Town hall (fictional)<br>${CONTACT.address}<br>Phone ${CONTACT.phone}<br>${CONTACT.email}</p>
     </div>
     <nav aria-label="Footer">
       <ul class="ms-footer__links">
@@ -359,10 +192,12 @@ const credit = (id: PhotoId, className = 'ms-credit') => `<p class="${className}
 // ---------------------------------------------------------------------------
 
 /** News as cards. A photo when the item has one (16:9, decorative next to the headline); otherwise the
- *  news-placeholder spot (L2) on the illustration surface, never the motif in a content slot. */
+ *  news-placeholder spot (L2) on the illustration surface, never the motif in a content slot. The list
+ *  shows the newest four; older items sit behind the pagination (see content.ts). */
 const newsCards = (c: Ctx, level: Level) => `
 <ul class="ms-cards">
   ${news
+    .slice(0, 4)
     .map(
       (n) => `<li>
     <civic-card class="ms-card">
@@ -419,7 +254,7 @@ const success = (c: Ctx, level: Level, arrive = true) => `
 <div class="ms-confirm__next">
   ${h(Math.min(level + 1, 4) as Level, 'ms-h2', 'What happens next')}
   <p>We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days.</p>
-  <p>If it is urgent, call 00 00 00 00 00 during <a href="${href(c, 'contact')}">opening hours</a> and give your reference number.</p>
+  <p>If it is urgent, call ${CONTACT.phone} during <a href="${href(c, 'contact')}">opening hours</a> and give your reference number.</p>
   <p><civic-button variant="secondary" href="${href(c, 'home')}">Back to the home page</civic-button></p>
 </div>`;
 
@@ -441,7 +276,7 @@ const serverError = (c: Ctx, level: Level) => `
   <div class="ms-error__text">
     ${h(level, 'ms-title', 'Sorry, there is a problem with the service')}
     <p>Try again later. Anything you were filling in has not been saved, so you will need to start again.</p>
-    <p>You can still call the town hall on 00 00 00 00 00 during <a href="${href(c, 'contact')}">opening hours</a>, or come to the counter on Place du Muret.</p>
+    <p>You can still call the town hall on ${CONTACT.phone} during <a href="${href(c, 'contact')}">opening hours</a>, or come to the counter at ${CONTACT.address}.</p>
     <p><civic-button variant="secondary" href="${href(c, 'home')}">Go to the home page</civic-button></p>
   </div>
 </div>`;
@@ -450,7 +285,7 @@ const hoursCard = (title = 'Town hall opening hours') => `
 <civic-card class="ms-hours">
   <civic-card-header>
     <civic-card-title>${title}</civic-card-title>
-    <civic-card-description>Place du Muret. The office is closed on public holidays.</civic-card-description>
+    <civic-card-description>${CONTACT.address}. The office is closed on public holidays.</civic-card-description>
   </civic-card-header>
   <civic-card-content>
     <dl class="ms-hours__list">
@@ -458,7 +293,7 @@ const hoursCard = (title = 'Town hall opening hours') => `
     </dl>
   </civic-card-content>
   <civic-card-footer>
-    <p class="ms-contact-line">${icons.phone}<span>00 00 00 00 00</span></p>
+    <p class="ms-contact-line">${icons.phone}<span>${CONTACT.phone}</span></p>
   </civic-card-footer>
 </civic-card>`;
 
@@ -475,7 +310,7 @@ const home = (c: Ctx) => {
   <div class="ms-wrap ms-hero__inner">
     <div class="ms-hero__copy">
       <h1 id="ms-hero-title" class="ms-hero__title">What do you need from the town hall?</h1>
-      <p class="ms-hero__lead">Book the hall, report a fallen branch, check bin days or apply for a permit. Online at any time, or at the counter on Place du Muret.</p>
+      <p class="ms-hero__lead">Book the hall, report a fallen branch, check bin days or apply for a permit. Online at any time, or at the counter at ${CONTACT.address}.</p>
     </div>
     ${
       c.base === '#'
@@ -648,7 +483,7 @@ const council = (c: Ctx) => `
 ${pageHead(c, 'Council and meetings', 'Eleven councillors elected by the residents run the commune. Meetings are public and anyone may attend.')}
 <div class="ms-wrap ms-stack">
   <section class="ms-section" aria-labelledby="ms-council-members">
-    <civic-typography kind="h2" id="ms-council-members">The mayor and deputies</civic-typography>
+    <civic-typography kind="h2" id="ms-council-members">The council</civic-typography>
     <ul class="ms-people">
       ${councillors
         .map(
@@ -658,6 +493,23 @@ ${pageHead(c, 'Council and meetings', 'Eleven councillors elected by the residen
       </li>`,
         )
         .join('')}
+    </ul>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-council-commune">
+    <civic-typography kind="h2" id="ms-council-commune">The commune in figures</civic-typography>
+    <civic-summary-list label="Commune facts">
+      <civic-summary-list-row question="Commune"><span slot="answer">${commune.name}</span></civic-summary-list-row>
+      <civic-summary-list-row question="INSEE and postal codes"><span slot="answer">${commune.insee} · ${commune.postalCode}</span></civic-summary-list-row>
+      <civic-summary-list-row question="Location"><span slot="answer">Canton d’Auzances, arrondissement d’Aubusson, ${commune.department}, ${commune.region}</span></civic-summary-list-row>
+      <civic-summary-list-row question="Population"><span slot="answer">${commune.population} inhabitants (${commune.populationSource} ${commune.populationYear})</span></civic-summary-list-row>
+      <civic-summary-list-row question="Area and altitude"><span slot="answer">${commune.areaKm2} km², ${commune.altitudeMetres} · loi Montagne</span></civic-summary-list-row>
+      <civic-summary-list-row question="Neighbours"><span slot="answer">${commune.neighbours.join(', ')}</span></civic-summary-list-row>
+      <civic-summary-list-row question="Intercommunalité"><span slot="answer">${commune.intercommunality.name} (${commune.intercommunality.kind}). ${commune.intercommunality.plan}</span></civic-summary-list-row>
+      <civic-summary-list-row question="Water"><span slot="answer">${commune.water}</span></civic-summary-list-row>
+    </civic-summary-list>
+    <civic-typography kind="h3">Life in the commune</civic-typography>
+    <ul class="ms-list">
+      ${localLife.map((line) => `<li>${line}</li>`).join('')}
     </ul>
   </section>
   <section class="ms-section" aria-labelledby="ms-council-meetings">
@@ -677,7 +529,7 @@ ${pageHead(c, 'Council and meetings', 'Eleven councillors elected by the residen
     <civic-accordion collapsible>
       <civic-accordion-item value="attend">
         <civic-accordion-trigger>Can I attend a council meeting?</civic-accordion-trigger>
-        <civic-accordion-content>Yes. Meetings are public. Arrive a few minutes early; the room has twenty seats and step-free access from Place du Muret.</civic-accordion-content>
+        <civic-accordion-content>Yes. Meetings are public. Arrive a few minutes early; the room has twenty seats and step-free access from the town hall car park.</civic-accordion-content>
       </civic-accordion-item>
       <civic-accordion-item value="question">
         <civic-accordion-trigger>How do I ask the council a question?</civic-accordion-trigger>
@@ -689,6 +541,210 @@ ${pageHead(c, 'Council and meetings', 'Eleven councillors elected by the residen
       </civic-accordion-item>
     </civic-accordion>
   </section>
+</div>`;
+
+const wastePage = (c: Ctx) => `
+${pageHead(c, 'Waste and recycling', 'Bin days, the glass drop points, the nearest déchèteries and how to throw away less.')}
+<div class="ms-wrap ms-stack">
+  <civic-alert>
+    <civic-alert-title>Waste is managed by the communauté de communes</civic-alert-title>
+    <civic-alert-description>Household collection and the déchèteries are organised by the ${waste.operator} (EPCI). The town hall passes the information on and helps you reach them.</civic-alert-description>
+  </civic-alert>
+  <section class="ms-section" aria-labelledby="ms-waste-calendar">
+    <civic-typography kind="h2" id="ms-waste-calendar">Collection calendar</civic-typography>
+    <civic-table>
+      <civic-table-caption>What goes out, on which day</civic-table-caption>
+      <civic-table-header>
+        <civic-table-row><civic-table-head>When</civic-table-head><civic-table-head>What</civic-table-head><civic-table-head>How often</civic-table-head></civic-table-row>
+      </civic-table-header>
+      <civic-table-body>
+        ${waste.schedule
+          .map(([when, what, how]) => `<civic-table-row><civic-table-cell>${when}</civic-table-cell><civic-table-cell>${what}</civic-table-cell><civic-table-cell>${how}</civic-table-cell></civic-table-row>`)
+          .join('')}
+      </civic-table-body>
+    </civic-table>
+    <civic-typography kind="h3">Glass drop points</civic-typography>
+    <ul class="ms-list">
+      ${waste.glass.map((g) => `<li>${g}</li>`).join('')}
+    </ul>
+    <civic-typography kind="p">Glass is never collected at the kerb; use the containers above, rinsed with the lids apart.</civic-typography>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-waste-centres">
+    <civic-typography kind="h2" id="ms-waste-centres">The nearest déchèteries</civic-typography>
+    <civic-item-group>
+      ${waste.centres
+        .map(
+          (p) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/waste" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${p.name}</civic-item-title><civic-item-description>${p.distance} from the town hall · ${p.hours}</civic-item-description></civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+    <civic-typography kind="p">${waste.centresNote}</civic-typography>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-waste-tips">
+    <civic-typography kind="h2" id="ms-waste-tips">Throw away less</civic-typography>
+    <civic-accordion collapsible>
+      ${waste.tips
+        .map(
+          ([title, detail], i) => `<civic-accordion-item value="tip-${i}">
+        <civic-accordion-trigger>${title}</civic-accordion-trigger>
+        <civic-accordion-content>${detail}</civic-accordion-content>
+      </civic-accordion-item>`,
+        )
+        .join('')}
+    </civic-accordion>
+  </section>
+</div>`;
+
+/** Documents page: a labelled filter that searches nothing (like the contact form), the published
+ *  documents in a table, the demo empty panel, and the official notices as items. The pictogram
+ *  sits outside the links (L1 rule); no notices link anywhere, so nothing to guard. */
+const documentsPage = (c: Ctx) => `
+${pageHead(c, 'Official notices and documents', 'What the commune must publish: budget, council minutes, arrêtés, notices and the bulletin municipal.')}
+<div class="ms-wrap ms-stack">
+  <section class="ms-section" aria-labelledby="ms-documents-library">
+    <civic-typography kind="h2" id="ms-documents-library">Documents</civic-typography>
+    <form class="ms-search ms-search--page" role="search" aria-label="Documents" onsubmit="return false">
+      <civic-native-select class="ms-search__input" name="type" label="${documents.filterLabel}">
+        ${documents.filterTypes.map((t, i) => `<option value="${t.toLowerCase()}"${i === 0 ? ' selected' : ''}>${t}</option>`).join('')}
+      </civic-native-select>
+      <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#documents"' : 'type="submit"'}>Filter</civic-button>
+    </form>
+    <p class="ms-meta">${documents.filterNote}</p>
+    <civic-table>
+      <civic-table-caption>Documents published in 2026–2027</civic-table-caption>
+      <civic-table-header>
+        <civic-table-row><civic-table-head>Type</civic-table-head><civic-table-head>Title</civic-table-head><civic-table-head>Published</civic-table-head><civic-table-head>Size</civic-table-head></civic-table-row>
+      </civic-table-header>
+      <civic-table-body>
+        ${documents.library
+          .map(
+            ([type, title, published, size]) =>
+              `<civic-table-row><civic-table-cell><civic-badge variant="secondary">${type}</civic-badge></civic-table-cell><civic-table-cell>${title}</civic-table-cell><civic-table-cell>${published}</civic-table-cell><civic-table-cell>${size}</civic-table-cell></civic-table-row>`,
+          )
+          .join('')}
+      </civic-table-body>
+    </civic-table>
+  </section>
+  <civic-empty class="ms-empty">
+    <civic-empty-header>
+      <civic-empty-media><civic-illustration asset="spot/no-results" size="small"></civic-illustration></civic-empty-media>
+      <civic-empty-title>${documents.empty.title}</civic-empty-title>
+      <civic-empty-description>${documents.empty.text}</civic-empty-description>
+    </civic-empty-header>
+    <civic-empty-content><civic-button variant="secondary" href="${href(c, 'contact')}">Ask the town hall</civic-button></civic-empty-content>
+  </civic-empty>
+  <section class="ms-section" aria-labelledby="ms-documents-notices">
+    <civic-typography kind="h2" id="ms-documents-notices">Official notices (notices publiées)</civic-typography>
+    <civic-typography kind="p">${documents.noticesIntro}</civic-typography>
+    <civic-item-group>
+      ${documents.notices
+        .map(
+          ([notice, published, text]) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/document" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${notice}</civic-item-title><civic-item-description>Published <time>${published}</time> · ${text}</civic-item-description></civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+  </section>
+</div>`;
+
+/** Civil registry: the counter-first framing with the service-public.fr demo link, one démarche
+ *  each with its documents in the Accordion, and the mairie-of-your-domicile note that reaches the
+ *  neighbouring communes through nearbyPlaces (no duplicated data). */
+const civilPage = (c: Ctx) => `
+${pageHead(c, 'Civil registry (état civil)', 'Births, marriages, deaths, PACS and the recensement: what the mairie does, and what to bring.')}
+<div class="ms-wrap ms-stack">
+  <civic-alert>
+    <civic-alert-title>It is done at the mairie</civic-alert-title>
+    <civic-alert-description>${civil.onlineNote.replace(
+      '{service-public.fr}',
+      `<a href="https://www.service-public.fr" rel="noopener">service-public.fr</a>`,
+    )} ${civil.contactIntro} Call ${CONTACT.phone} or write to ${CONTACT.email}.</civic-alert-description>
+  </civic-alert>
+  <section class="ms-section" aria-labelledby="ms-civil-steps">
+    <civic-typography kind="h2" id="ms-civil-steps">What you do at the counter</civic-typography>
+    <civic-item-group>
+      ${civil.steps
+        .map(
+          (s) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/document" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${s.title}</civic-item-title><civic-item-description>${s.text}</civic-item-description></civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+    <civic-typography kind="h3">Documents to bring</civic-typography>
+    <civic-accordion collapsible>
+      ${civil.steps
+        .map(
+          (s, i) => `<civic-accordion-item value="docs-${i}">
+        <civic-accordion-trigger>${s.title}</civic-accordion-trigger>
+        <civic-accordion-content><ul class="ms-list">${s.docs.map((d) => `<li>${d}</li>`).join('')}</ul></civic-accordion-content>
+      </civic-accordion-item>`,
+        )
+        .join('')}
+    </civic-accordion>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-civil-domicile">
+    <civic-typography kind="h2" id="ms-civil-domicile">Delivered by the mairie of your domicile</civic-typography>
+    <civic-typography kind="p">${civil.domicileNote}</civic-typography>
+    <div class="ms-stack">
+      ${nearbyPlaces.map((p) => `<p><strong>${p.name}</strong> (${p.distance}): ${p.items.join(' · ')}</p>`).join('')}
+    </div>
+  </section>
+</div>`;
+
+const mairiePage = (c: Ctx) => `
+${pageHead(c, 'Town hall and contacts', 'Who to contact for what, opening hours, and how to reach the services next door.')}
+<div class="ms-wrap ms-split">
+  <div class="ms-stack">
+    <section class="ms-section" aria-labelledby="ms-mairie-who">
+      <civic-typography kind="h2" id="ms-mairie-who">Who to contact for what</civic-typography>
+      <civic-item-group>
+        ${contacts
+          .map(
+            (k) => `<civic-item>
+          <civic-item-media><civic-illustration asset="pictogram/contact" size="small"></civic-illustration></civic-item-media>
+          <civic-item-content><civic-item-title>${k.for}</civic-item-title><civic-item-description>${k.what} ${k.where}</civic-item-description></civic-item-content>
+        </civic-item>`,
+          )
+          .join('<civic-item-separator></civic-item-separator>')}
+      </civic-item-group>
+    </section>
+    <civic-alert>
+      <civic-alert-title>${franceServices.title}</civic-alert-title>
+      <civic-alert-description>${franceServices.text} <a href="${href(c, 'contact')}">Ask the town hall</a> where to start.</civic-alert-description>
+    </civic-alert>
+    <section class="ms-section" aria-labelledby="ms-mairie-mayor">
+      <civic-typography kind="h2" id="ms-mairie-mayor">The mayor</civic-typography>
+      <civic-card class="ms-card">
+        <civic-card-header>
+          <civic-card-title>${mayor.name}, ${mayor.role}</civic-card-title>
+          <civic-card-description>${mayor.line}</civic-card-description>
+        </civic-card-header>
+        <civic-card-content><p>${mayor.permanence}</p></civic-card-content>
+        <civic-card-footer><civic-button variant="link" href="${href(c, 'contact')}">Write to the town hall</civic-button></civic-card-footer>
+      </civic-card>
+    </section>
+  </div>
+  <aside class="ms-section ms-aside" aria-labelledby="ms-mairie-visit">
+    <h2 id="ms-mairie-visit" class="ms-h2">Visit us</h2>
+    ${hoursCard()}
+    <h3 class="ms-h3">Other ways to reach us</h3>
+    <ul class="ms-contacts">
+      <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
+      <li>${icons.mail}<span><strong>Email</strong> ${CONTACT.email}</span></li>
+      <li>${icons.pin}<span><strong>Address</strong> Town hall, ${CONTACT.address}</span></li>
+    </ul>
+    <h3 class="ms-h3">Getting there, and services next door</h3>
+    <div class="ms-stack">
+      ${nearbyPlaces.map((p) => `<p><strong>${p.name}</strong> (${p.distance}): ${p.items.join(' · ')}</p>`).join('')}
+    </div>
+  </aside>
 </div>`;
 
 const contact = (c: Ctx) => `
@@ -727,10 +783,14 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
   <aside class="ms-section ms-aside" aria-labelledby="ms-contact-visit">
     <h2 id="ms-contact-visit" class="ms-h2">Other ways to reach us</h2>
     <ul class="ms-contacts">
-      <li>${icons.phone}<span><strong>Phone</strong> 00 00 00 00 00, during opening hours</span></li>
-      <li>${icons.mail}<span><strong>Email</strong> contact@example.org</span></li>
-      <li>${icons.pin}<span><strong>Address</strong> Town hall, Place du Muret</span></li>
+      <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
+      <li>${icons.mail}<span><strong>Email</strong> ${CONTACT.email}</span></li>
+      <li>${icons.pin}<span><strong>Address</strong> Town hall, ${CONTACT.address}</span></li>
     </ul>
+    <h3 class="ms-h3">Nearby services</h3>
+    <div class="ms-stack">
+      ${nearbyPlaces.map((p) => `<p><strong>${p.name}</strong> (${p.distance}): ${p.items.join(' · ')}</p>`).join('')}
+    </div>
     ${hoursCard('Opening hours')}
   </aside>
 </div>`;
@@ -746,7 +806,7 @@ ${pageHead(c, 'Accessibility statement', 'We want everyone to be able to use thi
     <civic-summary-list-row question="Standard"><span slot="answer">WCAG 2.2, level AA</span></civic-summary-list-row>
     <civic-summary-list-row question="Scope"><span slot="answer">All pages of this demonstration site</span></civic-summary-list-row>
     <civic-summary-list-row question="Last reviewed"><span slot="answer">5 December 2026</span></civic-summary-list-row>
-    <civic-summary-list-row question="Feedback"><span slot="answer">Town hall, contact@example.org</span><civic-button slot="action" variant="link" href="${href(c, 'contact')}" aria-label="Contact the town hall about accessibility">Contact</civic-button></civic-summary-list-row>
+    <civic-summary-list-row question="Feedback"><span slot="answer">Town hall, ${CONTACT.email}</span><civic-button slot="action" variant="link" href="${href(c, 'contact')}" aria-label="Contact the town hall about accessibility">Contact</civic-button></civic-summary-list-row>
   </civic-summary-list>
   <civic-typography kind="h2">What works well</civic-typography>
   <ul class="ms-list">
@@ -796,6 +856,10 @@ const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   news: newsPage,
   'news-article': article,
   council,
+  documents: documentsPage,
+  civil: civilPage,
+  waste: wastePage,
+  mairie: mairiePage,
   contact,
   accessibility,
   search,
@@ -855,7 +919,7 @@ const meta: Meta = {
       story: { inline: false, iframeHeight: 900 },
       description: {
         component:
-          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home, services, news, an article, council, contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
+          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home, services, news, an article, council, official notices and documents, the civil registry, waste and recycling, town hall contacts, contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
       },
     },
   },
@@ -869,6 +933,10 @@ export const Services: Story = { render: () => renderShowcasePage('services') };
 export const News: Story = { render: () => renderShowcasePage('news') };
 export const NewsArticle: Story = { render: () => renderShowcasePage('news-article') };
 export const Council: Story = { render: () => renderShowcasePage('council') };
+export const Documents: Story = { name: 'Official notices and documents', render: () => renderShowcasePage('documents') };
+export const Civil: Story = { name: 'Civil registry (état civil)', render: () => renderShowcasePage('civil') };
+export const Waste: Story = { name: 'Waste and recycling', render: () => renderShowcasePage('waste') };
+export const Mairie: Story = { name: 'Town hall and contacts', render: () => renderShowcasePage('mairie') };
 export const Contact: Story = { render: () => renderShowcasePage('contact') };
 export const AccessibilityStatement: Story = { render: () => renderShowcasePage('accessibility') };
 export const Search: Story = { name: 'Search (no results)', render: () => renderShowcasePage('search') };

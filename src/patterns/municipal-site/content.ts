@@ -1,0 +1,673 @@
+import type { PhotoId } from './media';
+
+/**
+ * Content for the Municipal Site pattern: every name, date and figure is
+ * invented except real French place names (the commune itself is real, the
+ * people are not). The stories file renders this data; the module holds no
+ * markup so it stays readable as a content sheet.
+ */
+
+/** Contact details for the fictional mairie. The .example address cannot resolve. */
+export const CONTACT = {
+  phone: '05 55 67 43 67',
+  email: 'mairie@saint-oradoux-pres-crocq.example',
+  address: '2 Le Bourg, 23260 Saint-Oradoux-près-Crocq',
+};
+
+/** The real commune the pattern is set in, with its public facts. */
+export const commune = {
+  name: 'Saint-Oradoux-près-Crocq',
+  insee: '23225',
+  postalCode: '23260',
+  region: 'Nouvelle-Aquitaine',
+  department: 'Creuse (23)',
+  arrondissement: 'Aubusson',
+  canton: 'Auzances',
+  population: 109,
+  populationYear: 2023,
+  populationSource: 'INSEE',
+  areaKm2: 13.36,
+  altitudeMetres: '614–772 m',
+  mountainLaw: true,
+  neighbours: ['Crocq', 'Basville', 'La Villeneuve', 'Saint-Bard', 'Mautes', 'La Villetelle', 'Saint-Pardoux-d’Arnet'],
+  intercommunality: {
+    name: 'Communauté de communes Marche et Combraille en Aquitaine',
+    kind: 'EPCI',
+    plan: 'The intercommunal plan (PLUI) started in 2025.',
+  },
+  water: 'SIAEPA de la région de Crocq',
+};
+
+/** Services and landmarks in neighbouring towns, for the services and contact pages. */
+export const nearbyPlaces: { name: string; distance: string; items: string[] }[] = [
+  {
+    name: 'Crocq',
+    distance: '2–3 km, the nearest town',
+    items: [
+      'Gendarmerie and bureau de poste',
+      'École élémentaire and collège Jacques Grancher',
+      'Weekly market on Thursday mornings',
+      'Intercommunal library (médiathèque)',
+      'Office de tourisme — Crocq is a “pays moutardier”, home of the moutarde de Crocq',
+    ],
+  },
+  {
+    name: 'Giat, Moutier-Rozeille and Auzances',
+    distance: '10, 15 and 19 km',
+    items: ['The three nearest déchèteries (recycling centres)'],
+  },
+  { name: 'Aubusson', distance: '18 km', items: ['Sous-préfecture', 'Centre hospitalier'] },
+  { name: 'Auzances', distance: '21 km', items: ['Weekly market on Tuesday mornings'] },
+  { name: 'Guéret', distance: '40–50 km', items: ['Préfecture of the Creuse'] },
+  { name: 'Ussel', distance: '36 km', items: ['Service des impôts for the area'] },
+];
+
+/** Everyday life and heritage of the commune, for texture on the council page. */
+export const localLife: string[] = [
+  'Farming is mostly Limousin beef cattle, with forestry around them — five people work in the woods.',
+  'The marked footpath “Chemin du Chanvre” runs 8 km (about 2h30) past the foulon, the old hemp mill.',
+  'The twelfth-century Tours de Crocq watch over the plateau from the next ridge.',
+  'Dry-stone walls (drailles) edge the lanes, rebuilt by hand when they fall.',
+  'The parish church is dedicated to Saint-Oradour.',
+];
+
+type Task = { title: string; text: string; page: 'services' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'permit' };
+
+export const tasks: Task[] = [
+  { title: 'Book the village hall', text: 'Check free dates and reserve the salle des fêtes.', page: 'services' },
+  { title: 'Report a problem on a road', text: 'Potholes, fallen branches, broken lights.', page: 'contact' },
+  { title: 'Bin and recycling days', text: 'Collection calendar for each hamlet.', page: 'waste' },
+  { title: 'Apply for a building permit', text: 'Sheds, extensions, terraces and fences.', page: 'permit' },
+  { title: 'Register to vote', text: 'Join the electoral roll before 31 December.', page: 'services' },
+  { title: 'School canteen and transport', text: 'Enrol, pay and see this term’s menus.', page: 'services' },
+  { title: 'Who to contact for what', text: 'Civil status, planning, elections and the cemetery.', page: 'mairie' },
+];
+
+type NewsItem = {
+  date: string;
+  iso: string;
+  tag: string;
+  title: string;
+  text: string;
+  page: 'news' | 'news-article' | 'council';
+  photo?: PhotoId;
+};
+
+/** Newest first. The first four are page one of the news list; the rest sit behind the pagination. */
+export const news: NewsItem[] = [
+  {
+    date: '2 December 2026',
+    iso: '2026-12-02',
+    tag: 'Works',
+    title: 'Rue du Muret reopens after wall repairs',
+    text: 'The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions.',
+    page: 'news-article',
+    photo: 'village-street',
+  },
+  {
+    date: '26 November 2026',
+    iso: '2026-11-26',
+    tag: 'Community',
+    title: 'Winter market moves indoors',
+    text: 'From December the Saturday market runs in the village hall, 9:00 to 12:30.',
+    page: 'news',
+  },
+  {
+    date: '18 November 2026',
+    iso: '2026-11-18',
+    tag: 'Council',
+    title: 'Summary of the November council meeting',
+    text: 'Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed.',
+    page: 'council',
+  },
+  {
+    date: '7 November 2026',
+    iso: '2026-11-07',
+    tag: 'Environment',
+    title: 'Firewood permits for the communal woods',
+    text: 'Residents can ask for one lot per household. Requests close on 15 January.',
+    page: 'news',
+    photo: 'moorland',
+  },
+  {
+    date: '30 October 2026',
+    iso: '2026-10-30',
+    tag: 'Winter',
+    title: 'Winter plan: gritting the high lanes',
+    text: 'Above 700 m the first frosts arrive early. Salt and grit are stacked at the three high hamlets, and the snow-clearing contractor is on call from mid-November.',
+    page: 'news',
+  },
+  {
+    date: '21 October 2026',
+    iso: '2026-10-21',
+    tag: 'Planning',
+    title: 'Have your say on the intercommunal plan',
+    text: 'The communauté de communes is drawing up a plan for housing, shops and building land across the area. Permanences are held at the town hall on the first Wednesday of each month.',
+    page: 'news',
+  },
+  {
+    date: '12 October 2026',
+    iso: '2026-10-12',
+    tag: 'Community',
+    title: 'Autumn loto raises funds for school transport',
+    text: 'The parents’ association filled the village hall for its annual loto. The takings go towards the school bus to Crocq.',
+    page: 'news',
+  },
+  {
+    date: '2 October 2026',
+    iso: '2026-10-02',
+    tag: 'Works',
+    title: 'Waymarkers renewed on the Chemin du Chanvre',
+    text: 'The 8 km footpath has new painted markers and a repainted board at the foulon, the old hemp mill that gives the walk its name.',
+    page: 'news',
+  },
+  {
+    date: '24 September 2026',
+    iso: '2026-09-24',
+    tag: 'Community',
+    title: 'The new population figure is in',
+    text: 'The commune counts 109 inhabitants this year, a handful fewer than last. The mayor writes about what a small number means for the school and the budget in the News section.',
+    page: 'council',
+  },
+];
+
+type EventItem = { day: string; month: string; iso: string; title: string; text: string };
+
+export const events: EventItem[] = [
+  { day: '12', month: 'Dec', iso: '2026-12-12', title: 'Winter market', text: 'Saturday · Village hall · 9:00–12:30' },
+  {
+    day: '16',
+    month: 'Dec',
+    iso: '2026-12-16',
+    title: 'Council meeting, open to the public',
+    text: 'Wednesday · Council room · 20:00',
+  },
+  {
+    day: '9',
+    month: 'Jan',
+    iso: '2027-01-09',
+    title: 'New Year gathering',
+    text: 'Saturday · Village hall · 18:00 · All residents welcome',
+  },
+  {
+    day: '6',
+    month: 'Feb',
+    iso: '2027-02-06',
+    title: 'Loto of the associations',
+    text: 'Saturday · Village hall · 20:00 · In aid of the school transport fund',
+  },
+  {
+    day: '10',
+    month: 'May',
+    iso: '2027-05-10',
+    title: 'Guided walk on the Chemin du Chanvre',
+    text: 'Monday · Departure from the town hall car park · 14:00 · 8 km, about 2h30',
+  },
+  {
+    day: '23',
+    month: 'Jun',
+    iso: '2027-06-23',
+    title: 'Feu de la Saint-Jean',
+    text: 'Wednesday · Le Bourg · From 21:00 · Bar and music',
+  },
+  {
+    day: '11',
+    month: 'Jul',
+    iso: '2027-07-11',
+    title: 'Summer brocante and vide-grenier',
+    text: 'Sunday · Le Bourg · All morning · Exhibitors welcome, ask at the town hall',
+  },
+];
+
+/** Town hall opening hours. One day stays closed, as in the real pattern. */
+export const hours: [string, string][] = [
+  ['Monday', '9:00–17:00'],
+  ['Tuesday', 'Closed'],
+  ['Wednesday', '9:00–13:00'],
+  ['Thursday', '9:00–12:30'],
+  ['Friday', '9:00–12:30 and 14:00–17:00'],
+];
+
+type ServiceGroup = {
+  title: string;
+  id: string;
+  items: { title: string; text: string; badges: string[]; page: 'services' | 'news' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'permit' }[];
+};
+
+export const serviceGroups: ServiceGroup[] = [
+  {
+    title: 'Planning and housing',
+    id: 'planning',
+    items: [
+      {
+        title: 'Apply for a building permit',
+        text: 'Garden sheds, extensions, terraces and fences.',
+        badges: ['Online'],
+        page: 'permit',
+      },
+      {
+        title: 'Ask for a certificate of urbanism',
+        text: 'Find out what can be built on a plot before you buy.',
+        badges: ['Online', 'At the counter'],
+        page: 'contact',
+      },
+    ],
+  },
+  {
+    title: 'Roads and water',
+    id: 'roads',
+    items: [
+      {
+        title: 'Report a problem on a road or path',
+        text: 'Tell us where it is; add a photo if you can.',
+        badges: ['Online'],
+        page: 'contact',
+      },
+      {
+        title: 'Water supply and meter readings',
+        text: `Report a leak, give a meter reading, pay your bill. The network is run by the water syndicate, ${commune.water}.`,
+        badges: ['Online', 'By phone'],
+        page: 'contact',
+      },
+      {
+        title: 'Firewood from the communal woods',
+        text: 'One lot per household each winter.',
+        badges: ['At the counter'],
+        page: 'news',
+      },
+    ],
+  },
+  {
+    title: 'Waste and recycling',
+    id: 'waste',
+    items: [
+      {
+        title: 'Bin and recycling days',
+        text: 'Collection days for the village and each hamlet, and the glass drop points.',
+        badges: ['Information'],
+        page: 'waste',
+      },
+      {
+        title: 'Déchèteries near the commune',
+        text: 'Giat (about 10 km), Moutier-Rozeille (about 15 km) and Auzances (about 19 km), run by the communauté de communes.',
+        badges: ['Information'],
+        page: 'waste',
+      },
+      {
+        title: 'Compost and bulky waste',
+        text: 'Compost bins from the intercommunal scheme, and where bulky items go.',
+        badges: ['Information'],
+        page: 'waste',
+      },
+    ],
+  },
+  {
+    title: 'Documents and notices',
+    id: 'documents',
+    items: [
+      {
+        title: 'Official notices and documents',
+        text: 'Budget, council minutes, arrêtés and the bulletin municipal, all in one place.',
+        badges: ['Information'],
+        page: 'documents',
+      },
+    ],
+  },
+  {
+    title: 'Family, school and community',
+    id: 'community',
+    items: [
+      {
+        title: 'School canteen and transport',
+        text: 'Enrol your child, pay for meals and see the menus.',
+        badges: ['Online'],
+        page: 'contact',
+      },
+      {
+        title: 'Book the village hall',
+        text: 'For residents and local associations.',
+        badges: ['Online', 'At the counter'],
+        page: 'contact',
+      },
+      {
+        title: 'Register to vote',
+        text: 'Join the electoral roll or update your address.',
+        badges: ['At the counter'],
+        page: 'contact',
+      },
+    ],
+  },
+  {
+    title: 'Nearby services',
+    id: 'nearby',
+    items: [
+      {
+        title: 'Everyday services in Crocq',
+        text: 'Gendarmerie, post office, primary school and collège, Thursday market, library and tourist office.',
+        badges: ['Information'],
+        page: 'contact',
+      },
+      {
+        title: 'Health and administration in Aubusson',
+        text: 'The sous-préfecture and the centre hospitalier are about 18 km away; the préfecture is in Guéret.',
+        badges: ['Information'],
+        page: 'contact',
+      },
+      {
+        title: 'Impôts and other state services',
+        text: 'The service des impôts for the area is in Ussel, about 36 km away.',
+        badges: ['Information'],
+        page: 'contact',
+      },
+    ],
+  },
+];
+
+/** Service directory (L1): one pictogram per topic, never inside the link (brand/illustration/README.md). */
+type Topic = {
+  title: string;
+  text: string;
+  pictogram: string;
+  to: 'services' | 'waste' | 'mairie' | 'contact' | 'accessibility' | 'documents' | 'civil' | 'permit' | `#${string}`;
+};
+
+export const topics: Topic[] = [
+  {
+    title: 'Planning and housing',
+    text: 'Permits, certificates and what you may build.',
+    pictogram: 'permit',
+    to: '#planning',
+  },
+  {
+    title: 'Roads and water',
+    text: 'Report a problem on a road, water meters and bills.',
+    pictogram: 'transport',
+    to: '#roads',
+  },
+  {
+    title: 'Waste and recycling',
+    text: 'Bin days, the nearest déchèteries and how to throw away less.',
+    pictogram: 'waste',
+    to: '#waste',
+  },
+  {
+    title: 'Family, school and community',
+    text: 'Canteen, the village hall and the electoral roll.',
+    pictogram: 'library',
+    to: '#community',
+  },
+  {
+    title: 'Nearby services',
+    text: 'Shops, schools and services in the neighbouring towns.',
+    pictogram: 'park',
+    to: '#nearby',
+  },
+  {
+    title: 'Documents and notices',
+    text: 'Budget, minutes, arrêtés and the bulletin municipal.',
+    pictogram: 'document',
+    to: '#documents',
+  },
+  { title: 'Pay a bill', text: 'Water, canteen and village hall invoices.', pictogram: 'payment', to: 'contact' },
+  {
+    title: 'Book an appointment',
+    text: 'See someone at the counter without waiting.',
+    pictogram: 'appointment',
+    to: 'contact',
+  },
+  {
+    title: 'Town hall and contacts',
+    text: 'Who to contact for what, hours and where to go next.',
+    pictogram: 'contact',
+    to: 'mairie',
+  },
+  {
+    title: 'Access to the town hall',
+    text: 'Step-free entry, hearing loop and help on arrival.',
+    pictogram: 'accessibility',
+    to: 'accessibility',
+  },
+];
+
+/** The full eleven-seat council. All names are invented puns, never real people. */
+type Councillor = { initials: string; name: string; role: string };
+
+export const councillors: Councillor[] = [
+  { initials: 'CE', name: 'Camille Exemple', role: 'Mayor' },
+  { initials: 'JD', name: 'Jules Démo', role: 'Deputy mayor, roads and water' },
+  { initials: 'IM', name: 'Inès Modèle', role: 'Deputy mayor, school and community life' },
+  { initials: 'PS', name: 'Paul Spécimen', role: 'Councillor, woods and environment' },
+  { initials: 'LC', name: 'Léa Croquis', role: 'Councillor, finance and budget' },
+  { initials: 'ME', name: 'Marc Éprouvette', role: 'Councillor, farming and local life' },
+  { initials: 'NE', name: 'Nina Esquisse', role: 'Councillor, associations and events' },
+  { initials: 'TF', name: 'Théo Figurant', role: 'Councillor, planning and housing' },
+  { initials: 'CM', name: 'Clara Mannequin', role: 'Councillor, heritage and tourism' },
+  { initials: 'GS', name: 'Gabin Semaille', role: 'Councillor, young people and sport' },
+  { initials: 'YT', name: 'Yvonne Toison', role: 'Councillor, seniors and communication' },
+];
+
+type Meeting = [date: string, items: string, papers: string];
+
+export const meetings: Meeting[] = [
+  ['16 December 2026', 'Budget direction for 2027, snow clearing, village hall rates', 'Agenda published'],
+  ['27 January 2027', 'Communal woods plan, school transport', 'Agenda in January'],
+  ['24 March 2027', 'Vote on the 2027 budget', 'Agenda in March'],
+];
+
+// ---------------------------------------------------------------------------
+// Waste page (SB-0138 draft: pictogram/waste on the services directory and here)
+// ---------------------------------------------------------------------------
+
+/** Waste content. Collection and the déchèteries are managed by the EPCI, not the commune. */
+export const waste = {
+  operator: commune.intercommunality.name,
+  /** [weekday, what to put out, frequency] — one row per collection. */
+  schedule: [
+    ['Monday', 'Grey bin — household refuse', 'Every week, from 5:00, Le Bourg and every hamlet'],
+    ['Thursday', 'Yellow bin — packaging and paper', 'Every other week, the same weeks as Crocq'],
+    ['First Monday of the month', 'Green waste — garden clippings', 'March to November, in the village hall car park'],
+  ] as [string, string, string][],
+  /** Container sites for glass; glass is never collected at the kerb here. */
+  glass: [
+    'Le Bourg — beside the town hall car park, next to the notice board.',
+    'Crocq — on the market square, emptied twice a week in season.',
+    'Basville — at the D982 crossroads, shared with the neighbours.',
+  ],
+  /** The three nearest déchèteries; distances are from the town hall. */
+  centres: [
+    {
+      name: 'Giat',
+      distance: 'about 10 km',
+      hours: 'Wednesday 9:00–12:00 and 14:00–17:30, Saturday 9:00–12:00',
+    },
+    {
+      name: 'Moutier-Rozeille',
+      distance: 'about 15 km',
+      hours: 'Tuesday 9:00–12:00, Friday 14:00–17:30, Saturday 9:00–12:00',
+    },
+    {
+      name: 'Auzances',
+      distance: 'about 19 km',
+      hours: 'Monday to Saturday, 9:00–12:00 and 14:00–18:00',
+    },
+  ],
+  centresNote: 'All three are run by the communauté de communes, not the town hall. Free for residents of the area with proof of address; bring a means of closing the trailer or the boot.',
+  /** [summary, detail] pairs, opened one at a time in the Accordion. */
+  tips: [
+    [
+      'Compost what the bin never sees',
+      'Peelings, leaves and garden waste make up a third of the average bin. A compost bin costs little and the intercommunal scheme subsidises one per household — ask at the counter or on the EPCI site.',
+    ],
+    [
+      'Bulky items go to the déchèterie',
+      'Old furniture, a broken stove, scrap iron: the three déchèteries take it free. The commune does not run a door-to-door bulky collection, and burning waste in the open is forbidden.',
+    ],
+    [
+      'Hazardous waste has its own bay',
+      'Oils, paints, batteries, plant treatments and gas bottles go to the déchèterie in the hazardous-waste bay, not in the grey bin and never in a ditch.',
+    ],
+    [
+      'Textiles go in the yellow containers',
+      'Clean clothes, shoes and household linen, even worn out, go in the textile containers — the one at Crocq is on the market square.',
+    ],
+  ] as [string, string][],
+};
+
+// ---------------------------------------------------------------------------
+// Mairie page (town hall and contacts). Contact details come from CONTACT and
+// hours; the services nearby come from nearbyPlaces, not duplicated here.
+// ---------------------------------------------------------------------------
+
+/** Who to ask about what. Urbanisme and waste sit with the EPCI; the rest are communal. */
+export const contacts: { for: string; what: string; where: string }[] = [
+  {
+    for: 'Civil status (état civil)',
+    what: 'Birth, marriage and death certificates, recognitions, name changes.',
+    where: 'At the counter or by email; copies are free and issued the same day on request.',
+  },
+  {
+    for: 'Planning (urbanisme)',
+    what: 'Building permits and certificates of urbanism.',
+    where: 'The plan is the intercommunal PLUI, so forms start at the town hall and are handled with the communauté de communes; a permanence is held here on the first Wednesday of each month.',
+  },
+  {
+    for: 'Elections',
+    what: 'Registering on the electoral roll, proxy forms, polling cards.',
+    where: 'Before 31 December for the next year, or within the deadlines for a move. Bring photo ID.',
+  },
+  {
+    for: 'Cemetery',
+    what: 'Concessions, renewals, burial and ashes arrangements.',
+    where: 'At the counter; the cemetery is at the edge of Le Bourg, on the Crocq road.',
+  },
+  {
+    for: 'Council registers',
+    what: 'Reading the deliberations and the communal accounts.',
+    where: 'Minutes are posted on the board outside the town hall within eight days and kept at the counter on request.',
+  },
+];
+
+/** The France Services angle, phrased as demonstration copy (the service is real; this site is not). */
+export const franceServices = {
+  title: 'France Services',
+  text: 'Most state paperwork — CAF, carnet de conduite, impôts, retirement — can be done with help at a France Services desk. In a demonstration site this line would point to the nearest desk; from here it is the one at Crocq, in the community hall on the market square, open two days a week, and the travelling bus that stops at Auzances.',
+};
+
+/** A single line for the mayor, consistent with the invented council (see councillors). */
+export const mayor = {
+  name: 'Camille Exemple',
+  role: 'Mayor',
+  line: '“Come to the counter on a Wednesday morning, or write to the town hall — at our size, everyone gets an answer.”',
+  permanence: 'The mayor holds a permanence on Wednesday mornings, 9:00–13:00, or by appointment.',
+};
+
+// ---------------------------------------------------------------------------
+// Documents page (official notices and documents). The filter is a labelled
+// demonstration like the contact form: it searches nothing; the empty panel
+// beside it shows what an empty result looks like. Notice numbers and dates
+// are invented; a real site would link each entry to a signed PDF.
+// ---------------------------------------------------------------------------
+
+/** Documents the commune must publish, with an invented type badge, date and size. */
+export const documents = {
+  filterLabel: 'Filter by type',
+  /** The select options; the first is the empty choice. */
+  filterTypes: ['All types', 'PDF', 'Notice', 'Arrêté', 'Bulletin'],
+  filterNote:
+    'Demonstration: this filter does not change the list on a static page. The panel below shows what the page looks like when a filter finds nothing.',
+  /** [type badge, title, published, size] rows, newest first. */
+  library: [
+    ['PDF', 'Budget primitif 2027 — deliberation of the council', '24 March 2027', '12 pages · 480 KB'],
+    ['PDF', 'Compte rendu — council meeting of 16 December 2026', '30 December 2026', '4 pages · 210 KB'],
+    ['Bulletin', 'Bulletin municipal — winter issue', '30 October 2026', '16 pages · 3.1 MB'],
+    ['Arrêté', 'Dog population control on the communal paths', '12 November 2026', '2 pages · 95 KB'],
+    ['Notice', 'PLUI — notice to owners about the intercommunal plan', '21 October 2026', '6 pages · 1.2 MB'],
+    ['Arrêté', 'Temporary road closure, Rue du Muret (wall repairs)', '2 October 2026', '2 pages · 90 KB'],
+  ] as [string, string, string, string][],
+  empty: {
+    title: 'No documents match this filter',
+    text: 'Change the type above, or ask the town hall — we can post or email a copy of any document.',
+  },
+  noticesIntro:
+    'Official notices are posted on the board outside the town hall and published here. The arrêtés, their numbers and their dates on this demonstration site are invented; on a real site each notice links to a signed PDF.',
+  /** [number and title, published, what it says] rows, newest first. */
+  notices: [
+    [
+      'Arrêté n° 2026-48 — Clearing brush and fire risk',
+      '20 November 2026',
+      'Owners and tenants must clear brush and stack cuttings along the lanes before 15 March, when the dry season starts. The mayor reminds everyone that burning garden waste in the open is forbidden.',
+    ],
+    [
+      'Arrêté n° 2026-45 — Dog population control',
+      '12 November 2026',
+      'Dogs must be identified and kept on a lead on the communal paths and near the herds. Free microchipping days are organised with the communauté de communes; ask at the counter for the dates.',
+    ],
+    [
+      'Arrêté n° 2026-41 — Temporary road closure, Rue du Muret',
+      '2 October 2026',
+      'The lane is closed to traffic from 5 to 30 October while the dry-stone wall is rebuilt. Residents of the three houses beyond the wall keep access on foot.',
+    ],
+  ] as [string, string, string][],
+};
+
+// ---------------------------------------------------------------------------
+// Civil registry page (état civil). Who-to-contact comes from CONTACT; the
+// "mairie of your domicile" note points at the neighbouring communes through
+// nearbyPlaces, never duplicated here. The online pre-steps live on
+// service-public.fr; the link below is labelled as a demo link.
+// ---------------------------------------------------------------------------
+
+export const civil = {
+  /** Who to contact, drawn from CONTACT at render time. */
+  contactIntro:
+    'The town hall secretariat handles état civil. Call during opening hours or write to the town hall — copies and extracts are free.',
+  /** Why the mairie and not a portal, with the service-public.fr demo link framing. */
+  onlineNote:
+    'Most dossiers start online: {service-public.fr} (demo link) explains the pre-steps and lets you book an appointment. The declaration itself is always made at the counter of the mairie.',
+  /** One démarche each: what it is, where it happens, what to bring. */
+  steps: [
+    {
+      title: 'Declare a birth',
+      text: 'Within three working days of the birth, at the mairie of the place of birth. The declaration is free and the full copy is drawn up on the spot.',
+      docs: [
+        'The certificate issued by the doctor or the midwife',
+        'Proof of identity for each parent',
+        'The acknowledgement of recognition, if one was signed before the birth',
+      ],
+    },
+    {
+      title: 'Recognition, and getting married',
+      text: 'A child may be recognised before or after the birth by either parent, at any mairie. For a marriage, the dossier is collected here and the bans are published at both mairies for ten days.',
+      docs: [
+        'Proof of identity and proof of address for each of you',
+        'A full birth certificate less than three months old',
+        'The names and details of the two witnesses',
+        'For a recognition: proof of identity of the parent',
+      ],
+    },
+    {
+      title: 'Declare a death',
+      text: 'Within twenty-four hours, at the mairie of the place of death — here or in the neighbouring towns. We issue the copies the funeral director, the bank and the notary ask for.',
+      docs: ['The medical certificate of death', 'Proof of identity of the person declaring'],
+    },
+    {
+      title: 'Register a PACS',
+      text: 'A civil solidarity pact is registered at the mairie of your common residence, by appointment. The partnership is recorded the day you both come to the counter.',
+      docs: [
+        'The PACS convention, signed by both of you',
+        'Full birth certificates of each partner',
+        'Proof of identity and a shared proof of address',
+      ],
+    },
+    {
+      title: 'Recensement citoyen at 16',
+      text: 'A young person who turns sixteen is counted at the mairie. It is quick, and it opens the way to the defence day and to registering for exams and a first driving file.',
+      docs: ['Proof of identity of the young person', 'Proof of address in the commune'],
+    },
+  ],
+  /** Why “your” mairie: certificates come from the mairie of the domicile, and the neighbours are
+   *  listed through nearbyPlaces at render time — never duplicated here. */
+  domicileNote:
+    'A certificate is delivered by the mairie of your domicile (or of the place of the event, for a birth or a death). If you live in one of the communes next door, your mairie handles it — they are listed with their services below.',
+};
+

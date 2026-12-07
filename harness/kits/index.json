@@ -4,7 +4,7 @@
     {
       "id": "municipal-site",
       "title": "Municipal site",
-      "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice; plus a search page with its no-results state, a confirmation page, and 404 and 500 pages, with photos, pictograms and spot illustrations under the SB-0137 expression rules.",
+      "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; official notices and documents (a published-document table with a labelled demo filter and empty state, and arrêté notices); the civil registry (état civil démarches with their documents and the mairie-of-your-domicile note); waste and recycling (collection calendar, déchèterie directory, glass drop points and tips); the town hall contacts page; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice; plus a search page with its no-results state, a confirmation page, and 404 and 500 pages, with photos, pictograms and spot illustrations under the SB-0137 expression rules.",
       "path": "src/patterns/municipal-site",
       "components": [
         "accordion",

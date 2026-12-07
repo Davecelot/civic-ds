@@ -9,6 +9,10 @@ const PAGES = [
   'news',
   'news-article',
   'council',
+  'documents',
+  'civil',
+  'waste',
+  'mairie',
   'contact',
   'accessibility-statement',
   'search',
@@ -69,6 +73,52 @@ test.describe('Municipal site pattern', () => {
       );
       expect(overflow, name).toBeLessThanOrEqual(0);
     }
+  });
+
+  test('the waste page shows its calendar and pictograms outside its links (L1)', async ({ page }) => {
+    await gotoPattern(page, id('waste'), 'civic-typography');
+    await expect(page.locator('civic-table-caption')).toContainText('What goes out, on which day');
+    const items = page.locator('section[aria-labelledby="ms-waste-centres"] civic-item');
+    expect(await items.count()).toBe(3);
+    for (const item of await items.all()) {
+      await expect(item.locator('civic-illustration[asset="pictogram/waste"]')).toHaveCount(1);
+      await expect(item.locator('a civic-illustration')).toHaveCount(0);
+    }
+  });
+
+  test('the documents page lists published documents and notices, with a demo filter and empty panel', async ({ page }) => {
+    await gotoPattern(page, id('documents'), 'civic-typography');
+    await expect(page.locator('civic-table-caption')).toContainText('Documents published');
+    expect(await page.locator('civic-table-body civic-table-row').count()).toBe(6);
+    await expect(page.getByLabel('Filter by type')).toBeVisible();
+    await expect(page.locator('civic-empty civic-illustration[asset="spot/no-results"]')).toHaveCount(1);
+    const notices = page.locator('section[aria-labelledby="ms-documents-notices"] civic-item');
+    expect(await notices.count()).toBe(3);
+    for (const notice of await notices.all()) {
+      await expect(notice.locator('civic-illustration[asset="pictogram/document"]')).toHaveCount(1);
+      await expect(notice.locator('a civic-illustration')).toHaveCount(0);
+      await expect(notice.locator('time')).toHaveCount(1);
+    }
+  });
+
+  test('the civil page frames état civil at the counter and reuses the nearby services', async ({ page }) => {
+    await gotoPattern(page, id('civil'), 'civic-typography');
+    const items = page.locator('section[aria-labelledby="ms-civil-steps"] civic-item');
+    expect(await items.count()).toBe(5);
+    await expect(items.first().locator('civic-item-title')).toContainText('Declare a birth');
+    const alert = page.locator('civic-alert');
+    await expect(alert).toContainText('service-public.fr');
+    await expect(alert).toContainText('(demo link)');
+    await expect(page.locator('section[aria-labelledby="ms-civil-domicile"]')).toContainText('Gendarmerie and bureau de poste');
+  });
+
+  test('the mairie page lists who to contact for what and reuses the nearby services', async ({ page }) => {
+    await gotoPattern(page, id('mairie'), 'civic-typography');
+    const items = page.locator('section[aria-labelledby="ms-mairie-who"] civic-item');
+    expect(await items.count()).toBe(5);
+    await expect(items.first().locator('civic-item-title')).toContainText('Civil status');
+    await expect(page.locator('.ms-aside')).toContainText('Gendarmerie and bureau de poste');
+    await expect(page.locator('.ms-aside')).toContainText('déchèteries');
   });
 
   test('the contact form labels every field and sends nothing', async ({ page }) => {
