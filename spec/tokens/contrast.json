@@ -110,6 +110,26 @@
       "fg": "color.landscape",
       "bg": "color.background",
       "kind": "ui"
+    },
+    {
+      "fg": "illustration.ink",
+      "bg": "illustration.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "illustration.fill.strong",
+      "bg": "illustration.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "illustration.accent",
+      "bg": "illustration.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "illustration.landscape",
+      "bg": "illustration.surface",
+      "kind": "ui"
     }
   ]
 }

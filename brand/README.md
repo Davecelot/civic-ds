@@ -41,6 +41,10 @@ Proportion for a typical page: about 80% neutral surfaces, 15% slate (band and p
 
 Use the stone courses quietly. They go behind the band in a hero or footer at low contrast (`band-muted-foreground`), or as a single strip above a footer. The motif is always decorative: `aria-hidden`, never behind body text, and never on a form.
 
+## Illustration
+
+Pictograms (L1) and spot illustrations (L2) live in [`illustration/`](illustration/README.md), drawn from the mark's horizon and stone courses and coloured only through the `illustration.*` tokens (SB-0137). Read its README before drawing or placing any artwork.
+
 ## Imagery
 
 - Prefer landscape, buildings, paths and hands at work over posed portraits. When you show people, show residents doing ordinary things, with consent recorded.

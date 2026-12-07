@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schemas/contract.schema.json",
+  "component": "Illustration",
+  "tag": "civic-illustration",
+  "status": "draft",
+  "version": "0.1.0",
+  "platforms": [
+    "web",
+    "design"
+  ],
+  "summary": "PROPOSAL: Shows one brand pictogram (L1) or spot illustration (L2) by name, inlined so it follows the illustration.* tokens in light and dark; decorative unless given a label.",
+  "dependsOn": [],
+  "props": {
+    "name": {
+      "type": "text",
+      "default": null,
+      "required": true,
+      "reflect": true,
+      "note": "PROPOSAL: asset id from the registry generated from brand/illustration, written as <kind>/<id> (pictogram/permit, spot/no-results). The kind fixes the level and the size scale. An unknown name renders nothing and logs one console warning (Q3).",
+      "proposal": true
+    },
+    "size": {
+      "type": "variant",
+      "values": [
+        "small",
+        "medium",
+        "large",
+        "fluid"
+      ],
+      "default": "medium",
+      "reflect": true,
+      "note": "PROPOSAL: pictograms small 48px, medium 64px, large 96px; spots small 160px, medium 200px, large 240px wide (height from the viewBox). fluid fills the container width up to the large size of its kind. Size values need new size tokens (Q2).",
+      "proposal": true
+    },
+    "label": {
+      "type": "text",
+      "default": null,
+      "note": "PROPOSAL: optional accessible name. Without it the art is decorative (aria-hidden). With it the host takes role=img and aria-label. Use it only when the art says something the surrounding text does not.",
+      "proposal": true
+    }
+  },
+  "anatomy": [
+    {
+      "name": "root",
+      "role": "container",
+      "parent": null,
+      "part": "root",
+      "notes": "PROPOSAL: inline-block box sized by size and kind; carries role=img and aria-label only when label is set."
+    },
+    {
+      "name": "art",
+      "role": "other",
+      "parent": "root",
+      "part": "art",
+      "notes": "PROPOSAL: the inlined SVG from the asset registry, always aria-hidden and focusable=false; mirrored under dir=rtl when the asset root carries data-flip-rtl."
+    }
+  ],
+  "content": {},
+  "events": {},
+  "states": {
+    "loading": {
+      "trigger": "PROPOSAL: the asset module for name is being imported",
+      "note": "PROPOSAL: the box keeps its final size and stays empty while the asset module loads (no spinner, no layout shift)"
+    }
+  },
+  "accessibility": {
+    "role": "PROPOSAL: none when decorative (host aria-hidden=true); img when label is set",
+    "accessibleNameSource": "PROPOSAL: the label prop via aria-label; never the asset file or its name",
+    "targetSize": "Not interactive.",
+    "keyboard": {},
+    "aria": [
+      "PROPOSAL: decorative by default: aria-hidden=true on the host, no focus stop",
+      "PROPOSAL: with label: role=img and aria-label on the host; the inner SVG stays aria-hidden",
+      "PROPOSAL: never a link or button target; art must not look clickable (SB-0137)"
+    ],
+    "announcements": [],
+    "contrast": [
+      {
+        "fg": "illustration.art.ink",
+        "bg": "illustration.art.surface",
+        "kind": "ui"
+      },
+      {
+        "fg": "illustration.art.fill-strong",
+        "bg": "illustration.art.surface",
+        "kind": "ui"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.4.11",
+      "1.4.10"
+    ]
+  },
+  "tokens": {
+    "illustration.art.ink": "{illustration.ink}",
+    "illustration.art.fill-subtle": "{illustration.fill.subtle}",
+    "illustration.art.fill-strong": "{illustration.fill.strong}",
+    "illustration.art.accent": "{illustration.accent}",
+    "illustration.art.landscape": "{illustration.landscape}",
+    "illustration.art.surface": "{illustration.surface}"
+  },
+  "realizations": {
+    "web": {
+      "status": "not-started",
+      "files": [],
+      "spec": "playwright/tests/illustration/illustration.behavior.spec.ts",
+      "coverage": [],
+      "drift": []
+    },
+    "design": {
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
+    }
+  },
+  "openQuestions": [
+    {
+      "id": "Q1",
+      "question": "How are assets loaded and themed?",
+      "recommendation": "A build step turns brand/illustration/**/*.svg into a generated registry of lazy imports (one module per asset); the component inlines the SVG string into its shadow root so var(--civic-illustration-*) reaches it. No <img> (variables would not apply) and no runtime fetch (CSP, offline).",
+      "status": "open"
+    },
+    {
+      "id": "Q2",
+      "question": "Where do the size values come from?",
+      "recommendation": "Add semantic size.illustration.{pictogram,spot}.{sm,md,lg} tokens; foundation size stops at 56px, so 64/96/160/200/240 need foundation values through brand.config.json first (a separate token change).",
+      "status": "open"
+    },
+    {
+      "id": "Q3",
+      "question": "What happens with an unknown or missing name?",
+      "recommendation": "Render an empty box of the requested size and log one console warning naming the bad id; never throw and never show a broken-image glyph.",
+      "status": "open"
+    },
+    {
+      "id": "Q4",
+      "question": "Does the component paint illustration.surface behind the art?",
+      "recommendation": "No by default: the container owns the ground (Empty, Card). Expose the colour tokens only; reconsider a surface variant if adopters repeat the pattern.",
+      "status": "open"
+    },
+    {
+      "id": "Q5",
+      "question": "Is name one attribute (kind/id) or two (kind + name)?",
+      "recommendation": "One attribute, kind/id, so the level is explicit at the point of use and one registry key maps to one file.",
+      "status": "open"
+    },
+    {
+      "id": "Q6",
+      "question": "How does the component name its own tokens, given that the semantic group is also called illustration.* (both map to --civic-illustration-*)?",
+      "recommendation": "Component tokens live under illustration.art.* (--civic-illustration-art-*), which cannot collide with the semantic illustration.* variables the asset files read; the shadow root re-points nothing unless a consumer overrides illustration.art.* (to decide at implementation: whether the SVG style block reads the art.* or semantic variables).",
+      "status": "open"
+    },
+    {
+      "id": "Q7",
+      "question": "Should the asset prop be called name?",
+      "recommendation": "Rename it to asset (registered as an illustration extension in spec/api.json): the shared vocabulary defines name as the form submission name, and label as visible text, so asset and an a11y-only label avoid two meanings. Kept as name in this draft because the brief asked for it.",
+      "status": "open"
+    }
+  ],
+  "decisions": [
+    "SB-0137",
+    "SB-0133",
+    "SB-0138"
+  ],
+  "aiHints": {
+    "category": "atom",
+    "keywords": [
+      "illustration",
+      "pictogram",
+      "spot",
+      "empty state art",
+      "brand"
+    ],
+    "useCases": [
+      {
+        "when": "A service directory or onboarding step needs a visual anchor",
+        "use": "civic-illustration name=pictogram/<id> size=md, decorative"
+      },
+      {
+        "when": "First use, no results, offline or success moment",
+        "use": "civic-illustration name=spot/<id> inside civic-empty-media, decorative"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "pattern": "Illustration inside a button or link",
+        "why": "Pictograms are not UI icons and art must not look clickable",
+        "alternative": "Use an icon in the control and the illustration beside the text"
+      },
+      {
+        "pattern": "Success spot on an error or neutral page",
+        "why": "Heather is reserved for success moments",
+        "alternative": "spot/error-offline or a pictogram"
+      },
+      {
+        "pattern": "More than one illustration level on one surface",
+        "why": "SB-0137 allows one level per surface",
+        "alternative": "Pick the level that matches the moment"
+      }
+    ]
+  }
+}

@@ -1150,6 +1150,53 @@
         "stories"
       ]
     },
+    "illustration.accent": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration",
+        "contrast"
+      ]
+    },
+    "illustration.fill.strong": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration",
+        "contrast"
+      ]
+    },
+    "illustration.fill.subtle": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration"
+      ]
+    },
+    "illustration.ink": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration",
+        "contrast"
+      ]
+    },
+    "illustration.landscape": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration",
+        "contrast"
+      ]
+    },
+    "illustration.surface": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contract:illustration",
+        "contrast"
+      ]
+    },
     "layer.base": {
       "type": "number",
       "in": "base",

@@ -302,6 +302,13 @@
       "status": "code-only",
       "tag": "civic-command",
       "path": "spec/components/command"
+    },
+    {
+      "name": "Illustration",
+      "tier": 2,
+      "status": "draft",
+      "tag": "civic-illustration",
+      "path": "spec/components/illustration"
     }
   ]
 }

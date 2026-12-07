@@ -380,12 +380,24 @@
   --civic-layout-grid-columns: var(--civic-grid-columns);
   --civic-layout-grid-gutter: var(--civic-grid-gutter);
   --civic-layout-grid-margin: var(--civic-grid-margin);
+  --civic-illustration-surface: var(--civic-color-brand-100);
+  --civic-illustration-ink: var(--civic-color-brand-800);
+  --civic-illustration-fill-subtle: var(--civic-color-neutral-200);
+  --civic-illustration-fill-strong: var(--civic-color-brand-500);
+  --civic-illustration-accent: var(--civic-color-heather-500);
+  --civic-illustration-landscape: var(--civic-color-moss-500);
   --civic-command-list-max-height: var(--civic-size-list-max-height);
   --civic-dialog-backdrop: var(--civic-color-overlay);
   --civic-dialog-max-width: var(--civic-size-dialog-max-width);
   --civic-sidebar-width: var(--civic-size-sidebar-width);
   --civic-sidebar-drawer-width: var(--civic-size-sidebar-drawer-width);
   --civic-sidebar-backdrop: var(--civic-color-overlay);
+  --civic-illustration-art-ink: var(--civic-illustration-ink);
+  --civic-illustration-art-fill-subtle: var(--civic-illustration-fill-subtle);
+  --civic-illustration-art-fill-strong: var(--civic-illustration-fill-strong);
+  --civic-illustration-art-accent: var(--civic-illustration-accent);
+  --civic-illustration-art-landscape: var(--civic-illustration-landscape);
+  --civic-illustration-art-surface: var(--civic-illustration-surface);
   --civic-accordion-font-family: var(--civic-font-family-body);
   --civic-accordion-font-size: var(--civic-font-size-body);
   --civic-accordion-trigger-font-weight: var(--civic-font-weight-control);
@@ -1384,6 +1396,12 @@
   --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
   --civic-color-landscape: var(--civic-color-moss-300);
   --civic-color-band-motif: var(--civic-color-brand-800);
+  --civic-illustration-surface: var(--civic-color-brand-900);
+  --civic-illustration-ink: var(--civic-color-brand-200);
+  --civic-illustration-fill-subtle: var(--civic-color-brand-800);
+  --civic-illustration-fill-strong: var(--civic-color-brand-400);
+  --civic-illustration-accent: var(--civic-color-heather-300);
+  --civic-illustration-landscape: var(--civic-color-moss-400);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1426,5 +1444,11 @@
     --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
     --civic-color-landscape: var(--civic-color-moss-300);
     --civic-color-band-motif: var(--civic-color-brand-800);
+    --civic-illustration-surface: var(--civic-color-brand-900);
+    --civic-illustration-ink: var(--civic-color-brand-200);
+    --civic-illustration-fill-subtle: var(--civic-color-brand-800);
+    --civic-illustration-fill-strong: var(--civic-color-brand-400);
+    --civic-illustration-accent: var(--civic-color-heather-300);
+    --civic-illustration-landscape: var(--civic-color-moss-400);
   }
 }

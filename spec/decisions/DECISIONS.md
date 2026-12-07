@@ -5,10 +5,17 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0130, SB-0129
-- Components: SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
+- Components: SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0138 · 2026-12-07 · Add Illustration
+**Status:** proposed
+**Context:** PROPOSAL: SB-0137 added an illustration language, `illustration.*` tokens and a first hand-authored set in `brand/illustration/` (8 pictograms, 4 spots); without a component, pages would paste SVG by hand and lose token theming.
+**Decision:** PROPOSAL: add Illustration (spec/components/illustration/) as one element, `civic-illustration`: renders one asset by `name` (`kind/id`) from a generated registry of lazy imports, inlined into the shadow root so `--civic-illustration-*` applies; `size` small/medium/large/fluid per kind; decorative (`aria-hidden`) unless `label` gives it `role="img"`; mirrored under `dir=rtl` only for assets marked `data-flip-rtl`.
+**Why:** PROPOSAL: one place to enforce the levels, sizes and decorative default; inlining is the only way tokens reach the art; an `<img>` would lose dark mode.
+**Watch out:** PROPOSAL: no shadcn/ui counterpart. Open questions Q1–Q7 (loading, size tokens, unknown names, surface, name format, token group, `name` vs `asset`). Empty and Card integration need their own plans.
 
 ### SB-0137 · 2026-12-07 · Expression layer: illustration, imagery, motion and state craft
 **Status:** accepted

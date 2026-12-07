@@ -118,5 +118,33 @@
     "band-motif": {
       "$value": "{color.brand.800}"
     }
+  },
+  "illustration": {
+    "surface": {
+      "$value": "{color.brand.900}",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "{color.brand.200}",
+      "$type": "color"
+    },
+    "fill": {
+      "subtle": {
+        "$value": "{color.brand.800}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.brand.400}",
+        "$type": "color"
+      }
+    },
+    "accent": {
+      "$value": "{color.heather.300}",
+      "$type": "color"
+    },
+    "landscape": {
+      "$value": "{color.moss.400}",
+      "$type": "color"
+    }
   }
 }

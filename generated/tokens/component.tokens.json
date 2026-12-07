@@ -1472,6 +1472,28 @@
       "$value": "{opacity.disabled}"
     }
   },
+  "illustration": {
+    "art": {
+      "ink": {
+        "$value": "{illustration.ink}"
+      },
+      "fill-subtle": {
+        "$value": "{illustration.fill.subtle}"
+      },
+      "fill-strong": {
+        "$value": "{illustration.fill.strong}"
+      },
+      "accent": {
+        "$value": "{illustration.accent}"
+      },
+      "landscape": {
+        "$value": "{illustration.landscape}"
+      },
+      "surface": {
+        "$value": "{illustration.surface}"
+      }
+    }
+  },
   "input": {
     "font-family": {
       "$value": "{font.family.body}"
