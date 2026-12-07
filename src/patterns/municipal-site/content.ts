@@ -417,7 +417,7 @@ export const topics: Topic[] = [
   {
     title: 'Associations and clubs',
     text: 'The comité des fêtes, the chasse, the parents d’élèves and the others.',
-    pictogram: 'library',
+    pictogram: 'association',
     to: '#associations',
   },
   {

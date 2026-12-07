@@ -44,7 +44,7 @@ Ink, strong fill, accent and landscape each have a 3:1 non-text contrast pair ag
 
 ## Files
 
-- `pictograms/` (L1): permit, waste, housing, library (books on a shelf in an arched window), park, transport (H stop sign and shelter), payment (till receipt and coin), appointment, contact (town hall counter with a service bell), accessibility (ramp with handrail to a level doorway), news (village notice board), document (two clipped sheets).
+- `pictograms/` (L1): permit, waste, housing, library (books on a shelf in an arched window), association (a meeting table and four chairs in plan, one seat taken), park, transport (H stop sign and shelter), payment (till receipt and coin), appointment, contact (town hall counter with a service bell), accessibility (ramp with handrail to a level doorway), news (village notice board), document (two clipped sheets).
 - `spots/` (L2): no-results, first-use (a wall just begun, loose stones beside it), success (the last stone placed, in heather), error-offline (two gateposts with a broken line between them), not-found, maintenance, upload, inbox-empty, news-placeholder, welcome.
 - `scenes/` (L3): commune-hero, town-hall-square, moorland-path.
 - `edge/`: `stone-course-edge.svg` (128 x 16 tile that repeats every 128 units: one course of stones with fixed stepped depths 9-12 and 3-unit joints) and `edge/edge.css` (`.civic-stone-edge::after`, a 16px mask in `--civic-color-band`). Mask images are fetched with CORS: serve the SVG from the same origin or inline it as a data URI. The edge is decorative and may be subtle on the dark band.

@@ -2,6 +2,7 @@
 export const illustrations = Object.freeze({
   "pictogram/accessibility": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-accessibility.js').then((m) => m.default) },
   "pictogram/appointment": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-appointment.js').then((m) => m.default) },
+  "pictogram/association": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-association.js').then((m) => m.default) },
   "pictogram/contact": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-contact.js').then((m) => m.default) },
   "pictogram/document": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-document.js').then((m) => m.default) },
   "pictogram/housing": { kind: "pictogram", viewBox: "0 0 32 32", flipRtl: false, load: () => import('./assets/pictogram-housing.js').then((m) => m.default) },
