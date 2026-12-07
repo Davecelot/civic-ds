@@ -110,7 +110,7 @@ const sidebar = (active) => `
       ${menu(COMPONENT_NAV, active)}
     </civic-sidebar-group>
   </civic-sidebar-content>
-  <civic-sidebar-footer><span class="docs-version">0.2.0 · pre-release</span></civic-sidebar-footer>
+  <civic-sidebar-footer><span class="docs-version">0.3.0 · pre-release</span></civic-sidebar-footer>
 </civic-sidebar>`;
 
 const footerNav = NAV.flatMap((g) => g.items)

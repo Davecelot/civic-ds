@@ -4,6 +4,30 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-07
+
+### Added
+
+- Extended Saint-Oradoux illustration language (SB-0137/SB-0138): redesigned pictograms and spots, scene illustrations, the stone-course edge and a rebuilt illustration registry.
+- `civic-card-media` sub-element for Card (SB-0139 proposal): brand-cropped photos or illustrations, motif fallback, and a credit line.
+- Illustrated Empty-state stories for the first-use, no-results, offline, service-panel and success views.
+- Saint-Oradoux documentary imagery in 16:9 and 4:3 WebP/AVIF crops, with a CC0 source ledger.
+
+### Changed
+
+- Semantic expression tokens: `imagery.saturation`, the stone-course `color.band-edge`, a brand-slate focus ring in light and dark, and the dark `fill.subtle` surface.
+- Docs site uses one shared page frame and adds expression foundations pages for motion, illustration and imagery, plus 404, search, confirmation and 500 pages.
+- Showcase content now opens in a new tab from the docs navigation.
+- Municipal-site kit gained the expressive search/no-results, confirmation, 404 and 500 pages, with photos, pictograms and spot illustrations under the expression rules.
+- Focus-ring token fixes and transition-aware test timing for Input Group.
+
+### Notes
+
+- `0.3.0` is a local pre-release snapshot: registered locally, not published or released publicly.
+- SB-0139 remains a proposal pending owner acceptance; the Card contract notes are deliberately unchanged until then.
+
+## [0.2.0] — 2026-12-07
+
 ### Added
 
 - Initial Sketchbook scaffold for a jurisdiction-neutral Web Components design system.

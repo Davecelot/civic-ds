@@ -353,7 +353,7 @@ export const releases = page(
 ${head('Project', 'Releases', 'Release status, versioning, and changelog.')}
 
 <p class="notice"><strong>Pre-release.</strong> The current milestone is the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
-<p>The repository is versioned at <code>0.2.0</code> as a private work in progress. The changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
+<p>The repository is versioned at <code>0.3.0</code> as a private work in progress. The changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
 <ul>
   <li><strong>Today:</strong> 43 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Municipal site and Report a problem patterns, the Error Summary, Date Input and File Upload form primitives, the Saint-Oradoux brand expression layer, Storybook, and this site.</li>
   <li><strong>Before public release:</strong> complete output verification, independent accessibility and parity review for the beta components, CI, and release packaging.</li>
