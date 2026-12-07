@@ -1,0 +1,12 @@
+- group "Supporting documents"
+  - button "Supporting documents" value "No file chosen"
+  - button "Choose files"
+  - list
+    - listitem [level=1]
+      - text "permit-application.pdf"
+      - button "Remove permit-application.pdf"
+    - listitem [level=1]
+      - text "site-photo.png"
+      - button "Remove site-photo.png"
+  - paragraph [live=polite]
+  - paragraph [live=polite]

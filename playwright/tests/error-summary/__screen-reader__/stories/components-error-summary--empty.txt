@@ -1,0 +1,4 @@
+- alert "There is a problem" [live=assertive]
+  - paragraph
+    - text "There is a problem"
+  - list

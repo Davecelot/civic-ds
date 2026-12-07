@@ -6,7 +6,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { layout } from './layout.mjs';
+import { layout, statusBadge, icons, pagehead } from './layout.mjs';
+import { EXAMPLES } from './examples.mjs';
 import { loadRegistry, storybookDocUrl } from './data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -32,7 +33,7 @@ function list(items, className = '') {
 
 function table(caption, headers, rows) {
   if (rows.length === 0) return '';
-  return `<table>
+  return `<div class="table-scroll"><table>
   <caption>${caption}</caption>
   <thead>
     <tr>${headers.map((h) => `<th scope="col">${h}</th>`).join('')}</tr>
@@ -45,7 +46,7 @@ ${rows
   )
   .join('\n')}
   </tbody>
-</table>`;
+</table></div>`;
 }
 
 function sections(props) {
@@ -79,12 +80,23 @@ async function loadContract(entry) {
   return JSON.parse(await readFile(file, 'utf8'));
 }
 
+export function preview(slug) {
+  const example = EXAMPLES[slug];
+  if (!example) return '';
+  if (example.note) return `<p class="notice">${esc(example.note)}</p>`;
+  const live = example.stage ? `<div class="preview__stage">${example.html}</div>` : example.html;
+  return `<section class="preview" aria-label="Live example">
+<div class="preview__canvas">${live}</div>
+<details class="preview__code"><summary>Show the markup</summary><pre><code>${esc(example.html)}</code></pre></details>
+</section>`;
+}
+
 function whenToUse(contract) {
   const use = (contract.aiHints?.useCases ?? []).map(
-    (u) => `<strong>${esc(u.when)}</strong> — ${esc(u.use)}`,
+    (u) => `<strong>${esc(u.when)}:</strong> ${esc(u.use)}`,
   );
   const avoid = (contract.aiHints?.antiPatterns ?? []).map(
-    (a) => `<strong>${esc(a.pattern)}</strong>${a.why ? ` — ${esc(a.why)}` : ''}`,
+    (a) => `<strong>${esc(a.pattern)}</strong>${a.why ? `: ${esc(a.why)}` : ''}`,
   );
   if (use.length === 0 && avoid.length === 0) return '';
   return `
@@ -149,7 +161,7 @@ export async function componentPage(entry) {
           .filter(([k]) => k !== 'reason')
           .map(([k, v]) => `${k}=${v}`)
           .join(', '),
-      )}</code> — ${esc(x.reason ?? '')}`,
+      )}</code>: ${esc(x.reason ?? '')}`,
   );
   const variantsHtml =
     variantLists.length || excluded.length
@@ -174,7 +186,7 @@ ${excluded.length ? `<h3>Excluded combinations</h3>${list(excluded)}` : ''}
     a11yBits.push(`<p><strong>Target size:</strong> ${esc(a.targetSize)}</p>`);
   }
   const keyboard = Object.entries(a.keyboard ?? {}).map(
-    ([key, behavior]) => `<code>${esc(key)}</code> — ${esc(behavior)}`,
+    ([key, behavior]) => `<code>${esc(key)}</code>: ${esc(behavior)}`,
   );
   const aria = (a.aria ?? []).map(esc);
   const wcag = (a.wcag ?? []).map((c) => `<code>${esc(c)}</code>`);
@@ -191,18 +203,26 @@ ${wcag.length ? `<h3>WCAG criteria referenced</h3>${list(wcag)}` : ''}
     ? `<p><strong>Depends on:</strong> ${deps.join(', ')}</p>`
     : '';
 
+  const slug = slugFor(entry.tag);
   const content = `
-<h1>${esc(contract.component)} <code>${esc(contract.tag)}</code></h1>
-<p>
-  <span class="status status-${esc(contract.status)}">${esc(contract.status)}</span>
-  Tier ${esc(entry.tier)} · version ${esc(contract.version ?? '—')} ·
-  ${(contract.platforms ?? []).map((p) => esc(p)).join(', ')}
+${pagehead({
+  eyebrow: `Component · ${esc(contract.tag)}`,
+  title: esc(contract.component),
+  lead: esc(contract.summary),
+})}
+<p class="meta-row">
+  ${statusBadge(contract.status)}
+  <code>&lt;${esc(contract.tag)}&gt;</code>
+  <span>Tier ${esc(entry.tier)} · version ${esc(contract.version ?? '—')}</span>
 </p>
-<p class="notice">This page is generated from the component contract
-(<code>spec/components/${esc(path.basename(entry.path))}/contract.json</code>) and
-<code>spec/registry.json</code>. It is generated documentation and may be expanded later; the
-authoritative interactive reference is the <a href="${esc(storybookUrl)}">Storybook docs story</a>.</p>
-<p><strong>Purpose:</strong> ${esc(contract.summary)}</p>
+<p class="link-row">
+  <civic-button variant="tertiary" size="small" href="${esc(storybookUrl)}">Open in Storybook ${icons.external}</civic-button>
+  <civic-button variant="ghost" size="small" href="/components/">All components</civic-button>
+</p>
+${preview(slug)}
+<p class="notice">This page is generated from <code>spec/components/${esc(path.basename(entry.path))}/contract.json</code> and
+<code>spec/registry.json</code>. The <a href="${esc(storybookUrl)}">Storybook docs story</a> is the
+authoritative interactive reference.</p>
 ${dependsHtml}
 
 <h2>Props</h2>
@@ -226,8 +246,8 @@ ${whenToUse(contract)}
 
   return layout({
     title: `${contract.component} (${contract.tag})`,
-    description: `${contract.component} — ${esc(contract.summary ?? '')}`,
-    active: '/components/',
+    description: `${contract.component}: ${esc(contract.summary ?? '')}`,
+    active: `/components/${slug}/`,
     content,
   });
 }

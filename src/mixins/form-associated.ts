@@ -23,7 +23,7 @@ export declare abstract class FormAssociatedElement {
   protected readonly internals: ElementInternals;
   protected get isDisabled(): boolean;
   protected syncFormState(): void;
-  protected abstract formValue(): string | null;
+  protected abstract formValue(): string | FormData | null;
   protected abstract formReset(): void;
   protected abstract formStateRestore(state: string | File | FormData | null): void;
   protected abstract validationAnchor(): ValidationAnchor | null | undefined;
@@ -73,7 +73,8 @@ export const FormAssociated = <T extends Constructor<LitElement>>(superClass: T)
       return this.disabled || this.formDisabled;
     }
 
-    protected abstract formValue(): string | null;
+    // string for the plain controls, FormData for file-bearing ones (FileUpload, Q1).
+    protected abstract formValue(): string | FormData | null;
     protected abstract formReset(): void;
     protected abstract formStateRestore(state: string | File | FormData | null): void;
     protected abstract validationAnchor(): ValidationAnchor | null | undefined;

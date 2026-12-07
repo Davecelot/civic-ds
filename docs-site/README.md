@@ -4,8 +4,10 @@ Static documentation site for Civic DS. Separate from Storybook; links to it.
 
 ## Stack
 
-- **Zero dependencies** — plain Node.js (ES modules). No install step, no framework, no trackers, no third-party fonts or CDN assets. Chosen over Astro to keep the toolchain minimal; pages are HTML strings rendered from a shared layout module.
-- Pages are generated at build time from `src/pages/*.mjs`; the component index and one page per registered component are generated from `spec/registry.json` and each `spec/components/<name>/contract.json`, and the pattern list from `src/patterns/permit-journey/pattern.json`.
+- **Dogfoods the library (SB-0131, proposed)** — the build copies `generated/css/tokens.css`, `generated/css/fonts.css` and the library bundle `dist/sketchbook.js` into `dist/assets/`, so the site uses the real Saint-Oradoux tokens, IBM Plex and `civic-*` components (Sidebar shell, Command-in-Dialog search, Toggle theme switch, live component previews). Run the root `npm run build` first; the docs build stops with a message if the bundle is missing.
+- Still no framework and no npm dependencies of its own: plain Node.js (ES modules), pages are HTML strings rendered from a shared layout module. Content is server-rendered and readable without JavaScript; components enhance it.
+- Fonts currently load from Google Fonts through `fonts.css`. Self-hosting IBM Plex (`typography.source.kind: local`) is the recorded follow-up.
+- Pages are generated at build time from `src/pages/*.mjs`. The component index and one page per component come from `spec/registry.json` and each `spec/components/<name>/contract.json`. Patterns come from `harness/kits/index.json`. The Saint-Oradoux showcase (`/showcase/`) is rendered from the same module as the `Patterns/Municipal Site` Storybook stories (SB-0132).
 
 ## Commands
 
@@ -19,11 +21,14 @@ Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `http://localhost:6
 
 ## Layout
 
-- `build.mjs` / `serve.mjs` — build and dev server scripts (no dependencies)
-- `src/layout.mjs` — shared HTML shell: skip link, landmarks, system-font stylesheet with logical properties (RTL-ready), dark mode, reduced-motion support
-- `src/data.mjs` — loads `spec/registry.json` and the Permit Journey `pattern.json`
-- `src/component-page.mjs` — per-component page generator; builds `/components/<slug>/` pages from each `spec/components/<name>/contract.json`
-- `src/pages/` — homepage, generated components/patterns pages, and content pages
+- `build.mjs` / `serve.mjs` — build and dev server scripts
+- `src/layout.mjs` — shared HTML shell: skip link, landmarks, sidebar navigation, search dialog, theme toggle; styles use semantic tokens with logical properties (RTL-ready) and reduced-motion support
+- `src/client/site.js` — the only client script: theme persistence, ⌘K / Ctrl+K / `/` search shortcut, select navigation
+- `src/kit-loader.mjs` — Node hooks so the build can import pattern kits that use `.css` and `?raw` imports
+- `src/examples.mjs` — live preview markup for every component page
+- `src/data.mjs` — loads `spec/registry.json` and pattern kits from `harness/kits/index.json`
+- `src/component-page.mjs` — per-component page generator; builds `/components/<slug>/` pages from each contract
+- `src/pages/` — homepage, brand, showcase, generated components/patterns pages, and content pages
 - `dist/` — generated output (gitignored)
 
 ## Status

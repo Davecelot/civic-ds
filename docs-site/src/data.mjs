@@ -34,17 +34,22 @@ export function registryByTag(registry) {
 export async function loadPatterns() {
   const registry = await loadRegistry();
   const byTag = registryByTag(registry);
-  const patternRoot = path.join(root, 'src', 'patterns', 'permit-journey');
-  const raw = JSON.parse(await readFile(path.join(patternRoot, 'pattern.json'), 'utf8'));
-  const readme = await readFile(path.join(patternRoot, 'README.md'), 'utf8');
-  // Drop the duplicated top heading and intro paragraph (the page has its own
-  // h1 and summary from pattern.json) and the trailing "## States" section
-  // (states are rendered from pattern.json instead).
-  const readmeBody = readme
-    .replace(/^# .*?\n\n.*?\n\n/s, '')
-    .replace(/\n## States\n[\s\S]*$/, '\n');
-  return [
-    {
+  const { kits } = JSON.parse(await readFile(path.join(root, 'harness', 'kits', 'index.json'), 'utf8'));
+  const patterns = [];
+  for (const kit of kits) {
+    const patternRoot = path.join(root, kit.path);
+    let raw;
+    let readme;
+    try {
+      raw = JSON.parse(await readFile(path.join(patternRoot, 'pattern.json'), 'utf8'));
+      readme = await readFile(path.join(patternRoot, 'README.md'), 'utf8');
+    } catch {
+      continue; // listed in the catalog but not installed in src/patterns
+    }
+    // The page has its own h1 and summary (pattern.json) and renders states from
+    // pattern.json, so drop the README's title, intro paragraph and States section.
+    const readmeBody = readme.replace(/^# .*?\n\n.*?\n\n/s, '').replace(/\n## States\n[\s\S]*$/, '\n');
+    patterns.push({
       name: raw.name,
       summary: raw.summary,
       components: (raw.components ?? []).map((tag) => byTag.get(tag) ?? { tag }),
@@ -52,9 +57,10 @@ export async function loadPatterns() {
       a11y: raw.a11y ?? [],
       states: raw.states ?? [],
       readmeHtml: markdownToHtml(readmeBody),
-      slug: 'permit-journey',
-      href: `/patterns/${raw.name.toLowerCase().replace(/\s+/g, '-')}/`,
-      storybookHref: storybookDocUrl('patterns', 'Permit Journey'),
-    },
-  ];
+      slug: kit.id,
+      href: `/patterns/${kit.id}/`,
+      storybookHref: storybookDocUrl('patterns', raw.name),
+    });
+  }
+  return patterns;
 }

@@ -1,0 +1,119 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Contact" [current=page]
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Contact the town hall" [disabled]
+  - heading "Contact the town hall" [level=1]
+  - paragraph
+    - text "Write to us, call during opening hours, or come to the counter. We reply to messages within five working days."
+  - region "Send a message"
+    - heading "Send a message" [level=2]
+    - status [live=polite]
+      - text "Demonstration form"
+      - text "This form is part of a fictional site. It does not send or store anything."
+    - form
+      - group "About you"
+        - Legend
+          - text "About you"
+        - text "Full name"
+        - textbox "Full name" [required]
+        - paragraph [live=polite]
+        - text "Email address"
+        - textbox "Email address" [required] desc "We only use it to reply to you."
+        - paragraph
+          - text "We only use it to reply to you."
+        - paragraph [live=polite]
+      - group "Your message"
+        - Legend
+          - text "Your message"
+        - text "Topic"
+        - combobox "Topic" [expanded=false] value "Choose a topic"
+          - MenuListPopup
+            - option "Choose a topic" [selected]
+            - option "Roads and paths"
+            - option "Water supply"
+            - option "Village hall booking"
+            - option "School and canteen"
+            - option "Something else"
+        - paragraph [live=polite]
+        - text "Message"
+        - textbox "Message" [required] desc "Say where and when, if it is about a place."
+        - paragraph
+          - text "Say where and when, if it is about a place."
+        - paragraph [live=polite]
+        - checkbox "Send me a copy of this message" [checked=false]
+        - paragraph [live=polite]
+      - button "Send message"
+  - complementary "Other ways to reach us"
+    - heading "Other ways to reach us" [level=2]
+    - list
+      - listitem [level=1]
+        - strong
+          - text "Phone"
+        - text "00 00 00 00 00, during opening hours"
+      - listitem [level=1]
+        - strong
+          - text "Email"
+        - text "contact@example.org"
+      - listitem [level=1]
+        - strong
+          - text "Address"
+        - text "Town hall, Place du Muret"
+    - text "Opening hours"
+    - text "Place du Muret. The office is closed on public holidays."
+    - DescriptionList
+      - term "Monday"
+      - definition
+        - text "9:00–12:00 and 14:00–17:00"
+      - term "Tuesday"
+      - definition
+        - text "9:00–12:00"
+      - term "Wednesday"
+      - definition
+        - text "Closed"
+      - term "Thursday"
+      - definition
+        - text "9:00–12:00 and 14:00–17:00"
+      - term "Friday"
+      - definition
+        - text "9:00–12:00"
+    - text "00 00 00 00 00"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "Place du Muret"
+    - text "Phone 00 00 00 00 00"
+    - text "contact@example.org"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

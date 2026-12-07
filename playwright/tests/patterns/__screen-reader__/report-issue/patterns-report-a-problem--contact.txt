@@ -1,0 +1,44 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Your contact details" [level=1]
+    - paragraph
+      - text "Step 4 of the report, so the demo team can ask follow-up questions."
+  - group "Your contact details"
+    - Legend
+      - text "Your contact details"
+    - text "Your name"
+    - textbox "Your name" desc "First and last name, as it should appear in the report."
+    - paragraph
+      - text "First and last name, as it should appear in the report."
+    - paragraph [live=polite]
+    - text "Email address"
+    - textbox "Email address" desc "We send the reference and follow-up questions here."
+    - paragraph
+      - text "We send the reference and follow-up questions here."
+    - paragraph [live=polite]
+    - checkbox "Text updates" [checked=false] desc "Optional progress updates by text message to the number you give."
+    - paragraph
+      - text "Optional progress updates by text message to the number you give."
+    - paragraph [live=polite]
+    - checkbox "Send this report without contact details" [checked=false] desc "The report is still triaged, but the demo team cannot ask questions or tell you the outcome."
+    - paragraph
+      - text "The report is still triaged, but the demo team cannot ask questions or tell you the outcome."
+    - paragraph [live=polite]
+  - link "Back to the details"
+  - link "Continue to check answers"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

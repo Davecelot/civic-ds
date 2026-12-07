@@ -1,0 +1,12 @@
+- alert "There is a problem, You need to fix 2 fields." [live=assertive]
+  - paragraph
+    - text "There is a problem"
+  - paragraph
+    - text "You need to fix 2 fields."
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter your name"
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter an email address"

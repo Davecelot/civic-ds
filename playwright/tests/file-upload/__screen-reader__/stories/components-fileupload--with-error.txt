@@ -1,0 +1,6 @@
+- group "Supporting documents" [invalid=true]
+  - button "Supporting documents" [invalid=true] value "No file chosen" desc "Files are too large."
+  - button "Choose file"
+  - paragraph [live=polite]
+    - text "Files are too large."
+  - paragraph [live=polite]

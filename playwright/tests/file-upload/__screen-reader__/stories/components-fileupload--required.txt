@@ -1,0 +1,7 @@
+- group "Supporting documents" [invalid=true]
+  - button "Supporting documents" [invalid=true] value "No file chosen" desc "Attach the signed form to continue."
+  - button "Choose file"
+  - paragraph
+    - text "Attach the signed form to continue."
+  - paragraph [live=polite]
+  - paragraph [live=polite]

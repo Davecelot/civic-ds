@@ -2,6 +2,32 @@
   "$description": "Kit catalog: page patterns composed only of system components and semantic tokens. Check K1 keeps this list in step with src/patterns.",
   "kits": [
     {
+      "id": "municipal-site",
+      "title": "Municipal site",
+      "summary": "A complete fictional municipal website for the Saint-Oradoux demonstration brand composed from existing components: home with search, popular tasks, news, opening hours and events; a services index; news list and article; council members, meetings and questions; a contact form; and an accessibility statement, all under one branded header and footer with a visible demonstration notice.",
+      "path": "src/patterns/municipal-site",
+      "components": [
+        "accordion",
+        "alert",
+        "avatar",
+        "badge",
+        "breadcrumb",
+        "button",
+        "card",
+        "checkbox",
+        "field",
+        "input",
+        "item",
+        "native-select",
+        "pagination",
+        "separator",
+        "summary-list",
+        "table",
+        "textarea",
+        "typography"
+      ]
+    },
+    {
       "id": "permit-journey",
       "title": "Permit journey",
       "summary": "A fictional municipal permit journey composed from existing components: home with top tasks, service discovery with search and an empty state, service detail with fees and actions, then eligibility checker, sign-in handoff, application form with a deferred file-upload stub, check answers, payment handoff and confirmation, with journey position shown in a Stepper.",
@@ -25,6 +51,30 @@
         "summary-list",
         "table",
         "tabs",
+        "textarea",
+        "typography"
+      ]
+    },
+    {
+      "id": "report-issue",
+      "title": "Report a problem",
+      "summary": "A fictional municipal “Report a problem” journey composed from existing components: a service overview with the shared service-content anatomy, category chooser, location, details with an accessible native photo upload (and an upload-error state), contact details, check answers, confirmation with a reference, tracking status, and a paused state with a disabled submit and a readable reason. Every page ends contact/help → related services → a three-level page-feedback question.",
+      "path": "src/patterns/report-issue",
+      "components": [
+        "alert",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "field",
+        "input",
+        "item",
+        "native-select",
+        "radio-group",
+        "separator",
+        "stepper",
+        "summary-list",
+        "table",
         "textarea",
         "typography"
       ]

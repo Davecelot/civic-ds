@@ -1,0 +1,7 @@
+- group "Supporting documents"
+  - button "Supporting documents" value "No file chosen" desc "PDF or PNG up to 10 MB."
+  - button "Choose file"
+  - paragraph
+    - text "PDF or PNG up to 10 MB."
+  - paragraph [live=polite]
+  - paragraph [live=polite]

@@ -1,0 +1,46 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Where is the problem?" [level=1]
+    - paragraph
+      - text "Step 2 of the report. Be as precise as you can."
+  - group "Where is the problem?"
+    - Legend
+      - text "Where is the problem?"
+    - text "Street address or nearest building"
+    - textbox "Street address or nearest building" desc "For example “12 Example Street” or “outside the demo bakery”."
+    - paragraph
+      - text "For example “12 Example Street” or “outside the demo bakery”."
+    - paragraph [live=polite]
+    - text "Extra location detail (optional)"
+    - textbox "Extra location detail (optional)" desc "Kerb side, park entrance, lamp column number — anything that narrows it down."
+    - paragraph
+      - text "Kerb side, park entrance, lamp column number — anything that narrows it down."
+    - paragraph [live=polite]
+    - text "Demo ward"
+    - combobox "Demo ward" [expanded=false] value "Saint-Oradoux centre" desc "Leave on the default if you are not sure."
+      - MenuListPopup
+        - option "Saint-Oradoux centre" [selected]
+        - option "Les Moulins"
+        - option "Le Claix"
+        - option "Beaulieu"
+    - paragraph
+      - text "Leave on the default if you are not sure."
+    - paragraph [live=polite]
+  - link "Back to the category"
+  - link "Continue to details"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

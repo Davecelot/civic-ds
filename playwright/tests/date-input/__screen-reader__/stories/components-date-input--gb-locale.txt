@@ -1,0 +1,8 @@
+- group "Date of birth"
+  - text "Day"
+  - textbox "Day"
+  - text "Month"
+  - textbox "Month"
+  - text "Year"
+  - textbox "Year"
+  - paragraph [live=polite]

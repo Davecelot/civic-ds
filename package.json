@@ -1,6 +1,6 @@
 {
   "name": "civic-ds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -85,7 +85,7 @@
     "@storybook/addon-a11y": "10.6.7",
     "@storybook/addon-docs": "10.6.7",
     "@storybook/web-components-vite": "10.6.7",
-    "@usesketchbook/cli": "^0.12.0",
+    "@usesketchbook/cli": "^0.12.1",
     "axe-core": "4.14.1",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",

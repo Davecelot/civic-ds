@@ -3,9 +3,58 @@
 Design-system decisions for this project, newest first (harness format). Accepted decisions are read-only; change one by adding a new entry that supersedes it. Entries listed under "Inherited from Sketchbook" are defaults this project started from: they are copied in when a component that cites them is installed, with their own ids. Number your own entries from SB-0127 on.
 
 ## Index
+- Brand and outputs: SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0130, SB-0129
-- Components: SB-0128, SB-0127
+- Components: SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
+
+---
+
+### SB-0136 · 2026-12-07 · Add FileUpload
+**Status:** proposed
+**Context:** Civic forms need file attachments (permit evidence, photos). No existing component covers selection; upload transport is not a design-system concern.
+**Decision:** PROPOSAL: add FileUpload (spec/components/file-upload/) as one element, `civic-file-upload`: a labelled dropzone around a visually hidden but focusable native file input (the tab stop and picker), a drag-and-drop affordance that sets the same value, `selection` single/multiple, a built-in removable file list (role=list, rows listitem, per-row "Remove <file name>" buttons), `accept` forwarded and mirrored as guidance, a trigger slot for an extra pick control, and polite status announcements for selection count and removals. It holds the form value through the FormAssociated mixin as a FormData of files (mixin `formValue()` widens to string|FormData|null) and sets a customError so invalid or missing-required files block submission. It never performs uploads itself.
+**Why:** PROPOSAL: native-first selection keeps keyboard access free (SB-0007); slots keep Button as the single control implementation; form association matches Input's rules (SB-0009).
+**Watch out:** PROPOSAL: the dropzone itself carries no widget role; drag-and-drop has no keyboard equivalent by design (the picker is the keyboard path). Open questions: FormData form value (Q1), hiding the drawn browse action (Q2), status wording (Q3), built-in size/type validation (Q4, recommended consumer-side).
+
+### SB-0135 · 2026-12-07 · Add DateInput
+**Status:** proposed
+**Context:** Civic forms need known dates (date of birth, permit dates) entered quickly without locale guessing or a picker as the only path.
+**Decision:** PROPOSAL: add DateInput (spec/components/date-input/) as one element, `civic-date-input`: a labelled group (role=group) of three native text inputs (inputmode=numeric, maxlengths 2/2/4, auto-advance on maxlength) in locale order, with drawn aria-hidden separators, built-in Day/Month/Year sub-labels resolved from the locale, ISO `yyyy-mm-dd` value model, min/max bounds checked once the date is complete, and FormAssociated participation with a customError for incomplete-under-required, errorMessage and out-of-range dates. Field order never re-orders mid-edit.
+**Why:** PROPOSAL: three visible parts make the format explicit and keyboard-friendly (GOV.UK pattern); native text inputs avoid type=date's variable picker and number-input leading-zero problems; the FormAssociated mixin already covers value, validity, reset and disable (SB-0009).
+**Watch out:** PROPOSAL: no picker and no animation; ArrowUp/Down stepping and Backspace-to-previous are proposals (Q2). Open questions: sub-label source and override (Q1), locale order fixed at first render (Q3), range validation path (Q4).
+
+### SB-0134 · 2026-12-07 · Add ErrorSummary
+**Status:** proposed
+**Context:** After a failed submit on a multi-field form, inline errors alone leave keyboard and screen-reader users without a place to land.
+**Decision:** PROPOSAL: add ErrorSummary (spec/components/error-summary/) as one element, `civic-error-summary`: a focusable block (role=alert, tabindex=-1) with a drawn heading (default "There is a problem"), optional description and a shadow list (role=list) whose items are consumer `<li>` links to each invalid field — one link per invalid field, never per error message. The component builds no links and performs no focus forwarding: ID references must not be invented across shadow roots (SB-0009); the documented recipe is light-DOM fragment links for native controls and app-driven focus() on form-associated control hosts.
+**Why:** PROPOSAL: slots keep the link implementation in Button/native anchors (SB-0006, SB-0115 safeHref); role=alert gives the announcement when the summary is filled after a failed submit.
+**Watch out:** PROPOSAL: the heading level (ElementInternals level 2) is an open question (Q1); focus forwarding stays app-owned (Q3); no animations; form-adjacent, not form-associated.
+
+### SB-0133 · 2026-12-05 · Brand expression layer over unchanged foundations
+**Status:** proposed
+**Context:** The Saint-Oradoux brand ("Stone and Moor") exists only as foundations: colour, type, spacing, radius. There is no wordmark, motif, imagery guidance or voice, so every surface looks like an unbranded component sheet.
+**Decision:** Add a brand expression layer in `brand/`: an original wordmark and geometric mark (moor horizon over stone courses), one repeatable stone-course motif, imagery rules and a plain-language voice. Artwork uses `currentColor` and token variables only. Foundations in `brand.config.json` do not change. The identity stays original and unofficial: no arms, seals, flags, shields or government marks, and no gradients.
+**Why:** A design system for small communities has to show that one modest commune can look distinctive by changing brand assets, not components.
+**Watch out:** The mark must not drift toward heraldry: no shield outline, crown or quartering. Any recolouring goes through tokens, never through literal fills in the SVG.
+
+---
+
+### SB-0132 · 2026-12-05 · Saint-Oradoux demonstration site as the reference showcase
+**Status:** proposed
+**Context:** Permit Journey shows a service flow, but nothing shows a whole municipal website: home, news, council, contact and accessibility statement under one header and footer.
+**Decision:** Add the `municipal-site` kit (`src/patterns/municipal-site/`), composed only of existing components and semantic tokens. Its pages render in Storybook (Showcase/Saint-Oradoux) and as static pages at `/showcase/` on the docs site from one shared template module. Every page carries a visible "Fictional demonstration — not an official site" notice. All content is synthetic.
+**Why:** Adopters judge a system by a realistic page, and both outputs need to render the same source so they cannot drift.
+**Watch out:** Gaps found while composing (site header, footer, link) are recorded as proposals in the kit README and do not become ad-hoc components. New components still pass the planning gate. Recheck the municipality's website status before any public promotion (MUNICIPALITY-DECISION).
+
+---
+
+### SB-0131 · 2026-12-05 · The docs site dogfoods the library
+**Status:** proposed
+**Context:** The docs site hard-coded its own palette, used system fonts and shipped no JavaScript, so it never showed the brand or the components. SB-0101, SB-0102 and SB-0103 added Sidebar, Dialog and Command for the docs site, but it never used them.
+**Decision:** The docs site loads the generated `fonts.css` and `tokens.css` and the library bundle (`dist/sketchbook.js`). It styles itself with semantic token variables only, uses Sidebar for navigation and Command inside Dialog for search, and renders live component previews. Content stays server-rendered HTML, so every page is readable without JavaScript and components only enhance it. This supersedes the "zero JS, system fonts" stance in `docs-site/README.md`. Fonts keep `typography.source.kind: google` for now. Self-hosting IBM Plex (OFL) through `kind: local` is the recommended follow-up so the site makes no third-party requests.
+**Why:** Documentation that uses the library proves the library, and catches token and component regressions on a real site.
+**Watch out:** `npm run docs:build` now needs a current `dist/` (`npm run build`). The Google Fonts request is a privacy cost for a civic site until fonts are self-hosted.
 
 ---
 

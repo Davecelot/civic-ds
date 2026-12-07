@@ -1,0 +1,237 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "The heading prop; the block reads \"<heading>, <description>, list of N items\". Deviation logged during build: role=alert is named from the author, not from its contents, so the host carries ElementInternals.ariaLabel = \"<heading>, <description>\" (description only when set); an authored aria-label always wins.",
+      "announcements": [
+        "role=alert announces the summary assertively when it is inserted with items or its items change; insert it empty and fill it, or render it with the page, for the change to be announced"
+      ],
+      "aria": [
+        "host role=alert set before the first render; an authored role attribute wins",
+        "host tabindex=-1: reachable by programmatic focus only, never in the Tab order",
+        "the host's accessible name comes from ElementInternals.ariaLabel ('<heading>, <description>'); role=alert is named from the author, not its contents, and an authored aria-label wins (deviation logged during build)",
+        "the shadow list has role=list; items are light-DOM <li> children, so list semantics span the boundary without IDs",
+        "item links keep their own semantics and names; the component never forwards aria-labelledby or aria-describedby across shadow roots (SB-0009)",
+        "the heading is drawn text; whether it exposes a heading level is Q1 (proposal: ElementInternals level 2)"
+      ],
+      "contrast": [
+        {
+          "bg": "error-summary.bg",
+          "fg": "error-summary.heading.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "error-summary.bg",
+          "fg": "error-summary.description.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "error-summary.bg",
+          "fg": "error-summary.item.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "error-summary.bg",
+          "fg": "error-summary.border",
+          "kind": "ui"
+        }
+      ],
+      "focusRingVisible": "A solid 3px ring when the host is focused programmatically; the ring is the same as Input's (SB-0005).",
+      "formAssociation": {
+        "note": "Not a form control: it reports errors, it does not hold a value.",
+        "value": false
+      },
+      "keyboard": {
+        "Tab": "skips the host (tabindex=-1); the links inside are the tab stops and follow native link behavior",
+        "focus()": "the app focuses the host after a failed submit; focus goes to the host, the screen reader announces the alert, and Tab moves to the first item link"
+      },
+      "missingNameWarning": "Dev-only console warning, once, when heading is empty or the default slot has no <li>.",
+      "native": "Custom element; the shadow list is a native <ul> semantics via role=list",
+      "role": "alert on the host (assertive announcement when the summary is inserted with content or its items change); it is also a focusable region via tabindex=-1",
+      "targetSize": "Not a control; the links inside follow their own components (at least 24px).",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.11",
+        "2.4.4",
+        "3.3.1",
+        "4.1.2",
+        "4.1.3"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "One link per invalid field; the field's own error carries the details",
+          "pattern": "One item per error message rather than per field",
+          "why": "Two links to the same field read as duplicate problems and double the tab stops"
+        },
+        {
+          "alternative": "Summary plus focus moved to it; keep the inline errors too",
+          "pattern": "Inline-only errors with no summary on a long form",
+          "why": "A screen-reader or keyboard user may never reach the errors after submit"
+        },
+        {
+          "alternative": "civic-alert",
+          "pattern": "Using the summary for success or progress messages",
+          "why": "It is role=alert and permanently in error styling"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "error summary",
+        "validation",
+        "form errors",
+        "there is a problem"
+      ],
+      "useCases": [
+        {
+          "use": "civic-error-summary at the top of the form, one item link per invalid field",
+          "when": "A multi-field form failed validation after submit"
+        },
+        {
+          "use": "one summary per page; the links point to the fields on that page",
+          "when": "A long form split across steps"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "root",
+        "notes": "The host: bordered block, role=alert, tabindex=-1 so the app can call focus() on it after a failed submit.",
+        "parent": null,
+        "part": "root",
+        "role": "container"
+      },
+      {
+        "controlledBy": "heading",
+        "name": "heading",
+        "parent": "root",
+        "part": "heading",
+        "role": "text"
+      },
+      {
+        "controlledBy": "description",
+        "name": "description",
+        "optional": true,
+        "parent": "root",
+        "part": "description",
+        "role": "text"
+      },
+      {
+        "name": "items",
+        "notes": "A list (role=list) whose slotted items are consumer-supplied.",
+        "parent": "root",
+        "part": "items",
+        "role": "container"
+      }
+    ],
+    "component": "ErrorSummary",
+    "content": {
+      "default": {
+        "multiple": true,
+        "notes": "One or more <li> elements, each holding one link (a native <a> or civic-button variant=link href) to the offending field. The component does not build the links (Q2).",
+        "required": true
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0005",
+      "SB-0007",
+      "SB-0009",
+      "SB-0011",
+      "SB-0129",
+      "SB-0134"
+    ],
+    "dependsOn": [],
+    "events": {},
+    "openQuestions": [
+      {
+        "id": "Q1",
+        "question": "Does the drawn heading expose a heading level (ElementInternals, level 2) so screen-reader users can jump to the summary by headings?",
+        "recommendation": "Yes, level 2: the summary sits directly under the page h1 in the failure state, as Dialog's title is level 2 and Summary List's group label is level 3. Needs confirmation at review.",
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Does the component build the item links, or only host slotted ones?",
+        "recommendation": "Host only: items are consumer <li> elements holding native anchors (or civic-button variant=link). Building links would need field IDs the component cannot resolve across shadow roots (SB-0009) and would duplicate the link implementation (SB-0006, SB-0115 safeHref stays with the element that renders href).",
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "Should the component forward focus from a clicked item link to the offending field when the link's hash matches a light-DOM id?",
+        "recommendation": "No built-in wiring: the component must not invent ID wiring across shadow boundaries (SB-0009). Documented recipe instead: link to a light-DOM wrapper's id and have the app focus the control (form-associated DS controls are their own focus proxies), or handle the click in the app. Revisit if a real consumer shows the recipe is too heavy.",
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Does the default slot accept a second slot for a custom heading element?",
+        "recommendation": "No: keep the API minimal; the heading prop covers the standard wording. Add a slot only when a consumer needs a real heading element inside the block.",
+        "status": "open"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "description": {
+        "default": "",
+        "note": "Optional text after the heading, for example how many fields need fixing. Hidden while empty.",
+        "type": "text"
+      },
+      "heading": {
+        "default": "There is a problem",
+        "note": "Visible heading and (with the items) the accessible name of the block. Translatable; not drawn as a page heading level unless the consumer places one (Q1).",
+        "reflect": true,
+        "type": "text"
+      }
+    },
+    "states": {
+      "error": {
+        "tokens": [
+          "error-summary.border"
+        ],
+        "trigger": "always: the component exists to report errors"
+      },
+      "focus-visible": {
+        "borderColor": "error-summary.focus-ring.color",
+        "tokens": [
+          "error-summary.focus-ring.color",
+          "error-summary.focus-ring.width"
+        ],
+        "trigger": "the host is focused programmatically after a failed submit (it has no Tab stop)"
+      }
+    },
+    "summary": "A focusable block at the top of a form that announces validation errors and lists a link to each invalid field.",
+    "tag": "civic-error-summary",
+    "tokens": {
+      "error-summary.bg": "{color.card}",
+      "error-summary.border": "{color.destructive}",
+      "error-summary.border-width": "{border-width.default}",
+      "error-summary.description.fg": "{color.muted-foreground}",
+      "error-summary.fg": "{color.card-foreground}",
+      "error-summary.focus-ring.color": "{color.ring}",
+      "error-summary.focus-ring.width": "{focus.ring.width}",
+      "error-summary.font-family": "{font.family.body}",
+      "error-summary.font-size": "{font.size.body}",
+      "error-summary.heading.fg": "{color.card-foreground}",
+      "error-summary.heading.font-size": "{font.size.heading-3}",
+      "error-summary.heading.font-weight": "{font.weight.heading}",
+      "error-summary.heading.line-height": "{font.line-height.heading-3}",
+      "error-summary.item.fg": "{color.primary}",
+      "error-summary.item.font-weight": "{font.weight.label}",
+      "error-summary.line-height": "{font.line-height.body}",
+      "error-summary.list.gap": "{space.stack.tight}",
+      "error-summary.list.margin-top": "{space.stack.snug}",
+      "error-summary.padding-x": "{space.stack.loose}",
+      "error-summary.padding-y": "{space.stack.md}",
+      "error-summary.radius": "{radius.surface}"
+    },
+    "variantMatrix": {
+      "dimensions": {}
+    }
+  },
+  "plan": "# Plan: ErrorSummary (planning gate)\n\nStatus: **draft**. Tests and code start only after approval (planning gate, then test-first). Approval for this wave is recorded under SB-0011, not per-component.\n\n## Scope\n\nBuild `civic-error-summary` as one Lit Web Component per `contract.json`: an `role=alert`, `tabindex=-1` block with a drawn heading, optional description and a shadow list slotting consumer `<li>` links. Tokenized styling, dev warning when heading or items are empty. Out of scope: building links (Q2), any focus forwarding between components (Q3), animations, form association, per-item slots, a second heading element (Q4).\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | `playwright/tests/error-summary/error-summary.behavior.spec.ts` (written first, must fail) |\n| 2 | `src/components/error-summary/ErrorSummary.scss` -> `ErrorSummary.styles.ts` (generated) |\n| 3 | `src/components/error-summary/ErrorSummary.ts`, `index.ts` |\n| 4 | `src/components/error-summary/ErrorSummary.stories.ts` |\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/error-summary/error-summary.behavior.spec.ts`:\n\n1. Role: host has `role=alert` before first render; an authored role attribute wins; `tabindex=\"-1\"` present and the host is not in the Tab order.\n2. Programmatic focus: `host.focus()` focuses the host and the focus-visible ring tokens apply.\n3. Name: accessible name comes from `heading`; `description` text joins the description only when set; empty description leaves no empty region.\n4. List semantics: shadow list has `role=list`; slotted `<li>` items appear as list items in the accessibility tree in DOM order; links inside keep their own roles, names and hrefs.\n5. Empty state: renders with no items (role present) and logs the dev warning once; adding items announces (assert region content exists; live announcement asserted as region text per the Stepper plan's approach).\n6. Content rules: heading and description update from props; no duplicate-item logic in the component (duplicates are a usage concern, asserted in stories only).\n7. Tokens: colors resolve through `--civic-error-summary-*` (no literal colors; check T4); RTL mirrors the flow under `dir=rtl`.\n8. axe clean on default, empty, long-item-text, RTL and programmatic-focus stories.\n\n## Accessibility deviations from the references\n\n- GOV.UK's error summary moves focus to the summary link container itself after a failed submit; here the app owns that focus call and the component only guarantees `tabindex=-1` and the `role=alert` announcement (Q3). Same user outcome, no ID wiring across shadow roots (SB-0009).\n- GOV.UK links are red/bold; the contract uses the `primary` link color with weight `label` for AA contrast on the card surface (logged in contrast entries, not drift until built).\n- Heading level through ElementInternals is a proposal (Q1); needs confirmation at review.\n\n## Open questions (recommendation first)\n\n- Q1 heading level — recommendation: level 2 via ElementInternals; needs confirmation.\n- Q2 slotted vs built links — recommendation: slotted only (SB-0009, SB-0006, SB-0115).\n- Q3 built-in focus forwarding — recommendation: none; documented recipe; revisit with a real consumer.\n- Q4 heading slot — recommendation: none this slice."
+}

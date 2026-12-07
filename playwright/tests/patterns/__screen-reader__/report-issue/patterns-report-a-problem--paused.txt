@@ -1,0 +1,30 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Reporting is paused" [level=1]
+    - paragraph
+      - text "The demo service is not accepting new reports right now."
+  - alert [live=assertive]
+    - text "This service is paused"
+    - text "New reports are not accepted while the demo service is paused, so the send button is switched off. Existing reports keep their references and can still be tracked. Please try again after the pause ends."
+  - region "Why it is paused"
+    - heading "Why it is paused" [level=2]
+    - paragraph
+      - text "The demo incident desk is at capacity. This text is the readable reason for the disabled submit action."
+  - button "Send a report" [disabled]
+  - link "Track an existing report"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

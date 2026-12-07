@@ -1,0 +1,8 @@
+- group "Date of birth"
+  - text "Month"
+  - textbox "Month" [readonly] value "01"
+  - text "Day"
+  - textbox "Day" [readonly] value "31"
+  - text "Year"
+  - textbox "Year" [readonly] value "1990"
+  - paragraph [live=polite]

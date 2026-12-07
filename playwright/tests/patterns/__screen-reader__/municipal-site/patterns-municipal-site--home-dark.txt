@@ -1,0 +1,139 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse" [current=page]
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - region "What do you need from the town hall?"
+    - heading "What do you need from the town hall?" [level=1]
+    - paragraph
+      - text "Book the hall, report a fallen branch, check bin days or apply for a permit. Online at any time, or at the counter on Place du Muret."
+    - search "Site"
+      - text "Search the site"
+      - searchbox "Search the site"
+      - paragraph [live=polite]
+      - link "Search"
+  - region "Popular tasks"
+    - heading "Popular tasks" [level=2]
+    - link "All services"
+    - list
+      - listitem [level=1]
+        - link "Book the village hall"
+        - text "Check free dates and reserve the salle des fêtes."
+      - listitem [level=1]
+        - link "Report a problem on a road"
+        - text "Potholes, fallen branches, broken lights."
+      - listitem [level=1]
+        - link "Bin and recycling days"
+        - text "Collection calendar for each hamlet."
+      - listitem [level=1]
+        - link "Apply for a building permit"
+        - text "Sheds, extensions, terraces and fences."
+      - listitem [level=1]
+        - link "Register to vote"
+        - text "Join the electoral roll before 31 December."
+      - listitem [level=1]
+        - link "School canteen and transport"
+        - text "Enrol, pay and see this term’s menus."
+  - region "News"
+    - heading "News" [level=2]
+    - link "All news"
+    - list
+      - listitem [level=1]
+        - time
+          - text "2 December 2026"
+        - text "Works"
+        - heading "Rue du Muret reopens after wall repairs" [level=3]
+          - link "Rue du Muret reopens after wall repairs"
+        - paragraph
+          - text "The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions."
+      - listitem [level=1]
+        - time
+          - text "26 November 2026"
+        - text "Community"
+        - heading "Winter market moves indoors" [level=3]
+          - link "Winter market moves indoors"
+        - paragraph
+          - text "From December the Saturday market runs in the village hall, 9:00 to 12:30."
+      - listitem [level=1]
+        - time
+          - text "18 November 2026"
+        - text "Council"
+        - heading "Summary of the November council meeting" [level=3]
+          - link "Summary of the November council meeting"
+        - paragraph
+          - text "Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed."
+  - complementary "Visit us"
+    - heading "Visit us" [level=2]
+    - text "Town hall opening hours"
+    - text "Place du Muret. The office is closed on public holidays."
+    - DescriptionList
+      - term "Monday"
+      - definition
+        - text "9:00–12:00 and 14:00–17:00"
+      - term "Tuesday"
+      - definition
+        - text "9:00–12:00"
+      - term "Wednesday"
+      - definition
+        - text "Closed"
+      - term "Thursday"
+      - definition
+        - text "9:00–12:00 and 14:00–17:00"
+      - term "Friday"
+      - definition
+        - text "9:00–12:00"
+    - text "00 00 00 00 00"
+  - region "What’s on"
+    - heading "What’s on" [level=2]
+    - list
+      - listitem [level=1]
+        - time
+          - text "12"
+          - text "Dec"
+        - text "Winter market"
+        - text "Saturday · Village hall · 9:00–12:30"
+      - listitem [level=1]
+        - time
+          - text "16"
+          - text "Dec"
+        - text "Council meeting, open to the public"
+        - text "Wednesday · Council room · 20:00"
+      - listitem [level=1]
+        - time
+          - text "9"
+          - text "Jan"
+        - text "New Year gathering"
+        - text "Saturday · Village hall · 18:00 · All residents welcome"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "Place du Muret"
+    - text "Phone 00 00 00 00 00"
+    - text "contact@example.org"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

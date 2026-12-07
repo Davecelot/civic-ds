@@ -1,35 +1,52 @@
 /**
  * Minimal Markdown-to-HTML renderer for the docs site.
  * Zero-dependency, and only handles the constructs used by the pattern READMEs:
- * h1/h2 headings, paragraphs, unordered lists, `inline code`, links, and <em>.
+ * headings, paragraphs, unordered lists, pipe tables, `inline code`, links,
+ * <strong> and <em>.
  * Escapes HTML in source text so pattern content cannot inject markup.
  */
 
 const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Escape first, then turn `code`, [text](href) and *em* back into markup.
+/** Escape first, then turn `code`, [text](href), **strong** and *em* back into markup.
  * A single pass so `*` inside inline code is not mistaken for emphasis. */
 const inline = (text) =>
   escapeHtml(text).replace(
-    /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*([^*]+)\*/g,
-    (_, code, linkText, linkHref, em) =>
+    /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g,
+    (_, code, linkText, linkHref, strong, em) =>
       code !== undefined
         ? `<code>${code}</code>`
         : linkText !== undefined
-          ? `<a href="${linkHref}">${linkText}</a>`
-          : `<em>${em}</em>`,
+          ? `<a href="${/^(https?:|mailto:|\/|#|\.)/i.test(linkHref) ? linkHref : '#'}">${linkText}</a>`
+          : strong !== undefined
+            ? `<strong>${strong}</strong>`
+            : `<em>${em}</em>`,
   );
+
+const cells = (line) => line.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
 export function markdownToHtml(markdown) {
   const blocks = [];
   let list = null;
   let paragraph = [];
+  let table = null;
 
   const flushParagraph = () => {
     if (paragraph.length) {
       blocks.push(`<p>${inline(paragraph.join(' '))}</p>`);
       paragraph = [];
+    }
+  };
+  const flushTable = () => {
+    if (table) {
+      const [head, , ...rows] = table;
+      blocks.push(
+        `<div class="table-scroll"><table><thead><tr>${cells(head).map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows
+          .map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`)
+          .join('')}</tbody></table></div>`,
+      );
+      table = null;
     }
   };
   const flushList = () => {
@@ -41,6 +58,13 @@ export function markdownToHtml(markdown) {
 
   for (const rawLine of markdown.split('\n')) {
     const line = rawLine.trim();
+    if (line.startsWith('|')) {
+      flushParagraph();
+      flushList();
+      (table ??= []).push(line);
+      continue;
+    }
+    flushTable();
     if (!line) {
       flushParagraph();
       flushList();
@@ -66,5 +90,6 @@ export function markdownToHtml(markdown) {
   }
   flushParagraph();
   flushList();
+  flushTable();
   return blocks.join('\n');
 }

@@ -1,0 +1,75 @@
+- main
+  - sectionheader
+    - heading "Report a problem" [level=1]
+    - paragraph
+      - text "What reporting a problem covers, how long it takes and who handles it."
+  - region "What you can report"
+    - heading "What you can report" [level=2]
+    - paragraph
+      - text "Non-urgent problems with public streets, parks, lighting, drainage and waste in the fictional town of Saint-Oradoux. The report goes to the demo council, which triages it within one working day."
+  - alert [live=assertive]
+    - text "Is it an emergency or a risk to life?"
+    - text "Do not report it here. In a real service you would call the emergency services. This pattern is for non-urgent problems only."
+  - region "What happens next"
+    - heading "What happens next" [level=2]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "You get a reference number as soon as the report is sent."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The demo triage team checks the report within 1 working day."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Most street problems are inspected within 10 working days."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "You can track the report online with your reference."
+  - region "What you need"
+    - heading "What you need" [level=2]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The location of the problem, as precisely as you can."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "A description in your own words; a photo helps but is optional."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Contact details, so the demo team can ask follow-up questions."
+  - region "Processing time"
+    - heading "Processing time" [level=2]
+    - paragraph
+      - text "Triage within 1 working day; inspection within 10 working days for street problems."
+    - paragraph
+      - text "Responsible team"
+      - text "Demo Environment and Highways service, Saint-Oradoux demonstration council."
+  - link "Start a report"
+  - link "Track an existing report"
+  - text "Need help with this form?"
+  - text "Demo service desk, Monday to Friday 9am to 5pm, on 01 23 45 67 89 (fictional number)."
+  - region "Related services"
+    - heading "Related services" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Request a bulk waste collection Book a pickup for items that do not fit the bin."
+      - listitem [level=1]
+        - link "Check a report you already made See the status and reference of an existing report."
+      - listitem [level=1]
+        - link "Apply for a skip permit Place a building-waste container on the street."
+  - group "Was this page helpful?" desc "Your answer is not stored in this demonstration."
+    - Legend
+      - text "Was this page helpful?"
+    - paragraph
+      - text "Your answer is not stored in this demonstration."
+    - radiogroup "Was this page helpful?"
+      - radio "Yes, it helped" [checked=false]
+      - text "Yes, it helped"
+      - radio "No, it did not help" [checked=false]
+      - text "No, it did not help"
+      - radio "There is a problem with this page" [checked=false]
+      - text "There is a problem with this page"
+  - paragraph
+    - text "Last updated: 1 December 2026 (demo content)."
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

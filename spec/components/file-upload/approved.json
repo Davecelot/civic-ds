@@ -1,0 +1,421 @@
+{
+  "contract": {
+    "accessibility": {
+      "accessibleNameSource": "The label prop through a native <label for> to the file input in the same shadow root; each remove action is named \"Remove <file name>\".",
+      "announcements": [
+        "status region (polite) announces the file count after a pick or drop, e.g. \"2 files selected\" (Q3)",
+        "status region announces removals, e.g. \"report.pdf removed\"",
+        "error text is announced once when it appears (persistent polite live region, Input's rule)"
+      ],
+      "aria": [
+        "the dropzone is not a button and carries no widget role: the file input is the control, the dropzone is its visual target",
+        "drag-and-drop is a pointer affordance only; keyboard users have the picker, so no drag alternative is required (usage documents this)",
+        "file rows are list items with the file name as text and one named remove action per row",
+        "accept and selection are mirrored as visible guidance in the dropzone and description, not as invisible filters",
+        "the component never hosts unnamed icon-only actions: every remove action has a text-accessible name",
+        "no aria-labelledby or aria-describedby IDs cross the shadow boundary (SB-0009)"
+      ],
+      "contrast": [
+        {
+          "bg": "file-upload.bg",
+          "fg": "file-upload.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "file-upload.label.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "file-upload.description.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "color.background",
+          "fg": "file-upload.error.fg",
+          "kind": "text"
+        },
+        {
+          "bg": "file-upload.bg",
+          "fg": "file-upload.border",
+          "kind": "ui"
+        },
+        {
+          "bg": "file-upload.bg",
+          "fg": "file-upload.border-dragover",
+          "kind": "ui"
+        },
+        {
+          "bg": "file-upload.bg",
+          "fg": "file-upload.border-invalid",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "file-upload.focus-ring.color",
+          "kind": "ui"
+        },
+        {
+          "bg": "color.background",
+          "fg": "file-upload.remove.fg",
+          "kind": "text"
+        }
+      ],
+      "focusRingVisible": "3px ring on the dropzone while the file input has focus (SB-0005).",
+      "formAssociation": {
+        "note": "FormAssociated mixin: the selected files are the form value (a FormData of one entry per file under name); formStateRestore accepts File entries (the mixin's signature already carries File). The mixin's formValue(): string|null must widen to return the FormData (Q1). Invalid state sets a customError so the form blocks submission.",
+        "value": true
+      },
+      "keyboard": {
+        "Space / Enter": "native picker open on the focused file input",
+        "Tab": "the file input is the tab stop; the trigger control and each remove action follow in DOM order",
+        "activation of trigger": "the slotted trigger control's own native activation, forwarded to the picker"
+      },
+      "missingNameWarning": "Dev-only console warning, once, when label is empty.",
+      "native": "Native <input type=\"file\"> inside the dropzone (native-first, SB-0007)",
+      "role": "group named by the label; the file list is role=list with a listitem per row",
+      "targetSize": "Dropzone at least 44px tall; remove buttons at least 24px (their own component's rule).",
+      "wcag": [
+        "1.3.1",
+        "1.4.3",
+        "1.4.11",
+        "2.4.4",
+        "2.4.6",
+        "2.4.7",
+        "2.5.3",
+        "3.3.1",
+        "3.3.2",
+        "4.1.2",
+        "4.1.3"
+      ]
+    },
+    "aiHints": {
+      "antiPatterns": [
+        {
+          "alternative": "The native picker (built in) stays the primary path; drop is an addition",
+          "pattern": "Drag-and-drop as the only path",
+          "why": "Keyboard and screen-reader users cannot drag"
+        },
+        {
+          "alternative": "Visually hidden but focusable native file input",
+          "pattern": "Hiding the native input behind a styled fake button with no real input",
+          "why": "The picker must open with the keyboard and participate in the form"
+        },
+        {
+          "alternative": "The component holds the File[]; the app sends it",
+          "pattern": "Making the component upload files",
+          "why": "Upload is transport: progress, retries and endpoints are app concerns"
+        }
+      ],
+      "category": "molecule",
+      "keywords": [
+        "file upload",
+        "attachment",
+        "dropzone",
+        "drag and drop",
+        "file picker"
+      ],
+      "useCases": [
+        {
+          "use": "civic-file-upload with description stating accepted types and size limits",
+          "when": "A form needs documents attached: a permit application, a photo, supporting evidence"
+        }
+      ]
+    },
+    "anatomy": [
+      {
+        "name": "field",
+        "notes": "Vertical stack with the field gap.",
+        "parent": null,
+        "part": "field",
+        "role": "container"
+      },
+      {
+        "controlledBy": "label",
+        "name": "label",
+        "notes": "Native <label for> in the same shadow root, pointing at the inner file input.",
+        "parent": "field",
+        "part": "label",
+        "role": "text"
+      },
+      {
+        "controlledBy": "required",
+        "name": "required-indicator",
+        "notes": "Asterisk, aria-hidden (Input's rule).",
+        "optional": true,
+        "parent": "label",
+        "part": "required-indicator",
+        "role": "text"
+      },
+      {
+        "name": "dropzone",
+        "notes": "Bordered dashed target that forwards clicks to the picker, handles dragover and drop, and shows the focus ring while the inner input has focus.",
+        "parent": "field",
+        "part": "dropzone",
+        "role": "control"
+      },
+      {
+        "name": "file-input",
+        "notes": "The native <input type=\"file\">, visually hidden but focusable: it is the tab stop, so the picker opens with native Space/Enter.",
+        "parent": "dropzone",
+        "part": "file-input",
+        "role": "control"
+      },
+      {
+        "name": "trigger",
+        "notes": "Slot for an additional pick control (attribute slot=trigger): activating it forwards to the file input; its accessible name is the author's.",
+        "optional": true,
+        "parent": "dropzone",
+        "part": "trigger",
+        "role": "slot"
+      },
+      {
+        "name": "file-list",
+        "notes": "A list (role=list) of the chosen files, hidden while empty.",
+        "optional": true,
+        "parent": "field",
+        "part": "file-list",
+        "role": "container"
+      },
+      {
+        "name": "file-row",
+        "notes": "One per file: name (and size when the platform reports one), plus the remove action.",
+        "parent": "file-list",
+        "part": "file-row",
+        "role": "container"
+      },
+      {
+        "name": "remove-action",
+        "notes": "A built-in remove button per row, named \"Remove <file name>\".",
+        "parent": "file-row",
+        "part": "remove-action",
+        "role": "control"
+      },
+      {
+        "controlledBy": "description",
+        "name": "description",
+        "optional": true,
+        "parent": "field",
+        "part": "description",
+        "role": "text"
+      },
+      {
+        "controlledBy": "errorMessage",
+        "name": "error",
+        "notes": "Persistent polite live region; text appears when invalid (Input's rule).",
+        "optional": true,
+        "parent": "field",
+        "part": "error",
+        "role": "text"
+      },
+      {
+        "name": "status",
+        "notes": "Polite live region announcing how many files are selected and removals (Q3).",
+        "parent": "field",
+        "part": "status",
+        "role": "text"
+      }
+    ],
+    "component": "FileUpload",
+    "content": {
+      "trigger": {
+        "multiple": false,
+        "notes": "One control (recommended civic-button variant=secondary) in slot=trigger; activating it opens the picker. The drawn browse text stays unless hideTrigger is wanted (Q2).",
+        "required": false
+      }
+    },
+    "decisions": [
+      "D-001",
+      "D-011",
+      "SB-0005",
+      "SB-0007",
+      "SB-0009",
+      "SB-0011",
+      "SB-0129",
+      "SB-0136"
+    ],
+    "dependsOn": [],
+    "events": {
+      "change": {
+        "bubbles": true,
+        "composed": true,
+        "detail": "File[]",
+        "native": false,
+        "note": "Fired whenever the selection changes: picker, drop or remove. Re-dispatched from the host with the current File[]; the native change of the inner input is not composed (Input's rule)."
+      }
+    },
+    "openQuestions": [
+      {
+        "id": "Q1",
+        "question": "Does the FormAssociated mixin widen formValue() to return a FormData of files?",
+        "recommendation": "Yes: a one-signature extension (string|null -> string|FormData|null) in the file-upload slice; File state restore is already in the mixin's signature. Needs confirmation at review.",
+        "status": "open"
+      },
+      {
+        "id": "Q2",
+        "question": "Is there a drawn browse action, and can it be hidden when a trigger slot is used?",
+        "recommendation": "Drawn action with browseLabel (translatable), always present by default; hiding it in favor of the trigger slot is deferred — keep the API minimal this slice.",
+        "status": "open"
+      },
+      {
+        "id": "Q3",
+        "question": "What exactly does the status region announce, and is the wording translatable?",
+        "recommendation": "Polite announcements of selection count and removals with translatable templates (as Command's resultsLabel): \"{count} files selected\", \"{name} removed\". Needs confirmation at review.",
+        "status": "open"
+      },
+      {
+        "id": "Q4",
+        "question": "Does the component validate file size or type against accept, or only the consumer's errorMessage?",
+        "recommendation": "Consumer-side: the component forwards accept to the picker (which is advisory in browsers) and shows the consumer's errorMessage; building size/type validation would need thresholds and messages better owned by the app. Revisit with a real consumer.",
+        "status": "open"
+      }
+    ],
+    "platforms": [
+      "web",
+      "design"
+    ],
+    "props": {
+      "accept": {
+        "default": "",
+        "note": "Native accept list; forwarded to the inner input and mirrored as guidance in the dropzone (never a hidden filter).",
+        "type": "text"
+      },
+      "browseLabel": {
+        "default": "Choose file",
+        "note": "Translatable text of the drawn pick action (\"Choose files\" under selection=multiple), as Dialog's closeLabel is.",
+        "type": "text"
+      },
+      "description": {
+        "default": "",
+        "note": "Help text under the dropzone: accepted types and size limits live here, not only in validation.",
+        "type": "text"
+      },
+      "disabled": {
+        "default": false,
+        "note": "Dropzone dimmed; picker, drop and remove actions disabled; not submitted.",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "errorMessage": {
+        "attribute": "error-message",
+        "default": "",
+        "note": "Error message for rejected or missing files. Setting it marks the control invalid and blocks submission (customError, SB-0009). The component does not validate sizes or types itself (Q4).",
+        "type": "text"
+      },
+      "hideLabel": {
+        "attribute": "hide-label",
+        "default": false,
+        "note": "Visually hides the label; it stays the accessible name.",
+        "type": "boolean"
+      },
+      "label": {
+        "default": null,
+        "note": "Visible label and accessible name of the dropzone. Required: shadow DOM keeps an external <label for> from reaching the inner input (Input's rule).",
+        "required": true,
+        "type": "text"
+      },
+      "name": {
+        "default": "",
+        "note": "The name the files are submitted under, as a native file input's name.",
+        "type": "text"
+      },
+      "required": {
+        "default": false,
+        "note": "No file is a customError.",
+        "reflect": true,
+        "type": "boolean"
+      },
+      "selection": {
+        "default": "single",
+        "note": "single: one file replaces the previous one. multiple: the picker accepts several and drops append.",
+        "reflect": true,
+        "type": "variant",
+        "values": [
+          "single",
+          "multiple"
+        ]
+      }
+    },
+    "states": {
+      "disabled": {
+        "tokens": [
+          "file-upload.disabled-opacity"
+        ],
+        "trigger": "disabled attribute"
+      },
+      "dragover": {
+        "note": "Border and a subtle fill change; also set when focus is in the file input, so keyboard and pointer paths look the same.",
+        "tokens": [
+          "file-upload.border-dragover"
+        ],
+        "trigger": "a drag enters the dropzone"
+      },
+      "error": {
+        "tokens": [
+          "file-upload.border-invalid",
+          "file-upload.error.fg"
+        ],
+        "trigger": "errorMessage set, or required with no file after blur or a submit attempt; never on the first interaction (Input's rule)"
+      },
+      "focus-within": {
+        "borderColor": "file-upload.focus-ring.color",
+        "note": "3px ring on the dropzone (SB-0005).",
+        "tokens": [
+          "file-upload.focus-ring.color",
+          "file-upload.focus-ring.width"
+        ],
+        "trigger": "focus in the file input"
+      },
+      "hover": {
+        "tokens": [],
+        "trigger": "pointer over an enabled dropzone"
+      }
+    },
+    "summary": "A labelled dropzone with a native file picker, drag-and-drop and a removable list of the chosen files; it holds the form value and never uploads anything itself.",
+    "tag": "civic-file-upload",
+    "tokens": {
+      "file-upload.bg": "{color.input-background}",
+      "file-upload.border": "{color.input}",
+      "file-upload.border-dragover": "{color.ring}",
+      "file-upload.border-invalid": "{color.destructive}",
+      "file-upload.border-width": "{border-width.default}",
+      "file-upload.description.fg": "{color.muted-foreground}",
+      "file-upload.description.font-size": "{font.size.body}",
+      "file-upload.description.line-height": "{font.line-height.body}",
+      "file-upload.disabled-opacity": "{opacity.disabled}",
+      "file-upload.dragover-bg": "{color.accent}",
+      "file-upload.error.fg": "{color.destructive}",
+      "file-upload.error.font-size": "{font.size.body}",
+      "file-upload.error.line-height": "{font.line-height.body}",
+      "file-upload.fg": "{color.foreground}",
+      "file-upload.focus-ring.color": "{color.ring}",
+      "file-upload.focus-ring.width": "{focus.ring.width}",
+      "file-upload.font-family": "{font.family.body}",
+      "file-upload.font-size": "{font.size.body}",
+      "file-upload.label.fg": "{color.foreground}",
+      "file-upload.label.font-size": "{font.size.control}",
+      "file-upload.label.font-weight": "{font.weight.label}",
+      "file-upload.label.line-height": "{font.line-height.label}",
+      "file-upload.line-height": "{font.line-height.body}",
+      "file-upload.list.gap": "{space.stack.tight}",
+      "file-upload.list.margin-top": "{space.stack.snug}",
+      "file-upload.min-height": "{size.control.lg}",
+      "file-upload.padding": "{space.stack.md}",
+      "file-upload.radius": "{radius.control}",
+      "file-upload.remove.fg": "{color.primary}",
+      "file-upload.row.divider": "{color.border}",
+      "file-upload.row.fg": "{color.foreground}",
+      "file-upload.row.padding-y": "{space.stack.2xs}"
+    },
+    "variantMatrix": {
+      "dimensions": {
+        "selection": [
+          "single",
+          "multiple"
+        ]
+      }
+    }
+  },
+  "plan": "# Plan: FileUpload (planning gate)\n\nStatus: **draft**. Tests and code start only after approval (planning gate, then test-first). Approval for this wave is recorded under SB-0011, not per-component.\n\n## Scope\n\nBuild `civic-file-upload` as one Lit Web Component per `contract.json`: labelled dropzone around a visually hidden native file input, drag-and-drop setting the same value, `selection` single/multiple, built-in removable file list with named remove actions, polite status announcements, `FormAssociated` value as a FormData of files. Out of scope: any upload/transport code, progress UI, built-in size/type validation (Q4), animations, hiding the drawn browse action (Q2).\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | `playwright/tests/file-upload/file-upload.behavior.spec.ts` (written first, must fail) |\n| 2 | `src/components/file-upload/FileUpload.scss` -> `FileUpload.styles.ts` (generated) |\n| 3 | `src/components/file-upload/FileUpload.ts`, `index.ts` |\n| 4 | `src/components/file-upload/FileUpload.stories.ts` |\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/file-upload/file-upload.behavior.spec.ts`:\n\n1. Structure: host role=group named by `label`; native file input is the tab stop; dropzone forwards clicks to it; label `for` reaches the input (same shadow root).\n2. Picker path: setting files on the input (or dispatching its change) populates the list; `selection=single` replaces, `multiple` appends; duplicate names are allowed.\n3. Drop path: a DataTransfer drop on the dropzone sets/appends the same File[]; dragover adds the dragover state; dragleave clears it.\n4. File list: one listitem per file with the file name as text; each remove action is named \"Remove <file name>\"; removing updates the list and value; the list is hidden while empty.\n5. Trigger slot: activating a slotted control opens the picker (input.click()); the trigger keeps its own name.\n6. Events: `change` composed from the host with detail `File[]` after every selection change (picker, drop, remove).\n7. Form participation (FormAssociated): FormData carries one entry per file under `name` (asserts Q1's widened formValue); reset clears to empty; `<fieldset disabled>` disables picker, drop and removes; `required` + empty blocks submission (customError); `errorMessage` blocks submission (SB-0009).\n8. Validation timing: no error on first interaction; error after blur or failed submit; error text announced once; `aria-invalid` on the group.\n9. Announcements: status region text updates to the selection count after a pick/drop and to a removal message (assert region content per the Stepper plan's approach; Q3).\n10. States and tokens: focus-within ring on the dropzone; disabled opacity; colors resolve through `--civic-file-upload-*` (check T4); RTL mirrors the flow under `dir=rtl`.\n11. axe clean on default (single and multiple), with-files, error, disabled and RTL stories.\n\n## Accessibility deviations from the references\n\n- The dropzone is not a widget role: the native file input is the control (native-first, SB-0007); the visual reference's fully styled button-with-no-input is rejected (an unlabelled fake button loses the picker).\n- Drag-and-drop has no keyboard equivalent on purpose: the picker is the keyboard path (GOV.UK guidance); documented in Usage rather than adding an inert role.\n- Status announcements are a proposal (Q3); the count/removal wording needs confirmation at review.\n- Built-in remove actions are an addition over a bare shadcn-style input; each is a named button, satisfying 4.1.2 without icon-only actions.\n\n## Open questions (recommendation first)\n\n- Q1 widen `formValue()` to return a FormData of files — recommendation: yes, one signature change in this slice.\n- Q2 drawn browse action vs trigger slot — recommendation: drawn action always, hiding deferred.\n- Q3 status wording and translatable templates — recommendation: \"{count} files selected\", \"{name} removed\"; needs confirmation.\n- Q4 size/type validation — recommendation: consumer-side this slice; revisit with a real consumer."
+}

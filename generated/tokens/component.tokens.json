@@ -900,6 +900,108 @@
       }
     }
   },
+  "date-input": {
+    "font-family": {
+      "$value": "{font.family.body}"
+    },
+    "font-size": {
+      "$value": "{font.size.control}"
+    },
+    "line-height": {
+      "$value": "{font.line-height.control}"
+    },
+    "height": {
+      "$value": "{size.control.default}"
+    },
+    "padding-x": {
+      "$value": "{space.control.padding-x.field}"
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "bg": {
+      "$value": "{color.input-background}"
+    },
+    "fg": {
+      "$value": "{color.foreground}"
+    },
+    "border": {
+      "$value": "{color.input}"
+    },
+    "border-invalid": {
+      "$value": "{color.destructive}"
+    },
+    "placeholder": {
+      "$value": "{color.muted-foreground}"
+    },
+    "fields-gap": {
+      "$value": "{space.stack.tight}"
+    },
+    "sublabel": {
+      "fg": {
+        "$value": "{color.foreground}"
+      },
+      "font-size": {
+        "$value": "{font.size.body}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.body}"
+      }
+    },
+    "separator": {
+      "$value": "{color.muted-foreground}"
+    },
+    "label": {
+      "fg": {
+        "$value": "{color.foreground}"
+      },
+      "font-size": {
+        "$value": "{font.size.control}"
+      },
+      "font-weight": {
+        "$value": "{font.weight.label}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.label}"
+      }
+    },
+    "description": {
+      "fg": {
+        "$value": "{color.muted-foreground}"
+      },
+      "font-size": {
+        "$value": "{font.size.body}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.body}"
+      }
+    },
+    "error": {
+      "fg": {
+        "$value": "{color.destructive}"
+      },
+      "font-size": {
+        "$value": "{font.size.body}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.body}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.ring}"
+      },
+      "width": {
+        "$value": "{focus.ring.width}"
+      }
+    },
+    "disabled-opacity": {
+      "$value": "{opacity.disabled}"
+    }
+  },
   "dialog": {
     "font-family": {
       "$value": "{font.family.body}"
@@ -1064,6 +1166,81 @@
       }
     }
   },
+  "error-summary": {
+    "font-family": {
+      "$value": "{font.family.body}"
+    },
+    "font-size": {
+      "$value": "{font.size.body}"
+    },
+    "line-height": {
+      "$value": "{font.line-height.body}"
+    },
+    "bg": {
+      "$value": "{color.card}"
+    },
+    "fg": {
+      "$value": "{color.card-foreground}"
+    },
+    "border": {
+      "$value": "{color.destructive}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding-x": {
+      "$value": "{space.stack.loose}"
+    },
+    "padding-y": {
+      "$value": "{space.stack.md}"
+    },
+    "heading": {
+      "font-size": {
+        "$value": "{font.size.heading-3}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.heading-3}"
+      },
+      "font-weight": {
+        "$value": "{font.weight.heading}"
+      },
+      "fg": {
+        "$value": "{color.card-foreground}"
+      }
+    },
+    "description": {
+      "fg": {
+        "$value": "{color.muted-foreground}"
+      }
+    },
+    "list": {
+      "gap": {
+        "$value": "{space.stack.tight}"
+      },
+      "margin-top": {
+        "$value": "{space.stack.snug}"
+      }
+    },
+    "item": {
+      "fg": {
+        "$value": "{color.primary}"
+      },
+      "font-weight": {
+        "$value": "{font.weight.label}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.ring}"
+      },
+      "width": {
+        "$value": "{focus.ring.width}"
+      }
+    }
+  },
   "field": {
     "gap": {
       "$value": "{space.stack.md}"
@@ -1181,6 +1358,118 @@
       "line-height": {
         "$value": "{font.line-height.body}"
       }
+    }
+  },
+  "file-upload": {
+    "font-family": {
+      "$value": "{font.family.body}"
+    },
+    "font-size": {
+      "$value": "{font.size.body}"
+    },
+    "line-height": {
+      "$value": "{font.line-height.body}"
+    },
+    "min-height": {
+      "$value": "{size.control.lg}"
+    },
+    "padding": {
+      "$value": "{space.stack.md}"
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "bg": {
+      "$value": "{color.input-background}"
+    },
+    "fg": {
+      "$value": "{color.foreground}"
+    },
+    "border": {
+      "$value": "{color.input}"
+    },
+    "border-dragover": {
+      "$value": "{color.ring}"
+    },
+    "dragover-bg": {
+      "$value": "{color.accent}"
+    },
+    "border-invalid": {
+      "$value": "{color.destructive}"
+    },
+    "label": {
+      "fg": {
+        "$value": "{color.foreground}"
+      },
+      "font-size": {
+        "$value": "{font.size.control}"
+      },
+      "font-weight": {
+        "$value": "{font.weight.label}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.label}"
+      }
+    },
+    "description": {
+      "fg": {
+        "$value": "{color.muted-foreground}"
+      },
+      "font-size": {
+        "$value": "{font.size.body}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.body}"
+      }
+    },
+    "error": {
+      "fg": {
+        "$value": "{color.destructive}"
+      },
+      "font-size": {
+        "$value": "{font.size.body}"
+      },
+      "line-height": {
+        "$value": "{font.line-height.body}"
+      }
+    },
+    "list": {
+      "gap": {
+        "$value": "{space.stack.tight}"
+      },
+      "margin-top": {
+        "$value": "{space.stack.snug}"
+      }
+    },
+    "row": {
+      "fg": {
+        "$value": "{color.foreground}"
+      },
+      "padding-y": {
+        "$value": "{space.stack.2xs}"
+      },
+      "divider": {
+        "$value": "{color.border}"
+      }
+    },
+    "remove": {
+      "fg": {
+        "$value": "{color.primary}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.ring}"
+      },
+      "width": {
+        "$value": "{focus.ring.width}"
+      }
+    },
+    "disabled-opacity": {
+      "$value": "{opacity.disabled}"
     }
   },
   "input": {

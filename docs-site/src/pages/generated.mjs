@@ -1,66 +1,82 @@
-import { layout } from '../layout.mjs';
+import { layout, statusBadge, icons, pagehead } from '../layout.mjs';
 import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
 
 const registry = await loadRegistry();
 const patterns = await loadPatterns();
 
+const SHOWCASE = { 'municipal-site': '/showcase/' };
+const esc = (v) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
 export const componentsRows = (entries = registry) =>
   entries
     .map(
       (c) => `<tr>
-  <td><code>${c.tag}</code></td>
   <td><a href="${c.href}">${c.name}</a></td>
-  <td><span class="status status-${c.status}">${c.status}</span></td>
+  <td><code>${c.tag}</code></td>
+  <td>${statusBadge(c.status)}</td>
   <td>${c.tier}</td>
   <td><a href="${c.storybookHref}">Storybook</a></td>
 </tr>`,
     )
     .join('\n');
 
+export const componentsPage = (entries = registry) => {
+  const counts = entries.reduce((acc, c) => ((acc[c.status] = (acc[c.status] ?? 0) + 1), acc), {});
+  return layout({
+    title: 'Components',
+    description: `Index of the ${entries.length} Civic DS components: names, tags, lifecycle status, and links to generated documentation pages and Storybook.`,
+    active: '/components/',
+    wide: true,
+    content: `
+${pagehead({
+  eyebrow: 'Component index',
+  title: 'Components',
+  lead: `${entries.length} web components, each specified by a contract before it was built. Every page has a live example rendered by the library itself.`,
+})}
+<p class="meta-row">${Object.entries(counts)
+      .map(([status, n]) => `${statusBadge(status)}<span>${n}</span>`)
+      .join('')}</p>
+<p class="notice">This index is generated from <code>spec/registry.json</code>, the source of truth for names and lifecycle status. A <code>code-only</code> component is implemented and specified but not yet released as a stable API.</p>
+<div class="table-scroll"><table>
+  <caption>All ${entries.length} registered components</caption>
+  <thead>
+    <tr><th scope="col">Name</th><th scope="col">Tag</th><th scope="col">Status</th><th scope="col">Tier</th><th scope="col">Interactive</th></tr>
+  </thead>
+  <tbody>
+${componentsRows(entries)}
+  </tbody>
+</table></div>
+`,
+  });
+};
+
 const patternCards = patterns
   .map(
-    (p) => `<li>
-  <h3><a href="${p.href}">${p.name}</a></h3>
-  <p>${p.summary}</p>
-  <p><small>Uses ${p.components.length} component tags. Interactive demo in <a href="${p.storybookHref}">Storybook</a>.</small></p>
-</li>`,
+    (p) => `<li><civic-card>
+  <civic-card-header>
+    <civic-card-title><a class="card-link" href="${p.href}">${esc(p.name)}</a></civic-card-title>
+    <civic-card-description>${esc(p.summary)}</civic-card-description>
+  </civic-card-header>
+  <civic-card-footer><span class="meta-row"><civic-badge variant="secondary">${p.components.length} tags</civic-badge><civic-badge variant="ghost">${p.states.length} states</civic-badge></span></civic-card-footer>
+</civic-card></li>`,
   )
   .join('\n');
 
-export const componentsPage = (entries = registry) => {
-  const rows = componentsRows(entries);
-  return layout({
-  title: 'Components',
-  description: `Index of the ${entries.length} Civic DS components: names, tags, lifecycle status, and links to generated documentation pages and Storybook.`,
-  active: '/components/',
-  content: `
-<h1>Components</h1>
-<p>This index is generated from <code>spec/registry.json</code>, the single source of truth for component names and lifecycle status. Each name links to its generated documentation page under <code>/components/&lt;slug&gt;/</code>, built from that component's contract. The Storybook link is the interactive reference.</p>
-<p class="notice">Statuses reflect the current registry. Stable components still evolve; read the generated page and the Storybook docs story for each component before relying on it.</p>
-<table>
-  <caption>All ${entries.length} registered components</caption>
-  <thead>
-    <tr><th scope="col">Tag</th><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Tier</th><th scope="col">Docs</th></tr>
-  </thead>
-  <tbody>
-${rows}
-  </tbody>
-</table>
-`,
-});
-};
-
 export const patternsPage = layout({
   title: 'Patterns',
-  description: 'Composed civic journeys built from Civic DS components, such as the Permit Journey.',
+  description: 'Composed civic journeys and page templates built from Civic DS components: the Municipal site, the Permit Journey, and the journeys that follow.',
   active: '/patterns/',
+  wide: true,
   content: `
-<h1>Patterns</h1>
-<p>Patterns combine existing components into complete civic journeys, including errors, handoffs, and recovery. Each pattern has a generated reference page here and an interactive demo in the <a href="${storybookBase}">Storybook</a>.</p>
-<p class="notice">Only one pattern exists so far. More will be added as journeys are designed against real civic tasks.</p>
-<ul class="cards">
+${pagehead({
+  eyebrow: 'Composed patterns',
+  title: 'Patterns',
+  lead: 'Patterns compose existing components and semantic tokens into whole pages and journeys. They introduce no new components: gaps found while composing become proposals for contracts. The archetypes behind them are described on the <a href="/patterns/service-patterns/">Service patterns</a> page.',
+})}
+<ul class="card-grid">
 ${patternCards}
 </ul>
+<p>Each pattern is a Storybook story set and an installable kit (<code>npx sketchbook kits add &lt;kit&gt;</code>). The Municipal site is also published as browsable pages: see the <a href="/showcase/">showcase site</a>. Interactive demos: <a href="${storybookBase}">Storybook</a>.</p>
 `,
 });
 
@@ -69,50 +85,47 @@ const patternTagList = (pattern) =>
 ${pattern.components
   .map((c) =>
     c.href
-      ? `<li><code>${c.tag}</code> — <a href="${c.href}">${c.name}</a> <span class="status status-${c.status}">${c.status}</span></li>`
-      : `<li><code>${c.tag}</code> <small>(no generated docs page)</small></li>`,
+      ? `<li><a href="${c.href}">${c.name}</a> <code>${c.tag}</code></li>`
+      : `<li><code>${c.tag}</code></li>`,
   )
   .join('\n')}
 </ul>`;
 
-const patternStateList = (pattern) =>
-  `<ul>
-${pattern.states.map((state) => `<li><code>${state}</code></li>`).join('\n')}
-</ul>`;
-
-const patternLandmarkList = (pattern) =>
-  `<ul>
-${pattern.landmarks.map((item) => `<li>${item}</li>`).join('\n')}
-</ul>`;
-
-const patternA11yList = (pattern) =>
-  `<ul>
-${pattern.a11y.map((item) => `<li>${item}</li>`).join('\n')}
+const plainList = (items) => `<ul>
+${items.map((item) => `<li>${item}</li>`).join('\n')}
 </ul>`;
 
 export const patternPages = patterns.map((pattern) => {
   const linkedCount = pattern.components.filter((c) => c.href).length;
+  const showcase = SHOWCASE[pattern.slug];
   const content = `
-<h1>${pattern.name} pattern</h1>
-<p class="lead">${pattern.summary}</p>
-<p>Interactive demo: <a href="${pattern.storybookHref}">${pattern.name} in Storybook</a>. The demo is fully synthetic; nothing calls a real service.</p>
-
-<h2>Component tags used</h2>
-<p>This pattern composes ${pattern.components.length} component tags; ${linkedCount} of them have generated documentation pages on this site.</p>
-${patternTagList(pattern)}
+${pagehead({
+  eyebrow: 'Pattern',
+  title: pattern.name,
+  lead: pattern.summary,
+})}
+<p class="link-row">
+  ${showcase ? `<civic-button href="${showcase}">Browse the pages ${icons.arrow}</civic-button>` : ''}
+  <civic-button variant="tertiary" href="${pattern.storybookHref}">Open in Storybook ${icons.external}</civic-button>
+</p>
+<p class="notice">All content in this pattern is synthetic. Nothing calls a real service.</p>
 
 <h2>When to use and how to adapt</h2>
 ${pattern.readmeHtml}
 
-<h2>States demonstrated</h2>
-<p>Each state is a Storybook story of the pattern. Names are the story ids.</p>
-${patternStateList(pattern)}
+<h2>Component tags used</h2>
+<p>This pattern composes ${pattern.components.length} component tags; ${linkedCount} of them have their own page on this site.</p>
+${patternTagList(pattern)}
+
+<h2>States</h2>
+<p>Each state is a Storybook story. Names are the story ids.</p>
+${plainList(pattern.states.map((s) => `<code>${s}</code>`))}
 
 <h2>Landmarks</h2>
-${patternLandmarkList(pattern)}
+${plainList(pattern.landmarks)}
 
 <h2>Accessibility notes</h2>
-${patternA11yList(pattern)}
+${plainList(pattern.a11y)}
 `;
   return {
     slug: pattern.slug,

@@ -1,0 +1,101 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council" [current=page]
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Council and meetings" [disabled]
+  - heading "Council and meetings" [level=1]
+  - paragraph
+    - text "Eleven councillors elected by the residents run the commune. Meetings are public and anyone may attend."
+  - region "The mayor and deputies"
+    - heading "The mayor and deputies" [level=2]
+    - list
+      - listitem [level=1]
+        - image "Camille Exemple"
+          - text "CE"
+        - text "Camille Exemple"
+        - text "Mayor"
+      - listitem [level=1]
+        - image "Jules Démo"
+          - text "JD"
+        - text "Jules Démo"
+        - text "Deputy mayor, roads and water"
+      - listitem [level=1]
+        - image "Inès Modèle"
+          - text "IM"
+        - text "Inès Modèle"
+        - text "Deputy mayor, school and community"
+      - listitem [level=1]
+        - image "Paul Spécimen"
+          - text "PS"
+        - text "Paul Spécimen"
+        - text "Councillor, woods and environment"
+  - region "Next meetings"
+    - heading "Next meetings" [level=2]
+    - table "Council meetings in the council room at 20:00"
+      - caption
+        - text "Council meetings in the council room at 20:00"
+      - rowgroup
+        - row
+          - columnheader "Date"
+          - columnheader "Main items"
+          - columnheader "Papers"
+      - rowgroup
+        - row
+          - cell "16 December 2026"
+          - cell "Budget direction for 2027, snow clearing, village hall rates"
+          - cell "Agenda published"
+        - row
+          - cell "27 January 2027"
+          - cell "Communal woods plan, school transport"
+          - cell "Agenda in January"
+        - row
+          - cell "24 March 2027"
+          - cell "Vote on the 2027 budget"
+          - cell "Agenda in March"
+  - region "Questions about meetings"
+    - heading "Questions about meetings" [level=2]
+    - heading "Can I attend a council meeting?" [level=3]
+      - button "Can I attend a council meeting?" [expanded=false]
+    - heading "How do I ask the council a question?" [level=3]
+      - button "How do I ask the council a question?" [expanded=false]
+    - heading "Where are the minutes published?" [level=3]
+      - button "Where are the minutes published?" [expanded=false]
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "Place du Muret"
+    - text "Phone 00 00 00 00 00"
+    - text "contact@example.org"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

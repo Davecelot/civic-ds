@@ -1,0 +1,43 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Describe the problem" [level=1]
+    - paragraph
+      - text "Step 3 of the report. A short description and an optional photo."
+  - group "Describe the problem"
+    - Legend
+      - text "Describe the problem"
+    - textbox "Describe the problem" desc "What it is, roughly how big, and anything that makes it urgent."
+    - paragraph
+      - text "What it is, roughly how big, and anything that makes it urgent."
+    - paragraph [live=polite]
+    - text "How long has it been there?"
+    - combobox "How long has it been there?" [expanded=false] value "Today"
+      - MenuListPopup
+        - option "Today" [selected]
+        - option "Less than a week"
+        - option "More than a week"
+        - option "More than two weeks"
+    - paragraph [live=polite]
+  - text "Add a photo (optional)"
+  - paragraph
+    - text "JPG or PNG. In this pattern nothing is uploaded and no file leaves the page."
+  - button "Add a photo (optional)" value "No file chosen" desc "JPG or PNG. In this pattern nothing is uploaded and no file leaves the page."
+  - text "pothole-photo.jpg selected."
+  - link "Back to the location"
+  - link "Continue to contact details"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

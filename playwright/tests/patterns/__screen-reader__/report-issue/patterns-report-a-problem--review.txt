@@ -1,0 +1,57 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Check your answers" [level=1]
+    - paragraph
+      - text "Read the report through. Use a Change link to fix anything before you send it."
+  - status [live=polite]
+    - text "Nothing is sent from this page"
+    - text "The Send button is part of the narrative only; in the pattern no data leaves the page."
+  - list "Your report"
+    - heading "The problem" [level=3]
+      - text "Type of problem"
+      - text "Roads and pavements"
+      - link "Change your answer to Type of problem"
+      - text "Location"
+      - text "Near 12 Example Street, Springfield (fictional demo address)"
+      - link "Change your answer to Location"
+      - text "Extra location detail"
+      - text "On the kerb side outside the demo bakery"
+      - link "Change your answer to Extra location detail"
+    - heading "Details and photo" [level=3]
+      - text "Describe the problem"
+      - text "A pothole roughly 40 centimetres across in the nearside lane, filling with water after rain."
+      - link "Change your answer to Describe the problem"
+      - text "How long it has been there"
+      - text "More than two weeks"
+      - link "Change your answer to How long it has been there"
+      - text "Photo"
+      - text "pothole-photo.jpg selected (demo stub, nothing is uploaded)"
+      - link "Change your answer to Photo"
+    - heading "Your contact details" [level=3]
+      - text "Name"
+      - text "Alex Demo"
+      - link "Change your answer to Name"
+      - text "Email address"
+      - text "alex.demo@example.net"
+      - link "Change your answer to Email address"
+      - text "Updates by text"
+      - text "Yes"
+      - link "Change your answer to Updates by text"
+  - link "Back to contact details"
+  - link "Send the report"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

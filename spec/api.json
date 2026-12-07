@@ -67,7 +67,8 @@
       "open": "Open",
       "image-loading": "Image loading",
       "determinate": "Determinate",
-      "scrollable": "Scrollable"
+      "scrollable": "Scrollable",
+      "dragover": "Dragover"
     },
     "draw": {
       "Hover": { "axis": "State" },
@@ -111,7 +112,11 @@
     "command.filter": { "reason": "Whether the command hides non-matching items itself (auto) or the consumer renders the matches (manual).", "values": ["auto", "manual"] },
     "command.loop": { "reason": "Whether the arrow keys wrap from the last item to the first and back." },
     "command.resultsLabel": { "reason": "Translatable template for the announced result count ({count} results)." },
-    "command-item.keywords": { "reason": "Hidden extra words an item also matches in the search." }
+    "command-item.keywords": { "reason": "Hidden extra words an item also matches in the search." },
+    "error-summary.heading": { "reason": "The summary's drawn headline and accessible name; the vocabulary's label is a field's label." },
+    "date-input.locale": { "reason": "BCP 47 tag deciding field order and sub-label language; empty follows the document language." },
+    "file-upload.accept": { "reason": "Native accept list forwarded to the file picker and mirrored as guidance." },
+    "file-upload.browseLabel": { "reason": "Translatable accessible and visible name of the drawn pick action, as Dialog's closeLabel is." }
   },
   "slots": {
     "field-separator.default": { "meaning": "Optional text between two lines (\"Or\").", "text": { "name": "Label text", "visible": "Label" } },

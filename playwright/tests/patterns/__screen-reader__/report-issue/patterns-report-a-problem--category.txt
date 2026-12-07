@@ -1,0 +1,43 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Choose a category" [level=1]
+    - paragraph
+      - text "Step 1 of the report. Pick the category that fits best."
+  - status [live=polite]
+    - text "This is a demonstration service"
+    - text "Reports are never sent anywhere and nothing is stored. Use it to check structure, not as live guidance."
+  - region "What is the problem about?"
+    - heading "What is the problem about?" [level=2]
+    - paragraph
+      - text "Pick the closest match. You can change it later before you send the report."
+    - list
+      - listitem [level=1]
+        - link "Roads and pavements Potholes, broken kerbs, damaged footways and missing road markings."
+      - listitem [level=1]
+        - link "Litter and bins Overflowing public bins, fly-tipping, litter on streets and in parks."
+      - listitem [level=1]
+        - link "Street lighting Lamps out at night, damaged columns, lights stuck on during the day."
+      - listitem [level=1]
+        - link "Noise and nuisance Persistent noise from premises or works, in the demo service area only."
+      - listitem [level=1]
+        - link "Flooding and drainage Blocked drains, standing water, leaking public water features."
+      - listitem [level=1]
+        - link "Parks and green spaces Broken play equipment, damaged benches, overgrown paths."
+    - link "None of these"
+    - link "Back to the service overview"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

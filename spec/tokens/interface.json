@@ -13,8 +13,11 @@
         "contract:card",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:dialog",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -33,6 +36,7 @@
         "contract:toggle",
         "contract:toggle-group",
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -55,7 +59,8 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:avatar"
+        "contract:avatar",
+        "patterns"
       ]
     },
     "color.accent": {
@@ -65,6 +70,7 @@
         "contract:badge",
         "contract:button",
         "contract:command",
+        "contract:file-upload",
         "contract:item",
         "contract:pagination",
         "contract:sidebar",
@@ -102,9 +108,11 @@
         "contract:button",
         "contract:checkbox",
         "contract:collapsible",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -126,8 +134,40 @@
         "contract:toggle-group",
         "contract:typography",
         "contrast",
+        "patterns",
         "specs",
         "stories"
+      ]
+    },
+    "color.band": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast",
+        "patterns"
+      ]
+    },
+    "color.band-foreground": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast",
+        "patterns"
+      ]
+    },
+    "color.band-motif": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "patterns"
+      ]
+    },
+    "color.band-muted-foreground": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast",
+        "patterns"
       ]
     },
     "color.border": {
@@ -144,12 +184,14 @@
         "contract:command",
         "contract:dialog",
         "contract:field",
+        "contract:file-upload",
         "contract:item",
         "contract:separator",
         "contract:stepper",
         "contract:summary-list",
         "contract:table",
         "contract:typography",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -161,7 +203,9 @@
         "brand-links",
         "contract:alert",
         "contract:card",
+        "contract:error-summary",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -172,7 +216,9 @@
       "usedBy": [
         "contract:alert",
         "contract:card",
+        "contract:error-summary",
         "contrast",
+        "patterns",
         "specs"
       ]
     },
@@ -185,7 +231,10 @@
         "contract:badge",
         "contract:button",
         "contract:checkbox",
+        "contract:date-input",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:native-select",
@@ -220,9 +269,11 @@
         "contract:button-group",
         "contract:checkbox",
         "contract:collapsible",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -242,8 +293,32 @@
         "contract:toggle-group",
         "contract:typography",
         "contrast",
+        "patterns",
         "specs",
         "stories"
+      ]
+    },
+    "color.highlight": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast"
+      ]
+    },
+    "color.highlight-subtle": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast",
+        "patterns"
+      ]
+    },
+    "color.highlight-subtle-foreground": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
+        "contrast",
+        "patterns"
       ]
     },
     "color.info": {
@@ -268,6 +343,8 @@
       "usedBy": [
         "contract:button-group",
         "contract:checkbox",
+        "contract:date-input",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:native-select",
@@ -291,11 +368,20 @@
       "in": "modes",
       "usedBy": [
         "contract:checkbox",
+        "contract:date-input",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:native-select",
         "contract:radio-group",
         "contract:textarea",
+        "contrast"
+      ]
+    },
+    "color.landscape": {
+      "type": "color",
+      "in": "modes",
+      "usedBy": [
         "contrast"
       ]
     },
@@ -314,6 +400,7 @@
         "contract:toggle-group",
         "contract:typography",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -329,9 +416,12 @@
         "contract:card",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -349,6 +439,7 @@
         "contract:toggle-group",
         "contract:typography",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -390,6 +481,8 @@
         "contract:button",
         "contract:checkbox",
         "contract:empty",
+        "contract:error-summary",
+        "contract:file-upload",
         "contract:item",
         "contract:progress",
         "contract:radio-group",
@@ -398,6 +491,7 @@
         "contract:summary-list",
         "contract:switch",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -427,6 +521,9 @@
         "contract:checkbox",
         "contract:collapsible",
         "contract:command",
+        "contract:date-input",
+        "contract:error-summary",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -443,6 +540,7 @@
         "contract:toggle",
         "contract:toggle-group",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -584,6 +682,9 @@
         "contract:button",
         "contract:checkbox",
         "contract:collapsible",
+        "contract:date-input",
+        "contract:error-summary",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -599,6 +700,7 @@
         "contract:textarea",
         "contract:toggle",
         "contract:toggle-group",
+        "patterns",
         "stories"
       ]
     },
@@ -617,9 +719,12 @@
         "contract:card",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -639,6 +744,7 @@
         "contract:toggle",
         "contract:toggle-group",
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -655,6 +761,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -671,9 +778,12 @@
       "usedBy": [
         "contract:card",
         "contract:checkbox",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:item",
         "contract:native-select",
@@ -682,6 +792,7 @@
         "contract:summary-list",
         "contract:switch",
         "contract:textarea",
+        "patterns",
         "stories"
       ]
     },
@@ -704,6 +815,7 @@
         "contract:button-group",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:field",
         "contract:input",
         "contract:input-group",
@@ -718,7 +830,8 @@
         "contract:textarea",
         "contract:toggle",
         "contract:toggle-group",
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.line-height.heading": {
@@ -733,7 +846,8 @@
       "type": "number",
       "in": "base",
       "usedBy": [
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.line-height.heading-2": {
@@ -748,8 +862,10 @@
       "type": "number",
       "in": "base",
       "usedBy": [
+        "contract:error-summary",
         "contract:summary-list",
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.line-height.heading-4": {
@@ -757,6 +873,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -771,6 +888,8 @@
       "type": "number",
       "in": "base",
       "usedBy": [
+        "contract:date-input",
+        "contract:file-upload",
         "contract:input",
         "contract:label",
         "contract:native-select",
@@ -784,6 +903,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -811,9 +931,12 @@
         "contract:breadcrumb",
         "contract:card",
         "contract:checkbox",
+        "contract:date-input",
         "contract:dialog",
         "contract:empty",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:item",
         "contract:native-select",
@@ -824,6 +947,7 @@
         "contract:table",
         "contract:textarea",
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -848,7 +972,9 @@
         "contract:button-group",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:label",
@@ -883,7 +1009,8 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.size.heading-2": {
@@ -898,8 +1025,10 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
+        "contract:error-summary",
         "contract:summary-list",
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.size.heading-4": {
@@ -907,6 +1036,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -923,6 +1053,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -937,7 +1068,8 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "font.weight.body": {
@@ -981,8 +1113,10 @@
       "usedBy": [
         "contract:card",
         "contract:dialog",
+        "contract:error-summary",
         "contract:summary-list",
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -994,8 +1128,11 @@
         "contract:badge",
         "contract:checkbox",
         "contract:command",
+        "contract:date-input",
         "contract:empty",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input",
         "contract:item",
         "contract:kbd",
@@ -1009,6 +1146,7 @@
         "contract:switch",
         "contract:textarea",
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -1169,6 +1307,8 @@
         "contract:checkbox",
         "contract:collapsible",
         "contract:command",
+        "contract:date-input",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:label",
@@ -1199,6 +1339,8 @@
         "contract:button-group",
         "contract:collapsible",
         "contract:command",
+        "contract:date-input",
+        "contract:file-upload",
         "contract:input",
         "contract:input-group",
         "contract:item",
@@ -1256,7 +1398,9 @@
         "contract:alert",
         "contract:dialog",
         "contract:empty",
+        "contract:error-summary",
         "contract:tabs",
+        "patterns",
         "stories"
       ]
     },
@@ -1284,6 +1428,7 @@
         "contract:button",
         "contract:button-group",
         "contract:command",
+        "contract:date-input",
         "contract:input",
         "contract:input-group",
         "contract:native-select",
@@ -1301,6 +1446,7 @@
       "usedBy": [
         "brand-links",
         "contract:button",
+        "contract:file-upload",
         "contract:table",
         "contract:toggle",
         "contract:toggle-group",
@@ -1373,7 +1519,8 @@
         "contract:switch",
         "contract:tabs",
         "contract:toggle",
-        "contract:toggle-group"
+        "contract:toggle-group",
+        "patterns"
       ]
     },
     "size.icon.lg": {
@@ -1381,7 +1528,8 @@
       "in": "base",
       "usedBy": [
         "brand-links",
-        "contract:avatar"
+        "contract:avatar",
+        "patterns"
       ]
     },
     "size.icon.sm": {
@@ -1425,7 +1573,8 @@
       "in": "base",
       "usedBy": [
         "contract:avatar",
-        "contract:item"
+        "contract:item",
+        "patterns"
       ]
     },
     "size.media.lg": {
@@ -1434,7 +1583,8 @@
       "usedBy": [
         "contract:avatar",
         "contract:empty",
-        "contract:item"
+        "contract:item",
+        "patterns"
       ]
     },
     "size.media.sm": {
@@ -1602,6 +1752,7 @@
       "usedBy": [
         "brand-links",
         "contract:command",
+        "contract:date-input",
         "contract:input",
         "contract:input-group",
         "contract:native-select",
@@ -1673,6 +1824,7 @@
         "contract:accordion",
         "contract:dialog",
         "contract:table",
+        "patterns",
         "stories"
       ]
     },
@@ -1683,6 +1835,7 @@
         "contract:command",
         "contract:sidebar",
         "contract:table",
+        "patterns",
         "stories"
       ]
     },
@@ -1690,7 +1843,8 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:empty"
+        "contract:empty",
+        "patterns"
       ]
     },
     "space.inset.surface": {
@@ -1744,6 +1898,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -1752,6 +1907,7 @@
       "in": "base",
       "usedBy": [
         "contract:typography",
+        "patterns",
         "stories"
       ]
     },
@@ -1759,14 +1915,16 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "space.prose.list-gap": {
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:typography"
+        "contract:typography",
+        "patterns"
       ]
     },
     "space.prose.rule-gap": {
@@ -1781,7 +1939,9 @@
       "in": "base",
       "usedBy": [
         "contract:alert",
+        "contract:file-upload",
         "contract:item",
+        "patterns",
         "stories"
       ]
     },
@@ -1814,7 +1974,9 @@
         "contract:card",
         "contract:dialog",
         "contract:empty",
-        "contract:item"
+        "contract:error-summary",
+        "contract:item",
+        "patterns"
       ]
     },
     "space.stack.md": {
@@ -1822,7 +1984,9 @@
       "in": "base",
       "usedBy": [
         "contract:alert",
+        "contract:error-summary",
         "contract:field",
+        "contract:file-upload",
         "contract:input-group",
         "contract:item",
         "contract:radio-group",
@@ -1852,6 +2016,8 @@
       "in": "base",
       "usedBy": [
         "contract:breadcrumb",
+        "contract:error-summary",
+        "contract:file-upload",
         "contract:stepper",
         "contract:summary-list"
       ]
@@ -1861,10 +2027,14 @@
       "in": "base",
       "usedBy": [
         "contract:alert",
+        "contract:date-input",
+        "contract:error-summary",
+        "contract:file-upload",
         "contract:item",
         "contract:sidebar",
         "contract:stepper",
-        "contract:summary-list"
+        "contract:summary-list",
+        "patterns"
       ]
     },
     "space.stack.xs": {
@@ -1894,6 +2064,7 @@
         "contract:empty",
         "contract:item",
         "contract:summary-list",
+        "patterns",
         "stories"
       ]
     },

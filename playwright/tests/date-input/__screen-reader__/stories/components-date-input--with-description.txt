@@ -1,0 +1,10 @@
+- group "Date of birth" desc "As on your passport."
+  - text "Month"
+  - textbox "Month" desc "As on your passport."
+  - text "Day"
+  - textbox "Day" desc "As on your passport."
+  - text "Year"
+  - textbox "Year" desc "As on your passport."
+  - paragraph
+    - text "As on your passport."
+  - paragraph [live=polite]

@@ -1,68 +1,244 @@
-import { layout } from '../layout.mjs';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { layout, icons } from '../layout.mjs';
 import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
 
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const registry = await loadRegistry();
 const patterns = await loadPatterns();
+const coursesSvg = await readFile(path.join(root, 'brand', 'stone-courses.svg'), 'utf8');
+const wordmarkSvg = await readFile(path.join(root, 'brand', 'saint-oradoux-wordmark.svg'), 'utf8');
 
-const statusCounts = registry.reduce((acc, c) => ((acc[c.status] = (acc[c.status] ?? 0) + 1), acc), {});
+const coursesPath = coursesSvg.match(/<path[^>]*\/>/)?.[0] ?? '';
+export const motif = (id, className = 'home-motif') =>
+  `<svg class="${className}" aria-hidden="true" focusable="false"><defs><pattern id="${id}" width="96" height="48" patternUnits="userSpaceOnUse" fill="none" stroke="currentColor" stroke-width="1">${coursesPath}</pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`;
 
-const pages = [
-  { title: 'Getting started', nav: 'Getting started', href: '/getting-started/', body: 'How to install Civic DS, use the tokens, and render your first component.' },
-  { title: 'Foundations', nav: 'Foundations', href: '/foundations/', body: 'Color, typography, spacing, density, and the token contract.' },
-  { title: 'Components', nav: 'Components', href: '/components/', body: `The ${registry.length} components in the registry, with status and Storybook links.` },
-  { title: 'Patterns', nav: 'Patterns', href: '/patterns/', body: 'Composed civic journeys such as the Permit Journey.' },
-  { title: 'Accessibility', nav: 'Accessibility', href: '/accessibility/', body: 'WCAG 2.2 AA target, keyboard behavior, and testing evidence.' },
-  { title: 'Localization & RTL', nav: 'Localization & RTL', href: '/localization/', body: 'Logical properties, direction-agnostic naming, and translation guidance.' },
-  { title: 'Theming', nav: 'Theming', href: '/theming/', body: 'Adopter theming through tokens, fonts, and icons — not forks.' },
-  { title: 'Releases', nav: 'Releases', href: '/releases/', body: 'Versioning and what is actually shipped today.' },
-  { title: 'Governance', nav: 'Governance', href: '/governance/', body: 'How decisions are made and how to contribute.' },
+const swatches = [
+  ['band', 'Slate band', 'color.band'],
+  ['primary', 'Primary', 'color.primary'],
+  ['highlight', 'Heather', 'color.highlight'],
+  ['landscape', 'Moss', 'color.landscape'],
+  ['muted', 'Granite', 'color.muted'],
 ];
 
-const cards = `<ul class="cards">
-${pages
-  .map((p) => `<li><h3><a href="${p.href}">${p.nav}</a></h3><p>${p.body}</p></li>`)
-  .join('\n')}
-</ul>`;
+const principles = [
+  ['Task first', 'Navigation and patterns serve what residents come to do, not the organisation chart.'],
+  ['Journeys before atoms', 'Components are designed against whole service journeys, including errors, handoffs and recovery.'],
+  ['Tokens are the contract', 'A community’s identity lives in its brand layer. Component code never changes for a new place.'],
+  ['Accessibility with evidence', 'WCAG 2.2 AA is the target. Every component documents its keyboard behaviour, known limits and tests.'],
+  ['Ready for right-to-left', 'Components use logical properties and direction-neutral names, so Arabic and Hebrew pages mirror without forks.'],
+  ['Open and licence-clean', 'No government seals, no restricted fonts, no unverified assets. The demonstration brand is invented.'],
+];
 
-const outputs = `
-<h2>What Civic DS produces</h2>
-<ul>
-  <li><strong>Web Components</strong> — reusable Lit-based elements such as <code>&lt;civic-button&gt;</code> and <code>&lt;civic-dialog&gt;</code>.</li>
-  <li><strong>Design tokens</strong> — a semantic CSS token layer supporting light/dark modes, density, radius, and adopter theming.</li>
-  <li><strong>Patterns</strong> — composed journeys for common civic tasks, such as applying for a permit.</li>
-  <li><strong>Documentation</strong> — this site plus a public <a href="${storybookBase}">Storybook</a> with live examples and accessibility notes.</li>
-</ul>`;
+const sections = [
+  ['/getting-started/', 'Getting started', 'Install the tokens and render your first component in plain HTML or any framework.'],
+  ['/brand/', 'Brand', 'The Saint-Oradoux mark, motif, colour roles and voice, and how to replace them with yours.'],
+  ['/foundations/', 'Foundations', 'Colour, type, spacing, radius and elevation, rendered live from the tokens.'],
+  ['/components/', 'Components', 'Every component, with a live example, its props, keyboard behaviour and limits.'],
+  ['/patterns/', 'Patterns', `${patterns.length} composed patterns: a whole municipal site, a permit journey, and the other civic journeys.`],
+  ['/patterns/service-patterns/', 'Service patterns', 'The archetypes behind the patterns, and what each one covers.'],
+  ['/accessibility/', 'Accessibility', 'The WCAG 2.2 AA target, keyboard behaviour and testing evidence.'],
+];
 
 const index = layout({
-  title: 'Home',
+  title: 'Overview',
   description:
     'Civic DS is an open-source, jurisdiction-neutral design system for government and municipal websites, built from web components and semantic design tokens.',
   active: '/',
+  flush: true,
   content: `
-<h1>Civic DS</h1>
-<p class="notice"><strong>Pre-release.</strong> This site describes work in progress. APIs and token names may change before the first public release.</p>
+<section class="home-hero" aria-labelledby="home-title">
+  ${motif('home-courses')}
+  <div class="home-hero__inner">
+    <div class="home-hero__copy">
+      <p class="home-hero__eyebrow">Open-source municipal design system</p>
+      <h1 id="home-title">Public websites a small commune can run</h1>
+      <p class="home-hero__lead">Civic DS is ${registry.length} web components, design tokens and service patterns for government and municipal sites. A brand layer themes them, so a village and a national portal share the same parts.</p>
+      <p class="home-hero__actions">
+        <civic-button variant="secondary" size="large" href="/getting-started/">Get started</civic-button>
+        <a class="home-hero__link" href="/showcase/">Visit the showcase site ${icons.arrow}</a>
+      </p>
+    </div>
+    <figure class="home-frame">
+      <div class="home-frame__viewport"><iframe src="/showcase/" title="Live preview of the Saint-Oradoux demonstration home page" loading="lazy" tabindex="-1"></iframe></div>
+      <figcaption>The <a href="/showcase/">Saint-Oradoux showcase</a>: a fictional commune, built only from Civic DS.</figcaption>
+    </figure>
+  </div>
+</section>
 
-<p>Civic DS is an open-source, jurisdiction-neutral design system for government and municipal websites. It provides reusable <strong>web components</strong>, semantic <strong>design tokens</strong>, a public <a href="${storybookBase}">Storybook</a>, this documentation site, and civic <strong>patterns and templates</strong>.</p>
+<div class="home-body">
+  <section class="home-split" aria-labelledby="home-brand-title">
+    <div>
+      <h2 id="home-brand-title">Built for one commune, ready for yours</h2>
+      <p>Everything on this site wears <strong>Saint-Oradoux</strong>, an invented commune on a granite plateau: slate for trust, heather for the one accent, moss for the landscape, and stone courses for the motif.</p>
+      <p>Replace <code>brand.config.json</code> and the <code>brand/</code> folder and every component restyles from the tokens. The demonstration site's copy and names are content you replace too. No component is forked.</p>
+      <p class="link-row"><civic-button variant="primary" href="/brand/">See the brand</civic-button><civic-button variant="tertiary" href="/theming/">How theming works</civic-button></p>
+    </div>
+    <div class="home-specimen" aria-label="Brand specimen">
+      <div class="home-specimen__mark">${wordmarkSvg.replace('<svg ', '<svg class="home-specimen__wordmark" ').replaceAll('"t"', '"home-wordmark-title"')}</div>
+      <ul class="home-specimen__swatches">
+        ${swatches
+          .map(([v, name, token]) => `<li><span class="home-swatch home-swatch--${v}"></span><span><strong>${name}</strong><code>${token}</code></span></li>`)
+          .join('')}
+      </ul>
+      <p class="home-specimen__type"><span class="home-specimen__aa" aria-hidden="true">Aa</span><span><strong>IBM Plex Sans</strong> for text, <strong>IBM Plex Mono</strong> for code.</span></p>
+    </div>
+  </section>
 
-<p>A jurisdiction adopts Civic DS by changing tokens, fonts, icons, and content — not by forking components. A small city and a national portal can use the same components with their own brand layer.</p>
+  <section aria-labelledby="home-live-title">
+    <h2 id="home-live-title">The components on this page are live</h2>
+    <p>They load from the same bundle you install. Tab through the form, or switch the theme in the top bar.</p>
+    <div class="home-sampler">
+      <civic-card class="home-sampler__card">
+        <civic-card-header>
+          <civic-card-title>Apply for a building permit</civic-card-title>
+          <civic-card-description>Step 2 of 4 · about 10 minutes</civic-card-description>
+        </civic-card-header>
+        <civic-card-content class="home-sampler__form">
+          <civic-stepper label="Application steps" size="small">
+            <civic-stepper-step state="completed">Eligibility</civic-stepper-step>
+            <civic-stepper-step state="current">Details</civic-stepper-step>
+            <civic-stepper-step>Check</civic-stepper-step>
+            <civic-stepper-step>Pay</civic-stepper-step>
+          </civic-stepper>
+          <civic-input label="Plot number" description="On your property tax notice." value="AB 0142"></civic-input>
+          <civic-native-select label="Type of project">
+            <option>Garden shed</option><option>Extension</option><option>Fence</option>
+          </civic-native-select>
+        </civic-card-content>
+        <civic-card-footer class="home-sampler__actions"><civic-button>Continue</civic-button><civic-button variant="ghost">Save and finish later</civic-button></civic-card-footer>
+      </civic-card>
+      <div class="home-sampler__side">
+        <civic-alert>
+          <civic-alert-title>Winter hours</civic-alert-title>
+          <civic-alert-description>The counter is closed on Wednesdays until March. Online services stay open.</civic-alert-description>
+        </civic-alert>
+        <civic-item-group>
+          <civic-item variant="tertiary" href="/components/item/">
+            <civic-item-content><civic-item-title>Bin and recycling days</civic-item-title><civic-item-description>Collection calendar for each hamlet</civic-item-description></civic-item-content>
+            <civic-item-actions><civic-badge variant="tertiary">New</civic-badge></civic-item-actions>
+          </civic-item>
+        </civic-item-group>
+        <p class="meta-row"><civic-badge>Open</civic-badge><civic-badge variant="secondary">Online</civic-badge><civic-badge variant="ghost">No fee</civic-badge></p>
+      </div>
+    </div>
+  </section>
 
-<h2>Principles</h2>
-<ul>
-  <li><strong>Task-first.</strong> Navigation and patterns serve real civic tasks, not organizational charts.</li>
-  <li><strong>Journeys before atoms.</strong> Components are designed against service journeys, including errors, handoffs, and recovery.</li>
-  <li><strong>Tokens are the contract.</strong> Government identity lives in a brand/token layer, not in component code.</li>
-  <li><strong>Accessibility evidence.</strong> The universal target is WCAG 2.2 AA; each component documents keyboard behavior, limits, and testing.</li>
-  <li><strong>Localization and RTL readiness.</strong> Foundations use logical properties and direction-agnostic naming.</li>
-  <li><strong>Open and license-clean.</strong> No government seals, restricted fonts, or unverified third-party assets.</li>
-</ul>
+  <section aria-labelledby="home-principles-title">
+    <h2 id="home-principles-title">What Civic DS holds to</h2>
+    <dl class="home-principles">
+      ${principles.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}
+    </dl>
+  </section>
 
-${outputs}
-
-<h2>Current state</h2>
-<p>The component registry lists <strong>${registry.length} components</strong> (${statusCounts['code-only'] ?? 0} code-only, ${statusCounts.beta ?? 0} beta) and the patterns section covers <strong>${patterns.length} pattern${patterns.length === 1 ? '' : 's'}</strong>. A code-only component is implemented and specified, but not yet released as a stable public API.</p>
-
-${cards}
+  <section aria-labelledby="home-explore-title">
+    <h2 id="home-explore-title">Where to go next</h2>
+    <ul class="home-next">
+      ${sections.map(([href, title, text]) => `<li><a href="${href}">${title} ${icons.arrow}</a><span>${text}</span></li>`).join('')}
+    </ul>
+    <p class="notice"><strong>Pre-release.</strong> APIs and token names may change before the first public release. The library, <a href="${storybookBase}">Storybook</a> and this site are the current outputs.</p>
+  </section>
+</div>
 `,
 });
+
+export const homeCss = `
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--civic-space-inset-spacious) var(--civic-space-inset-surface) calc(var(--civic-space-inset-spacious) * 2);
+  background: var(--civic-color-band);
+  color: var(--civic-color-band-foreground);
+}
+.home-motif { position: absolute; inset: auto 0 0; inline-size: 100%; block-size: var(--civic-space-inset-spacious); color: var(--civic-color-band-motif); pointer-events: none; }
+.home-hero__inner {
+  position: relative;
+  display: grid;
+  gap: var(--civic-space-inset-spacious);
+  align-items: center;
+  max-inline-size: 132ch;
+  margin-inline: auto;
+}
+.home-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  margin: 0 0 var(--civic-space-stack-loose);
+  color: var(--civic-color-band-muted-foreground);
+  font-size: var(--civic-font-size-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: var(--civic-font-weight-label);
+}
+.home-hero__eyebrow::before {
+  content: "";
+  inline-size: var(--civic-space-stack-sm);
+  block-size: var(--civic-border-width-thick);
+  background: var(--civic-color-highlight);
+  border-radius: var(--civic-radius-pill);
+}
+.home-hero h1 { max-inline-size: 16ch; margin: 0; font-size: clamp(var(--civic-font-size-heading-2), 5vw, 3.5rem); line-height: var(--civic-font-line-height-heading-1); }
+.home-hero__lead { max-inline-size: 52ch; margin: var(--civic-space-stack-lg) 0 0; color: var(--civic-color-band-muted-foreground); font-size: var(--civic-font-size-lead); line-height: var(--civic-font-line-height-lead); }
+.home-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--civic-space-stack-lg); margin: var(--civic-space-prose-heading-3) 0 0; }
+.home-hero__link { display: inline-flex; align-items: center; gap: var(--civic-space-stack-sm); color: var(--civic-color-band-foreground); font-weight: var(--civic-font-weight-label); }
+.home-hero__link svg { inline-size: var(--civic-size-icon-default); block-size: var(--civic-size-icon-default); }
+.home-hero a:focus-visible { outline-color: currentColor; }
+.home-frame { display: none; margin: 0; }
+.home-frame figcaption { margin-block-start: var(--civic-space-stack-md); color: var(--civic-color-band-muted-foreground); font-size: var(--civic-font-size-body); }
+.home-frame figcaption a { color: var(--civic-color-band-foreground); }
+.home-frame__viewport { overflow: hidden; inline-size: 34rem; block-size: 25.5rem; border: var(--civic-border-width-default) solid var(--civic-color-band-motif); border-radius: var(--civic-radius-surface); background: var(--civic-color-background); }
+.home-frame__viewport iframe { inline-size: 1280px; block-size: 960px; border: 0; transform: scale(0.425); transform-origin: 0 0; pointer-events: none; }
+@media (min-width: 84em) {
+  .home-hero__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-frame { display: block; }
+}
+
+.home-body { max-inline-size: 132ch; margin-inline: auto; padding: 0 var(--civic-space-inset-surface) var(--civic-space-inset-spacious); }
+.home-body > section { margin-block-start: var(--civic-space-inset-spacious); }
+.home-body h2 { margin-block-start: 0; padding-block-start: 0; border: 0; }
+.home-split { display: grid; gap: var(--civic-space-prose-heading-3); align-items: center; }
+@media (min-width: 64em) { .home-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.home-specimen { display: grid; gap: var(--civic-space-inset-surface); padding: var(--civic-space-prose-heading-3); border: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: var(--civic-radius-surface); background: var(--civic-color-card); }
+.home-specimen__mark { color: var(--civic-color-primary); }
+.home-specimen__wordmark { inline-size: min(100%, 18rem); block-size: auto; }
+.home-specimen__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22ch), 1fr)); gap: var(--civic-space-stack-md); margin: 0; padding: 0; list-style: none; }
+.home-specimen__swatches li { display: flex; align-items: center; gap: var(--civic-space-stack-md); margin: 0; font-size: var(--civic-font-size-body); }
+.home-specimen__swatches strong, .home-specimen__swatches code { display: block; }
+.home-specimen__swatches code { padding: 0; background: none; color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-caption); }
+.home-swatch { flex: none; inline-size: var(--civic-size-media-lg); block-size: var(--civic-size-media-lg); border: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: var(--civic-radius-control); }
+.home-swatch--band { background: var(--civic-color-band); }
+.home-swatch--primary { background: var(--civic-color-primary); }
+.home-swatch--highlight { background: var(--civic-color-highlight); }
+.home-swatch--landscape { background: var(--civic-color-landscape); }
+.home-swatch--muted { background: var(--civic-color-muted); }
+.home-specimen__type { display: flex; align-items: center; gap: var(--civic-space-stack-loose); margin: 0; padding-block-start: var(--civic-space-stack-loose); border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); }
+.home-specimen__type strong { color: var(--civic-color-foreground); }
+.home-specimen__aa { color: var(--civic-color-foreground); font-size: var(--civic-font-size-heading-1); font-weight: var(--civic-font-weight-heading); line-height: 1; }
+.home-sampler {
+  display: grid;
+  gap: var(--civic-space-inset-surface);
+  padding: var(--civic-space-prose-heading-3);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-color-muted);
+}
+@media (min-width: 64em) { .home-sampler { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.home-sampler__form { display: grid; gap: var(--civic-space-stack-lg); }
+.home-sampler__actions { display: flex; flex-wrap: wrap; gap: var(--civic-space-stack-sm); }
+.home-sampler__side { display: grid; gap: var(--civic-space-stack-loose); }
+.home-sampler__side .meta-row { margin: 0; }
+.home-principles { display: grid; margin: 0; border-block-end: var(--civic-border-width-default) solid var(--civic-color-border); }
+.home-principles > div { display: grid; gap: var(--civic-space-stack-xs) var(--civic-space-prose-heading-3); padding-block: var(--civic-space-stack-loose); border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); }
+@media (min-width: 48em) { .home-principles > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+.home-principles dt { font-size: var(--civic-font-size-large); font-weight: var(--civic-font-weight-heading); }
+.home-principles dd { max-inline-size: 64ch; margin: 0; }
+.home-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr)); gap: var(--civic-space-stack-lg) var(--civic-space-prose-heading-3); margin: 0 0 var(--civic-space-prose-flow); padding: 0; list-style: none; }
+.home-next li { display: grid; gap: var(--civic-space-stack-tight); align-content: start; margin: 0; }
+.home-next a { display: inline-flex; align-items: center; gap: var(--civic-space-stack-tight); font-size: var(--civic-font-size-large); font-weight: var(--civic-font-weight-label); text-underline-offset: var(--civic-space-text-underline-offset); }
+.home-next a svg { inline-size: var(--civic-size-icon-default); block-size: var(--civic-size-icon-default); }
+.home-next span { color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); }
+`;
 
 export default index;

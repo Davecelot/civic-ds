@@ -1,0 +1,108 @@
+/* Report a Problem pattern layout. Semantic tokens only (check K1): the kit
+   does not restyle components, it arranges them. */
+
+.report-issue {
+  display: grid;
+  gap: var(--civic-space-stack-lg);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 70ch);
+  padding: var(--civic-space-inset-surface);
+  margin-inline: auto;
+}
+
+.report-issue__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-xs);
+}
+
+.report-issue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+}
+
+/* The category chooser is a plain list of links: one tab stop per category,
+   the link text is the category title, and the description explains it. */
+.report-issue__categories {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-issue__categories li {
+  border-block-end: var(--civic-border-width-default) solid var(--civic-color-border);
+}
+
+.report-issue__categories a {
+  display: block;
+  padding-block: var(--civic-space-stack-loose);
+  text-decoration: none;
+  color: var(--civic-color-foreground);
+}
+
+.report-issue__categories a:focus-visible {
+  outline: var(--civic-border-width-thick) solid var(--civic-color-primary);
+  outline-offset: var(--civic-space-text-underline-offset);
+}
+
+.report-issue__categories a:hover .report-issue__category-title {
+  text-decoration: underline;
+  text-underline-offset: var(--civic-space-text-underline-offset);
+}
+
+.report-issue__category-title {
+  display: block;
+  font-weight: var(--civic-font-weight-heading);
+}
+
+.report-issue__category-description {
+  display: block;
+  color: var(--civic-color-muted-foreground);
+}
+
+/* Grid items may shrink below their intrinsic min-content width, so one
+   wide child reflows at 320px instead of stretching the page. Children that
+   still cannot wrap scroll inline (see the region below). */
+.report-issue > * {
+  min-inline-size: 0;
+}
+
+/* Inline-scroll region for the horizontal Stepper row, whose min-content
+   width exceeds narrow viewports. It keeps the page from stretching and
+   stays keyboard accessible via tabindex=0, named by its label. */
+.report-issue__steps {
+  overflow-x: auto;
+  min-inline-size: 0;
+}
+
+/* The item titles are `width: fit-content` in the component; inside this
+   pattern they must wrap at 320px instead of overflowing the page. */
+.report-issue civic-item-title {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* A native file input has a large intrinsic min-content width (its default
+   control size); let it fill the field so the page reflows to 320px. */
+.report-issue__upload input[type='file'] {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* The history table has a wide, 3-column layout; at 320px it scrolls inside
+   its own named region instead of stretching the page. */
+.report-issue__table {
+  overflow-x: auto;
+  min-inline-size: 0;
+}
+
+/* The demo-notice line and the last-updated line are quieter than body
+   copy; both inherit component tokens rather than setting literals. */
+.report-issue__demo {
+  margin-block-start: var(--civic-space-stack-xs);
+}

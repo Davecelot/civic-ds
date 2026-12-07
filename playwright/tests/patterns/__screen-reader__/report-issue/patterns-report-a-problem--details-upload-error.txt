@@ -1,0 +1,50 @@
+- main
+  - region "Report steps"
+    - list "Report steps"
+      - listitem [level=1]
+        - text "Category"
+      - listitem [level=1]
+        - text "Location"
+      - listitem [level=1]
+        - text "Details"
+      - listitem [level=1]
+        - text "Contact"
+      - listitem [level=1]
+        - text "Review"
+      - listitem [level=1]
+        - text "Confirmation"
+  - sectionheader
+    - heading "Describe the problem · upload error" [level=1]
+    - paragraph
+      - text "The same details page with a failed photo upload shown."
+  - alert [live=assertive]
+    - text "The photo could not be uploaded"
+    - text "This is a demonstration error. You can try again or continue without a photo — the report can still be sent."
+  - group "Describe the problem · upload error"
+    - Legend
+      - text "Describe the problem · upload error"
+    - textbox "Describe the problem" desc "What it is, roughly how big, and anything that makes it urgent."
+    - paragraph
+      - text "What it is, roughly how big, and anything that makes it urgent."
+    - paragraph [live=polite]
+    - text "How long has it been there?"
+    - combobox "How long has it been there?" [expanded=false] value "Today"
+      - MenuListPopup
+        - option "Today" [selected]
+        - option "Less than a week"
+        - option "More than a week"
+        - option "More than two weeks"
+    - paragraph [live=polite]
+  - text "Add a photo (optional)"
+  - paragraph
+    - text "JPG or PNG. In this pattern nothing is uploaded and no file leaves the page."
+  - button "Add a photo (optional)" [invalid=true] value "No file chosen" desc "JPG or PNG. In this pattern nothing is uploaded and no file leaves the page. The photo could not be uploaded: no file could be received. Try again or continue without a photo."
+  - alert [live=assertive]
+    - text "The photo could not be uploaded"
+    - text ": no file could be received. Try again or continue without a photo."
+  - text "No photo selected."
+  - link "Back to the location"
+  - link "Continue to contact details"
+  - button "Try again (demo)"
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

@@ -1,0 +1,10 @@
+- alert "There is a problem" [live=assertive]
+  - paragraph
+    - text "There is a problem"
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter your name"
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter an email address"

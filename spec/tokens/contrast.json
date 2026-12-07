@@ -85,6 +85,31 @@
       "fg": "color.primary",
       "bg": "color.background",
       "kind": "text"
+    },
+    {
+      "fg": "color.band-foreground",
+      "bg": "color.band",
+      "kind": "text"
+    },
+    {
+      "fg": "color.band-muted-foreground",
+      "bg": "color.band",
+      "kind": "text"
+    },
+    {
+      "fg": "color.highlight",
+      "bg": "color.background",
+      "kind": "ui"
+    },
+    {
+      "fg": "color.highlight-subtle-foreground",
+      "bg": "color.highlight-subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "color.landscape",
+      "bg": "color.background",
+      "kind": "ui"
     }
   ]
 }

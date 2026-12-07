@@ -1,0 +1,88 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Accessibility statement" [disabled]
+  - heading "Accessibility statement" [level=1]
+  - paragraph
+    - text "We want everyone to be able to use this website. This statement explains how accessible it is and how to tell us about problems."
+  - status [live=polite]
+    - text "Compliance status: partially compliant (demonstration)"
+    - text "This statement is an example. A real commune completes it after an audit of its own site."
+  - list "Statement details"
+    - listitem [level=1]
+      - text "Standard"
+      - text "WCAG 2.2, level AA"
+    - listitem [level=1]
+      - text "Scope"
+      - text "All pages of this demonstration site"
+    - listitem [level=1]
+      - text "Last reviewed"
+      - text "5 December 2026"
+    - listitem [level=1]
+      - text "Feedback"
+      - text "Town hall, contact@example.org"
+      - link "Contact the town hall about accessibility"
+  - heading "What works well" [level=2]
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "Every page can be used with a keyboard alone, with a visible focus indicator."
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "Text can be enlarged to 200% and the layout reflows down to 320 pixels wide."
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "Colour is never the only way information is shown, and text contrast meets AA in light and dark modes."
+  - heading "Known limitations" [level=2]
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "Council minutes published before 2026 are scanned PDF files. Ask us for an accessible copy."
+    - listitem [level=1]
+      - ListMarker "•"
+      - text "Some older news items link to documents from other public bodies that we cannot fix. Ask us and we will send the information another way."
+  - heading "Report a problem" [level=2]
+  - paragraph
+    - text "If something on this site is hard to use, tell us what page it was and what happened. We will reply within five working days."
+  - paragraph
+    - link "Contact the town hall"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "Place du Muret"
+    - text "Phone 00 00 00 00 00"
+    - text "contact@example.org"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

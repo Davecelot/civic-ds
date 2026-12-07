@@ -229,6 +229,14 @@
   --civic-color-sidebar: var(--civic-color-neutral-50);
   --civic-color-sidebar-foreground: var(--civic-color-neutral-950);
   --civic-color-sidebar-border: var(--civic-color-neutral-200);
+  --civic-color-band: var(--civic-color-brand-800);
+  --civic-color-band-foreground: var(--civic-color-brand-50);
+  --civic-color-band-muted-foreground: var(--civic-color-brand-300);
+  --civic-color-highlight: var(--civic-color-heather-600);
+  --civic-color-highlight-subtle: var(--civic-color-heather-100);
+  --civic-color-highlight-subtle-foreground: var(--civic-color-heather-700);
+  --civic-color-landscape: var(--civic-color-moss-600);
+  --civic-color-band-motif: var(--civic-color-brand-700);
   --civic-opacity-disabled: var(--civic-opacity-50);
   --civic-opacity-pulse: var(--civic-opacity-50);
   --civic-opacity-none: var(--civic-opacity-0); /** Zero, so a 0 in the design file is bound to a token instead of left unlinked. */
@@ -632,6 +640,36 @@
   --civic-command-shortcut-font-size: var(--civic-font-size-caption);
   --civic-command-shortcut-fg: var(--civic-color-muted-foreground);
   --civic-command-shortcut-letter-spacing: var(--civic-font-letter-spacing-key);
+  --civic-date-input-font-family: var(--civic-font-family-body);
+  --civic-date-input-font-size: var(--civic-font-size-control);
+  --civic-date-input-line-height: var(--civic-font-line-height-control);
+  --civic-date-input-height: var(--civic-size-control-default);
+  --civic-date-input-padding-x: var(--civic-space-control-padding-x-field);
+  --civic-date-input-radius: var(--civic-radius-control);
+  --civic-date-input-border-width: var(--civic-border-width-default);
+  --civic-date-input-bg: var(--civic-color-input-background);
+  --civic-date-input-fg: var(--civic-color-foreground);
+  --civic-date-input-border: var(--civic-color-input);
+  --civic-date-input-border-invalid: var(--civic-color-destructive);
+  --civic-date-input-placeholder: var(--civic-color-muted-foreground);
+  --civic-date-input-fields-gap: var(--civic-space-stack-tight);
+  --civic-date-input-sublabel-fg: var(--civic-color-foreground);
+  --civic-date-input-sublabel-font-size: var(--civic-font-size-body);
+  --civic-date-input-sublabel-line-height: var(--civic-font-line-height-body);
+  --civic-date-input-separator: var(--civic-color-muted-foreground);
+  --civic-date-input-label-fg: var(--civic-color-foreground);
+  --civic-date-input-label-font-size: var(--civic-font-size-control);
+  --civic-date-input-label-font-weight: var(--civic-font-weight-label);
+  --civic-date-input-label-line-height: var(--civic-font-line-height-label);
+  --civic-date-input-description-fg: var(--civic-color-muted-foreground);
+  --civic-date-input-description-font-size: var(--civic-font-size-body);
+  --civic-date-input-description-line-height: var(--civic-font-line-height-body);
+  --civic-date-input-error-fg: var(--civic-color-destructive);
+  --civic-date-input-error-font-size: var(--civic-font-size-body);
+  --civic-date-input-error-line-height: var(--civic-font-line-height-body);
+  --civic-date-input-focus-ring-color: var(--civic-color-ring);
+  --civic-date-input-focus-ring-width: var(--civic-focus-ring-width);
+  --civic-date-input-disabled-opacity: var(--civic-opacity-disabled);
   --civic-dialog-font-family: var(--civic-font-family-body);
   --civic-dialog-bg: var(--civic-color-background);
   --civic-dialog-fg: var(--civic-color-foreground);
@@ -676,6 +714,27 @@
   --civic-empty-content-gap: var(--civic-space-stack-loose);
   --civic-empty-content-fg: var(--civic-color-foreground);
   --civic-empty-content-font-size: var(--civic-font-size-body);
+  --civic-error-summary-font-family: var(--civic-font-family-body);
+  --civic-error-summary-font-size: var(--civic-font-size-body);
+  --civic-error-summary-line-height: var(--civic-font-line-height-body);
+  --civic-error-summary-bg: var(--civic-color-card);
+  --civic-error-summary-fg: var(--civic-color-card-foreground);
+  --civic-error-summary-border: var(--civic-color-destructive);
+  --civic-error-summary-border-width: var(--civic-border-width-default);
+  --civic-error-summary-radius: var(--civic-radius-surface);
+  --civic-error-summary-padding-x: var(--civic-space-stack-loose);
+  --civic-error-summary-padding-y: var(--civic-space-stack-md);
+  --civic-error-summary-heading-font-size: var(--civic-font-size-heading-3);
+  --civic-error-summary-heading-line-height: var(--civic-font-line-height-heading-3);
+  --civic-error-summary-heading-font-weight: var(--civic-font-weight-heading);
+  --civic-error-summary-heading-fg: var(--civic-color-card-foreground);
+  --civic-error-summary-description-fg: var(--civic-color-muted-foreground);
+  --civic-error-summary-list-gap: var(--civic-space-stack-tight);
+  --civic-error-summary-list-margin-top: var(--civic-space-stack-snug);
+  --civic-error-summary-item-fg: var(--civic-color-primary);
+  --civic-error-summary-item-font-weight: var(--civic-font-weight-label);
+  --civic-error-summary-focus-ring-color: var(--civic-color-ring);
+  --civic-error-summary-focus-ring-width: var(--civic-focus-ring-width);
   --civic-field-gap: var(--civic-space-stack-md);
   --civic-field-content-gap: var(--civic-space-stack-xs);
   --civic-field-group-gap: var(--civic-space-stack-lg);
@@ -709,6 +768,38 @@
   --civic-field-separator-text-padding-x: var(--civic-space-stack-sm);
   --civic-field-separator-font-size: var(--civic-font-size-body);
   --civic-field-separator-line-height: var(--civic-font-line-height-body);
+  --civic-file-upload-font-family: var(--civic-font-family-body);
+  --civic-file-upload-font-size: var(--civic-font-size-body);
+  --civic-file-upload-line-height: var(--civic-font-line-height-body);
+  --civic-file-upload-min-height: var(--civic-size-control-lg);
+  --civic-file-upload-padding: var(--civic-space-stack-md);
+  --civic-file-upload-radius: var(--civic-radius-control);
+  --civic-file-upload-border-width: var(--civic-border-width-default);
+  --civic-file-upload-bg: var(--civic-color-input-background);
+  --civic-file-upload-fg: var(--civic-color-foreground);
+  --civic-file-upload-border: var(--civic-color-input);
+  --civic-file-upload-border-dragover: var(--civic-color-ring);
+  --civic-file-upload-dragover-bg: var(--civic-color-accent);
+  --civic-file-upload-border-invalid: var(--civic-color-destructive);
+  --civic-file-upload-label-fg: var(--civic-color-foreground);
+  --civic-file-upload-label-font-size: var(--civic-font-size-control);
+  --civic-file-upload-label-font-weight: var(--civic-font-weight-label);
+  --civic-file-upload-label-line-height: var(--civic-font-line-height-label);
+  --civic-file-upload-description-fg: var(--civic-color-muted-foreground);
+  --civic-file-upload-description-font-size: var(--civic-font-size-body);
+  --civic-file-upload-description-line-height: var(--civic-font-line-height-body);
+  --civic-file-upload-error-fg: var(--civic-color-destructive);
+  --civic-file-upload-error-font-size: var(--civic-font-size-body);
+  --civic-file-upload-error-line-height: var(--civic-font-line-height-body);
+  --civic-file-upload-list-gap: var(--civic-space-stack-tight);
+  --civic-file-upload-list-margin-top: var(--civic-space-stack-snug);
+  --civic-file-upload-row-fg: var(--civic-color-foreground);
+  --civic-file-upload-row-padding-y: var(--civic-space-stack-2xs);
+  --civic-file-upload-row-divider: var(--civic-color-border);
+  --civic-file-upload-remove-fg: var(--civic-color-primary);
+  --civic-file-upload-focus-ring-color: var(--civic-color-ring);
+  --civic-file-upload-focus-ring-width: var(--civic-focus-ring-width);
+  --civic-file-upload-disabled-opacity: var(--civic-opacity-disabled);
   --civic-input-font-family: var(--civic-font-family-body);
   --civic-input-font-size: var(--civic-font-size-control);
   --civic-input-line-height: var(--civic-font-line-height-control);
@@ -1276,12 +1367,20 @@
   --civic-color-info: var(--civic-color-blue-400);
   --civic-color-info-foreground: var(--civic-color-neutral-950);
   --civic-color-border: var(--civic-color-neutral-800);
-  --civic-color-input: var(--civic-color-neutral-500); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11). */
+  --civic-color-input: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11); neutral.400 keeps the affordance visible in dark mode without reading as focus. */
   --civic-color-input-background: var(--civic-color-neutral-900);
   --civic-color-ring: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-400 at 50%): the focus indicator needs 3:1 (WCAG 1.4.11, 2.4.13). */
   --civic-color-sidebar: var(--civic-color-neutral-900);
   --civic-color-sidebar-foreground: var(--civic-color-neutral-50);
   --civic-color-sidebar-border: var(--civic-color-neutral-800);
+  --civic-color-band: var(--civic-color-brand-900);
+  --civic-color-band-foreground: var(--civic-color-brand-100);
+  --civic-color-band-muted-foreground: var(--civic-color-brand-400);
+  --civic-color-highlight: var(--civic-color-heather-300);
+  --civic-color-highlight-subtle: var(--civic-color-heather-900);
+  --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
+  --civic-color-landscape: var(--civic-color-moss-300);
+  --civic-color-band-motif: var(--civic-color-brand-800);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1310,11 +1409,19 @@
     --civic-color-info: var(--civic-color-blue-400);
     --civic-color-info-foreground: var(--civic-color-neutral-950);
     --civic-color-border: var(--civic-color-neutral-800);
-    --civic-color-input: var(--civic-color-neutral-500); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11). */
+    --civic-color-input: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-200 / white 15%): form-field borders need 3:1 against the background (WCAG 1.4.11); neutral.400 keeps the affordance visible in dark mode without reading as focus. */
     --civic-color-input-background: var(--civic-color-neutral-900);
     --civic-color-ring: var(--civic-color-neutral-400); /** Deviation from shadcn (neutral-400 at 50%): the focus indicator needs 3:1 (WCAG 1.4.11, 2.4.13). */
     --civic-color-sidebar: var(--civic-color-neutral-900);
     --civic-color-sidebar-foreground: var(--civic-color-neutral-50);
     --civic-color-sidebar-border: var(--civic-color-neutral-800);
+    --civic-color-band: var(--civic-color-brand-900);
+    --civic-color-band-foreground: var(--civic-color-brand-100);
+    --civic-color-band-muted-foreground: var(--civic-color-brand-400);
+    --civic-color-highlight: var(--civic-color-heather-300);
+    --civic-color-highlight-subtle: var(--civic-color-heather-900);
+    --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
+    --civic-color-landscape: var(--civic-color-moss-300);
+    --civic-color-band-motif: var(--civic-color-brand-800);
   }
 }

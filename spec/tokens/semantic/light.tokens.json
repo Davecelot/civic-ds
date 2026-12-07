@@ -94,6 +94,30 @@
     },
     "sidebar-border": {
       "$value": "{color.neutral.200}"
+    },
+    "band": {
+      "$value": "{color.brand.800}"
+    },
+    "band-foreground": {
+      "$value": "{color.brand.50}"
+    },
+    "band-muted-foreground": {
+      "$value": "{color.brand.300}"
+    },
+    "highlight": {
+      "$value": "{color.heather.600}"
+    },
+    "highlight-subtle": {
+      "$value": "{color.heather.100}"
+    },
+    "highlight-subtle-foreground": {
+      "$value": "{color.heather.700}"
+    },
+    "landscape": {
+      "$value": "{color.moss.600}"
+    },
+    "band-motif": {
+      "$value": "{color.brand.700}"
     }
   }
 }

@@ -80,6 +80,13 @@
       "path": "spec/components/collapsible"
     },
     {
+      "name": "Date Input",
+      "tier": 1,
+      "status": "draft",
+      "tag": "civic-date-input",
+      "path": "spec/components/date-input"
+    },
+    {
       "name": "Direction",
       "tier": 1,
       "status": "code-only",
@@ -94,11 +101,25 @@
       "path": "spec/components/empty"
     },
     {
+      "name": "Error Summary",
+      "tier": 1,
+      "status": "draft",
+      "tag": "civic-error-summary",
+      "path": "spec/components/error-summary"
+    },
+    {
       "name": "Field",
       "tier": 1,
       "status": "code-only",
       "tag": "civic-field",
       "path": "spec/components/field"
+    },
+    {
+      "name": "File Upload",
+      "tier": 1,
+      "status": "draft",
+      "tag": "civic-file-upload",
+      "path": "spec/components/file-upload"
     },
     {
       "name": "Input",

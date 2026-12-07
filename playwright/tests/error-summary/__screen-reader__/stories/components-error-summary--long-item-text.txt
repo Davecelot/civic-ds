@@ -1,0 +1,10 @@
+- alert "There is a problem" [live=assertive]
+  - paragraph
+    - text "There is a problem"
+  - list
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter your full name exactly as it is written on the identity document you uploaded during the identity check step"
+    - listitem [level=1]
+      - ListMarker "•"
+      - link "Enter an email address"

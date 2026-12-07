@@ -1,248 +1,408 @@
 /**
- * Shared HTML shell for the Civic DS docs site.
- * Uses logical CSS properties only so pages mirror correctly in RTL,
- * system fonts only, and no client-side JavaScript.
+ * Shared shell for the Civic DS docs site (SB-0131): the library's own tokens,
+ * fonts and components. Content is server-rendered HTML, so every page reads
+ * without JavaScript; the components only enhance navigation and search.
  */
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const registry = JSON.parse(await readFile(path.join(root, 'spec', 'registry.json'), 'utf8')).components;
+
+export const SEARCH_PLACEHOLDER = '<!--docs-search-items-->';
 
 export const NAV = [
-  { href: '/getting-started/', label: 'Getting started' },
-  { href: '/foundations/', label: 'Foundations' },
-  { href: '/components/', label: 'Components' },
-  { href: '/patterns/', label: 'Patterns' },
-  { href: '/accessibility/', label: 'Accessibility' },
-  { href: '/localization/', label: 'Localization & RTL' },
-  { href: '/theming/', label: 'Theming' },
-  { href: '/releases/', label: 'Releases' },
-  { href: '/governance/', label: 'Governance' },
+  {
+    label: 'Start',
+    items: [
+      { href: '/', label: 'Overview' },
+      { href: '/getting-started/', label: 'Getting started' },
+      { href: '/showcase/', label: 'Showcase site' },
+    ],
+  },
+  {
+    label: 'System',
+    items: [
+      { href: '/brand/', label: 'Brand' },
+      { href: '/foundations/', label: 'Foundations' },
+      { href: '/components/', label: 'Components' },
+      { href: '/patterns/', label: 'Patterns' },
+      { href: '/patterns/service-patterns/', label: 'Service patterns' },
+    ],
+  },
+  {
+    label: 'Guidance',
+    items: [
+      { href: '/accessibility/', label: 'Accessibility' },
+      { href: '/localization/', label: 'Localization & RTL' },
+      { href: '/theming/', label: 'Theming' },
+    ],
+  },
+  {
+    label: 'Project',
+    items: [
+      { href: '/releases/', label: 'Releases' },
+      { href: '/governance/', label: 'Governance' },
+    ],
+  },
 ];
 
-const CSS = `
-:root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --bg-soft: #f4f5f7;
-  --text: #17191c;
-  --text-soft: #43484f;
-  --border: #c9cdd3;
-  --accent: #0b4f9e;
-  --accent-visited: #5b2d8e;
-  --accent-text: #ffffff;
-  --ok: #14602f;
-  --beta: #6b4d00;
-  --code-bg: #f0f1f3;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141618;
-    --bg-soft: #1e2124;
-    --text: #f2f3f4;
-    --text-soft: #c3c8ce;
-    --border: #565c63;
-    --accent: #8ab8f5;
-    --accent-visited: #c4a5f0;
-    --accent-text: #101418;
-    --ok: #7fd79a;
-    --beta: #e8c877;
-    --code-bg: #26292d;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-.wrap {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-a { color: var(--accent); }
-a:visited { color: var(--accent-visited); }
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-.skip-link {
-  position: absolute;
-  inset-inline-start: 0.75rem;
-  top: -4rem;
-  z-index: 10;
-  padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--accent-text);
-  border-radius: 0 0 0.4rem 0.4rem;
-}
-.skip-link:focus { top: 0; }
-header.site {
-  border-block-end: 1px solid var(--border);
-  background: var(--bg);
-}
-.brand {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding-block: 1rem;
-  font-weight: 700;
-  font-size: 1.25rem;
-  text-decoration: none;
-  color: inherit;
-}
-.brand small { font-weight: 400; color: var(--text-soft); font-size: 0.8rem; }
-nav.site ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-}
-nav.site a {
-  display: inline-block;
-  padding: 0.2rem 0.35rem;
-  text-decoration: none;
-  color: var(--text-soft);
-}
-nav.site a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 700;
-  border-block-end: 3px solid var(--accent);
-}
-main { padding-block: 1.5rem 3rem; }
-h1 { font-size: 2rem; line-height: 1.2; margin-block: 0 1rem; }
-h2 { font-size: 1.35rem; margin-block: 2rem 0.6rem; }
-h3 { font-size: 1.1rem; margin-block: 1.5rem 0.4rem; }
-.notice {
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-inline-start: 6px solid var(--accent);
-  padding: 0.75rem 1rem;
-  border-radius: 0.25rem;
-  margin-block: 0 2rem;
-}
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9em;
-  background: var(--code-bg);
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  overflow-wrap: anywhere;
-}
-pre {
-  background: var(--code-bg);
-  padding: 0.75rem 1rem;
-  border-radius: 0.35rem;
-  overflow-x: auto;
-}
-pre code { padding: 0; background: none; }
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 0.92rem;
-}
-th, td {
-  text-align: start;
-  border-block-end: 1px solid var(--border);
-  padding: 0.4rem 0.6rem;
-  vertical-align: top;
-}
-th { background: var(--bg-soft); font-weight: 700; }
-.status {
-  display: inline-block;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.status-stable { color: var(--ok); border-color: currentColor; }
-.status-beta { color: var(--beta); border-color: currentColor; }
-.status-code-only { color: var(--text-soft); border-color: currentColor; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  gap: 1rem;
-  padding: 0;
-  margin: 1rem 0;
-}
-.cards > li {
-  list-style: none;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  margin: 0;
-}
-.cards h3 { margin: 0 0 0.35rem; }
-.cards p { margin: 0; color: var(--text-soft); }
-p.lead { font-size: 1.1rem; color: var(--text-soft); max-width: 46rem; }
-ul.tag-list {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  gap: 0.25rem 1.5rem;
-}
-ul.tag-list li { padding: 0.3rem 0; border-block-end: 1px solid var(--border); }
-footer.site {
-  border-block-start: 1px solid var(--border);
-  padding-block: 1.5rem;
-  color: var(--text-soft);
-  font-size: 0.9rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-`;
+const COMPONENT_NAV = registry
+  .map((c) => ({ href: `/components/${c.tag.replace(/^civic-/, '')}/`, label: c.name }))
+  .sort((a, b) => a.label.localeCompare(b.label));
 
-export function layout({ title, description, content, active, html = '' }) {
-  const nav = NAV.map(
-    (item) =>
-      `<li><a href="${item.href}"${item.href === active ? ' aria-current="page"' : ''}>${item.label}</a></li>`,
-  ).join('\n');
+const STATUS_VARIANT = { stable: 'primary', beta: 'tertiary', 'code-only': 'secondary' };
 
-  return `<!doctype html>
+/** Lifecycle status as a Badge; the text, not the colour, carries the meaning. */
+export const statusBadge = (status) =>
+  `<civic-badge variant="${STATUS_VARIANT[status] ?? 'ghost'}">${status}</civic-badge>`;
+
+// Lucide icons (ISC), decorative.
+const svg = (paths) =>
+  `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+export const icons = {
+  search: svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+  moon: svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  arrow: svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+  external: svg('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+};
+
+/** The system's own mark: three courses, without the commune's horizon. */
+export const civicMark = (className = 'docs-mark') =>
+  `<svg class="${className}" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor"><rect x="2" y="6" width="12" height="5"/><rect x="16" y="6" width="14" height="5"/><rect x="2" y="13.5" width="6" height="5"/><rect x="10" y="13.5" width="12" height="5"/><rect x="24" y="13.5" width="6" height="5"/><rect x="2" y="21" width="16" height="5"/><rect x="20" y="21" width="10" height="5"/></svg>`;
+
+const sectionOf = (active) => {
+  if (active?.startsWith('/components/') && active !== '/components/') return 'Components';
+  for (const group of NAV) for (const item of group.items) if (item.href === active) return group.label;
+  return 'Docs';
+};
+
+const menu = (items, active) =>
+  `<civic-sidebar-menu>${items
+    .map(
+      (item) =>
+        `<civic-sidebar-menu-item><civic-sidebar-menu-button href="${item.href}"${item.href === active ? ' active' : ''}>${item.label}</civic-sidebar-menu-button></civic-sidebar-menu-item>`,
+    )
+    .join('')}</civic-sidebar-menu>`;
+
+const sidebar = (active) => `
+<civic-sidebar label="Documentation">
+  <civic-sidebar-header>
+    <a class="docs-brand" href="/">${civicMark()}<span>Civic DS</span></a>
+  </civic-sidebar-header>
+  <civic-sidebar-content>
+    ${NAV.map(
+      (group) => `<civic-sidebar-group>
+      <civic-sidebar-group-label>${group.label}</civic-sidebar-group-label>
+      ${menu(group.items, active)}
+    </civic-sidebar-group>`,
+    ).join('')}
+    <civic-sidebar-group>
+      <civic-sidebar-group-label>Components</civic-sidebar-group-label>
+      ${menu(COMPONENT_NAV, active)}
+    </civic-sidebar-group>
+  </civic-sidebar-content>
+  <civic-sidebar-footer><span class="docs-version">0.2.0 · pre-release</span></civic-sidebar-footer>
+</civic-sidebar>`;
+
+const footerNav = NAV.flatMap((g) => g.items)
+  .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
+  .join('');
+
+export function pagehead({ eyebrow, title, lead }) {
+  return `
+<div class="docs-pagehead">
+  ${eyebrow ? `<p class="docs-eyebrow">${eyebrow}</p>` : ''}
+  <h1>${title}</h1>
+  ${lead ? `<p class="lead">${lead}</p>` : ''}
+</div>`;
+}
+
+export function layout({ title, description, content, active, wide = false, flush = false, html = '' }) {  return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${description}">
 <title>${title} — Civic DS</title>
+<script>try{const t=localStorage.getItem('civic-docs-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+<script type="module" src="/assets/sketchbook.js"></script>
+<script type="module" src="/assets/site.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/">Civic DS <small>design system</small></a>
-    <nav class="site" aria-label="Main">
-      <ul>
-${nav}
-      </ul>
-    </nav>
-  </div>
-</header>
-<main id="main" class="wrap">
+<civic-sidebar-provider class="docs">
+  ${sidebar(active)}
+  <div class="docs-column">
+    <header class="docs-topbar">
+      <civic-sidebar-trigger label="Show or hide navigation"></civic-sidebar-trigger>
+      <a class="docs-topbar__brand" href="/">${civicMark()}<span>Civic DS</span></a>
+      <span class="docs-topbar__section">${sectionOf(active)}</span>
+      <span class="docs-topbar__spacer"></span>
+      <button type="button" class="docs-search-button" data-open-search aria-label="Search the docs" aria-keyshortcuts="Control+K Meta+K">
+        ${icons.search}<span>Search the docs</span><kbd>⌘K</kbd>
+      </button>
+      <civic-toggle id="docs-theme" variant="ghost" aria-label="Dark mode">${icons.moon}</civic-toggle>
+    </header>
+    <main id="main" class="docs-content${wide ? ' docs-content--wide' : ''}${flush ? ' docs-content--flush' : ''}" tabindex="-1">
 ${content}
-</main>
-<footer class="site">
-  <div class="wrap">
-    <p>Civic DS is open source and jurisdiction-neutral. This is pre-release documentation and is not the first public release. The repository link will be published with the first release.</p>
+    </main>
+    <footer class="docs-footer">
+      <nav aria-label="All sections"><ul>${footerNav}</ul></nav>
+      <p>Civic DS is open source and jurisdiction-neutral. Pre-release documentation: nothing here is a published stable API yet. Shown in the fictional Saint-Oradoux demonstration brand.</p>
+    </footer>
   </div>
-</footer>
+</civic-sidebar-provider>
+<civic-dialog id="docs-search">
+  <civic-dialog-content class="docs-search">
+    <civic-dialog-header>
+      <civic-dialog-title>Search the documentation</civic-dialog-title>
+      <civic-dialog-description>Type to filter pages and components. Use the arrow keys, then Enter to open.</civic-dialog-description>
+    </civic-dialog-header>
+    <civic-command label="Search the documentation" loop>
+      <civic-command-input placeholder="Pages, components, patterns…"></civic-command-input>
+      <civic-command-list>
+        <civic-command-empty>No pages match. Try a component name such as “Dialog”.</civic-command-empty>
+        ${SEARCH_PLACEHOLDER}
+      </civic-command-list>
+    </civic-command>
+  </civic-dialog-content>
+</civic-dialog>
 ${html}
 </body>
 </html>
 `;
 }
 
-export { CSS as siteCss };
+export const siteCss = `
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-block-start: var(--civic-space-prose-heading-2); }
+body {
+  margin: 0;
+  background: var(--civic-color-background);
+  color: var(--civic-color-foreground);
+  font-family: var(--civic-font-family-body);
+  font-size: var(--civic-font-size-prose);
+  line-height: var(--civic-font-line-height-body);
+}
+a { color: var(--civic-color-primary); text-underline-offset: var(--civic-space-text-underline-offset); }
+a:hover { text-decoration-thickness: var(--civic-border-width-thick); }
+:focus-visible { outline: var(--civic-focus-ring-width) solid var(--civic-color-ring); outline-offset: var(--civic-space-stack-2xs); }
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--civic-space-stack-md);
+  inset-block-start: calc(-1 * var(--civic-space-inset-spacious));
+  z-index: var(--civic-layer-toast);
+  padding: var(--civic-space-inset-sm) var(--civic-space-inset-md);
+  border-radius: 0 0 var(--civic-radius-control) var(--civic-radius-control);
+  background: var(--civic-color-primary);
+  color: var(--civic-color-primary-foreground);
+}
+.skip-link:focus { inset-block-start: 0; }
+
+/* Shell */
+.docs-column { display: flex; flex-direction: column; min-inline-size: 0; }
+.docs-brand, .docs-topbar__brand {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  color: inherit;
+  font-weight: var(--civic-font-weight-heading);
+  font-size: var(--civic-font-size-large);
+  letter-spacing: var(--civic-font-letter-spacing-heading);
+  text-decoration: none;
+}
+.docs-mark { inline-size: var(--civic-size-icon-xl); block-size: var(--civic-size-icon-xl); color: var(--civic-color-primary); flex: none; }
+.docs-version { color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-caption); }
+.docs-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--civic-layer-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--civic-space-stack-md);
+  min-block-size: var(--civic-size-brand-mark);
+  padding: var(--civic-space-inset-sm) var(--civic-space-inset-surface);
+  border-block-end: var(--civic-border-width-default) solid var(--civic-color-border);
+  background: var(--civic-color-background);
+}
+.docs-topbar__brand { display: none; font-size: var(--civic-font-size-prose); }
+.docs-topbar__section {
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-body);
+  font-weight: var(--civic-font-weight-label);
+}
+.docs-topbar__spacer { flex: 1; }
+@media (max-width: 47.99em) {
+  .docs-topbar__brand { display: inline-flex; }
+  .docs-topbar__section { display: none; }
+  .docs-search-button span, .docs-search-button kbd { display: none; }
+  .docs-search-button { min-inline-size: 0; }
+}
+.docs-search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  min-inline-size: min(100%, 30ch);
+  min-block-size: var(--civic-size-control-default);
+  padding-inline: var(--civic-space-control-padding-x-field);
+  border: var(--civic-border-width-default) solid var(--civic-color-input);
+  border-radius: var(--civic-radius-control);
+  background: var(--civic-color-input-background);
+  color: var(--civic-color-muted-foreground);
+  font: inherit;
+  font-size: var(--civic-font-size-body);
+  cursor: pointer;
+}
+.docs-search-button:hover { border-color: var(--civic-color-primary); }
+.docs-search-button svg { inline-size: var(--civic-size-icon-default); block-size: var(--civic-size-icon-default); flex: none; }
+.docs-search-button span { flex: 1; text-align: start; }
+.docs-search-button kbd, .docs-kbd {
+  padding: 0 var(--civic-space-stack-xs);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-small);
+  background: var(--civic-color-muted);
+  font-family: var(--civic-font-family-code);
+  font-size: var(--civic-font-size-caption);
+}
+.docs-search { inline-size: min(100%, 40rem); }
+.docs-search civic-command { margin-block-start: var(--civic-space-stack-md); }
+
+.docs-content {
+  inline-size: 100%;
+  max-inline-size: 78ch;
+  margin-inline: auto;
+  padding: var(--civic-space-prose-heading-3) var(--civic-space-inset-surface) var(--civic-space-inset-spacious);
+  outline: none;
+}
+.docs-content--wide { max-inline-size: 132ch; }
+.docs-content--flush { max-inline-size: none; padding: 0; }
+.docs-footer {
+  margin-block-start: auto;
+  padding: var(--civic-space-prose-heading-3) var(--civic-space-inset-surface);
+  border-block-start: var(--civic-border-width-default) solid var(--civic-color-border);
+  background: var(--civic-color-muted);
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-body);
+}
+.docs-footer ul { display: flex; flex-wrap: wrap; gap: var(--civic-space-stack-sm) var(--civic-space-stack-lg); margin: 0 0 var(--civic-space-stack-loose); padding: 0; list-style: none; }
+.docs-footer a { color: var(--civic-color-foreground); }
+.docs-footer p { max-inline-size: 78ch; margin: 0; }
+
+/* Prose */
+.docs-content > :first-child { margin-block-start: 0; }
+
+/* Expressive page head: a small accent bar, an overline, then the title. */
+.docs-pagehead {
+  display: grid;
+  gap: var(--civic-space-stack-sm);
+  margin-block-end: var(--civic-space-stack-lg);
+}
+.docs-pagehead h1 { margin: 0; }
+.docs-pagehead .lead { margin: 0; }
+.docs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  color: var(--civic-color-muted-foreground);
+  font-size: var(--civic-font-size-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: var(--civic-font-weight-label);
+}
+.docs-eyebrow::before {
+  content: "";
+  inline-size: var(--civic-space-stack-sm);
+  block-size: var(--civic-border-width-thick);
+  background: var(--civic-color-highlight);
+  border-radius: var(--civic-radius-pill);
+}
+h1, h2, h3, h4 { font-weight: var(--civic-font-weight-heading); letter-spacing: var(--civic-font-letter-spacing-heading); text-wrap: balance; }
+h1 { margin: 0 0 var(--civic-space-stack-loose); font-size: var(--civic-font-size-heading-1); line-height: var(--civic-font-line-height-heading-1); }
+h2 {
+  margin: var(--civic-space-prose-heading-2) 0 var(--civic-space-stack-md);
+  padding-block-start: var(--civic-space-stack-lg);
+  border-block-start: var(--civic-border-width-default) solid var(--civic-color-border);
+  font-size: var(--civic-font-size-heading-3);
+  line-height: var(--civic-font-line-height-heading-3);
+}
+h3 { margin: var(--civic-space-prose-heading-3) 0 var(--civic-space-stack-sm); font-size: var(--civic-font-size-heading-4); line-height: var(--civic-font-line-height-heading-4); }
+p, ul, ol, dl, table, pre { margin-block: 0 var(--civic-space-stack-loose); }
+li + li { margin-block-start: var(--civic-space-prose-list-gap); }
+dt { font-weight: var(--civic-font-weight-label); }
+dd { margin: 0 0 var(--civic-space-stack-md); color: var(--civic-color-muted-foreground); }
+p.lead, .lead { max-inline-size: 64ch; color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-lead); line-height: var(--civic-font-line-height-lead); }
+.notice {
+  margin-block: 0 var(--civic-space-prose-flow);
+  padding: var(--civic-space-inset-md) var(--civic-space-inset-md);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-control);
+  background: var(--civic-color-muted);
+  font-size: var(--civic-font-size-body);
+}
+code {
+  padding: var(--civic-space-prose-code-y) var(--civic-space-prose-code-x);
+  border-radius: var(--civic-radius-small);
+  background: var(--civic-color-muted);
+  font-family: var(--civic-font-family-code);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+pre {
+  overflow-x: auto;
+  padding: var(--civic-space-inset-md);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-control);
+  background: var(--civic-color-muted);
+  font-size: var(--civic-font-size-body);
+  line-height: var(--civic-font-line-height-body);
+}
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+table { inline-size: 100%; border-collapse: collapse; font-size: var(--civic-font-size-body); }
+caption { margin-block-end: var(--civic-space-stack-sm); color: var(--civic-color-muted-foreground); text-align: start; }
+th, td { padding: var(--civic-space-stack-sm) var(--civic-space-stack-md); border-block-end: var(--civic-border-width-default) solid var(--civic-color-border); text-align: start; vertical-align: top; }
+th { color: var(--civic-color-muted-foreground); font-weight: var(--civic-font-weight-label); }
+.table-scroll { overflow-x: auto; }
+td code, th code { overflow-wrap: normal; white-space: nowrap; }
+td:last-child code { white-space: normal; overflow-wrap: anywhere; }
+
+/* Card grids */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30ch), 1fr)); gap: var(--civic-space-stack-loose); margin: 0 0 var(--civic-space-prose-flow); padding: 0; list-style: none; }
+.card-grid > li { margin: 0; }
+.card-grid civic-card { position: relative; block-size: 100%; }
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.card-link:hover { text-decoration: underline; }
+ul.tag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr)); gap: 0 var(--civic-space-stack-lg); padding: 0; list-style: none; }
+ul.tag-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--civic-space-stack-sm); margin: 0; padding-block: var(--civic-space-stack-sm); border-block-end: var(--civic-border-width-default) solid var(--civic-color-border); }
+
+/* Live previews */
+.preview { margin-block: 0 var(--civic-space-prose-flow); border: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: var(--civic-radius-surface); overflow: hidden; }
+.preview__canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--civic-space-stack-loose);
+  min-block-size: 12rem;
+  padding: var(--civic-space-prose-heading-3) var(--civic-space-inset-surface);
+  background: var(--civic-color-background);
+}
+.preview__canvas > * { max-inline-size: 100%; }
+.preview__stage { inline-size: min(100%, 36rem); }
+.preview__code { border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); background: var(--civic-color-muted); }
+.preview__code summary { padding: var(--civic-space-stack-sm) var(--civic-space-inset-md); color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); font-weight: var(--civic-font-weight-label); cursor: pointer; }
+.preview__code pre { margin: 0; border: 0; border-block-start: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: 0; }
+.meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--civic-space-stack-sm); margin-block: 0 var(--civic-space-stack-loose); color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-body); }
+.link-row { display: flex; flex-wrap: wrap; gap: var(--civic-space-stack-md); margin-block: 0 var(--civic-space-prose-flow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+`;

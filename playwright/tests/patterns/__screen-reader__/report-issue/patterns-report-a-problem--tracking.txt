@@ -1,0 +1,72 @@
+- main
+  - sectionheader
+    - heading "Track a report" [level=1]
+    - paragraph
+      - text "The status of report RP-2026-0387 in the demo system."
+  - status [live=polite]
+    - text "This is a demonstration tracker"
+    - text "The reference and history are invented; in a real service you would enter your own reference."
+  - text "Report reference"
+  - text "The reference from the confirmation page, for example RP-2026-0387."
+  - text "Report reference"
+  - textbox "Report reference" value "RP-2026-0387" desc "The reference from the confirmation page, for example RP-2026-0387."
+  - paragraph
+    - text "The reference from the confirmation page, for example RP-2026-0387."
+  - paragraph [live=polite]
+  - button "Find the report"
+  - region "Current status"
+    - heading "Current status" [level=2]
+    - text "Action under way"
+    - text "5 December 2026"
+    - paragraph
+      - text "A crew visit is scheduled; this page updates when the demo report moves on."
+  - region "What has happened so far"
+    - heading "What has happened so far" [level=2]
+    - table "Report history (demo data)"
+      - caption
+        - text "Report history (demo data)"
+      - rowgroup
+        - row
+          - columnheader "Date"
+          - columnheader "Stage"
+          - columnheader "Detail"
+      - rowgroup
+        - row
+          - cell "2 December 2026"
+          - cell "Received"
+          - cell "Report RP-2026-0387 was received online."
+        - row
+          - cell "3 December 2026"
+          - cell "Triaged"
+          - cell "Assigned to the highways crew for the demo sector."
+        - row
+          - cell "5 December 2026"
+          - cell "Action under way"
+          - cell "A crew visit is scheduled within 10 working days."
+  - text "Need help with this form?"
+  - text "Demo service desk, Monday to Friday 9am to 5pm, on 01 23 45 67 89 (fictional number)."
+  - region "Related services"
+    - heading "Related services" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Request a bulk waste collection Book a pickup for items that do not fit the bin."
+      - listitem [level=1]
+        - link "Check a report you already made See the status and reference of an existing report."
+      - listitem [level=1]
+        - link "Apply for a skip permit Place a building-waste container on the street."
+  - group "Was this page helpful?" desc "Your answer is not stored in this demonstration."
+    - Legend
+      - text "Was this page helpful?"
+    - paragraph
+      - text "Your answer is not stored in this demonstration."
+    - radiogroup "Was this page helpful?"
+      - radio "Yes, it helped" [checked=false]
+      - text "Yes, it helped"
+      - radio "No, it did not help" [checked=false]
+      - text "No, it did not help"
+      - radio "There is a problem with this page" [checked=false]
+      - text "There is a problem with this page"
+  - paragraph
+    - text "Last updated: 1 December 2026 (demo content)."
+  - paragraph
+    - text "Demonstration content for the Saint-Oradoux demo brand: every name, reference and figure is invented."

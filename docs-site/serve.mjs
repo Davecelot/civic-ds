@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Tiny zero-dependency dev server with a build for the docs site. */
+/** Tiny zero-dependency static server for the built docs site. */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +8,14 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, 'dist');
 
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+};
 
 const server = createServer(async (req, res) => {
   try {
@@ -31,6 +38,6 @@ const server = createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT) || 4173;
-server.listen(port, () => {
+server.listen(port, process.env.HOST || '127.0.0.1', () => {
   console.log(`Docs site: http://localhost:${port}/ (Storybook default: http://localhost:6006/)`);
 });

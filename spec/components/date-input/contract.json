@@ -1,0 +1,424 @@
+{
+  "$schema": "../../schemas/contract.schema.json",
+  "component": "DateInput",
+  "tag": "civic-date-input",
+  "status": "draft",
+  "version": "0.1.0",
+  "platforms": [
+    "web",
+    "design"
+  ],
+  "summary": "A labelled group of three numeric fields for day, month and year that submits one ISO date and never opens a picker.",
+  "dependsOn": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "required": true,
+      "default": null,
+      "note": "Visible group name and accessible name of the whole control, as a legend over the three fields. Required: shadow DOM keeps an external <label for> from reaching the inner inputs (Input's rule)."
+    },
+    "hideLabel": {
+      "type": "boolean",
+      "attribute": "hide-label",
+      "default": false,
+      "note": "Visually hides the label; it stays the accessible name."
+    },
+    "description": {
+      "type": "text",
+      "default": "",
+      "note": "Help text under the group, for example the expected format. The field order is shown by the visible sub-labels, so the format never has to be guessed."
+    },
+    "errorMessage": {
+      "type": "text",
+      "attribute": "error-message",
+      "default": "",
+      "note": "Error message. Setting it marks the whole control invalid and blocks submission (customError, SB-0009)."
+    },
+    "name": {
+      "type": "text",
+      "default": "",
+      "note": "The name the ISO value is submitted under."
+    },
+    "value": {
+      "type": "text",
+      "default": "",
+      "note": "ISO yyyy-mm-dd, empty string when any part is missing. Parts are the editing model; value is the form model."
+    },
+    "locale": {
+      "type": "text",
+      "default": "",
+      "note": "BCP 47 tag that decides the field order and sub-label language. Empty follows the document language. Never inferred from the value (Q3)."
+    },
+    "autocomplete": {
+      "type": "text",
+      "default": "",
+      "note": "bday-day, bday-month or bday-year are forwarded to their matching inner input (WCAG 1.3.5)."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "reflect": true,
+      "note": "All three parts must be present for the value to be complete; an incomplete date is a customError."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "reflect": true,
+      "note": "All three inputs disabled; not submitted."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "attribute": "readonly",
+      "default": false,
+      "reflect": true,
+      "note": "Focusable and submitted; not editable."
+    },
+    "min": {
+      "type": "text",
+      "default": "",
+      "note": "Earliest accepted date, ISO yyyy-mm-dd; validated after a part is complete."
+    },
+    "max": {
+      "type": "text",
+      "default": "",
+      "note": "Latest accepted date, ISO yyyy-mm-dd."
+    }
+  },
+  "anatomy": [
+    {
+      "name": "field",
+      "role": "container",
+      "parent": null,
+      "part": "field",
+      "notes": "Vertical stack with the field gap."
+    },
+    {
+      "name": "legend",
+      "role": "text",
+      "parent": "field",
+      "part": "legend",
+      "controlledBy": "label",
+      "notes": "The visible label, with the required indicator. Names the group through aria-labelledby."
+    },
+    {
+      "name": "required-indicator",
+      "role": "text",
+      "parent": "legend",
+      "part": "required-indicator",
+      "optional": true,
+      "controlledBy": "required",
+      "notes": "Asterisk, aria-hidden (Input's rule)."
+    },
+    {
+      "name": "fields",
+      "role": "container",
+      "parent": "field",
+      "part": "fields",
+      "notes": "Row of the three sub-fields in locale order; separator marks are drawn between them."
+    },
+    {
+      "name": "day-input",
+      "role": "control",
+      "parent": "fields",
+      "part": "day-input",
+      "notes": "Native <input type=\"text\" inputmode=\"numeric\" maxlength=\"2\" autocompleteoff-able>; aria-label \"Day\" in the locale language."
+    },
+    {
+      "name": "month-input",
+      "role": "control",
+      "parent": "fields",
+      "part": "month-input",
+      "notes": "Same; aria-label \"Month\"."
+    },
+    {
+      "name": "year-input",
+      "role": "control",
+      "parent": "fields",
+      "part": "year-input",
+      "notes": "Same with maxlength=\"4\"; aria-label \"Year\"."
+    },
+    {
+      "name": "separator",
+      "role": "other",
+      "parent": "fields",
+      "part": "separator",
+      "notes": "Drawn mark between sub-fields; aria-hidden, the order is carried by the DOM order and the sub-labels."
+    },
+    {
+      "name": "description",
+      "role": "text",
+      "parent": "field",
+      "part": "description",
+      "optional": true,
+      "controlledBy": "description"
+    },
+    {
+      "name": "error",
+      "role": "text",
+      "parent": "field",
+      "part": "error",
+      "optional": true,
+      "controlledBy": "errorMessage",
+      "notes": "Persistent polite live region; text appears when invalid (Input's rule)."
+    }
+  ],
+  "variantMatrix": {
+    "dimensions": {}
+  },
+  "content": {},
+  "events": {
+    "input": {
+      "bubbles": true,
+      "composed": true,
+      "native": true,
+      "detail": null,
+      "note": "Each edit of any part. Native from the edited input, composed (Input's rule)."
+    },
+    "change": {
+      "bubbles": true,
+      "composed": true,
+      "native": false,
+      "detail": null,
+      "note": "A part is committed (blur or full date reached); re-dispatched from the host with the current value."
+    }
+  },
+  "states": {
+    "hover": {
+      "trigger": "pointer over an enabled sub-field",
+      "tokens": []
+    },
+    "focus-within": {
+      "trigger": "focus in any sub-field",
+      "tokens": [
+        "date-input.focus-ring.color",
+        "date-input.focus-ring.width"
+      ],
+      "borderColor": "date-input.focus-ring.color",
+      "note": "The focused sub-field shows the ring; the group border stays in the focus color while any sub-field has focus."
+    },
+    "error": {
+      "trigger": "errorMessage set, or a complete-but-out-of-range date after blur or a submit attempt; never on the first keystroke (Input's rule)",
+      "tokens": [
+        "date-input.border-invalid",
+        "date-input.error.fg"
+      ]
+    },
+    "disabled": {
+      "trigger": "disabled attribute",
+      "tokens": [
+        "date-input.disabled-opacity"
+      ]
+    },
+    "read-only": {
+      "trigger": "readonly attribute",
+      "tokens": []
+    }
+  },
+  "accessibility": {
+    "role": "group named by the label (three textboxes would lose the shared name; the group is the unit)",
+    "native": "Three native <input type=\"text\"> elements",
+    "accessibleNameSource": "The label prop names the group through aria-labelledby in the same shadow root; each sub-field is named by its own visible sub-label (Day, Month, Year, drawn in the locale language) plus aria-label.",
+    "formAssociation": {
+      "value": true,
+      "note": "FormAssociated mixin: setFormValue with the ISO string on every edit (null while incomplete), validity mirrored through setValidity with the edited input as anchor (SB-0009), formResetCallback restores the attribute default, disabled fields are not submitted. Incomplete or out-of-range dates set a customError so the form blocks submission; the message must say what to fix."
+    },
+    "targetSize": "36px sub-fields (Input's height).",
+    "focusRingVisible": "3px ring on the focused sub-field (SB-0005).",
+    "missingNameWarning": "Dev-only console warning, once, when label is empty.",
+    "keyboard": {
+      "Tab": "moves between the three sub-fields in display order, then out",
+      "typing": "digits only (inputmode=numeric); typing the full maxlength auto-advances to the next part (proposal Q2)",
+      "Backspace": "on an empty part, moves focus to the previous part (proposal Q2)",
+      "ArrowUp / ArrowDown": "increments and decrements the focused part (proposal Q2: defer unless a consumer needs it)"
+    },
+    "aria": [
+      "sub-fields are text boxes with inputmode=numeric and per-part maxlength (2, 2, 4); no spinbutton semantics",
+      "each sub-field carries autocomplete bday-day / bday-month / bday-year when the author sets autocomplete",
+      "aria-describedby on the group joins description and error ids (same root); aria-invalid on the group and each invalid sub-field",
+      "incomplete is not an error: it is an empty value with no invalid styling; the error state is for complete-but-invalid dates or an explicit errorMessage",
+      "the drawn separator is aria-hidden; field order is conveyed by DOM order and the sub-labels, not by reading the separator"
+    ],
+    "announcements": [
+      "error text is announced once when it appears (persistent polite live region, Input's rule)"
+    ],
+    "contrast": [
+      {
+        "fg": "date-input.fg",
+        "bg": "date-input.bg",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.sublabel.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.placeholder",
+        "bg": "date-input.bg",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.label.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.description.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.error.fg",
+        "bg": "color.background",
+        "kind": "text"
+      },
+      {
+        "fg": "date-input.border",
+        "bg": "date-input.bg",
+        "kind": "ui"
+      },
+      {
+        "fg": "date-input.border-invalid",
+        "bg": "date-input.bg",
+        "kind": "ui"
+      },
+      {
+        "fg": "date-input.focus-ring.color",
+        "bg": "color.background",
+        "kind": "ui"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.3.5",
+      "1.4.3",
+      "1.4.11",
+      "2.4.6",
+      "2.4.7",
+      "3.3.1",
+      "3.3.2",
+      "3.3.3",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "tokens": {
+    "date-input.font-family": "{font.family.body}",
+    "date-input.font-size": "{font.size.control}",
+    "date-input.line-height": "{font.line-height.control}",
+    "date-input.height": "{size.control.default}",
+    "date-input.padding-x": "{space.control.padding-x.field}",
+    "date-input.radius": "{radius.control}",
+    "date-input.border-width": "{border-width.default}",
+    "date-input.bg": "{color.input-background}",
+    "date-input.fg": "{color.foreground}",
+    "date-input.border": "{color.input}",
+    "date-input.border-invalid": "{color.destructive}",
+    "date-input.placeholder": "{color.muted-foreground}",
+    "date-input.fields-gap": "{space.stack.tight}",
+    "date-input.sublabel.fg": "{color.foreground}",
+    "date-input.sublabel.font-size": "{font.size.body}",
+    "date-input.sublabel.line-height": "{font.line-height.body}",
+    "date-input.separator": "{color.muted-foreground}",
+    "date-input.label.fg": "{color.foreground}",
+    "date-input.label.font-size": "{font.size.control}",
+    "date-input.label.font-weight": "{font.weight.label}",
+    "date-input.label.line-height": "{font.line-height.label}",
+    "date-input.description.fg": "{color.muted-foreground}",
+    "date-input.description.font-size": "{font.size.body}",
+    "date-input.description.line-height": "{font.line-height.body}",
+    "date-input.error.fg": "{color.destructive}",
+    "date-input.error.font-size": "{font.size.body}",
+    "date-input.error.line-height": "{font.line-height.body}",
+    "date-input.focus-ring.color": "{color.ring}",
+    "date-input.focus-ring.width": "{focus.ring.width}",
+    "date-input.disabled-opacity": "{opacity.disabled}"
+  },
+  "aiHints": {
+    "category": "molecule",
+    "keywords": [
+      "date",
+      "day month year",
+      "birth date",
+      "date entry",
+      "form"
+    ],
+    "useCases": [
+      {
+        "when": "A known date typed from memory: date of birth, appointment date on a form",
+        "use": "civic-date-input with a label and, where useful, min and max"
+      },
+      {
+        "when": "A date that must match a document (passport, permit)",
+        "use": "civic-date-input; three short fields avoid locale format confusion"
+      }
+    ],
+    "antiPatterns": [
+      {
+        "pattern": "A date-picker as the only way to enter the date",
+        "why": "Pickers are slow for known dates and hostile to keyboard users",
+        "alternative": "civic-date-input; an app can add a picker beside it that fills the value"
+      },
+      {
+        "pattern": "Assuming dd/mm/yyyy",
+        "why": "The format is a locale assumption, not a fact",
+        "alternative": "Field order and sub-labels follow the locale prop or the document language (Q3)"
+      },
+      {
+        "pattern": "type=date or three bare inputs without a group label",
+        "why": "type=date hides its format and native pickers vary; bare inputs have no shared name",
+        "alternative": "civic-date-input with label"
+      }
+    ]
+  },
+  "realizations": {
+    "web": {
+      "status": "not-started",
+      "files": [],
+      "spec": "playwright/tests/date-input/date-input.behavior.spec.ts",
+      "coverage": [],
+      "drift": []
+    },
+    "design": {
+      "status": "not-started",
+      "coverage": [],
+      "drift": []
+    }
+  },
+  "openQuestions": [
+    {
+      "id": "Q1",
+      "question": "Where do the sub-labels Day / Month / Year come from?",
+      "recommendation": "Built in and resolved from the locale (Intl), overridable by a `labels` object prop ({day, month, year}) for translation without a locale change. Needs confirmation at review.",
+      "status": "open"
+    },
+    {
+      "id": "Q2",
+      "question": "Auto-advance and Backspace-to-previous: contract or proposal?",
+      "recommendation": "Auto-advance after maxlength is the expected behavior of structured fields and stays in the contract; Backspace-to-previous and ArrowUp/Down stepping start as proposals (defer the arrows unless a consumer needs them).",
+      "status": "open"
+    },
+    {
+      "id": "Q3",
+      "question": "How is the field order decided, and is it ever re-ordered mid-edit?",
+      "recommendation": "From the locale prop, else the document language (Intl.DateTimeFormat resolvedOptions); fixed at first render, not re-ordered on locale change (re-ordering would move the user's caret between fields). Needs confirmation.",
+      "status": "open"
+    },
+    {
+      "id": "Q4",
+      "question": "Does an out-of-range complete date get native-style range validation or only the customError path?",
+      "recommendation": "Only the customError path with a message the component provides (\"Date must be between X and Y\"), because native rangeValidity on text inputs does not exist and the mixin's anchor validity cannot express it; min/max apply after all parts are present.",
+      "status": "open"
+    }
+  ],
+  "decisions": [
+    "D-001",
+    "D-011",
+    "SB-0005",
+    "SB-0007",
+    "SB-0009",
+    "SB-0011",
+    "SB-0129",
+    "SB-0135"
+  ]
+}

@@ -1,0 +1,5 @@
+- group "Supporting documents"
+  - button "Supporting documents" value "No file chosen"
+  - button "Choose file"
+  - paragraph [live=polite]
+  - paragraph [live=polite]
