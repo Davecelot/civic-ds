@@ -512,6 +512,9 @@
       },
       "loop": {
         "$value": "{duration.1000}"
+      },
+      "instant": {
+        "$value": "{duration.100}"
       }
     },
     "easing": {
@@ -527,6 +530,9 @@
       },
       "linear": {
         "$value": "{easing.linear}"
+      },
+      "expressive": {
+        "$value": "{easing.expressive}"
       }
     }
   },

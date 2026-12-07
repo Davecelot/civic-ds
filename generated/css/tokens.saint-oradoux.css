@@ -114,6 +114,7 @@
   --civic-easing-in: cubic-bezier(0.4, 0, 1, 1);
   --civic-easing-out: cubic-bezier(0, 0, 0.2, 1);
   --civic-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --civic-easing-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
   --civic-opacity-0: 0;
   --civic-opacity-10: 0.1;
   --civic-opacity-15: 0.15;
@@ -365,10 +366,12 @@
   --civic-motion-duration-normal: var(--civic-duration-200);
   --civic-motion-duration-slow: var(--civic-duration-300);
   --civic-motion-duration-loop: var(--civic-duration-1000);
+  --civic-motion-duration-instant: var(--civic-duration-100);
   --civic-motion-easing-standard: var(--civic-easing-standard);
   --civic-motion-easing-enter: var(--civic-easing-out);
   --civic-motion-easing-exit: var(--civic-easing-in);
   --civic-motion-easing-linear: var(--civic-easing-linear);
+  --civic-motion-easing-expressive: var(--civic-easing-expressive);
   --civic-layer-base: var(--civic-z-0);
   --civic-layer-dropdown: var(--civic-z-10);
   --civic-layer-sticky: var(--civic-z-20);
