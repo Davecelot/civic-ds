@@ -5,10 +5,17 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0130, SB-0129
-- Components: SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
+- Components: SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0139 · 2026-12-07 · Card media
+**Status:** proposed
+**Context:** PROPOSAL: SB-0137 point 4 allows owned or CC0/CC BY documentary photos and a motif tile when no image exists, and SB-0138 adds `civic-illustration`; Card has no place for either, so news, place and service cards would put an image inside the padded content with no crop, treatment or credit.
+**Decision:** PROPOSAL: add a sub-element `civic-card-media` to the Card family (spec/components/card/): an image, video or `civic-illustration` as the card's first child, full-bleed to the card edge (the card sets `data-has-media` from slotchange and drops its top padding), cropped by `ratio` 4/3 (default) or 16/9 with CSS aspect-ratio and object-fit cover; slotted photos get `filter: saturate()` from a new semantic number token `imagery.saturation` (0.9) through `card.media.saturation`, illustrations are never filtered; an empty frame draws the stone-courses motif; `slot="credit"` renders a visible caption line under the media for CC BY attribution. No roles or ARIA: `alt` stays with the consumer (`alt=""` when decorative).
+**Why:** PROPOSAL: one part enforces the brand crops, the treatment and the credit, so pages do not reinvent them; a number token inside `saturate()` keeps the treatment themable without a filter token type the pipeline does not have.
+**Watch out:** PROPOSAL: one expression level per surface, so dense grids, tables and tiles stay text-only; never text over the photo; `::slotted()` cannot reach the `img` inside a `<picture>`. Open questions Q3–Q9 in the Card contract (prop name `ratio` vs `aspect`, motif fallback, treatment token, default ratio, aspect-ratio vs civic-aspect-ratio, credit semantics, when the tokens land).
 
 ### SB-0138 · 2026-12-07 · Add Illustration
 **Status:** proposed
