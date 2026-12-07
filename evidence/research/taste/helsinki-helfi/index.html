@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · City of Helsinki site (hel.fi/en)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #1a1a1a;
+    --taste-ink-soft: #595959;
+    --taste-panel: #f2f2f2;
+    --taste-block: #0000bf;
+    --taste-tint-blue: #e8f3fc;
+    --taste-tint-pink: #fff0f7;
+    --taste-rule: #00d7a7;
+    --taste-action: #000000;
+    --taste-field-line: #808080;
+    --taste-sans: "Schibsted Grotesk", Arial, sans-serif;
+    --taste-ease: ease-in;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · CITY OF HELSINKI SITE
+Source:   https://www.hel.fi/en (City of Helsinki front page, built on HDS) · captured 2026-12-07 at 1440 and 390
+          source.png is the reference: not committed, remove it before sharing
+Feels:    a civic front page with nerve: deep bus-blue blocks, square black buttons, soft tinted panels, the wave as a seam
+Rules:    - Ink #1a1a1a on #fff; blocks #0000bf with white text; panels #f2f2f2, #e8f3fc, #fff0f7; radius 0 everywhere
+          - Display 400 at 64/64 and 48/48, tracking -0.021em; link titles 500 at 24/30, -0.017em, always underlined
+          - Koros: period 69px, depth 11px; cuts the hero photo at ≈46° and drops the #1a1a1a footer in
+          - Actions: black #000 fill or 2px black outline, 56 tall, 16/24 500 white or black; none on blue but white fill
+          - Tinted panel ≈ 1/3 of the width overlaps a photo bleeding ≈ 2/3, panel inset 88 from the top of the photo
+          - Hover: underline 2px appears, instant; menu chevrons turn 180° in 200ms ease-in
+Swaps:    Helsinki Grotesk → Schibsted Grotesk (city's licensed face); their photos and maps → drawn SVG scenes
+Avoid:    rounded corners, shadows on cards, gradients on UI, coloured buttons, link titles without underline
+-->
+
+<template id="source" data-name="Source · hel.fi/en first screen, 1440×900 shown at 47%" data-w="720">
+  <style>
+    :host { display: block; background: #fff; font: 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 680px; height: 425px; outline: 1px solid #ccc; }
+    p { margin: 10px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source: first desktop screen of the City of Helsinki front page, bus-blue hero with a search field and a wave-edged photo, and a cookie banner">
+    <p>hel.fi/en · desktop 1440×900 at 1× · captured 7 Dec 2026 · cookie banner is the site's, left as found</p>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · bus blue, panel greys and two soft tints" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; overflow: hidden; outline: 1px solid #ccc; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; margin-bottom: 8px; outline: 1px solid #ccc; }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:34;background:#fff"></div><div style="flex:30;background:#0000bf"></div><div style="flex:20;background:#f2f2f2"></div><div style="flex:8.4;background:#1a1a1a"></div><div style="flex:3.5;background:#e8f3fc"></div><div style="flex:2.8;background:#fff0f7"></div><div style="flex:.8;background:#000"></div><div style="flex:.5;background:#00d7a7"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fff"></i>#ffffff<div class="role">ground · 34%</div></div>
+      <div><i style="background:#0000bf"></i>#0000bf<div class="role">bus blue · hero, notice · 30%</div></div>
+      <div><i style="background:#f2f2f2"></i>#f2f2f2<div class="role">panels, top bar, hearings · 20%</div></div>
+      <div><i style="background:#1a1a1a"></i>#1a1a1a<div class="role">ink, footer under the wave · 8%</div></div>
+      <div><i style="background:#e8f3fc"></i>#e8f3fc<div class="role">fog tint · stories panel</div></div>
+      <div><i style="background:#fff0f7"></i>#fff0f7<div class="role">pink tint · panel over photo</div></div>
+      <div><i style="background:#000"></i>#000000<div class="role">action fill and outline</div></div>
+      <div><i style="background:#00d7a7"></i>#00d7a7<div class="role">copper · 4px news rule</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one grotesk, three weights" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 120px; line-height: .8; letter-spacing: -0.021em; font-weight: 400; }
+    .set { font-size: 16px; line-height: 24px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid #ccc; }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #ccc; font-size: 24px; }
+    .weights span { font-size: 13px; font-weight: 400; color: var(--taste-ink-soft); }
+    .name { grid-column: 1 / -1; margin-top: 14px; font-size: 13px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:400">Ferry, library, sauna <span>400 · display, body, dates</span></div>
+      <div style="font-weight:500">Ferry, library, sauna <span>500 · link titles, buttons, labels</span></div>
+      <div style="font-weight:700">Ferry, library, sauna <span>700 · label lead-ins ("Opened:")</span></div>
+    </div>
+    <div class="name">Helsinki Grotesk (licensed to the city) → Schibsted Grotesk, an open grotesk of similar width and plain terminals</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · display 64 to date 16" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 200px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid #ccc; }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    u { text-underline-offset: 3px; }
+  </style>
+  <div class="row"><span style="font: 400 64px/64px var(--taste-sans); letter-spacing: -0.021em">Your city</span><span class="label">display h1 · 400 · 64/64 · −0.021em</span></div>
+  <div class="row"><span style="font: 400 48px/48px var(--taste-sans); letter-spacing: -0.021em">Popular now</span><span class="label">section h2 · 400 · 48/48 · −0.021em</span></div>
+  <div class="row"><span style="font: 400 32px/38px var(--taste-sans); letter-spacing: -0.013em">Ice rinks open</span><span class="label">panel h2 · 400 · 32/38 · −0.013em</span></div>
+  <div class="row"><span style="font: 500 24px/30px var(--taste-sans); letter-spacing: -0.017em"><u>New ferry timetable for the islands</u></span><span class="label">link title · 500 · 24/30 · −0.017em</span></div>
+  <div class="row"><span style="font: 500 20px/30px var(--taste-sans)"><u>Library cards</u></span><span class="label">list link · 500 · 20/30 · 0</span></div>
+  <div class="row"><span style="font: 400 18px/28px var(--taste-sans)">Free skating on all outdoor rinks while the ice holds.</span><span class="label">body · 400 · 18/28 · 0</span></div>
+  <div class="row"><span style="font: 500 16px/24px var(--taste-sans)">Find a rink</span><span class="label">button, label · 500 · 16/24 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft)">7.12.2026 14:44</span><span class="label">date · 400 · 16/24 · #595959</span></div>
+</template>
+
+<template id="signature" data-name="Signature · bus-blue hero with search, photo cut by a diagonal koros edge" data-w="960" data-h="400">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-block); color: #fff; font-family: var(--taste-sans); }
+    svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .copy { position: relative; padding: 88px 0 0 48px; width: 45%; }
+    h1 { margin: 0 0 30px; font: 400 64px/64px var(--taste-sans); letter-spacing: -0.021em; }
+    label { display: block; font: 500 16px/24px var(--taste-sans); margin-bottom: 8px; }
+    .field { display: flex; width: 344px; height: 56px; box-sizing: border-box; border: 2px solid var(--taste-field-line); background: #fff; }
+    input { flex: 1; min-width: 0; border: 0; padding: 0 14px; font: 400 18px/28px var(--taste-sans); color: var(--taste-ink); background: transparent; }
+    input:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    button { width: 52px; border: 0; border-left: 1px solid #ccc; background: #fff; cursor: pointer; display: grid; place-items: center; }
+    button:hover { background: var(--taste-panel); }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .note { margin: 16px 0 0; font: 400 16px/24px var(--taste-sans); }
+    .note a { color: #fff; text-underline-offset: 3px; }
+    .note a:hover { text-decoration-thickness: 2px; }
+    .note a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  </style>
+  <svg class="scene" viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn photo of a timber-clad civic building at winter dusk: a sweeping slatted wooden canopy with a line of warm lights over a glass ground floor, people crossing a pale square, a glass office block behind; cut from the blue block by a diagonal wave edge">
+    <defs>
+      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e8c890"/><stop offset=".5" stop-color="#c99a5c"/><stop offset="1" stop-color="#8f6435"/>
+      </linearGradient>
+      <pattern id="slats" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+        <rect width="6" height="6" fill="none"/><path d="M0 0 H6" stroke="#6e4a26" stroke-width="1.2" opacity=".55"/>
+      </pattern>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f5e6c8"/><stop offset="1" stop-color="#d9cbb4"/>
+      </linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bfc8d2"/><stop offset="1" stop-color="#e3e6ea"/>
+      </linearGradient>
+      <pattern id="grid" width="16" height="14" patternUnits="userSpaceOnUse">
+        <rect width="16" height="14" fill="#8fa3b8"/><path d="M0 0 H16 M0 0 V14" stroke="#5f7186" stroke-width="1.5"/>
+        <rect x="3" y="4" width="4" height="3" fill="#f3e3b5" opacity=".7"/>
+      </pattern>
+    </defs>
+    <rect x="360" y="0" width="600" height="400" fill="url(#sky)"/>
+    <rect x="800" y="0" width="160" height="330" fill="url(#grid)"/>
+    <!-- glass ground floor -->
+    <rect x="380" y="200" width="460" height="150" fill="url(#glow)"/>
+    <g stroke="#5b5148" stroke-width="2.5"><path d="M440 190 V350 M500 186 V350 M560 182 V350 M620 178 V350 M680 172 V350 M740 166 V350 M800 160 V350"/></g>
+    <path d="M380 252 L840 232" stroke="#4a4038" stroke-width="3"/>
+    <!-- timber canopy -->
+    <path d="M360 200 C520 190 660 150 760 60 C800 24 830 0 840 -10 L960 -10 L960 120 C880 130 800 170 700 186 C600 200 480 210 360 214 Z" fill="url(#wood)"/>
+    <path d="M360 200 C520 190 660 150 760 60 C800 24 830 0 840 -10 L960 -10 L960 120 C880 130 800 170 700 186 C600 200 480 210 360 214 Z" fill="url(#slats)"/>
+    <g fill="#fff8e0"><circle cx="560" cy="190" r="3"/><circle cx="610" cy="178" r="3"/><circle cx="655" cy="162" r="3"/><circle cx="695" cy="140" r="3"/><circle cx="728" cy="114" r="3"/><circle cx="756" cy="86" r="3"/><circle cx="780" cy="58" r="3"/><circle cx="802" cy="32" r="3"/></g>
+    <!-- the square and the people crossing it -->
+    <rect x="360" y="346" width="600" height="54" fill="#e9e7e3"/>
+    <g fill="#23262b">
+      <path d="M598 312 a6 6 0 1 1 0.1 0 Z"/><rect x="590" y="318" width="16" height="30" rx="5"/><rect x="592" y="346" width="5" height="22"/><rect x="600" y="346" width="5" height="22"/>
+      <path d="M690 300 a9 9 0 1 1 0.1 0 Z" opacity=".85"/><rect x="676" y="308" width="28" height="56" rx="8" opacity=".85"/>
+      <path d="M760 322 a5 5 0 1 1 0.1 0 Z"/><rect x="754" y="327" width="12" height="24" rx="4"/>
+      <path d="M512 330 a4 4 0 1 1 0.1 0 Z"/><rect x="507" y="334" width="10" height="20" rx="3"/>
+      <path d="M880 326 a5 5 0 1 1 0.1 0 Z"/><rect x="874" y="331" width="12" height="24" rx="4"/>
+    </g>
+    <!-- the blue block, its right edge a koros wave turned to the diagonal -->
+    <g transform="translate(600 200) rotate(46)">
+      <path fill="#0000bf" d="M0 -966 C0 -953.6 11 -943.9 11 -931.5 C11 -919.1 0 -909.4 0 -897.0 C0 -884.6 11 -874.9 11 -862.5 C11 -850.1 0 -840.4 0 -828.0 C0 -815.6 11 -805.9 11 -793.5 C11 -781.1 0 -771.4 0 -759.0 C0 -746.6 11 -736.9 11 -724.5 C11 -712.1 0 -702.4 0 -690.0 C0 -677.6 11 -667.9 11 -655.5 C11 -643.1 0 -633.4 0 -621.0 C0 -608.6 11 -598.9 11 -586.5 C11 -574.1 0 -564.4 0 -552.0 C0 -539.6 11 -529.9 11 -517.5 C11 -505.1 0 -495.4 0 -483.0 C0 -470.6 11 -460.9 11 -448.5 C11 -436.1 0 -426.4 0 -414.0 C0 -401.6 11 -391.9 11 -379.5 C11 -367.1 0 -357.4 0 -345.0 C0 -332.6 11 -322.9 11 -310.5 C11 -298.1 0 -288.4 0 -276.0 C0 -263.6 11 -253.9 11 -241.5 C11 -229.1 0 -219.4 0 -207.0 C0 -194.6 11 -184.9 11 -172.5 C11 -160.1 0 -150.4 0 -138.0 C0 -125.6 11 -115.9 11 -103.5 C11 -91.1 0 -81.4 0 -69.0 C0 -56.6 11 -46.9 11 -34.5 C11 -22.1 0 -12.4 0 0.0 C0 12.4 11 22.1 11 34.5 C11 46.9 0 56.6 0 69.0 C0 81.4 11 91.1 11 103.5 C11 115.9 0 125.6 0 138.0 C0 150.4 11 160.1 11 172.5 C11 184.9 0 194.6 0 207.0 C0 219.4 11 229.1 11 241.5 C11 253.9 0 263.6 0 276.0 C0 288.4 11 298.1 11 310.5 C11 322.9 0 332.6 0 345.0 C0 357.4 11 367.1 11 379.5 C11 391.9 0 401.6 0 414.0 C0 426.4 11 436.1 11 448.5 C11 460.9 0 470.6 0 483.0 C0 495.4 11 505.1 11 517.5 C11 529.9 0 539.6 0 552.0 C0 564.4 11 574.1 11 586.5 C11 598.9 0 608.6 0 621.0 C0 633.4 11 643.1 11 655.5 C11 667.9 0 677.6 0 690.0 C0 702.4 11 712.1 11 724.5 C11 736.9 0 746.6 0 759.0 C0 771.4 11 781.1 11 793.5 C11 805.9 0 815.6 0 828.0 C0 840.4 11 850.1 11 862.5 C11 874.9 0 884.6 0 897.0 C0 909.4 11 919.1 11 931.5 C11 943.9 0 953.6 0 966.0 L-2000 966 L-2000 -966 Z"/>
+    </g>
+  </svg>
+  <div class="copy">
+    <h1>Winter is bright in Varvik</h1>
+    <label for="q">What do you need today?</label>
+    <div class="field"><input id="q" type="search"><button type="button" aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="10" r="7" fill="none" stroke="#000" stroke-width="2.5"/><path d="M9 15 L3 21" stroke="#000" stroke-width="2.5" stroke-linecap="square"/></svg></button></div>
+    <p class="note">Search answers are written by city staff. <a href="#how">How search works</a></p>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · black fill and black outline, on white and on a pink panel" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .band { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 20px; padding: 28px; align-items: center; }
+    .pink { background: var(--taste-tint-pink); }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); }
+    button { box-sizing: border-box; height: 56px; padding: 0 32px; white-space: nowrap; border: 2px solid var(--taste-action); border-radius: 0; font: 500 16px/24px var(--taste-sans); cursor: pointer; display: inline-flex; align-items: center; gap: 16px; }
+    .fill { background: var(--taste-action); color: #fff; }
+    .line { background: transparent; color: var(--taste-action); }
+    button:focus-visible, button.is-focus { outline: 3px solid #0072c6; outline-offset: 3px; }
+    svg { width: 16px; height: 16px; }
+  </style>
+  <div class="band">
+    <span class="label">fill · rest</span><span class="label">outline · rest</span><span class="label">focus</span>
+    <button class="fill" type="button">See all news</button><button class="line" type="button">Read more</button><button class="fill is-focus" type="button">See all news</button>
+  </div>
+  <div class="band pink">
+    <span class="label">fill · external</span><span class="label">outline · external</span><span class="label">focus</span>
+    <button class="fill" type="button">Book a sauna <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3 V14 H13 M6 10 L14 2 M8 2 H14 V8" fill="none" stroke="#fff" stroke-width="1.8"/></svg></button>
+    <button class="line" type="button">Rent a boat slip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3 V14 H13 M6 10 L14 2 M8 2 H14 V8" fill="none" stroke="#000" stroke-width="1.8"/></svg></button>
+    <button class="line is-focus" type="button">Rent a boat slip <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3 V14 H13 M6 10 L14 2 M8 2 H14 V8" fill="none" stroke="#000" stroke-width="1.8"/></svg></button>
+  </div>
+</template>
+
+<template id="nav" data-name="Navigation · top-bar underline on hover and a chevron that turns" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .bar { display: flex; gap: 16px; justify-content: flex-end; padding: 12px 28px; background: var(--taste-panel); font: 400 16px/24px var(--taste-sans); }
+    .bar a { color: inherit; text-decoration: none; }
+    .bar a:hover, .bar a.is-hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .main { display: flex; gap: 24px; padding: 24px 28px 28px; border-bottom: 1px solid #ccc; }
+    .item { display: inline-flex; align-items: center; gap: 4px; font: 400 16px/24px var(--taste-sans); }
+    .item a { color: inherit; text-decoration: none; } .item a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .chev { width: 24px; height: 24px; border: 0; padding: 0; background: var(--taste-panel); cursor: pointer; display: grid; place-items: center; }
+    .chev svg { transition: transform 200ms var(--taste-ease); }
+    .chev[aria-expanded="true"] svg { transform: rotate(180deg); }
+    a:focus-visible, .chev:focus-visible { outline: 3px solid #0072c6; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .chev svg { transition: none; } }
+  </style>
+  <div class="bar"><a href="#n">Notices</a><a class="is-hover" href="#v">Varvik near you</a><a href="#j">Jobs</a><a href="#e">E-services</a></div>
+  <div class="main">
+    <span class="item"><a href="#h">Health and care</a><button class="chev" type="button" aria-expanded="false" aria-label="Open Health and care menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="#1a1a1a" stroke-width="2.4"/></svg></button></span>
+    <span class="item"><a href="#s">Schools</a><button class="chev" type="button" aria-expanded="true" aria-label="Close Schools menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="#1a1a1a" stroke-width="2.4"/></svg></button></span>
+    <span class="item"><a href="#ho">Housing</a><button class="chev" type="button" aria-expanded="false" aria-label="Open Housing menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="#1a1a1a" stroke-width="2.4"/></svg></button></span>
+  </div>
+</template>
+<script>
+  taste.setup('nav', (root) => {
+    const on = (e) => { const b = e.target.closest('.chev'); if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true') }
+    root.addEventListener('click', on)
+    return () => root.removeEventListener('click', on)
+  })
+</script>
+
+<template id="service-card" data-name="Card · grey service card with a line pictogram" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px; }
+    a { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 24px; background: var(--taste-panel); color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #0072c6; outline-offset: 2px; }
+    strong { display: block; font: 500 24px/30px var(--taste-sans); letter-spacing: -0.017em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover strong { text-decoration-thickness: 2px; }
+    span { display: block; margin-top: 8px; font: 400 16px/24px var(--taste-sans); }
+    svg { width: 48px; height: 48px; }
+  </style>
+  <div class="grid">
+    <a href="#boat"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="miter"><path d="M6 30 H42 L36 40 H12 Z"/><path d="M24 30 V6 L38 26 H24"/><path d="M4 44 C10 41 14 47 20 44 C26 41 30 47 36 44 C40 42 42 44 44 44"/></g></svg><div><strong>Boat slips</strong><span>Rent a summer berth at a city marina.</span></div></a>
+    <a href="#sauna"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1a1a1a" stroke-width="3.5"><path d="M4 44 H44 M10 44 V32 H38 V44"/><path d="M16 26 C12 21 20 17 16 10 M24 26 C20 21 28 17 24 10 M32 26 C28 21 36 17 32 10"/></g></svg><div><strong>Public saunas</strong><span>Opening hours and prices at five shores.</span></div></a>
+  </div>
+</template>
+
+<template id="news-row" data-name="List row · news item with a 4px copper rule" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    ul { list-style: none; margin: 0; padding: 28px; display: grid; gap: 32px; }
+    li { border-left: 4px solid var(--taste-rule); padding-left: 24px; }
+    a { color: inherit; font: 500 24px/30px var(--taste-sans); letter-spacing: -0.017em; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #0072c6; outline-offset: 2px; }
+    time { display: block; margin-top: 20px; font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <ul>
+    <li><a href="#1">Island ferries switch to the winter timetable on Monday</a><time>7.12.2026 14:44</time></li>
+    <li><a href="#2">Street lighting renewed along the eastern shore path</a><time>4.12.2026 10:57</time></li>
+  </ul>
+</template>
+
+<template id="promo" data-name="Promo · pink panel overlapping a bleeding photo, at 50%" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .stage { position: relative; height: 360px; margin: 24px 28px; }
+    svg.photo { position: absolute; right: 0; top: 0; width: 506px; height: 320px; }
+    .panel { position: absolute; left: 0; top: 44px; width: 230px; box-sizing: border-box; padding: 16px; background: var(--taste-tint-pink); }
+    h2 { margin: 0 0 8px; font: 400 16px/19px var(--taste-sans); letter-spacing: -0.013em; }
+    p { margin: 0 0 12px; font: 400 9px/14px var(--taste-sans); }
+    .btn { display: inline-block; box-sizing: border-box; height: 28px; padding: 0 12px; border: 1px solid #000; font: 500 8px/26px var(--taste-sans); margin-bottom: 8px; text-decoration: none; }
+    .fill { background: #000; color: #fff; } .line { color: #000; }
+    .btn:focus-visible { outline: 2px solid #0072c6; outline-offset: 2px; }
+    .credit { position: absolute; right: 0; top: 328px; font: 400 8px/12px var(--taste-sans); }
+  </style>
+  <div class="stage">
+    <svg class="photo" viewBox="0 0 506 320" role="img" aria-label="Drawn photo: a summer crowd on a lawn by an old brick boiler house with a tall chimney, banner strung overhead">
+      <defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd0"/><stop offset="1" stop-color="#eceae4"/></linearGradient></defs>
+      <rect width="506" height="320" fill="url(#psky)"/>
+      <circle cx="280" cy="60" r="26" fill="#fffdf2" opacity=".85"/>
+      <rect x="300" y="70" width="14" height="150" fill="#8d4a36"/>
+      <path d="M150 120 H300 V210 H150 Z" fill="#9a4f3a"/><path d="M150 120 L225 96 L300 120 Z" fill="#7c3e2d"/>
+      <g fill="#3a2a24" opacity=".6"><rect x="166" y="140" width="16" height="22"/><rect x="196" y="140" width="16" height="22"/><rect x="226" y="140" width="16" height="22"/><rect x="256" y="140" width="16" height="22"/></g>
+      <path d="M340 130 H506 V215 H340 Z" fill="#d7d2c6"/><g fill="#9aa7b0"><rect x="352" y="142" width="12" height="14"/><rect x="376" y="142" width="12" height="14"/><rect x="400" y="142" width="12" height="14"/><rect x="424" y="142" width="12" height="14"/><rect x="448" y="142" width="12" height="14"/><rect x="472" y="142" width="12" height="14"/></g>
+      <path d="M40 34 L470 10" stroke="#555" stroke-width="1"/><path d="M110 40 L420 18 L424 52 L114 74 Z" fill="#f4f1ea" stroke="#c98b8b" stroke-width="2"/>
+      <path d="M0 200 C120 190 380 192 506 198 V320 H0 Z" fill="#5d8a3c"/>
+      <path d="M0 250 C150 238 360 244 506 250 V320 H0 Z" fill="#4f7a31"/>
+      <g>
+        <circle cx="60" cy="236" r="5" fill="#3b2a22"/><rect x="54" y="241" width="13" height="14" fill="#d9534f"/>
+        <circle cx="96" cy="230" r="5" fill="#e0b98f"/><rect x="90" y="235" width="13" height="14" fill="#2f4a6b"/>
+        <circle cx="140" cy="250" r="6" fill="#5a3d2b"/><rect x="133" y="256" width="15" height="16" fill="#f2c94c"/>
+        <circle cx="190" cy="232" r="5" fill="#2b2b2b"/><rect x="184" y="237" width="13" height="14" fill="#e8e3da"/>
+        <circle cx="236" cy="262" r="7" fill="#c78d5b"/><rect x="228" y="269" width="17" height="18" fill="#1f2f45"/>
+        <circle cx="282" cy="236" r="5" fill="#6b4a36"/><rect x="276" y="241" width="13" height="14" fill="#7aa36a"/>
+        <circle cx="330" cy="256" r="6" fill="#3a2a22"/><rect x="323" y="262" width="15" height="16" fill="#e07a5f"/>
+        <circle cx="378" cy="234" r="5" fill="#d8b48a"/><rect x="372" y="239" width="13" height="14" fill="#3c3c3c"/>
+        <circle cx="420" cy="270" r="7" fill="#2b1d17"/><rect x="412" y="277" width="17" height="18" fill="#f4f1ea"/>
+        <circle cx="466" cy="240" r="5" fill="#8a5a3c"/><rect x="460" y="245" width="13" height="14" fill="#c0392b"/>
+        <path d="M150 300 L230 296 L234 312 L152 316 Z" fill="#c0392b" opacity=".8"/><path d="M150 300 L230 296" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+      </g>
+    </svg>
+    <div class="panel">
+      <h2>Free events this summer</h2>
+      <p>Concerts, open-air cinema and sport on the city's lawns, for every age.</p>
+      <a class="btn fill" href="#ev">Find an event</a><br>
+      <a class="btn line" href="#bk">Book a venue</a>
+    </div>
+    <span class="credit">Photo: drawn for this canvas</span>
+  </div>
+</template>
+
+<template id="notice" data-name="Notice · bus-blue announcement with alert pictogram" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .band { display: grid; grid-template-columns: 84px 1fr; gap: 32px; margin: 28px; padding: 40px; background: var(--taste-block); color: #fff; }
+    h2 { margin: 0 0 16px; font: 400 32px/38px var(--taste-sans); letter-spacing: -0.013em; }
+    p { margin: 0 0 24px; font: 400 18px/28px var(--taste-sans); }
+    a { display: inline-block; height: 56px; padding: 0 34px; background: #fff; color: #000; font: 500 16px/56px var(--taste-sans); text-decoration: none; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  </style>
+  <div class="band">
+    <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#fff" stroke-width="8"/><rect x="38" y="18" width="8" height="34" fill="#fff"/><rect x="38" y="58" width="8" height="8" fill="#fff"/></svg>
+    <div>
+      <h2>Water outage on 9 December</h2>
+      <p>Mains work on the western shore will cut water to about 400 homes from 8 to 14.</p>
+      <a href="#map">Affected streets</a>
+    </div>
+  </div>
+</template>
+
+<template id="koros-footer" data-name="Koros · wave edge dropping the dark footer in" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .wave { display: block; width: 100%; height: 11px; margin-top: 48px; }
+    footer { background: var(--taste-ink); color: #fff; padding: 64px 40px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    h2 { margin: 0 0 16px; font: 500 24px/30px var(--taste-sans); letter-spacing: -0.017em; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font: 400 16px/24px var(--taste-sans); }
+    a { color: #fff; text-decoration: none; } a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  </style>
+  <svg class="wave" aria-hidden="true"><defs><pattern id="kd" width="69" height="11" patternUnits="userSpaceOnUse"><path d="M0 11 C12.4 11 22.1 0 34.5 0 C46.9 0 56.6 11 69 11 Z" fill="#1a1a1a"/></pattern></defs><rect width="100%" height="11" fill="url(#kd)"/></svg>
+  <footer>
+    <div><h2>City of Varvik</h2><ul><li><a href="#c">Contact the city</a></li><li><a href="#f">Give feedback</a></li></ul></div>
+    <div><h2>Follow</h2><ul><li><a href="#n">Newsletter</a></li><li><a href="#r">Open data</a></li></ul></div>
+  </footer>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 40px 32px 40px; }
+    h1 { margin: 0 0 32px; font: 400 48px/48px var(--taste-sans); letter-spacing: -0.021em; }
+    .panel { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 32px; background: var(--taste-tint-blue); }
+    h2 { margin: 0 0 8px; font: 400 32px/38px var(--taste-sans); letter-spacing: -0.013em; }
+    p { margin: 0 0 24px; font: 400 18px/28px var(--taste-sans); }
+    .actions { display: flex; flex-wrap: wrap; gap: 16px; }
+    .btn { box-sizing: border-box; display: inline-flex; align-items: center; gap: 16px; height: 56px; padding: 0 32px; white-space: nowrap; border: 2px solid #000; font: 500 16px/24px var(--taste-sans); text-decoration: none; }
+    .fill { background: #000; color: #fff; } .line { color: #000; }
+    .btn:focus-visible, .help a:focus-visible { outline: 3px solid #0072c6; outline-offset: 3px; }
+    .help { margin-top: 40px; border-left: 4px solid var(--taste-rule); padding-left: 24px; }
+    .help a { color: inherit; font: 500 24px/30px var(--taste-sans); letter-spacing: -0.017em; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .help a:hover { text-decoration-thickness: 2px; }
+    .help span { display: block; margin-top: 8px; font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft); }
+    svg.pic { width: 48px; height: 48px; }
+  </style>
+  <div class="wrap">
+    <h1>My permits</h1>
+    <div class="panel">
+      <svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1a1a1a" stroke-width="3.5"><path d="M10 4 H30 L38 12 V44 H10 Z"/><path d="M30 4 V12 H38"/><path d="M16 22 H32 M16 30 H32 M16 38 H24"/></g></svg>
+      <div>
+        <h2>No permit applications yet</h2>
+        <p>Applications you start for building, events or use of streets and parks will be listed here, with where each one stands.</p>
+        <div class="actions">
+          <a class="btn fill" href="#apply">Start an application</a>
+          <a class="btn line" href="#which">Which permit do I need?</a>
+        </div>
+      </div>
+    </div>
+    <div class="help"><a href="#times">How long permit decisions take</a><span>Most are decided in 3 to 6 weeks</span></div>
+  </div>
+</template>
+</body>
+</html>

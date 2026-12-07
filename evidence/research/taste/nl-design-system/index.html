@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · NL Design System (nldesignsystem.nl)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700&family=Source+Sans+3:wght@400;700&display=swap">
+<style>
+  /* The canvas around the pieces: the source is captured in its dark scheme. */
+  :root { --canvas: #141414; --canvas-ink: #8a8a8a; --canvas-ink-strong: #ededed; --canvas-panel: rgba(28,28,28,.92); --canvas-line: rgba(255,255,255,.1); }
+  /* The taste's values, named by role. */
+  :root {
+    --taste-ground: #060307;        /* main bands */
+    --taste-ground-2: #101112;      /* header and alternate bands */
+    --taste-band: #34183c;          /* community band, footer */
+    --taste-ink: #f0f1f1;
+    --taste-ink-tint: #f6eef9;      /* text on purple */
+    --taste-accent: #8b41a1;        /* brand purple: primary, nav, community cards */
+    --taste-accent-hover: #9546ad;
+    --taste-accent-soft: #cb99db;   /* outline borders, banner text */
+    --taste-wash: #371a40;          /* outline hover fill */
+    --taste-link: #7db0dd;
+    --taste-panel: #0c1f2f;         /* documentation cards */
+    --taste-frame: #f1b5ff;         /* picture frame */
+    --taste-plum: #42144f;          /* panel inside the frame */
+    --taste-focus: #a6ff00;
+    --taste-heading: "Fira Sans", sans-serif;
+    --taste-sans: "Source Sans 3", "Source Sans Pro", sans-serif;
+    --taste-radius: 8px;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · NL Design System
+Source:   https://nldesignsystem.nl/ · home page, desktop 1440 and phone 390, captured 2026-12-07 (rendered in its dark scheme)
+Feels:    community-run and warm inside strict rules: dark bands, one confident purple, plain sans text, pictures held in pink frames
+Rules:    - Headings Fira Sans 700 at 38.4/48, 33.6/42, 28.8/36; all other text Source Sans 19.2/28.8, labels and nav bold 700
+          - Ink #f0f1f1 on #060307 and #101112 bands; one purple #8b41a1, its tints #cb99db for text and #f1b5ff for frames
+          - Radius 8 on buttons, cards and tiles; 1px borders only (#cb99db outline, #c2c4c6 member tiles); no shadow anywhere
+          - Text column ≈ 45–65% of the width, set left; cards 2-up with 16 between; bands 64 apart, 3× the gap inside them
+          - Hover is colour only and instant: nav #8b41a1 → #9546ad, outline button fills #371a40; current tab has a 4px rule
+          - Brand shape: a plum #42144f panel, radius 16, in a 26px #f1b5ff frame, cut on one side by two quarter-circles
+Swaps:    Source Sans Pro → Source Sans 3 (same design, renamed; OFL); Fira Sans unchanged (OFL). Their logo, member wordmarks,
+          photos and video player are redrawn as originals. Light scheme and focus ring were not captured; lime #a6ff00 is
+          the skip-link fill, used here as focus.
+          source.png is the reference: not committed, remove it before sharing.
+Avoid:    gradients, drop shadows, a second brand hue in one band, light-blue headings outside cards, centred body text, motion
+-->
+
+<template id="source" data-name="Source · nldesignsystem.nl, first desktop screen" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; color: #a9abae; }
+  </style>
+  <img src="source.png" alt="The NL Design System home page: dark header with logo and search, purple navigation bar, announcement strip, and a large heading with an intro paragraph and a bulleted list.">
+  <p>1440 × 900 at 1×, shown at 50% · https://nldesignsystem.nl/ · dark scheme</p>
+</template>
+
+<template id="palette" data-name="Palette · dark bands, one purple, pink frames" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; border-radius: 8px; overflow: hidden; outline: 1px solid rgba(255,255,255,.12); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+    .keys i { display: block; width: 100%; height: 28px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid rgba(255,255,255,.12); }
+    .role { color: #a9abae; font-size: 13px; line-height: 18px; }
+    h3 { margin: 22px 0 0; font: 700 14px/20px var(--taste-sans); color: #a9abae; }
+  </style>
+  <div class="wrap">
+    <div class="strip" aria-hidden="true">
+      <div style="flex:43;background:#101112"></div><div style="flex:22;background:#060307"></div><div style="flex:18;background:#34183c"></div><div style="flex:8;background:#0c1f2f"></div><div style="flex:5.7;background:#8b41a1"></div><div style="flex:2;background:#fcfcfc"></div><div style="flex:1.4;background:#f1b5ff"></div><div style="flex:.7;background:#2b1432"></div><div style="flex:.5;background:#a6ff00"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#101112"></i>#101112<div class="role">ground · header, alternate bands</div></div>
+      <div><i style="background:#060307"></i>#060307<div class="role">ground · hero and update bands</div></div>
+      <div><i style="background:#34183c"></i>#34183c<div class="role">community band, footer</div></div>
+      <div><i style="background:#0c1f2f"></i>#0c1f2f<div class="role">documentation cards</div></div>
+      <div><i style="background:#8b41a1"></i>#8b41a1<div class="role">brand · primary, nav, event cards</div></div>
+      <div><i style="background:#2b1432"></i>#2b1432<div class="role">announcement strip</div></div>
+      <div><i style="background:#f1b5ff"></i>#f1b5ff<div class="role">picture frame, tags</div></div>
+      <div><i style="background:#42144f"></i>#42144f<div class="role">plum panel in the frame</div></div>
+    </div>
+    <h3>Ink and lines</h3>
+    <div class="keys">
+      <div><i style="background:#f0f1f1"></i>#f0f1f1<div class="role">ink · all body text</div></div>
+      <div><i style="background:#f6eef9"></i>#f6eef9<div class="role">ink on purple · active rule</div></div>
+      <div><i style="background:#cb99db"></i>#cb99db<div class="role">outline border, banner text</div></div>
+      <div><i style="background:#7db0dd"></i>#7db0dd<div class="role">links, card headings</div></div>
+      <div><i style="background:#9546ad"></i>#9546ad<div class="role">nav item hover</div></div>
+      <div><i style="background:#371a40"></i>#371a40<div class="role">outline button hover</div></div>
+      <div><i style="background:#c2c4c6"></i>#c2c4c6<div class="role">1px · member tiles, inputs</div></div>
+      <div><i style="background:#a6ff00"></i>#a6ff00<div class="role">skip link, used as focus</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Fira Sans for headings, Source Sans for text" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .fam { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .fam + .fam { border-top: 1px solid rgba(255,255,255,.12); }
+    .aa { font-size: 112px; line-height: .8; }
+    .set { font: 400 16px/24px var(--taste-sans); color: #c2c4c6; word-break: break-all; }
+    .w { grid-column: 1 / -1; margin-top: 18px; }
+    .w div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 24px; line-height: 32px; }
+    .w span { font: 400 13px/18px var(--taste-sans); color: #a9abae; }
+    .name { grid-column: 1 / -1; margin-top: 10px; font: 400 13px/18px var(--taste-sans); color: #a9abae; }
+  </style>
+  <div class="fam" style="font-family: var(--taste-heading)">
+    <div class="aa" style="font-weight:700">Aa</div>
+    <div class="set" style="font-family: var(--taste-heading); font-weight:700">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w"><div style="font-weight:700">Samen sterker bouwen <span>700 · every heading, h1 to h3; tag labels</span></div></div>
+    <div class="name">Fira Sans · open licence (OFL), used as is</div>
+  </div>
+  <div class="fam" style="font-family: var(--taste-sans)">
+    <div class="aa" style="font-weight:400">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w">
+      <div style="font-weight:700">Bouwstenen voor iedereen <span>700 · nav, buttons, card titles, lead-ins</span></div>
+      <div style="font-weight:400">Bouwstenen voor iedereen <span>400 · body, lists, banner, footer</span></div>
+    </div>
+    <div class="name">Source Sans Pro → Source Sans 3 (the same design, renamed; OFL)</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · heading 38.4 to body 19.2" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 200px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid rgba(255,255,255,.12); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font: 400 12px/16px var(--taste-sans); color: #a9abae; font-variant-numeric: tabular-nums; }
+    .h { font-family: var(--taste-heading); font-weight: 700; }
+  </style>
+  <div class="row"><span class="h" style="font-size:38.4px;line-height:48px">Beter bouwen, met elkaar</span><span class="label">h1 · Fira 700 · 38.4/48 · 0</span></div>
+  <div class="row"><span class="h" style="font-size:33.6px;line-height:42px">Wat het je team brengt</span><span class="label">h2 · Fira 700 · 33.6/42 · 0</span></div>
+  <div class="row"><span class="h" style="font-size:28.8px;line-height:36px">Doe mee aan de open dag</span><span class="label">h3 · Fira 700 · 28.8/36 · 0</span></div>
+  <div class="row"><span style="font-size:28.8px;line-height:43.2px;font-weight:700;color:var(--taste-link)">Als je diensten ontwerpt</span><span class="label">card title · Source 700 · 28.8/43.2 · #7db0dd</span></div>
+  <div class="row"><span style="font-size:24px;line-height:30px">Gemeenten, provincies en waterschappen delen wat werkt.</span><span class="label">lead · Source 400 · 24/30</span></div>
+  <div class="row"><span style="font-size:19.2px;line-height:28.8px"><b>Herbruikbaar:</b> wat een ander team test en verbetert, komt vanzelf bij jou terecht.</span><span class="label">body · Source 400 / 700 lead-in · 19.2/28.8</span></div>
+</template>
+
+<template id="signature" data-name="Signature · plum panel in a pink frame, cut by the brand curve" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); color: var(--taste-ink); font-family: var(--taste-sans); padding: 32px 32px 28px; box-sizing: border-box; }
+    h3 { margin: 0 0 16px; font: 700 28.8px/36px var(--taste-heading); }
+    .frame { position: relative; aspect-ratio: 16 / 9; }
+    svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .content { position: absolute; inset: 0; padding: 7.2% 0 0 7.6%; }
+    .tag { display: inline-block; background: var(--taste-frame); color: var(--taste-plum); font: 400 22px/1 var(--taste-heading); padding: 9px 11px; border-radius: 2px; }
+    .title { margin: 26px 0 0; max-width: 64%; font: 700 46px/1.12 var(--taste-heading); color: #fff; }
+    .mark { position: absolute; left: 7.6%; bottom: 9%; display: flex; align-items: center; gap: 10px; color: #e7b0f5; font: 700 22px/1 var(--taste-heading); }
+    .mark svg { width: 40px; height: 40px; }
+    .play { position: absolute; left: 50%; top: 64%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: var(--taste-frame); display: grid; place-items: center; cursor: pointer; }
+    .play:hover { background: #f6eef9; }
+    .play:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 3px; }
+    p { margin: 16px 0 0; max-width: 62%; font-size: 19.2px; line-height: 28.8px; }
+  </style>
+  <h3>Kijk de werksessie terug</h3>
+  <div class="frame">
+    <svg class="shape" viewBox="0 0 896 504" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="896" height="504" fill="#f1b5ff"/>
+      <!-- plum panel, radius 16, with two quarter-circle bulges meeting in a cusp on the right edge -->
+      <path fill="#42144f" d="M32 16 H864 A16 16 0 0 1 880 32 V100 A132 132 0 0 1 748 232 A132 132 0 0 1 880 364 V472 A16 16 0 0 1 864 488 H32 A16 16 0 0 1 16 472 V32 A16 16 0 0 1 32 16 Z"/>
+    </svg>
+    <div class="content">
+      <span class="tag">Werksessie</span>
+      <div class="title">Je eigen huisstijl als thema, in één middag</div>
+    </div>
+    <button class="play" type="button" aria-label="Play the session recording">
+      <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 2 L20 12 L2 22 Z" fill="#42144f"/></svg>
+    </button>
+    <div class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="#e7b0f5" stroke-width="5"/><circle cx="20" cy="20" r="6" fill="#e7b0f5"/></svg>
+      Samenbouw
+    </div>
+  </div>
+  <p>In de sessie laat het kernteam zien hoe je kleuren, letters en ruimte vastlegt als thema, zodat elke bouwsteen meteen jouw huisstijl draagt.</p>
+</template>
+
+<template id="nav" data-name="Navigation · purple tab bar, current, hover and focus" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); font-family: var(--taste-sans); padding: 28px 0; }
+    nav { background: var(--taste-accent); display: flex; padding: 0 16px; }
+    a { position: relative; display: block; padding: 14px 16px; min-height: 61px; box-sizing: border-box; color: var(--taste-ink-tint); font: 700 19.2px/28.8px var(--taste-sans); text-decoration: none; }
+    a:hover, a.is-hover { background: var(--taste-accent-hover); }
+    a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--taste-ink-tint); }
+    a:focus-visible, a.is-focus { outline: 3px solid var(--taste-focus); outline-offset: -3px; }
+    .strip { background: #2b1432; color: var(--taste-accent-soft); font: 400 19.2px/28.8px var(--taste-sans); padding: 19px 32px; }
+    .strip a { display: inline; padding: 0; min-height: 0; color: var(--taste-link); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+    .strip a:hover { background: none; text-decoration-thickness: 2px; }
+  </style>
+  <nav aria-label="Example">
+    <a href="#" aria-current="page">Start</a>
+    <a href="#" class="is-hover">Werkwijze</a>
+    <a href="#">Bouwstenen</a>
+    <a href="#" class="is-focus">Thema's</a>
+    <a href="#">Meedoen</a>
+  </nav>
+  <div class="strip">De open dag van december is voorbij. Iets gemist? <a href="#">Kijk de opnames</a>!</div>
+</template>
+
+<template id="buttons" data-name="Button · primary and outline with chevron, every state" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: 70px auto auto; gap: 16px 20px; padding: 28px; align-items: center; justify-content: start; }
+    .label { font: 400 13px/18px var(--taste-sans); color: #a9abae; }
+    button { display: inline-flex; align-items: center; gap: 12px; font: 700 19.2px/28.8px var(--taste-sans); border-radius: var(--taste-radius); padding: 12px 16px; cursor: pointer; border: 1px solid transparent; }
+    button svg { width: 10px; height: 16px; }
+    .primary { color: var(--taste-ink-tint); background: var(--taste-accent); }
+    .primary:hover, .primary.is-hover { background: var(--taste-accent-hover); }
+    .outline { color: var(--taste-accent-soft); background: transparent; border-color: var(--taste-accent-soft); }
+    .outline:hover, .outline.is-hover { background: var(--taste-wash); }
+    button:focus-visible, button.is-focus { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span>
+    <button class="primary" type="button">Schrijf je in <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="outline" type="button">Alle sessies <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <span class="label">hover</span>
+    <button class="primary is-hover" type="button">Schrijf je in <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="outline is-hover" type="button">Alle sessies <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <span class="label">focus</span>
+    <button class="primary is-focus" type="button">Schrijf je in <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="outline is-focus" type="button">Alle sessies <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <span class="label">disabled</span>
+    <button class="primary" type="button" disabled>Schrijf je in</button>
+    <button class="outline" type="button" disabled>Alle sessies</button>
+  </div>
+</template>
+
+<template id="search" data-name="Search · field and outline button, rest and hover" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); font-family: var(--taste-sans); padding: 28px; }
+    .row { display: flex; gap: 8px; align-items: stretch; }
+    .row + .row { margin-top: 16px; }
+    input { flex: 1; min-width: 0; background: var(--taste-ground-2); color: var(--taste-ink); border: 1px solid #c2c4c6; border-radius: 0; padding: 0 8px; font: 400 19.2px/28.8px var(--taste-sans); height: 63px; box-sizing: border-box; }
+    input::placeholder { color: #a9abae; }
+    input:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 0; }
+    button { display: inline-flex; align-items: center; gap: 8px; height: 63px; padding: 0 16px; border-radius: var(--taste-radius); border: 1px solid var(--taste-accent-soft); background: transparent; color: var(--taste-accent-soft); font: 700 19.2px/28.8px var(--taste-sans); cursor: pointer; }
+    button:hover, button.is-hover { background: var(--taste-wash); }
+    button:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+    .label { display: block; margin-bottom: 8px; font: 400 13px/18px var(--taste-sans); color: #a9abae; }
+  </style>
+  <span class="label">rest</span>
+  <div class="row"><input type="search" placeholder="Zoekterm" aria-label="Zoekterm"><button type="button"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14 L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Zoeken</button></div>
+  <span class="label" style="margin-top:16px">hover</span>
+  <div class="row"><input type="search" value="formulier" aria-label="Zoekterm, ingevuld"><button type="button" class="is-hover"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14 L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Zoeken</button></div>
+</template>
+
+<template id="card" data-name="Card · documentation card with icon tile, rest and hover" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); font-family: var(--taste-sans); color: var(--taste-ink); padding: 28px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    a { display: block; background: var(--taste-panel); border-radius: var(--taste-radius); padding: 16px 24px 24px; color: inherit; text-decoration: none; }
+    .tile { width: 48px; height: 48px; border-radius: 4px; background: #15314a; display: grid; place-items: center; }
+    .t { display: block; margin-top: 12px; color: var(--taste-link); font: 700 28.8px/43.2px var(--taste-sans); }
+    a:hover .t, a.is-hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+    p { margin: 4px 0 0; font: 400 19.2px/28.8px var(--taste-sans); }
+    .label { font: 400 13px/18px var(--taste-sans); color: #a9abae; margin-bottom: 8px; }
+  </style>
+  <div class="grid">
+    <div class="label">rest</div><div class="label">hover</div>
+    <a href="#">
+      <span class="tile"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="3" width="18" height="24" rx="2" fill="#edf6ff"/><path d="M10 10 H20 M10 15 H20 M10 20 H16" stroke="#15314a" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="t">Als je formulieren maakt</span>
+      <p>Velden, foutmeldingen en stappen die al door bewoners zijn getest.</p>
+    </a>
+    <a href="#" class="is-hover">
+      <span class="tile"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 L27 15 L15 27 L3 15 Z" fill="#edf6ff"/><circle cx="15" cy="15" r="4" fill="#15314a"/></svg></span>
+      <span class="t">Als je thema's beheert</span>
+      <p>Leg kleuren, letters en ruimte één keer vast voor al je sites.</p>
+    </a>
+  </div>
+</template>
+
+<template id="icons" data-name="Icons · two-tone pictograms, light and mid blue" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-panel); padding: 28px; }
+    .row { display: flex; gap: 40px; align-items: center; }
+    svg { width: 64px; height: 64px; display: block; }
+  </style>
+  <div class="row" role="img" aria-label="Four two-tone pictograms: a form with a check, a map pin, a calendar and a speech bubble, in light and mid blue with dark details.">
+    <svg viewBox="0 0 64 64"><path d="M10 6 H34 V58 H10 a4 4 0 0 1 -4 -4 V10 a4 4 0 0 1 4 -4Z" fill="#99cfff"/><path d="M34 6 H50 l8 8 V54 a4 4 0 0 1 -4 4 H34Z" fill="#56a7f1"/><path d="M18 22 H46 M18 32 H40" stroke="#15314a" stroke-width="4" stroke-linecap="round"/><path d="M20 46 l5 5 l10 -11" fill="none" stroke="#15314a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 64 64"><path d="M32 4 a20 20 0 0 0 -20 20 c0 14 20 36 20 36Z" fill="#99cfff"/><path d="M32 4 a20 20 0 0 1 20 20 c0 14 -20 36 -20 36Z" fill="#56a7f1"/><circle cx="32" cy="24" r="8" fill="#15314a"/></svg>
+    <svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="46" rx="5" fill="#99cfff"/><path d="M6 17 a5 5 0 0 1 5 -5 H53 a5 5 0 0 1 5 5 V24 H6Z" fill="#56a7f1"/><rect x="17" y="5" width="6" height="13" rx="3" fill="#15314a"/><rect x="41" y="5" width="6" height="13" rx="3" fill="#15314a"/><rect x="16" y="32" width="9" height="8" rx="2" fill="#15314a"/><rect x="28" y="32" width="9" height="8" rx="2" fill="#56a7f1"/><rect x="40" y="32" width="9" height="8" rx="2" fill="#56a7f1"/><rect x="16" y="44" width="9" height="8" rx="2" fill="#56a7f1"/></svg>
+    <svg viewBox="0 0 64 64"><path d="M10 8 H54 a4 4 0 0 1 4 4 V40 a4 4 0 0 1 -4 4 H28 L16 56 V44 H10 a4 4 0 0 1 -4 -4 V12 a4 4 0 0 1 4 -4Z" fill="#99cfff"/><path d="M32 8 H54 a4 4 0 0 1 4 4 V40 a4 4 0 0 1 -4 4 H32Z" fill="#56a7f1"/><circle cx="20" cy="26" r="3.5" fill="#15314a"/><circle cx="32" cy="26" r="3.5" fill="#15314a"/><circle cx="44" cy="26" r="3.5" fill="#15314a"/></svg>
+  </div>
+</template>
+
+<template id="members" data-name="Card · member wall, each organisation in its own colours" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px; }
+    h3 { margin: 0 0 20px; font: 700 33.6px/42px var(--taste-heading); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .tile { height: 96px; background: #fcfcfc; border: 1px solid #c2c4c6; border-radius: var(--taste-radius); display: grid; place-items: center; }
+    .wm { display: flex; align-items: center; gap: 8px; font-weight: 700; line-height: 1.05; }
+    p { margin: 20px 0 0; font: 400 19.2px/28.8px var(--taste-sans); max-width: 85%; }
+    p a { color: var(--taste-link); text-underline-offset: 3px; }
+    p a:hover { text-decoration-thickness: 2px; }
+    p a:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+  </style>
+  <h3>Wie bouwt er mee?</h3>
+  <div class="grid">
+    <div class="tile"><div class="wm" style="color:#c8102e;font:700 17px/1.05 var(--taste-heading)"><svg width="10" height="40" aria-hidden="true"><rect width="6" height="40" fill="#f2b705"/></svg>Gemeente<br>Lindewaard</div></div>
+    <div class="tile"><div class="wm" style="color:#0b7a3b;font:700 16px/1.05 var(--taste-heading)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26 C4 10 16 4 26 4 C26 16 18 26 4 26Z" fill="#0b7a3b"/></svg>Stad<br>Oosterveld</div></div>
+    <div class="tile"><div class="wm" style="color:#163f6f;font:700 16px/1.05 var(--taste-heading)"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><rect width="30" height="34" fill="#163f6f"/><path d="M6 28 V14 L15 7 L24 14 V28 Z" fill="none" stroke="#fff" stroke-width="2.5"/></svg>WATERSCHAP<br>VELDMOND</div></div>
+    <div class="tile"><div class="wm" style="color:#1e2a55;font:400 12px/1.2 var(--taste-sans)"><svg width="16" height="40" aria-hidden="true"><rect width="16" height="40" fill="#1e2a55"/></svg>Provincie<br>Noordrand</div></div>
+  </div>
+  <p>Naast deze leden doen <a href="#">tientallen andere organisaties</a> mee, ieder met hun eigen huisstijl.</p>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground-2); color: var(--taste-ink); font-family: var(--taste-sans); padding: 32px; }
+    .panel { background: var(--taste-panel); border-radius: var(--taste-radius); padding: 32px 32px 32px; }
+    .art { width: 96px; height: 96px; display: block; }
+    h2 { margin: 24px 0 0; font: 700 28.8px/36px var(--taste-heading); }
+    p { margin: 8px 0 0; font: 400 19.2px/28.8px var(--taste-sans); max-width: 30em; }
+    p b { font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+    button, a.btn { display: inline-flex; align-items: center; gap: 12px; font: 700 19.2px/28.8px var(--taste-sans); border-radius: var(--taste-radius); padding: 12px 16px; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+    .primary { background: var(--taste-accent); color: var(--taste-ink-tint); }
+    .primary:hover { background: var(--taste-accent-hover); }
+    a.btn.outline { background: transparent; color: var(--taste-accent-soft); border-color: var(--taste-accent-soft); }
+    a.btn.outline:hover { background: var(--taste-wash); }
+    button:focus-visible, a.btn:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+    .help { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: 19.2px; line-height: 28.8px; }
+    .help a { color: var(--taste-link); text-underline-offset: 3px; }
+    .help a:hover { text-decoration-thickness: 2px; }
+    .help a:focus-visible { outline: 3px solid var(--taste-focus); outline-offset: 2px; }
+  </style>
+  <div class="panel">
+    <svg class="art" viewBox="0 0 96 96" role="img" aria-label="An empty application form with a stamp outline">
+      <path d="M16 8 H48 V88 H16 a6 6 0 0 1 -6 -6 V14 a6 6 0 0 1 6 -6Z" fill="#99cfff"/>
+      <path d="M48 8 H72 l12 12 V82 a6 6 0 0 1 -6 6 H48Z" fill="#56a7f1"/>
+      <path d="M24 28 H70 M24 40 H62 M24 52 H56" stroke="#15314a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="64" cy="70" r="11" fill="none" stroke="#15314a" stroke-width="4.5" stroke-dasharray="5 4"/>
+    </svg>
+    <h2>No permit applications yet</h2>
+    <p>When you apply for a building, event or parking permit, it shows up here with its status and the next step. <b>Most applications take about 15 minutes.</b></p>
+    <div class="actions">
+      <button class="primary" type="button">Start an application <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <a class="btn outline" href="#">Which permit do I need?</a>
+    </div>
+    <div class="help">Applied by post or at the desk? <a href="#">Link it to your account</a>.</div>
+  </div>
+</template>
+</body>
+</html>

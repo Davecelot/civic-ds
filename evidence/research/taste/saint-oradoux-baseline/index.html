@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Saint-Oradoux baseline (Civic DS 0.2.0, dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* The canvas around the pieces: dark, because the source was captured in dark mode. */
+  :root { --canvas: #141414; --canvas-ink: #8a8a8a; --canvas-ink-strong: #ededed; --canvas-panel: rgba(28,28,28,.92); --canvas-line: rgba(255,255,255,.1); }
+  /* The taste's values, named by role. Read from generated/css/tokens.css ([data-theme="dark"]), not measured. */
+  :root {
+    --taste-ground: #080a0d;      /* color.background · neutral-950 */
+    --taste-band: #0e1822;        /* color.band · brand-900 */
+    --taste-card: #14171b;        /* color.card · neutral-900 */
+    --taste-granite: #23272a;     /* color.muted / border / secondary · neutral-800 */
+    --taste-ink: #f6fbff;         /* color.foreground · neutral-50 */
+    --taste-ink-soft: #9da1a6;    /* color.muted-foreground / input / ring · neutral-400 */
+    --taste-primary: #90a3b8;     /* color.primary / band-muted-foreground · brand-400 */
+    --taste-motif: #1b2735;       /* color.band-motif · brand-800 */
+    --taste-heather: #e0cbee;     /* color.highlight · heather-300 */
+    --taste-moss: #cadac3;        /* color.landscape · moss-300 */
+    --taste-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --taste-ease: cubic-bezier(0.4, 0, 0.2, 1);   /* motion.easing.standard */
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · SAINT-ORADOUX BASELINE (the "before" of the expression layer)
+Source:   Civic DS docs home (/) and the Saint-Oradoux showcase (/showcase/), served locally from this repo at 0.2.0,
+          1440 desktop and phone, prefers-color-scheme dark · captured 7 December 2026. Values from code beat
+          measurement: generated/css/tokens.css, brand.config.json, brand/README.md, docs-site/src/pages/index.mjs.
+          source.png is the reference: not committed, remove it before sharing.
+Feels:    calm, service-first civic; slate band over granite, type does all the work, one heather dash, colour-only motion
+Rules:    - Ink #f6fbff / #9da1a6 on #080a0d; slate band #0e1822 under hero, header, footer; cards #14171b; lines 1px #23272a
+          - Plex Sans 600 for headings, 56/62 and 24/32 at -0.025em; body 16/24 at 400; labels and buttons 500 at 14/20
+          - Heather #e0cbee stays under 5% of a view: one 8x2 dash before the eyebrow; moss #cadac3 appears only as a swatch
+          - Stone courses: 1px #1b2735 strokes on a 96x48 tile, a 48px strip at the band's foot, never behind text or forms
+          - Controls 36 high (40 large), radius 4, cards 6-10; focus is a 3px #9da1a6 ring; hover is colour only, 150ms
+Swaps:    none: IBM Plex Sans and Mono are OFL; loaded here from Google Fonts instead of the site's self-hosted copy
+Avoid:    gradients, shadows beyond 0 1px 3px 10%, heather as fill or text, photographs (none ship), anything that moves in space
+Notes:    every piece is in dark mode as captured; Palette also shows the light mode. All sizes are 1:1 with the site.
+-->
+
+<!-- Source: the first desktop screen, whole, for comparison only. -->
+<template id="source" data-name="Source · Civic DS docs home, desktop 1440, dark" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 12px/18px var(--taste-sans); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; }
+  </style>
+  <img src="source.png" alt="The Civic DS documentation home in dark mode: sidebar, slate hero band with headline, framed showcase preview and a stone-course strip">
+  <p>source.png · 1440 × 900 at 1× · http://127.0.0.1:4391/ (local docs-site build), prefers-color-scheme dark</p>
+</template>
+
+<!-- Palette: one strip per mode, bands as wide as their share; below, a key per colour. -->
+<template id="palette" data-name="Palette · slate, granite, heather and moss, dark and light" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    h3 { margin: 0 0 10px; font: 500 12px/18px var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .strip { display: flex; height: 96px; border-radius: 6px; overflow: hidden; outline: 1px solid var(--taste-granite); }
+    .strip.light { height: 40px; margin-top: 8px; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 16px; margin: 18px 0 26px; }
+    .keys i { display: block; width: 100%; height: 28px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid var(--taste-granite); }
+    .hex { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+    .role { color: var(--taste-ink-soft); }
+    .note { margin: 0; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <h3>Dark · as captured</h3>
+    <div class="strip">
+      <div style="flex:52;background:#080a0d"></div><div style="flex:17;background:#0e1822"></div><div style="flex:14;background:#14171b"></div><div style="flex:8;background:#23272a"></div><div style="flex:2;background:#1b2735"></div><div style="flex:4;background:#f6fbff"></div><div style="flex:2;background:#9da1a6"></div><div style="flex:1.2;background:#90a3b8"></div><div style="flex:.3;background:#e0cbee"></div><div style="flex:.25;background:#cadac3"></div><div style="flex:.25;background:#52ba6b"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#080a0d"></i><span class="hex">#080a0d</span><div class="role">ground · page, 52%</div></div>
+      <div><i style="background:#0e1822"></i><span class="hex">#0e1822</span><div class="role">slate band · hero, header, footer, 17%</div></div>
+      <div><i style="background:#14171b"></i><span class="hex">#14171b</span><div class="role">card · sidebar, search, cards, 14%</div></div>
+      <div><i style="background:#23272a"></i><span class="hex">#23272a</span><div class="role">granite · lines, muted, secondary button</div></div>
+      <div><i style="background:#1b2735"></i><span class="hex">#1b2735</span><div class="role">motif · stone-course strokes</div></div>
+      <div><i style="background:#f6fbff"></i><span class="hex">#f6fbff</span><div class="role">ink · headings, body</div></div>
+      <div><i style="background:#9da1a6"></i><span class="hex">#9da1a6</span><div class="role">ink soft · hints, input border, focus ring</div></div>
+      <div><i style="background:#90a3b8"></i><span class="hex">#90a3b8</span><div class="role">primary · links, primary button, band lead</div></div>
+      <div><i style="background:#e0cbee"></i><span class="hex">#e0cbee</span><div class="role">heather · the eyebrow dash, one per view</div></div>
+      <div><i style="background:#cadac3"></i><span class="hex">#cadac3</span><div class="role">moss · only its own swatch today</div></div>
+      <div><i style="background:#52ba6b"></i><span class="hex">#52ba6b</span><div class="role">success · completed step</div></div>
+      <div><i style="background:#1f0f27"></i><span class="hex">#1f0f27</span><div class="role">heather 900 · demo notice bar</div></div>
+    </div>
+    <h3>Light · the default theme</h3>
+    <div class="strip light">
+      <div style="flex:52;background:#ffffff"></div><div style="flex:17;background:#1b2735"></div><div style="flex:14;background:#f6fbff"></div><div style="flex:8;background:#e1e6ea"></div><div style="flex:2;background:#314254"></div><div style="flex:4;background:#080a0d"></div><div style="flex:2;background:#707478"></div><div style="flex:1.2;background:#43566b"></div><div style="flex:.3;background:#624374"></div><div style="flex:.25;background:#445a39"></div>
+    </div>
+    <p class="note" style="margin-top:10px">#ffffff ground · #1b2735 band · #f6fbff muted · #e1e6ea line · #080a0d / #707478 ink · #43566b primary · #624374 heather · #445a39 moss</p>
+  </div>
+</template>
+
+<!-- Fonts: one specimen per family. -->
+<template id="fonts" data-name="Fonts · IBM Plex Sans, four weights, and Plex Mono" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 120px; line-height: .8; letter-spacing: -0.025em; font-weight: 600; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid var(--taste-granite); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--taste-granite); font-size: 22px; }
+    .weights span { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); text-align: right; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .name { grid-column: 1 / -1; margin-top: 14px; font-size: 13px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 – · → é è ê ç</div>
+    <div class="weights">
+      <div style="font-weight:700">Lavoir de la Font-Haute <span>700 · strong in prose</span></div>
+      <div style="font-weight:600">Lavoir de la Font-Haute <span>600 · headings, term titles</span></div>
+      <div style="font-weight:500">Lavoir de la Font-Haute <span>500 · buttons, labels, task links</span></div>
+      <div style="font-weight:400">Lavoir de la Font-Haute <span>400 · body, hints, lead</span></div>
+      <div class="mono" style="font-weight:400;font-size:18px">color.highlight <span>Plex Mono 400 · token names, code</span></div>
+    </div>
+    <div class="name">IBM Plex Sans + IBM Plex Mono · SIL Open Font Licence · no swap</div>
+  </div>
+</template>
+
+<!-- Type scale: every style in use, largest first, at real size. -->
+<template id="type-scale" data-name="Type scale · display 56 to eyebrow 12" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 190px; align-items: baseline; gap: 20px; padding: 12px 28px; border-top: 1px solid var(--taste-granite); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+  </style>
+  <div class="row"><span style="font: 600 56px/62px var(--taste-sans); letter-spacing: -0.025em">Market hall</span><span class="label">display · 600 · 56/62 · −0.025em</span></div>
+  <div class="row"><span style="font: 600 36px/40px var(--taste-sans); letter-spacing: -0.025em">Report a blocked footpath</span><span class="label">heading 1 · 600 · 36/40 · −0.025em</span></div>
+  <div class="row"><span style="font: 600 24px/32px var(--taste-sans); letter-spacing: -0.025em">Wood collection this winter</span><span class="label">heading 3 · 600 · 24/32 · −0.025em</span></div>
+  <div class="row"><span style="font: 400 20px/28px var(--taste-sans); color: var(--taste-primary)">Ask at the counter or online, whichever suits you.</span><span class="label">lead · 400 · 20/28 · on band</span></div>
+  <div class="row"><span style="font: 500 18px/28px var(--taste-sans); color: var(--taste-primary); text-decoration: underline; text-underline-offset: 4px">Request a skip for garden waste</span><span class="label">task link · 500 · 18/28</span></div>
+  <div class="row"><span style="font: 600 18px/27px var(--taste-sans)">Plain words first</span><span class="label">term · 600 · 18/27</span></div>
+  <div class="row"><span style="font: 400 16px/24px var(--taste-sans)">The road past the lavoir closes on Thursday for resurfacing.</span><span class="label">body · 400 · 16/24</span></div>
+  <div class="row"><span style="font: 400 14px/21px var(--taste-sans); color: var(--taste-ink-soft)">Collection runs every second Tuesday, hamlet by hamlet.</span><span class="label">small · 400 · 14/21</span></div>
+  <div class="row"><span style="font: 500 12px/18px var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-primary)">Services for residents</span><span class="label">eyebrow · 500 · 12/18 · +0.08em caps</span></div>
+</template>
+
+<!-- Signature: the slate band hero over its strip of stone courses. -->
+<template id="signature" data-name="Signature · slate band hero over the stone-course strip" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-band); color: var(--taste-ink); font-family: var(--taste-sans); overflow: hidden; }
+    .band { position: relative; padding: 48px 48px 96px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+    .brand svg { width: 40px; height: 40px; color: var(--taste-ink); }
+    .brand b { display: block; font: 600 20px/24px var(--taste-sans); letter-spacing: -0.01em; }
+    .brand small { display: block; font: 400 14px/21px var(--taste-sans); color: var(--taste-primary); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--taste-primary); font: 500 12px/18px var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 8px; height: 2px; background: var(--taste-heather); border-radius: 9999px; }
+    h2 { max-width: 16ch; margin: 0; font: 600 56px/62px var(--taste-sans); letter-spacing: -0.025em; }
+    .lead { max-width: 52ch; margin: 24px 0 0; color: var(--taste-primary); font: 400 20px/28px var(--taste-sans); }
+    .actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+    .btn { height: 40px; padding: 0 24px; border: 1px solid transparent; border-radius: 4px; background: var(--taste-granite); color: var(--taste-ink); font: 500 14px/20px var(--taste-sans); cursor: pointer; transition: background-color 150ms var(--taste-ease); }
+    .btn:hover { background: color-mix(in oklab, var(--taste-granite) 80%, transparent); }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--taste-ink-soft); }
+    a { display: inline-flex; align-items: center; gap: 8px; color: var(--taste-ink); font: 500 16px/24px var(--taste-sans); text-underline-offset: 4px; transition: color 150ms var(--taste-ease); }
+    a svg { width: 16px; height: 16px; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+    .motif { position: absolute; inset: auto 0 0; width: 100%; height: 48px; color: var(--taste-motif); pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .btn, a { transition: none; } }
+  </style>
+  <div class="band">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 12.5C6.5 7 11 6.2 15.5 9c4 2.5 8.5 2.2 14.5-3.5V12.5z"/><rect x="2" y="15" width="12" height="4"/><rect x="16" y="15" width="14" height="4"/><rect x="2" y="21" width="6" height="4"/><rect x="10" y="21" width="12" height="4"/><rect x="24" y="21" width="6" height="4"/><rect x="2" y="27" width="16" height="4"/><rect x="20" y="27" width="10" height="4"/></svg>
+      <span><b>Saint-Oradoux</b><small>Fictional commune, Creuse</small></span>
+    </div>
+    <p class="eyebrow">Town hall, online</p>
+    <h2>Book, report or apply without the drive to the square</h2>
+    <p class="lead">Hall bookings, bin days, fallen branches and permits, open at any hour. The counter on Place du Muret keeps its usual hours.</p>
+    <div class="actions">
+      <button class="btn" type="button">See all services</button>
+      <a href="#signature">Opening hours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="sig-courses" width="96" height="48" patternUnits="userSpaceOnUse" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 .5h96M0 12.5h96M0 24.5h96M0 36.5h96M.5 0v12M40.5 0v12M72.5 0v12M20.5 12v12M56.5 12v12M88.5 12v12M.5 24v12M32.5 24v12M64.5 24v12M16.5 36v12M48.5 36v12M80.5 36v12"/></pattern></defs><rect width="100%" height="100%" fill="url(#sig-courses)"/></svg>
+  </div>
+</template>
+
+<!-- Buttons: every variant, every state. -->
+<template id="buttons" data-name="Button · primary, secondary, tertiary and ghost, every state" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .grid { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 14px 16px; padding: 28px; align-items: center; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); }
+    button { box-sizing: border-box; height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--taste-ink);
+             font: 500 14px/20px var(--taste-sans); white-space: nowrap; cursor: pointer;
+             transition-property: background-color, color, box-shadow, opacity; transition-duration: 150ms; transition-timing-function: var(--taste-ease); }
+    button:focus-visible, button.is-focus { outline: none; box-shadow: 0 0 0 3px var(--taste-ink-soft); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .primary { background: var(--taste-primary); color: var(--taste-ground); }
+    .primary:hover:not(:disabled), .primary.is-hover { background: color-mix(in oklab, var(--taste-primary) 90%, transparent); }
+    .secondary { background: var(--taste-granite); }
+    .secondary:hover:not(:disabled), .secondary.is-hover { background: color-mix(in oklab, var(--taste-granite) 80%, transparent); }
+    .tertiary { border-color: var(--taste-granite); background: var(--taste-ground); box-shadow: 0 1px 2px 0 #0000000D; }
+    .tertiary:hover:not(:disabled), .tertiary.is-hover { background: var(--taste-granite); }
+    .tertiary:focus-visible, .tertiary.is-focus { box-shadow: 0 0 0 3px var(--taste-ink-soft); }
+    .ghost:hover:not(:disabled), .ghost.is-hover { background: var(--taste-granite); }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover</span><span class="label">focus</span><span class="label">disabled</span><span class="label"></span>
+    <button class="primary" type="button">Continue</button><button class="primary is-hover" type="button">Continue</button><button class="primary is-focus" type="button">Continue</button><button class="primary" type="button" disabled>Continue</button><span class="label">primary</span>
+    <button class="secondary" type="button">Get started</button><button class="secondary is-hover" type="button">Get started</button><button class="secondary is-focus" type="button">Get started</button><button class="secondary" type="button" disabled>Get started</button><span class="label">secondary</span>
+    <button class="tertiary" type="button">Clear search</button><button class="tertiary is-hover" type="button">Clear search</button><button class="tertiary is-focus" type="button">Clear search</button><button class="tertiary" type="button" disabled>Clear search</button><span class="label">tertiary</span>
+    <button class="ghost" type="button">Save for later</button><button class="ghost is-hover" type="button">Save for later</button><button class="ghost is-focus" type="button">Save for later</button><button class="ghost" type="button" disabled>Save for later</button><span class="label">ghost</span>
+  </div>
+</template>
+
+<!-- Input: label, hint and its states. -->
+<template id="input" data-name="Input · label and hint, rest, focus and error" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-card); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { display: grid; gap: 24px; padding: 28px; }
+    label { display: block; margin-bottom: 8px; font: 500 14px/20px var(--taste-sans); }
+    input { box-sizing: border-box; width: 100%; height: 36px; padding: 4px 12px; border: 1px solid var(--taste-ink-soft); border-radius: 4px; background: var(--taste-card); color: var(--taste-ink); font: 400 14px/20px var(--taste-sans);
+            transition: box-shadow 150ms var(--taste-ease), border-color 150ms var(--taste-ease); }
+    input::placeholder { color: var(--taste-ink-soft); }
+    input:focus-visible, input.is-focus { outline: none; box-shadow: 0 0 0 3px var(--taste-ink-soft); }
+    .hint { margin: 8px 0 0; color: var(--taste-ink-soft); font: 400 14px/21px var(--taste-sans); }
+    .err input { border-color: #ff6a5b; }
+    .err .hint { color: #ff6a5b; }
+    @media (prefers-reduced-motion: reduce) { input { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div><label for="i1">Cadastral reference</label><input id="i1" value="ZK 0318"><p class="hint">Printed on your land tax notice.</p></div>
+    <div><label for="i2">Hamlet</label><input id="i2" class="is-focus" placeholder="For example: La Villeneuve"><p class="hint">Where the works will take place.</p></div>
+    <div class="err"><label for="i3">Phone number</label><input id="i3" value="05 55" aria-invalid="true" aria-describedby="i3e"><p class="hint" id="i3e">Enter a phone number with 10 digits.</p></div>
+  </div>
+</template>
+
+<!-- Task list: the showcase's main navigation device. -->
+<template id="task-list" data-name="List · popular tasks, underlined links over hairlines" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    h3 { margin: 0; font: 600 24px/32px var(--taste-sans); letter-spacing: -0.025em; }
+    .all { display: inline-flex; align-items: center; gap: 8px; color: var(--taste-primary); font: 500 16px/24px var(--taste-sans); text-underline-offset: 4px; }
+    .all svg { width: 16px; height: 16px; }
+    ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+    li { padding: 16px 0 20px; border-top: 1px solid var(--taste-granite); }
+    li a { color: var(--taste-primary); font: 500 18px/28px var(--taste-sans); text-underline-offset: 4px; transition: color 150ms var(--taste-ease); }
+    li a:hover { color: var(--taste-ink); }
+    a:focus-visible { outline: 3px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 2px; }
+    li p { margin: 4px 0 0; color: var(--taste-ink-soft); font: 400 14px/21px var(--taste-sans); }
+    @media (prefers-reduced-motion: reduce) { li a { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="head"><h3>Things people do most</h3><a class="all" href="#task-list">Every service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <ul>
+      <li><a href="#task-list">Request firewood from the commune forest</a><p>One lot per household, cut in March.</p></li>
+      <li><a href="#task-list">Report a lamp that has gone out</a><p>Give the street and the nearest house number.</p></li>
+      <li><a href="#task-list">Hire tables and benches</a><p>Free for associations, a deposit for everyone else.</p></li>
+      <li><a href="#task-list">Get a burial plot certificate</a><p>Bring the family record book.</p></li>
+    </ul>
+  </div>
+</template>
+
+<!-- Stepper and badges: the only places a colour other than slate turns up. -->
+<template id="progress" data-name="Stepper and badges · four steps, status pills" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-card); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 28px; }
+    ol { display: flex; margin: 0; padding: 0; list-style: none; }
+    li { display: grid; justify-items: center; gap: 6px; font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); position: relative; width: 84px; text-align: center; }
+    li + li::before { content: ""; position: absolute; top: 12px; right: calc(50% + 16px); width: 52px; height: 1px; background: var(--taste-granite); }
+    .dot { box-sizing: border-box; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 9999px; border: 1px solid var(--taste-granite); background: var(--taste-ground); font: 500 12px/16px var(--taste-sans); }
+    .done .dot { background: #52ba6b; border-color: #52ba6b; color: var(--taste-ground); }
+    .done .dot svg { width: 12px; height: 12px; }
+    .now .dot { background: var(--taste-primary); border-color: var(--taste-primary); color: var(--taste-ground); }
+    .done, .now { color: var(--taste-ink); }
+    .now { font-weight: 500; }
+    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid transparent; border-radius: 9999px; font: 500 12px/16px var(--taste-sans); }
+    .p1 { background: var(--taste-primary); color: var(--taste-ground); }
+    .p2 { background: var(--taste-granite); color: var(--taste-ink); }
+    .p3 { color: var(--taste-ink); }
+    .p4 { border-color: var(--taste-granite); color: var(--taste-ink); }
+    .p5 { background: #1f0f27; color: #eddff5; }
+  </style>
+  <div class="wrap">
+    <ol aria-label="Application steps">
+      <li class="done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Who you are</li>
+      <li class="now" aria-current="step"><span class="dot">2</span>The works</li>
+      <li><span class="dot">3</span>Plans</li>
+      <li><span class="dot">4</span>Send</li>
+    </ol>
+    <div class="pills"><span class="pill p1">Received</span><span class="pill p2">In review</span><span class="pill p3">No fee</span><span class="pill p4">Updated</span><span class="pill p5">New</span></div>
+  </div>
+</template>
+
+<!-- Corners and depth. -->
+<template id="corners" data-name="Corners and depth · 0 to 10, one shadow" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-soft); font: 400 12px/16px var(--taste-sans); }
+    .row { display: flex; gap: 16px; padding: 28px; align-items: end; }
+    .t { display: grid; gap: 8px; justify-items: start; }
+    .t div { width: 80px; height: 64px; background: var(--taste-card); border: 1px solid var(--taste-granite); }
+    .t:last-child div { box-shadow: 0 1px 3px 0 #0000001A; }
+  </style>
+  <div class="row">
+    <div class="t"><div style="border-radius:0"></div>0 · checkbox</div>
+    <div class="t"><div style="border-radius:2px"></div>2 · kbd, menu items</div>
+    <div class="t"><div style="border-radius:4px"></div>4 · controls</div>
+    <div class="t"><div style="border-radius:6px"></div>6 · alerts, panels</div>
+    <div class="t"><div style="border-radius:10px"></div>10 · cards, the one shadow</div>
+  </div>
+</template>
+
+<!-- Motion: everything that moves on the two pages, and nothing else. -->
+<template id="motion" data-name="Motion · colour fades and a skeleton pulse, nothing travels" data-w="520" data-h="240">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 28px; align-items: start; }
+    .demo { display: grid; gap: 16px; justify-items: start; }
+    .link { color: var(--taste-primary); font: 500 18px/28px var(--taste-sans); text-decoration: underline; text-underline-offset: 4px; transition: color 150ms var(--taste-ease); }
+    .btn { height: 36px; padding: 0 16px; border: 0; border-radius: 4px; background: var(--taste-primary); color: var(--taste-ground); font: 500 14px/20px var(--taste-sans); transition: background-color 150ms var(--taste-ease); }
+    .on .link { color: var(--taste-ink); }
+    .on .btn { background: color-mix(in oklab, var(--taste-primary) 90%, transparent); }
+    .sk { display: grid; gap: 10px; width: 100%; }
+    .sk i { display: block; height: 14px; border-radius: 4px; background: var(--taste-granite); animation: pulse 2000ms var(--taste-ease) infinite; }
+    .sk i:nth-child(1) { height: 20px; width: 70%; }
+    .sk i:nth-child(3) { width: 85%; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    .paused .sk i { animation-play-state: paused; }
+    .pause { position: absolute; right: 12px; bottom: 12px; font: 400 12px/16px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { .link, .btn { transition: none; } .sk i { animation: none; } }
+  </style>
+  <div class="wrap">
+    <div class="demo"><span class="link">Book the salle des fêtes</span><button class="btn" type="button" tabindex="-1">Send request</button></div>
+    <div class="demo sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const wrap = root.querySelector('.wrap'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    let on = false, paused = false
+    const tick = () => { if (paused) return; on = !on; wrap.classList.toggle('on', on) }
+    const id = setInterval(tick, 1400) // hover in, hold, out, hold: the only motion the site has
+    btn.addEventListener('click', () => { paused = !paused; wrap.classList.toggle('paused', paused); btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- Application: shared across all canvases. Built only from the values and rules above, with the civic-empty contract. -->
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .page { padding: 32px 28px 40px; }
+    .crumb { margin: 0 0 8px; color: var(--taste-ink-soft); font: 400 14px/21px var(--taste-sans); }
+    .crumb a { color: var(--taste-ink-soft); text-underline-offset: 4px; }
+    h3 { margin: 0; font: 600 36px/40px var(--taste-sans); letter-spacing: -0.025em; }
+    .sub { margin: 12px 0 24px; max-width: 52ch; color: var(--taste-ink-soft); font: 400 16px/24px var(--taste-sans); }
+    .empty { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px; border-radius: 6px; text-align: center; text-wrap: balance; }
+    .head { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 48ch; }
+    .media { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 6px; background: var(--taste-granite); color: var(--taste-ink); }
+    .media svg { width: 24px; height: 24px; }
+    .title { margin: 0; font: 500 18px/28px var(--taste-sans); }
+    .desc { margin: 0; color: var(--taste-ink-soft); font: 400 14px/21px var(--taste-sans); }
+    .desc a { color: inherit; text-underline-offset: 4px; transition: color 150ms var(--taste-ease); }
+    .desc a:hover { color: var(--taste-primary); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    button { box-sizing: border-box; height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 4px; font: 500 14px/20px var(--taste-sans); cursor: pointer; transition: background-color 150ms var(--taste-ease), box-shadow 150ms var(--taste-ease); }
+    .primary { background: var(--taste-primary); color: var(--taste-ground); }
+    .primary:hover { background: color-mix(in oklab, var(--taste-primary) 90%, transparent); }
+    .tertiary { border-color: var(--taste-granite); background: var(--taste-ground); color: var(--taste-ink); box-shadow: 0 1px 2px 0 #0000000D; }
+    .tertiary:hover { background: var(--taste-granite); }
+    button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--taste-ink-soft); }
+    a:focus-visible { outline: 3px solid var(--taste-ink-soft); outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { button, .desc a { transition: none; } }
+  </style>
+  <div class="page">
+    <p class="crumb"><a href="#application">Your account</a> / Planning</p>
+    <h3>Your permit applications</h3>
+    <p class="sub">Building, demolition and fence permits you send to the town hall appear here with their status.</p>
+    <section class="empty" aria-labelledby="app-empty-title">
+      <div class="head">
+        <div class="media" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h3"/></svg></div>
+        <p class="title" id="app-empty-title">No applications yet</p>
+        <p class="desc">When you apply for a permit, you can follow it here. Not sure you need one? <a href="#application">Check what needs a permit</a>.</p>
+      </div>
+      <div class="actions"><button class="primary" type="button">Start an application</button><button class="tertiary" type="button">Ask the planning desk</button></div>
+    </section>
+  </div>
+</template>
+</body>
+</html>

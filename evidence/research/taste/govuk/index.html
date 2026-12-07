@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · GOV.UK Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-surface: #f4f8fb;
+    --taste-ink: #0b0c0c;
+    --taste-ink-soft: #484949;
+    --taste-band: #1d70b8;
+    --taste-link: #1a65a6;
+    --taste-link-hover: #0f385c;
+    --taste-focus: #ffdd00;
+    --taste-action: #0f7a52;
+    --taste-line: #cecece;
+    --taste-sans: "Atkinson Hyperlegible", arial, sans-serif;
+    --taste-radius: 0;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · GOV.UK Design System
+Source:   https://design-system.service.gov.uk/ · captured 2026-12-07 · 1440 desktop (1×), 390 phone (2×), 4 hover pairs
+          source.png is the reference: not committed, remove it before sharing
+Feels:    plain-spoken and sturdy; one blue band, near-black heavy type, square corners; personality lives in a yellow focus
+Rules:    - Ink #0b0c0c on #fff and #f4f8fb; one band #1d70b8 with white text; links #1a65a6, hover #0f385c, visited #54319f
+          - Headings 700 at 48/50, 36/40, 24/30, tracking 0; body 19/25 at 400; lead 24/30; never a weight between
+          - Focus = #ffdd00 fill + 4px #0b0c0c bar below (links, buttons); fields get a 3px yellow ring + 4px black edge
+          - Radius 0 everywhere; the only depth is a 2px solid bottom shadow on buttons; press drops the button 2px
+          - Link hover: underline 1px → 3px and colour to #0f385c, instant (0ms); nothing on the page animates
+          - Text column ≈ 2/3 of a 1100 max width; sections 50px apart, 2.5× the 20px gap inside them
+Swaps:    GDS Transport → Atkinson Hyperlegible 400/700 (Transport is restricted to GOV.UK; same legibility-first humanist build)
+Avoid:    rounded corners, gradients, soft or blurred shadows, transitions, colour-only focus, more than one illustration per page
+Notes:    every piece is at 1:1. States read from the screenshots (hover) and the site's stylesheet (focus, press, visited).
+-->
+
+<template id="source" data-name="Source · design-system.service.gov.uk, first screen 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: #f4f8fb; }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; font: 13px/18px var(--taste-sans); color: #484949; }
+  </style>
+  <img src="source.png" alt="The GOV.UK Design System home page: cookie banner, blue masthead with a bold headline, a Get started button and a flat laptop illustration">
+  <p>source.png · 1440×900 at 1× · design-system.service.gov.uk, 7 Dec 2026 · reference only</p>
+</template>
+
+<template id="palette" data-name="Palette · white and pale surface, one blue band, near-black ink, yellow focus" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 16px/20px var(--taste-sans); }
+    .wrap { padding: 30px; }
+    .strip { display: flex; height: 120px; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 20px; margin-top: 24px; }
+    .keys i { display: block; width: 100%; height: 28px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .hex { font-weight: 700; }
+    .role { color: var(--taste-ink-soft); font-size: 14px; line-height: 18px; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:44;background:#ffffff"></div><div style="flex:24;background:#f4f8fb"></div><div style="flex:19;background:#1d70b8"></div><div style="flex:6;background:#0b0c0c"></div><div style="flex:3;background:#1a65a6"></div><div style="flex:1.5;background:#cecece"></div><div style="flex:1;background:#0f7a52"></div><div style="flex:1;background:#ffdd00"></div><div style="flex:.5;background:#ca3535"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i><span class="hex">#ffffff</span><div class="role">ground · main column, 44%</div></div>
+      <div><i style="background:#f4f8fb"></i><span class="hex">#f4f8fb</span><div class="role">surface · banner, intro, footer</div></div>
+      <div><i style="background:#1d70b8"></i><span class="hex">#1d70b8</span><div class="role">band · header, masthead, 10px footer rule</div></div>
+      <div><i style="background:#0b0c0c"></i><span class="hex">#0b0c0c</span><div class="role">ink · all text, field borders</div></div>
+      <div><i style="background:#1a65a6"></i><span class="hex">#1a65a6</span><div class="role">link · hover #0f385c, visited #54319f</div></div>
+      <div><i style="background:#484949"></i><span class="hex">#484949</span><div class="role">secondary text, hints</div></div>
+      <div><i style="background:#cecece"></i><span class="hex">#cecece</span><div class="role">hairlines, inset rule; #8eb8dc on surface</div></div>
+      <div><i style="background:#4388c4"></i><span class="hex">#4388c4</span><div class="role">hairline on the blue band</div></div>
+      <div><i style="background:#0f7a52"></i><span class="hex">#0f7a52</span><div class="role">action · button, hover #0b5c3e, shadow #083d29</div></div>
+      <div><i style="background:#ffdd00"></i><span class="hex">#ffdd00</span><div class="role">focus only · never decoration</div></div>
+      <div><i style="background:#ca3535"></i><span class="hex">#ca3535</span><div class="role">error · border and message</div></div>
+      <div><i style="background:#d2e2f1"></i><span class="hex">#d2e2f1</span><div class="role">tag ground, text #0f385c</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one legibility-first sans, 400 and 700" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 30px; display: grid; grid-template-columns: auto 1fr; gap: 6px 30px; align-items: end; }
+    .aa { font-size: 128px; line-height: .8; font-weight: 700; }
+    .set { font-size: 19px; line-height: 25px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 24px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--taste-line); font-size: 24px; line-height: 30px; }
+    .weights span { font-size: 16px; font-weight: 400; color: var(--taste-ink-soft); }
+    .name { grid-column: 1 / -1; margin-top: 16px; font-size: 16px; line-height: 20px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:700">Register a birth <span>700 · headings, start button, bold links</span></div>
+      <div style="font-weight:400">Register a birth <span>400 · body, lead, links, buttons</span></div>
+    </div>
+    <div class="name">GDS Transport (restricted) → Atkinson Hyperlegible. Fallback in the source: arial.</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · 48 bold headline to 16 small print" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 190px; align-items: baseline; gap: 20px; padding: 15px 30px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 30px; }
+    .row:last-child { padding-bottom: 30px; }
+    .label { font-size: 14px; line-height: 18px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .ln { color: var(--taste-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .1578em; }
+  </style>
+  <div class="row"><span style="font: 700 48px/50px var(--taste-sans)">Check if you need planning permission</span><span class="label">page heading · 700 · 48/50 · 0</span></div>
+  <div class="row"><span style="font: 700 36px/40px var(--taste-sans)">Before you start</span><span class="label">section heading · 700 · 36/40 · 0</span></div>
+  <div class="row"><span style="font: 400 31px/31px var(--taste-sans); letter-spacing: -0.015em">Pay a parking fine</span><span class="label">service name · 400 · 31/31 · −0.015em</span></div>
+  <div class="row"><span style="font: 700 24px/30px var(--taste-sans)">What you’ll need</span><span class="label">sub-heading · 700 · 24/30 · 0</span></div>
+  <div class="row"><span style="font: 400 24px/30px var(--taste-sans)">It takes about 15 minutes. You can save your answers and come back later.</span><span class="label">lead · 400 · 24/30 · 0</span></div>
+  <div class="row"><span style="font: 400 19px/25px var(--taste-sans)">You’ll need your vehicle registration number and the penalty notice. <span class="ln">Read the guidance</span> first.</span><span class="label">body + link · 400 · 19/25 · 0</span></div>
+  <div class="row"><span style="font: 700 19px/25px var(--taste-sans)" class="ln">Find your local office</span><span class="label">bold link · 700 · 19/25 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/20px var(--taste-sans); color: var(--taste-ink-soft)">Last updated 3 December 2026</span><span class="label">small · 400 · 16/20 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · the blue band: service header, heavy white headline, flat line illustration" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-band); color: #fff; font-family: var(--taste-sans); }
+    .in { padding: 0 30px; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+    .home { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 400 31px/31px var(--taste-sans); letter-spacing: -0.015em; padding-bottom: 3px; border-bottom: 3px solid transparent; }
+    .home b { font-weight: 700; letter-spacing: 0; }
+    .home:hover { border-bottom-color: #fff; }
+    .home:focus { outline: 3px solid transparent; }
+    .home:focus-visible { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); border-bottom-color: transparent; }
+    .home svg { flex: none; }
+    .search { position: relative; width: 340px; }
+    .search input { box-sizing: border-box; width: 100%; height: 40px; border: 2px solid #fff; border-radius: 0; padding: 5px 5px 5px 35px; font: 400 16px/20px var(--taste-sans); color: var(--taste-ink); background: #fff; }
+    .search input::placeholder { color: var(--taste-ink-soft); }
+    .search input:focus { outline: 3px solid var(--taste-focus); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--taste-ink); border-color: var(--taste-ink); }
+    .search svg { position: absolute; left: 9px; top: 11px; pointer-events: none; }
+    nav { display: flex; gap: 30px; border-top: 1px solid #4388c4; border-bottom: 1px solid #4388c4; padding: 18px 0 19px; }
+    nav a { color: #fff; text-decoration: none; font: 400 19px/1 var(--taste-sans); }
+    nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+    nav a:focus { outline: 3px solid transparent; }
+    nav a:focus-visible { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); }
+    .hero { display: grid; grid-template-columns: 1fr 320px; gap: 30px; align-items: center; padding: 30px 0 30px; }
+    h1 { margin: 0 0 30px; font: 700 48px/50px var(--taste-sans); }
+    .lead { margin: 0 0 30px; font: 400 24px/30px var(--taste-sans); }
+    .start { display: inline-flex; align-items: center; gap: 12px; position: relative; padding: 8px 10px 7px; border: 2px solid transparent; font: 700 24px/1 var(--taste-sans); color: var(--taste-band); background: #fff; box-shadow: 0 2px 0 #0f385c; text-decoration: none; }
+    .start:hover { background: #f4f8fb; }
+    .start:active { top: 2px; }
+    .start:focus { outline: 3px solid transparent; }
+    .start:focus-visible:not(:active):not(:hover) { color: var(--taste-ink); background: var(--taste-focus); border-color: var(--taste-focus); box-shadow: 0 2px 0 var(--taste-ink); }
+    .start:focus-visible:not(:active):not(:hover) path { fill: var(--taste-ink); }
+    svg.art { display: block; width: 320px; height: 280px; }
+  </style>
+  <div class="in">
+    <div class="top">
+      <a class="home" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="11" width="24" height="17" fill="#fff"/><path d="M1 12 15 2l14 10z" fill="#fff"/><rect x="8" y="16" width="4" height="12" fill="#1d70b8"/><rect x="18" y="16" width="4" height="12" fill="#1d70b8"/></svg><b>CIVIC</b> Service Patterns</a>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#484949" stroke-width="2.2"/><path d="m12 12 5.5 5.5" stroke="#484949" stroke-width="2.6"/></svg>
+        <input type="search" placeholder="Search service patterns" aria-label="Search service patterns">
+      </div>
+    </div>
+    <nav aria-label="Sections"><a href="#">Start here</a><a href="#">Styles</a><a href="#">Parts</a><a href="#">Patterns</a><a href="#">Research</a><a href="#">Accessibility</a></nav>
+    <div class="hero">
+      <div>
+        <h1>Build public services that work first time</h1>
+        <p class="lead">Use tested parts and patterns so people can finish the task on the first try, whatever device or ability they have.</p>
+        <a class="start" href="#">Start building <svg width="17" height="19" viewBox="0 0 33 40" aria-hidden="true"><path fill="#1d70b8" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a>
+      </div>
+      <svg class="art" viewBox="0 0 320 280" role="img" aria-label="Flat line drawing: a form card with a focused checkbox, a tablet showing a service page, a code panel and colour chips joined by dotted guides">
+        <!-- dotted guides -->
+        <g fill="#8eb8dc">
+          <g id="dv"><circle cx="120" cy="8" r="2.6"/><circle cx="120" cy="16" r="2.6"/><circle cx="120" cy="24" r="2.6"/><circle cx="120" cy="32" r="2.6"/><circle cx="120" cy="40" r="2.6"/><circle cx="120" cy="48" r="2.6"/><circle cx="120" cy="56" r="2.6"/><circle cx="120" cy="64" r="2.6"/><circle cx="120" cy="72" r="2.6"/><circle cx="120" cy="80" r="2.6"/><circle cx="120" cy="88" r="2.6"/><circle cx="120" cy="96" r="2.6"/><circle cx="120" cy="104" r="2.6"/><circle cx="120" cy="112" r="2.6"/><circle cx="120" cy="120" r="2.6"/></g>
+          <g transform="translate(150 0)"><use href="#dv"/></g>
+          <g id="dh"><circle cx="8" cy="250" r="2.6"/><circle cx="16" cy="250" r="2.6"/><circle cx="24" cy="250" r="2.6"/><circle cx="32" cy="250" r="2.6"/><circle cx="40" cy="250" r="2.6"/><circle cx="48" cy="250" r="2.6"/><circle cx="56" cy="250" r="2.6"/><circle cx="64" cy="250" r="2.6"/></g>
+          <g transform="translate(248 0)"><use href="#dh"/></g>
+        </g>
+        <!-- code panel -->
+        <rect x="196" y="58" width="114" height="92" fill="#484949" stroke="#0b0c0c" stroke-width="5"/>
+        <path d="m214 80 16 9-16 9" fill="none" stroke="#fff" stroke-width="3"/><rect x="236" y="104" width="22" height="3" fill="#fff"/>
+        <!-- form card -->
+        <rect x="16" y="22" width="122" height="86" fill="#fff" stroke="#0b0c0c" stroke-width="2"/>
+        <rect x="17" y="23" width="120" height="13" fill="#1d70b8"/>
+        <rect x="28" y="46" width="64" height="6" fill="#cecece"/><rect x="28" y="58" width="86" height="6" fill="#cecece"/>
+        <rect x="28" y="72" width="70" height="10" fill="#ffdd00"/><rect x="28" y="82" width="70" height="2.5" fill="#0b0c0c"/>
+        <!-- focused checkbox and radio -->
+        <rect x="146" y="30" width="26" height="26" fill="#fff" stroke="#0b0c0c" stroke-width="3.5"/>
+        <rect x="142" y="26" width="34" height="34" fill="none" stroke="#ffdd00" stroke-width="4"/>
+        <path d="m152 43 5 5 9-11" fill="none" stroke="#0b0c0c" stroke-width="3.5"/>
+        <rect x="182" y="40" width="12" height="5" fill="#cecece"/>
+        <circle cx="159" cy="84" r="12" fill="#fff" stroke="#0b0c0c" stroke-width="3"/><circle cx="159" cy="84" r="6" fill="#0b0c0c"/>
+        <!-- type and chips -->
+        <text x="14" y="148" font-family="Atkinson Hyperlegible, arial, sans-serif" font-weight="700" font-size="26" fill="#fff">Abc</text>
+        <text x="15" y="163" font-family="Atkinson Hyperlegible, arial, sans-serif" font-size="11" fill="#d2e2f1">Abc</text>
+        <g stroke="#1d70b8" stroke-width="1"><rect x="14" y="180" width="11" height="11" fill="#ca3535"/><rect x="30" y="180" width="11" height="11" fill="#ffdd00"/><rect x="46" y="180" width="11" height="11" fill="#0f7a52"/><rect x="62" y="180" width="11" height="11" fill="#54319f"/>
+        <rect x="14" y="197" width="11" height="11" fill="#0b0c0c"/><rect x="30" y="197" width="11" height="11" fill="#858686"/><rect x="46" y="197" width="11" height="11" fill="#cecece"/><rect x="62" y="197" width="11" height="11" fill="#fff"/></g>
+        <!-- tablet with a service page -->
+        <rect x="96" y="124" width="150" height="136" rx="9" fill="#8eb8dc" stroke="#484949" stroke-width="4"/>
+        <circle cx="171" cy="252" r="3" fill="#484949"/>
+        <rect x="110" y="138" width="122" height="102" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+        <rect x="111" y="139" width="120" height="14" fill="#1d70b8"/>
+        <text x="116" y="150" font-family="Atkinson Hyperlegible, arial, sans-serif" font-size="9" fill="#fff">Service</text>
+        <rect x="118" y="161" width="56" height="5" fill="#cecece"/><rect x="118" y="171" width="100" height="5" fill="#cecece"/><rect x="118" y="181" width="100" height="5" fill="#cecece"/><rect x="118" y="191" width="72" height="5" fill="#cecece"/>
+        <rect x="118" y="206" width="54" height="11" fill="#0f7a52"/><rect x="118" y="217" width="54" height="2" fill="#083d29"/>
+      </svg>
+    </div>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · primary, secondary and start; rest, hover, press, focus" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .grid { display: grid; grid-template-columns: 120px repeat(3, auto); justify-content: start; gap: 22px 24px; padding: 30px; align-items: start; }
+    .label { font-size: 14px; line-height: 18px; color: var(--taste-ink-soft); }
+    .k { align-self: center; }
+    button { position: relative; font: 400 19px/1 var(--taste-sans); padding: 8px 10px 7px; border: 2px solid transparent; border-radius: 0; color: #fff; background: var(--taste-action); box-shadow: 0 2px 0 #083d29; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    button:hover, button.is-hover { background: #0b5c3e; }
+    button:active, button.is-press { top: 2px; }
+    button:focus { outline: 3px solid transparent; }
+    button:focus-visible, button.is-focus { border-color: var(--taste-focus); box-shadow: inset 0 0 0 1px var(--taste-focus); }
+    button:focus-visible:not(:active):not(:hover), button.is-focus { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 2px 0 var(--taste-ink); }
+    .sec { color: var(--taste-ink); background: #f3f3f3; box-shadow: 0 2px 0 #858686; }
+    .sec:hover, .sec.is-hover { background: #cecece; }
+    .start { font-weight: 700; font-size: 24px; }
+    .start path { fill: currentColor; }
+  </style>
+  <div class="grid">
+    <span></span><span class="label">primary</span><span class="label">secondary</span><span class="label">start</span>
+    <span class="label k">rest</span><button type="button">Continue</button><button class="sec" type="button">Find address</button><button class="start" type="button">Start now <svg width="15" height="18" viewBox="0 0 33 40" aria-hidden="true"><path d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button>
+    <span class="label k">hover</span><button class="is-hover" type="button">Continue</button><button class="sec is-hover" type="button">Find address</button><button class="start is-hover" type="button">Start now <svg width="15" height="18" viewBox="0 0 33 40" aria-hidden="true"><path d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button>
+    <span class="label k">press · drops 2px</span><button class="is-press" type="button">Continue</button><button class="sec is-press" type="button">Find address</button><button class="start is-press" type="button">Start now <svg width="15" height="18" viewBox="0 0 33 40" aria-hidden="true"><path d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button>
+    <span class="label k">focus</span><button class="is-focus" type="button">Continue</button><button class="sec is-focus" type="button">Find address</button><button class="start is-focus" type="button">Start now <svg width="15" height="18" viewBox="0 0 33 40" aria-hidden="true"><path d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button>
+  </div>
+</template>
+
+<template id="links" data-name="Link · rest, hover, focus, visited, in running text" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 19px/25px var(--taste-sans); }
+    .wrap { padding: 30px; display: grid; grid-template-columns: 90px 1fr; gap: 16px 20px; align-items: baseline; }
+    .label { font-size: 14px; line-height: 18px; color: var(--taste-ink-soft); }
+    p { margin: 0; }
+    a { color: var(--taste-link); text-decoration: underline; text-decoration-thickness: max(1px, .0625rem); text-underline-offset: .1578em; }
+    a:hover, a.is-hover { color: var(--taste-link-hover); text-decoration-thickness: max(3px, .1875rem, .12em); text-decoration-skip-ink: none; }
+    a:visited, a.is-visited { color: #54319f; }
+    a:focus { outline: 3px solid transparent; }
+    a:focus-visible, a.is-focus { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .b { font-weight: 700; }
+  </style>
+  <div class="wrap">
+    <span class="label">rest</span><p>You can <a href="#">report a broken streetlight</a> online.</p>
+    <span class="label">hover</span><p>You can <a class="is-hover" href="#">report a broken streetlight</a> online.</p>
+    <span class="label">focus</span><p>You can <a class="is-focus" href="#">report a broken streetlight</a> online.</p>
+    <span class="label">visited</span><p>You can <a class="is-visited" href="#">report a broken streetlight</a> online.</p>
+    <span class="label">bold, focus</span><p><a class="b is-focus" href="#">Browse all council services</a></p>
+  </div>
+</template>
+
+<template id="fields" data-name="Field · text input, checkbox, radio; rest, focus, error" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 19px/25px var(--taste-sans); }
+    .wrap { padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .label { display: block; font-size: 14px; line-height: 18px; color: var(--taste-ink-soft); margin-bottom: 10px; }
+    label.q { display: block; margin-bottom: 5px; }
+    .hint { color: var(--taste-ink-soft); margin-bottom: 15px; display: block; }
+    input[type=text] { box-sizing: border-box; width: 100%; height: 40px; padding: 5px; border: 2px solid var(--taste-ink); border-radius: 0; font: 400 19px/25px var(--taste-sans); color: var(--taste-ink); background: #fff; -webkit-appearance: none; appearance: none; }
+    input[type=text]:focus-visible, input[type=text].is-focus { outline: 3px solid var(--taste-focus); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--taste-ink); }
+    .err { padding-left: 15px; border-left: 5px solid #ca3535; }
+    .err input[type=text] { border-color: #ca3535; }
+    .msg { display: block; color: #ca3535; font-weight: 700; margin-bottom: 15px; }
+    .opt { position: relative; display: flex; align-items: center; min-height: 40px; padding-left: 55px; margin-bottom: 10px; }
+    .opt input { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -2px; opacity: 0; cursor: pointer; }
+    .opt span::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid currentColor; background: transparent; }
+    .opt span::after { content: ""; position: absolute; opacity: 0; }
+    .cb span::after { left: 9px; top: 11px; width: 18px; height: 7px; border: solid; border-width: 0 0 5px 5px; transform: rotate(-45deg); border-top-color: transparent; }
+    .rd span::before { border-radius: 50%; }
+    .rd span::after { left: 10px; top: 10px; width: 0; height: 0; border: 10px solid currentColor; border-radius: 50%; }
+    .opt input:checked + span::after { opacity: 1; }
+    .opt input:focus-visible + span::before, .opt.is-focus span::before { border-width: 4px; outline: 3px solid transparent; outline-offset: 1px; box-shadow: 0 0 0 4px var(--taste-focus); }
+  </style>
+  <div class="wrap">
+    <div>
+      <span class="label">rest</span>
+      <label class="q" for="g-pc1">Postcode</label>
+      <input id="g-pc1" type="text" value="">
+    </div>
+    <div>
+      <span class="label">focus</span>
+      <label class="q" for="g-pc2">Postcode</label>
+      <input id="g-pc2" class="is-focus" type="text" value="KT2 6LR">
+    </div>
+    <div class="err">
+      <span class="label">error</span>
+      <label class="q" for="g-pc3">Postcode</label>
+      <span class="msg">Enter a real postcode</span>
+      <input id="g-pc3" type="text" value="KT2">
+    </div>
+    <div>
+      <span class="label">checkbox and radio · rest, focus</span>
+      <label class="opt cb"><input type="checkbox" checked><span>Email me updates</span></label>
+      <label class="opt cb is-focus"><input type="checkbox"><span>Text me updates</span></label>
+      <label class="opt rd is-focus"><input type="radio" name="g-r" checked><span>By post</span></label>
+    </div>
+  </div>
+</template>
+
+<template id="header-link" data-name="Header · service name and nav on the band; rest, hover, focus" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-band); color: #fff; font-family: var(--taste-sans); }
+    .wrap { padding: 24px 30px 30px; display: grid; gap: 18px; }
+    .label { font-size: 14px; line-height: 18px; color: #d2e2f1; }
+    .row { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 16px; }
+    a.home { justify-self: start; color: #fff; text-decoration: none; font: 400 31px/31px var(--taste-sans); letter-spacing: -0.015em; padding-bottom: 3px; border-bottom: 3px solid transparent; }
+    a.home b { font-weight: 700; letter-spacing: 0; }
+    a.home:hover, a.home.is-hover { border-bottom-color: #fff; }
+    a:focus { outline: 3px solid transparent; }
+    a.home:focus-visible, a.home.is-focus { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); border-bottom-color: transparent; }
+    .nav { display: flex; gap: 30px; padding: 16px 0; border-top: 1px solid #4388c4; border-bottom: 1px solid #4388c4; }
+    .nav a { color: #fff; text-decoration: none; font: 400 19px/1 var(--taste-sans); }
+    .nav a:hover, .nav a.is-hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+    .nav a:focus-visible, .nav a.is-focus { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); }
+  </style>
+  <div class="wrap">
+    <div class="row"><span class="label">rest</span><a class="home" href="#"><b>CITY</b> Bins and recycling</a></div>
+    <div class="row"><span class="label">hover</span><a class="home is-hover" href="#"><b>CITY</b> Bins and recycling</a></div>
+    <div class="row"><span class="label">focus</span><a class="home is-focus" href="#"><b>CITY</b> Bins and recycling</a></div>
+    <div class="nav"><a href="#">Collection days</a><a class="is-hover" href="#">Missed bin</a><a class="is-focus" href="#">Bulky waste</a><a href="#">Recycling</a></div>
+  </div>
+</template>
+
+<template id="depth" data-name="Corners and depth · square edges, 2px hard shadows, thick rules" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font: 400 16px/20px var(--taste-sans); }
+    .wrap { padding: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; }
+    .tile { display: grid; gap: 12px; align-content: start; }
+    .cap { color: var(--taste-ink-soft); font-size: 14px; line-height: 18px; }
+    .btn { height: 40px; background: var(--taste-action); box-shadow: 0 2px 0 #083d29; }
+    .inv { height: 40px; background: #fff; box-shadow: 0 2px 0 #0f385c; }
+    .field { height: 40px; background: #fff; border: 2px solid var(--taste-ink); box-sizing: border-box; }
+    .inset { padding: 15px; border-left: 10px solid var(--taste-line); background: #fff; font-size: 19px; line-height: 25px; }
+    .rule10 { height: 10px; background: var(--taste-band); }
+    .hair { height: 0; border-top: 1px solid var(--taste-line); margin-top: 10px; }
+    .surf { height: 0; border-top: 1px solid #8eb8dc; margin-top: 10px; }
+    .tag { justify-self: start; font-size: 19px; line-height: 25px; padding: 2px 8px 3px; border-radius: 1px; background: #d2e2f1; color: #0f385c; }
+  </style>
+  <div class="wrap">
+    <div class="tile"><div class="btn"></div><span class="cap">button · radius 0, 0 2px 0 #083d29</span></div>
+    <div class="tile"><div class="inv"></div><span class="cap">inverse · 0 2px 0 #0f385c</span></div>
+    <div class="tile"><div class="field"></div><span class="cap">field · 2px #0b0c0c, radius 0</span></div>
+    <div class="tile" style="grid-column: span 2"><div class="inset">Inset text sits behind a 10px grey rule.</div><span class="cap">inset · 10px #cecece left rule</span></div>
+    <div class="tile"><span class="tag">Received</span><span class="cap">tag · the one 1px radius</span></div>
+    <div class="tile"><div class="rule10"></div><span class="cap">footer top · 10px #1d70b8</span></div>
+    <div class="tile"><div class="hair"></div><span class="cap">section break · 1px #cecece</span></div>
+    <div class="tile"><div class="surf"></div><span class="cap">surface edge · 1px #8eb8dc</span></div>
+  </div>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 19px/25px var(--taste-sans); }
+    a:focus, button:focus { outline: 3px solid transparent; }
+    header { background: var(--taste-band); color: #fff; padding: 0 30px; }
+    .bar { display: flex; align-items: center; gap: 15px; padding: 18px 0; }
+    .org { color: #fff; text-decoration: none; font: 700 24px/1 var(--taste-sans); padding-bottom: 3px; border-bottom: 3px solid transparent; }
+    .org:hover { border-bottom-color: #fff; }
+    .svc { color: #fff; text-decoration: none; font: 400 19px/1 var(--taste-sans); }
+    .svc:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+    header a:focus-visible { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); border-bottom-color: transparent; }
+    main { padding: 30px 30px 40px; }
+    .cap { display: block; color: var(--taste-ink-soft); margin-bottom: 5px; }
+    h1 { margin: 0 0 20px; font: 700 36px/40px var(--taste-sans); }
+    p { margin: 0 0 20px; }
+    .start { position: relative; display: inline-flex; align-items: center; gap: 10px; margin: 10px 0 22px; padding: 8px 10px 7px; border: 2px solid transparent; border-radius: 0; font: 700 24px/1 var(--taste-sans); color: #fff; background: var(--taste-action); box-shadow: 0 2px 0 #083d29; cursor: pointer; }
+    .start path { fill: currentColor; }
+    .start:hover { background: #0b5c3e; }
+    .start:active { top: 2px; }
+    .start:focus-visible { border-color: var(--taste-focus); box-shadow: inset 0 0 0 1px var(--taste-focus); }
+    .start:focus-visible:not(:active):not(:hover) { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 2px 0 var(--taste-ink); }
+    .ln { color: var(--taste-link); text-decoration: underline; text-decoration-thickness: max(1px, .0625rem); text-underline-offset: .1578em; }
+    .ln:hover { color: var(--taste-link-hover); text-decoration-thickness: max(3px, .1875rem, .12em); text-decoration-skip-ink: none; }
+    .ln:focus-visible { color: var(--taste-ink); background: var(--taste-focus); box-shadow: 0 -2px var(--taste-focus), 0 4px var(--taste-ink); text-decoration: none; }
+    .inset { margin: 30px 0; padding: 15px; border-left: 10px solid var(--taste-line); }
+    .inset p { margin: 0; }
+    hr { margin: 30px 0 20px; border: 0; border-top: 1px solid var(--taste-line); }
+    h2 { margin: 0 0 15px; font: 700 24px/30px var(--taste-sans); }
+    .small { font-size: 16px; line-height: 20px; color: var(--taste-ink-soft); margin: 0; }
+  </style>
+  <header>
+    <div class="bar"><a class="org" href="#">Fernbridge</a><a class="svc" href="#">Apply for a council permit</a></div>
+  </header>
+  <main>
+    <span class="cap">Your permit applications</span>
+    <h1>You have no permit applications yet</h1>
+    <p>When you start an application for building work, a street party or a skip on the road, it will appear here. You can save your answers and come back to them later.</p>
+    <button class="start" type="button">Start a new application <svg width="15" height="18" viewBox="0 0 33 40" aria-hidden="true"><path d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button>
+    <p><a class="ln" href="#">Check if you need a permit</a></p>
+    <div class="inset"><p>Most permits take 8 weeks to decide. Apply at least 10 weeks before the work or event starts.</p></div>
+    <hr>
+    <h2>Applied on paper?</h2>
+    <p class="small">Paper applications can take 5 working days to show here. <a class="ln" href="#">Contact the permits team</a> if yours is missing after that.</p>
+  </main>
+</template>
+
+</body>
+</html>

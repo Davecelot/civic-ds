@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · U.S. Web Design System site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@200;400;700&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. */
+  :root {
+    --taste-ground: #fcfcfc;
+    --taste-hero: #f0f0f0;
+    --taste-band: #e6e6e6;
+    --taste-ink: #1b1b1b;
+    --taste-ink-hero: rgba(0, 0, 0, .8);
+    --taste-header: #252f3e;
+    --taste-night: #1b1b1b;
+    --taste-red: #d83933;
+    --taste-blue: #0050d8;
+    --taste-link: #005ea2;
+    --taste-focus: #2491ff;
+    --taste-sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --taste-radius: 4px;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · U.S. Web Design System site
+Source:   https://designsystem.digital.gov/ · captured 2026-12-07 · 1440 desktop (1×), 390 phone (2×), 4 hover pairs at 2×
+          source.png is the reference: not committed, remove it before sharing
+Feels:    friendly federal; stacked flat colour bands, a whisper-thin headline, one warm geometric illustration
+Rules:    - Bands top to bottom: #1b1b1b strip 22px, #252f3e bar 80px, white nav, #f0f0f0 hero, #fcfcfc body, #e6e6e6
+          - Hero headline 200 at 36/47 and lead 200 at 24/34 in rgba(0,0,0,.8); titles 700 at 17/26; body 400 at 15/23
+          - Focus: 4px #2491ff outline, offset 4px on buttons and 0 on links/fields; never yellow, never a glow
+          - Radius 4px on buttons, 50% on 72px icon discs, 0 on bands; only shadow 0 1px 4px rgba(0,0,0,.1) on screenshots
+          - Hover swaps fill instantly (red #d83933 → #b50909, blue #0050d8 → #162e51); links #005ea2 → #1a4480; 0ms
+          - Illustration: 2px #1b1b1b wireframes with #ee601d, #2f4668, #ffbe2e wedges, ≈ 55% of the hero, cut by its edge
+Swaps:    none: Public Sans is open (OFL), loaded from Google Fonts, not the site's files. Source Sans Pro loads but sets no visible text
+Avoid:    gradients, rounded cards, coloured shadows, a bold hero headline, yellow focus, photos in the hero, motion
+Notes:    every piece at 1:1. Hover read from the hover pairs; focus, press, visited and disabled from the site's stylesheet.
+          Only CSS motion found: a 150ms top transition on the skip link, so there is no Motion piece.
+-->
+
+<template id="source" data-name="Source · designsystem.digital.gov, first screen 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-hero); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; font: 13px/18px var(--taste-sans); color: #454545; }
+  </style>
+  <img src="source.png" alt="The USWDS home page: dark header bands, a grey hero with a thin headline, red and blue buttons and a flat wireframe illustration, then four red icon discs">
+  <p>source.png · 1440×900 at 1× · designsystem.digital.gov, 7 Dec 2026 · reference only</p>
+</template>
+
+<template id="palette" data-name="Palette · grey bands, slate header, red and blue actions, warm illustration accents" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 15px/22px var(--taste-sans); }
+    .wrap { padding: 32px; }
+    .strip { display: flex; height: 120px; outline: 1px solid #dfe1e2; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 18px; margin-top: 24px; }
+    .keys i { display: block; height: 28px; margin-bottom: 8px; outline: 1px solid #dfe1e2; }
+    .hex { font-weight: 700; }
+    .role { color: #565c65; font-size: 14px; line-height: 19px; }
+    h3 { margin: 26px 0 0; font: 700 14px/20px var(--taste-sans); color: #565c65; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:38;background:#f0f0f0"></div><div style="flex:22;background:#fcfcfc"></div><div style="flex:14;background:#e6e6e6"></div><div style="flex:9;background:#1b1b1b"></div><div style="flex:5;background:#252f3e"></div><div style="flex:3;background:#adadad"></div><div style="flex:2;background:#d83933"></div><div style="flex:2;background:#0050d8"></div><div style="flex:1.5;background:#005ea2"></div><div style="flex:1.2;background:#ee601d"></div><div style="flex:1;background:#2f4668"></div><div style="flex:.8;background:#ffbe2e"></div><div style="flex:.6;background:#00bde3"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#f0f0f0"></i><span class="hex">#f0f0f0</span><div class="role">hero band, sites band</div></div>
+      <div><i style="background:#fcfcfc"></i><span class="hex">#fcfcfc</span><div class="role">page ground</div></div>
+      <div><i style="background:#e6e6e6"></i><span class="hex">#e6e6e6</span><div class="role">community band</div></div>
+      <div><i style="background:#1b1b1b"></i><span class="hex">#1b1b1b</span><div class="role">ink; official strip, footer</div></div>
+      <div><i style="background:#252f3e"></i><span class="hex">#252f3e</span><div class="role">header bar</div></div>
+      <div><i style="background:#adadad"></i><span class="hex">#adadad</span><div class="role">legacy note band; footer link ink</div></div>
+      <div><i style="background:#d83933"></i><span class="hex">#d83933</span><div class="role">first action, icon discs; hover #b50909</div></div>
+      <div><i style="background:#0050d8"></i><span class="hex">#0050d8</span><div class="role">second action, search; hover #162e51</div></div>
+      <div><i style="background:#005ea2"></i><span class="hex">#005ea2</span><div class="role">link; hover #1a4480, visited #54278f</div></div>
+      <div><i style="background:#2491ff"></i><span class="hex">#2491ff</span><div class="role">focus outline, 4px</div></div>
+      <div><i style="background:#e5a000"></i><span class="hex">#e5a000</span><div class="role">outline action on the dark bar</div></div>
+      <div><i style="background:#00bde3"></i><span class="hex">#00bde3</span><div class="role">small community icon discs</div></div>
+    </div>
+    <h3>Illustration only</h3>
+    <div class="keys" style="margin-top:12px">
+      <div><i style="background:#ee601d"></i><span class="hex">#ee601d</span><div class="role">orange wedge</div></div>
+      <div><i style="background:#2f4668"></i><span class="hex">#2f4668</span><div class="role">navy diagonal</div></div>
+      <div><i style="background:#ffbe2e"></i><span class="hex">#ffbe2e</span><div class="role">gold slab</div></div>
+      <div><i style="background:#2672de"></i><span class="hex">#2672de</span><div class="role">chat dot; #75629b purple bar</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Public Sans at 200, 400 and 700" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 32px; display: grid; grid-template-columns: auto 1fr; gap: 6px 32px; align-items: end; }
+    .aa { font-size: 128px; line-height: .8; font-weight: 200; color: var(--taste-ink-hero); }
+    .set { font-size: 16px; line-height: 24px; color: #565c65; word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 24px; border-top: 1px solid #dfe1e2; }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #dfe1e2; font-size: 24px; line-height: 32px; }
+    .weights span { font-size: 14px; font-weight: 400; color: #565c65; }
+    .name { grid-column: 1 / -1; margin-top: 16px; font-size: 14px; line-height: 20px; color: #565c65; }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:200">Renew a passport <span>200 · hero headline and lead only</span></div>
+      <div style="font-weight:400">Renew a passport <span>400 · body, nav, buttons, links</span></div>
+      <div style="font-weight:700">Renew a passport <span>700 · titles, section heads, logo</span></div>
+    </div>
+    <div class="name">Public Sans (OFL) · no swap. Roboto Mono and Source Sans Pro load but set nothing on this page.</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · thin 36 hero to 12 official strip" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 200px; align-items: baseline; gap: 20px; padding: 14px 32px; border-top: 1px solid #dfe1e2; }
+    .row:first-child { border-top: 0; padding-top: 32px; }
+    .row:last-child { padding-bottom: 32px; }
+    .hero { background: var(--taste-hero); }
+    .label { font-size: 13px; line-height: 18px; color: #565c65; font-variant-numeric: tabular-nums; }
+    .ln { color: var(--taste-link); text-decoration: underline; }
+  </style>
+  <div class="row hero"><span style="font: 200 36px/46.8px var(--taste-sans); color: var(--taste-ink-hero)">Services for every county, built to one standard.</span><span class="label">hero · 200 · 36/47 · 0 · rgba(0,0,0,.8)</span></div>
+  <div class="row hero"><span style="font: 200 24px/33.6px var(--taste-sans); color: var(--taste-ink-hero)">Shared code and guidance for clear, accessible public sites.</span><span class="label">lead · 200 · 24/34 · 0</span></div>
+  <div class="row"><span style="font: 700 28px/36px var(--taste-sans)">Agencies using the system</span><span class="label">section · 700 · ≈28/36 · 0 (eyed)</span></div>
+  <div class="row"><span style="font: 700 20px/72px var(--taste-sans); letter-spacing: -0.01em; line-height: 1.4">Federal Pattern Kit</span><span class="label">site title · 700 · 20 · −0.01em</span></div>
+  <div class="row"><span style="font: 700 16.96px/27px var(--taste-sans)">Forms and data entry</span><span class="label">card title · 700 · 17/27 · 0</span></div>
+  <div class="row"><span style="font: 400 15.04px/22.5px var(--taste-sans)">Guidance for name, address and date fields, tested with people who use assistive technology. <span class="ln">Read the guidance</span></span><span class="label">body + link · 400 · 15/23 · 0</span></div>
+  <div class="row"><span style="font: 400 15.04px/15px var(--taste-sans)">How to use · Principles · Patterns</span><span class="label">nav · 400 · 15/15 · 0</span></div>
+  <div class="row"><span style="font: 400 12px/14.4px var(--taste-sans)">An official website of the City of Fernbridge</span><span class="label">official strip · 400 · 12/14 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · stacked bands over the grey hero, thin headline, wireframe collage cut by the edge" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-hero); color: var(--taste-ink); font-family: var(--taste-sans); }
+    a:focus, button:focus, input:focus { outline: 0; }
+    .strip { background: var(--taste-night); color: #fff; font: 700 12px/22px var(--taste-sans); padding: 0 32px; display: flex; gap: 8px; align-items: center; height: 22px; }
+    .strip .seal { width: 16px; height: 11px; flex: none; }
+    .strip a { color: #fff; font-weight: 400; text-decoration: underline; }
+    .strip a:hover { text-decoration-thickness: 2px; }
+    .strip a:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 0; }
+    .bar { background: var(--taste-header); height: 80px; padding: 0 32px; display: flex; align-items: center; gap: 16px; }
+    .logo { color: #fff; text-decoration: none; font: 700 20px/1 var(--taste-sans); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .logo:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 4px; }
+    .search { display: flex; }
+    .search input { width: 150px; height: 38px; box-sizing: border-box; border: 1px solid #5c5c5c; border-right: 0; background: #13171f; color: #fff; padding: 0 8px; font: 400 15px var(--taste-sans); border-radius: 0; }
+    .search input:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 0; }
+    .search button { width: 48px; height: 38px; border: 0; border-radius: 0 4px 4px 0; background: var(--taste-blue); display: grid; place-items: center; cursor: pointer; }
+    .search button:hover { background: #162e51; }
+    .search button:focus-visible, .ol:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 4px; }
+    .ol { height: 38px; padding: 0 16px; border: 0; border-radius: 4px; background: transparent; font: 700 16px/1 var(--taste-sans); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); color: rgba(255,255,255,.7); }
+    .ol.gold { box-shadow: inset 0 0 0 2px #e5a000; color: #e5a000; }
+    .ol:hover { box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+    nav { background: #fff; border-bottom: 2px solid rgba(0,0,0,.1); display: flex; gap: 32px; padding: 0 32px; height: 46px; align-items: center; }
+    nav a { color: var(--taste-ink); text-decoration: none; font: 400 15.04px/1 var(--taste-sans); position: relative; height: 46px; display: flex; align-items: center; }
+    nav a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--taste-link); }
+    nav a:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 0; }
+    .hero { position: relative; display: grid; grid-template-columns: 410px 1fr; height: 352px; overflow: hidden; }
+    .copy { padding: 48px 0 0 32px; }
+    h1 { margin: 0; font: 200 36px/46.8px var(--taste-sans); color: var(--taste-ink-hero); }
+    .lead { margin: 22px 0 22px; font: 200 24px/33.6px var(--taste-sans); color: var(--taste-ink-hero); }
+    .btns { display: flex; gap: 12px; }
+    .btn { border: 0; border-radius: 4px; padding: 12px 20px; font: 400 16px/.9 var(--taste-sans); color: #fff; cursor: pointer; }
+    .btn.red { background: var(--taste-red); } .btn.red:hover { background: #b50909; }
+    .btn.blue { background: var(--taste-blue); } .btn.blue:hover { background: #162e51; }
+    .btn:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 4px; }
+    svg.art { position: absolute; right: 0; top: 0; width: 540px; height: 352px; }
+  </style>
+  <div class="strip"><svg class="seal" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#fff"/><rect y="0" width="16" height="3.6" fill="#2f4668"/><rect y="7.4" width="16" height="3.6" fill="#d83933"/><circle cx="8" cy="5.5" r="1.6" fill="#1b1b1b"/></svg>An official website of the City of Fernbridge <a href="#">How to check</a></div>
+  <div class="bar">
+    <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 25 8 13 13z" fill="#ee601d"/><path d="M25 8 21 22 13 13z" fill="#73b3e7"/><path d="M21 22 6 24 13 13z" fill="#fff"/><path d="M6 24 1 9 13 13z" fill="#2f4668" stroke="#73b3e7" stroke-width=".8"/><path d="M1 9 13 1 13 13z" fill="#d83933"/></svg>Fernbridge Pattern Kit</a>
+    <div class="search"><input type="search" aria-label="Search the kit"><button type="button" aria-label="Search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="m12.5 12.5 5 5" stroke="#fff" stroke-width="2.6"/></svg></button></div>
+    <button class="ol gold" type="button">Read the standards</button>
+    <button class="ol" type="button">Get v4.2</button>
+  </div>
+  <nav aria-label="Sections"><a href="#">Getting started</a><a href="#">Principles</a><a href="#">Components</a><a href="#">Patterns</a><a href="#">Tokens</a><a href="#">Templates</a></nav>
+  <div class="hero">
+    <div class="copy">
+      <h1>One toolkit for every city service.</h1>
+      <p class="lead">Build clear, accessible public websites faster.</p>
+      <div class="btns"><button class="btn red" type="button">What’s new in v4</button><button class="btn blue" type="button">Upgrade guide</button></div>
+    </div>
+    <svg class="art" viewBox="0 0 540 352" role="img" aria-label="Flat illustration: wireframe browser windows and phones in thin black outline, filled with orange, navy and gold wedges, joined by dashed white lines, with a blue chat dot">
+      <!-- faint background wireframes -->
+      <g fill="#f7f7f7" stroke="#e2e2e2" stroke-width="2">
+        <rect x="380" y="18" width="96" height="134" rx="3"/><rect x="380" y="242" width="96" height="140" rx="3"/>
+        <rect x="18" y="222" width="132" height="150" rx="3"/><rect x="232" y="122" width="38" height="72" rx="5"/>
+        <rect x="282" y="96" width="92" height="150" rx="3"/>
+      </g>
+      <g fill="#e6e6e6"><rect x="392" y="40" width="60" height="5"/><rect x="392" y="52" width="72" height="5"/><rect x="30" y="246" width="58" height="5"/><path d="M286 170h70l-40 70h-30z"/><path d="M404 270l32 22-32 20z"/><path d="M392 96h80v40z" opacity=".6"/></g>
+      <path d="M392 360l18-30 16 14 18-28 18 20" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+      <!-- dashed links -->
+      <g fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"><path d="M90 30h90M262 46h58M150 300 330 100M300 140l80 60"/><path d="M90 30v-2c0-8 4-12 12-12h56c8 0 12 4 12 12v16" /></g>
+      <path d="M20 112h46" stroke="#ee601d" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+      <!-- list marker in the corner -->
+      <circle cx="22" cy="14" r="2.5" fill="#2672de"/><circle cx="22" cy="22" r="2.5" fill="#ee601d"/><circle cx="22" cy="30" r="2.5" fill="#1b1b1b"/>
+      <g fill="#fff"><rect x="30" y="12" width="40" height="3"/><rect x="30" y="20" width="40" height="3"/><rect x="30" y="28" width="40" height="3"/><rect x="30" y="36" width="40" height="3"/></g>
+      <!-- main browser card -->
+      <rect x="26" y="56" width="130" height="130" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <g fill="#1b1b1b"><circle cx="35" cy="65" r="2.2"/><circle cx="42" cy="65" r="2.2"/><circle cx="49" cy="65" r="2.2"/></g>
+      <rect x="34" y="82" width="48" height="4" rx="2" fill="#efefef"/><rect x="34" y="90" width="32" height="4" rx="2" fill="#efefef"/>
+      <path d="M27.5 102h28l26 23-26 30h-28z" fill="#ee601d"/>
+      <path d="M90 102h64.5v52z" fill="#2f4668"/>
+      <!-- original mark: a map pin -->
+      <path d="M132 72c0-7 5-11 10-11s10 4 10 11c0 7-10 17-10 17s-10-10-10-17z" fill="#2f4668"/><circle cx="142" cy="72" r="3.5" fill="#ee601d"/>
+      <rect x="34" y="166" width="24" height="6" rx="3" fill="none" stroke="#2672de" stroke-width="1.8"/><rect x="64" y="166" width="24" height="6" rx="3" fill="none" stroke="#e52207" stroke-width="1.8"/>
+      <circle cx="144" cy="173" r="6" fill="#b5b5b5"/><path d="m141 173 2.2 2.2 4-4" fill="none" stroke="#fff" stroke-width="1.4"/>
+      <!-- tall phone -->
+      <rect x="170" y="10" width="36" height="78" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <rect x="171.5" y="26" width="33" height="26" fill="#2f4668"/><path d="M171.5 52v-26l20 13z" fill="#ffbe2e"/>
+      <rect x="176" y="62" width="16" height="3" fill="#b5b5b5"/><rect x="176" y="68" width="16" height="3" fill="#b5b5b5"/><circle cx="198" cy="70" r="4" fill="#b5b5b5"/>
+      <!-- blue chat dot -->
+      <circle cx="281" cy="44" r="21" fill="#2672de"/><g fill="#fff"><circle cx="273" cy="44" r="2"/><circle cx="281" cy="44" r="2"/><circle cx="289" cy="44" r="2"/></g>
+      <!-- second browser, cut by the band edge -->
+      <rect x="172" y="198" width="130" height="170" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <g fill="#1b1b1b"><circle cx="181" cy="207" r="2.2"/><circle cx="188" cy="207" r="2.2"/><circle cx="195" cy="207" r="2.2"/></g>
+      <path d="M220 218h80v20z" fill="#ececec"/>
+      <rect x="180" y="226" width="56" height="7" rx="3.5" fill="#1b1b1b"/><rect x="180" y="238" width="48" height="7" rx="3.5" fill="#1b1b1b"/>
+      <rect x="180" y="251" width="26" height="5" rx="2.5" fill="none" stroke="#2672de" stroke-width="1.8"/>
+      <path d="M270 216h30.5v78h-50z" fill="#ffbe2e"/>
+      <path d="M173.5 280l26-22 12 46h-38z" fill="#252f3e"/>
+      <rect x="190" y="316" width="90" height="5" rx="2.5" fill="#ececec"/>
+      <circle cx="292" cy="324" r="6" fill="#b5b5b5"/><path d="m289 324 2.2 2.2 4-4" fill="none" stroke="#fff" stroke-width="1.4"/>
+      <!-- small phone with purple bar -->
+      <rect x="116" y="294" width="46" height="70" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <rect x="117.5" y="295.5" width="43" height="12" fill="#75629b"/>
+      <rect x="122" y="314" width="30" height="4" rx="2" fill="#1b1b1b"/><rect x="122" y="321" width="22" height="4" rx="2" fill="#1b1b1b"/><rect x="122" y="330" width="34" height="5" rx="2.5" fill="#75629b"/>
+      <!-- wide card with orange and dark slabs -->
+      <rect x="382" y="160" width="96" height="66" fill="#fff"/>
+      <path d="M382 172h48l8 30h-56z" fill="#ee601d"/><path d="M448 186h30v16h-26z" fill="#2e2e2e"/>
+      <rect x="388" y="210" width="44" height="3" fill="#e6e6e6"/>
+      <circle cx="470" cy="216" r="4" fill="#b5b5b5"/>
+      <circle cx="30" cy="330" r="18" fill="#fff"/>
+    </svg>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · red and blue pair; rest, hover, press, focus, disabled" data-w="460">
+  <style>
+    :host { display: block; background: var(--taste-hero); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .grid { display: grid; grid-template-columns: 70px auto auto; justify-content: start; gap: 18px 24px; padding: 32px; align-items: center; }
+    .label { font-size: 13px; line-height: 18px; color: #565c65; }
+    button { border: 0; border-radius: var(--taste-radius); padding: 12px 20px; font: 400 16px/.9 var(--taste-sans); color: #fff; cursor: pointer; white-space: nowrap; }
+    button:focus { outline: 0; }
+    button:focus-visible, button.is-focus { outline: .25rem solid var(--taste-focus); outline-offset: .25rem; }
+    .red { background: var(--taste-red); } .red:hover, .red:active, .red.is-hover, .red.is-press { background: #b50909; }
+    .blue { background: var(--taste-blue); } .blue:hover, .blue.is-hover { background: #162e51; } .blue:active, .blue.is-press { background: #162e51; }
+    button:disabled { background: #c9c9c9; color: #454545; cursor: not-allowed; }
+  </style>
+  <div class="grid">
+    <span></span><span class="label">first</span><span class="label">second</span>
+    <span class="label">rest</span><button class="red" type="button">Report it</button><button class="blue" type="button">Track a request</button>
+    <span class="label">hover</span><button class="red is-hover" type="button">Report it</button><button class="blue is-hover" type="button">Track a request</button>
+    <span class="label">press</span><button class="red is-press" type="button">Report it</button><button class="blue is-press" type="button">Track a request</button>
+    <span class="label">focus</span><button class="red is-focus" type="button">Report it</button><button class="blue is-focus" type="button">Track a request</button>
+    <span class="label">disabled</span><button class="red" type="button" disabled>Report it</button><button class="blue" type="button" disabled>Track a request</button>
+  </div>
+</template>
+
+<template id="header" data-name="Header · official strip and slate bar; outline actions rest, hover, focus" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-header); color: #fff; font-family: var(--taste-sans); }
+    a:focus, button:focus { outline: 0; }
+    .strip { background: var(--taste-night); padding: 12px 32px; font: 400 12px/14.4px var(--taste-sans); display: flex; gap: 8px; align-items: center; }
+    .strip b { font-weight: 700; }
+    .strip a { color: #fff; text-decoration: underline; }
+    .strip a:hover, .strip a.is-hover { text-decoration-thickness: 2px; }
+    .strip a:focus-visible, .strip a.is-focus { outline: 4px solid var(--taste-focus); outline-offset: 0; }
+    .strip svg { flex: none; }
+    .wrap { padding: 24px 32px 32px; display: grid; grid-template-columns: 60px repeat(2, auto); gap: 18px 16px; justify-content: start; align-items: center; }
+    .label { font-size: 13px; line-height: 18px; color: #c9c9c9; }
+    .ol { height: 38px; padding: 0 16px; border: 0; border-radius: 4px; background: transparent; font: 700 16px/1 var(--taste-sans); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); color: rgba(255,255,255,.7); white-space: nowrap; }
+    .ol.gold { box-shadow: inset 0 0 0 2px #e5a000; color: #e5a000; }
+    .ol:hover, .ol.is-hover { box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+    .ol:focus-visible, .ol.is-focus { outline: 4px solid var(--taste-focus); outline-offset: 4px; }
+  </style>
+  <div class="strip"><svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#fff"/><rect width="16" height="3.6" fill="#2f4668"/><rect y="7.4" width="16" height="3.6" fill="#d83933"/><circle cx="8" cy="5.5" r="1.6" fill="#1b1b1b"/></svg><b>An official website of the City of Fernbridge</b> <a href="#">How to check</a> <a class="is-hover" href="#">hover</a> <a class="is-focus" href="#">focus</a></div>
+  <div class="wrap">
+    <span></span><span class="label">gold outline</span><span class="label">white 70% outline</span>
+    <span class="label">rest</span><button class="ol gold" type="button">Read the standards</button><button class="ol" type="button">Get v4.2</button>
+    <span class="label">hover</span><button class="ol gold is-hover" type="button">Read the standards</button><button class="ol is-hover" type="button">Get v4.2</button>
+    <span class="label">focus</span><button class="ol gold is-focus" type="button">Read the standards</button><button class="ol is-focus" type="button">Get v4.2</button>
+  </div>
+</template>
+
+<template id="links" data-name="Link · rest, hover, visited, focus, external" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 15.04px/22.5px var(--taste-sans); }
+    .wrap { padding: 32px; display: grid; grid-template-columns: 80px 1fr; gap: 18px 16px; align-items: baseline; }
+    .label { font-size: 13px; line-height: 18px; color: #565c65; }
+    a { color: var(--taste-link); text-decoration: underline; }
+    a:hover, a.is-hover { color: #1a4480; }
+    a:visited, a.is-visited { color: #54278f; }
+    a:focus { outline: 0; }
+    a:focus-visible, a.is-focus { outline: .25rem solid var(--taste-focus); outline-offset: 0; }
+    .ext { font: 700 16.96px/27px var(--taste-sans); }
+    .ext svg { vertical-align: -2px; margin-left: 4px; }
+  </style>
+  <div class="wrap">
+    <span class="label">rest</span><span><a href="#">Find your polling place</a></span>
+    <span class="label">hover</span><span><a class="is-hover" href="#">Find your polling place</a></span>
+    <span class="label">visited</span><span><a class="is-visited" href="#">Find your polling place</a></span>
+    <span class="label">focus</span><span><a class="is-focus" href="#">Find your polling place</a></span>
+    <span class="label">external</span><span><a class="ext" href="#">County Records Office<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M1.5 2.5h4M1.5 2.5v9h9v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 1h4.5v4.5M12 1 6 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></span>
+  </div>
+</template>
+
+<template id="icon-card" data-name="Card · red icon disc, bold title, short text, link" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 15.04px/22.5px var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 32px; }
+    .disc { width: 72px; height: 72px; border-radius: 50%; background: var(--taste-red); display: grid; place-items: center; margin-bottom: 26px; }
+    h3 { margin: 0 0 4px; font: 700 16.96px/25.4px var(--taste-sans); }
+    p { margin: 0 0 4px; }
+    a { color: var(--taste-link); text-decoration: underline; }
+    a:hover { color: #1a4480; }
+    a:focus { outline: 0; }
+    a:focus-visible { outline: .25rem solid var(--taste-focus); outline-offset: 0; }
+  </style>
+  <div class="row">
+    <div>
+      <div class="disc"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="6" width="30" height="26" rx="1"/><path d="M4 12h30"/><path d="M10 18h8M10 24h12"/><circle cx="27" cy="22" r="3.5"/></svg></div>
+      <h3>Forms</h3>
+      <p>Collect names, addresses and dates the same way across every service.</p>
+      <a href="#">Browse form patterns</a>
+    </div>
+    <div>
+      <div class="disc"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8"><path d="M19 5c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z"/><circle cx="19" cy="15" r="3.5"/><path d="M5 33h28"/></svg></div>
+      <h3>Locations</h3>
+      <p>Show offices, hours and directions people can read on any phone.</p>
+      <a href="#">See location guidance</a>
+    </div>
+  </div>
+</template>
+
+<template id="depth" data-name="Corners and depth · 4px buttons, full discs, one faint screenshot shadow" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-hero); color: var(--taste-ink); font: 400 14px/19px var(--taste-sans); }
+    .wrap { padding: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+    .tile { display: grid; gap: 12px; align-content: start; }
+    .cap { color: #565c65; font-size: 13px; line-height: 18px; }
+    .btn { height: 38px; border-radius: 4px; background: var(--taste-blue); }
+    .disc { width: 72px; height: 72px; border-radius: 50%; background: var(--taste-red); }
+    .small { width: 40px; height: 40px; border-radius: 50%; background: #00bde3; }
+    .shot { height: 80px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.1); display: grid; grid-template-rows: 18px 1fr; }
+    .shot i { background: #2f4668; }
+    .shot b { display: grid; gap: 8px; align-content: start; padding: 12px; } .shot u { display: block; height: 6px; background: #dfe1e2; width: 70%; } .shot u + u { width: 50%; }
+    .ol { height: 38px; border-radius: 4px; background: var(--taste-header); box-shadow: inset 0 0 0 2px #e5a000; }
+    .bands { height: 80px; display: grid; grid-template-rows: 6px 18px 10px 1fr 12px; }
+  </style>
+  <div class="wrap">
+    <div class="tile"><div class="btn"></div><span class="cap">button · 4px radius, flat</span></div>
+    <div class="tile"><div class="disc"></div><span class="cap">icon disc · 72px, 50%</span></div>
+    <div class="tile"><div class="small"></div><span class="cap">community disc · 40px #00bde3</span></div>
+    <div class="tile"><div class="shot"><i></i><b><u></u><u></u></b></div><span class="cap">screenshot · 0 1px 4px rgba(0,0,0,.1)</span></div>
+    <div class="tile"><div class="ol"></div><span class="cap">outline · inset 2px, no border</span></div>
+    <div class="tile"><div class="bands"><span style="background:#1b1b1b"></span><span style="background:#252f3e"></span><span style="background:#fff"></span><span style="background:#f0f0f0;outline:1px solid #dfe1e2"></span><span style="background:#e6e6e6"></span></div><span class="cap">bands · square, edge to edge</span></div>
+  </div>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 15.04px/22.5px var(--taste-sans); }
+    a:focus, button:focus { outline: 0; }
+    .strip { background: var(--taste-night); color: #fff; font: 400 12px/14.4px var(--taste-sans); padding: 4px 32px; height: 22px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; }
+    .bar { background: var(--taste-header); height: 64px; padding: 0 32px; display: flex; align-items: center; }
+    .bar a { color: #fff; text-decoration: none; font: 700 20px/1 var(--taste-sans); letter-spacing: -0.01em; }
+    .bar a:focus-visible { outline: 4px solid var(--taste-focus); outline-offset: 4px; }
+    .hero { background: var(--taste-hero); display: grid; grid-template-columns: 1fr 150px; gap: 24px; padding: 40px 32px 0; overflow: hidden; }
+    .copy { padding-bottom: 40px; }
+    .eyebrow { margin: 0 0 8px; font: 700 15.04px/22.5px var(--taste-sans); color: #565c65; }
+    h1 { margin: 0; font: 200 36px/46.8px var(--taste-sans); color: var(--taste-ink-hero); }
+    .lead { margin: 16px 0 24px; font: 200 24px/33.6px var(--taste-sans); color: var(--taste-ink-hero); }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { border: 0; border-radius: 4px; padding: 12px 20px; font: 400 16px/.9 var(--taste-sans); color: #fff; cursor: pointer; }
+    .btn.red { background: var(--taste-red); } .btn.red:hover, .btn.red:active { background: #b50909; }
+    .btn.blue { background: var(--taste-blue); } .btn.blue:hover, .btn.blue:active { background: #162e51; }
+    .btn:focus-visible { outline: .25rem solid var(--taste-focus); outline-offset: .25rem; }
+    svg.art { align-self: end; display: block; width: 150px; height: 170px; }
+    .help { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 32px; align-items: start; }
+    .disc { width: 40px; height: 40px; border-radius: 50%; background: #00bde3; display: grid; place-items: center; }
+    h2 { margin: 0 0 2px; font: 700 16.96px/25.4px var(--taste-sans); }
+    p { margin: 0; }
+    a.ln { color: var(--taste-link); text-decoration: underline; }
+    a.ln:hover { color: #1a4480; }
+    a.ln:focus-visible { outline: .25rem solid var(--taste-focus); outline-offset: 0; }
+    .note { background: var(--taste-band); padding: 16px 32px; font-size: 14.08px; line-height: 19.7px; }
+  </style>
+  <div class="strip"><svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#fff"/><rect width="16" height="3.6" fill="#2f4668"/><rect y="7.4" width="16" height="3.6" fill="#d83933"/><circle cx="8" cy="5.5" r="1.6" fill="#1b1b1b"/></svg>An official website of the City of Fernbridge</div>
+  <div class="bar"><a href="#">Fernbridge Permits</a></div>
+  <div class="hero">
+    <div class="copy">
+      <p class="eyebrow">My applications</p>
+      <h1>No permit applications yet.</h1>
+      <p class="lead">Start one online in about 15 minutes. We save as you go.</p>
+      <div class="btns"><button class="btn red" type="button">Start an application</button><button class="btn blue" type="button">Which permit do I need?</button></div>
+    </div>
+    <svg class="art" viewBox="0 0 176 200" role="img" aria-label="Flat wireframe drawing: an empty application form beside a small phone, with an orange wedge, a navy diagonal and a gold slab, cut by the band edge">
+      <path d="M20 18h70" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle cx="150" cy="26" r="17" fill="#2672de"/><g fill="#fff"><circle cx="143.5" cy="26" r="1.8"/><circle cx="150" cy="26" r="1.8"/><circle cx="156.5" cy="26" r="1.8"/></g>
+      <rect x="14" y="44" width="112" height="170" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <g fill="#1b1b1b"><circle cx="23" cy="53" r="2.2"/><circle cx="30" cy="53" r="2.2"/><circle cx="37" cy="53" r="2.2"/></g>
+      <path d="M15.5 66h26l22 20-22 22h-26z" fill="#ee601d"/>
+      <path d="M70 66h54.5v40z" fill="#2f4668"/>
+      <rect x="24" y="120" width="70" height="10" fill="#fff" stroke="#b5b5b5" stroke-width="1.6"/>
+      <rect x="24" y="140" width="70" height="10" fill="#fff" stroke="#b5b5b5" stroke-width="1.6"/>
+      <rect x="24" y="162" width="30" height="7" rx="3.5" fill="none" stroke="#e52207" stroke-width="1.8"/>
+      <rect x="132" y="104" width="38" height="78" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/>
+      <path d="M133.5 116h35v30h-14z" fill="#ffbe2e"/>
+      <circle cx="151" cy="166" r="5" fill="#b5b5b5"/><path d="m148.5 166 1.8 1.8 3.4-3.4" fill="none" stroke="#fff" stroke-width="1.3"/>
+    </svg>
+  </div>
+  <div class="help">
+    <div class="disc"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><path d="M8 8.5a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 1.9V14"/><circle cx="11" cy="17.5" r=".6" fill="#fff"/></svg></div>
+    <div>
+      <h2>Applied on paper or by phone?</h2>
+      <p>It can take 5 business days to show here. <a class="ln" href="#">Contact the permit office</a></p>
+    </div>
+  </div>
+  <div class="note">Most permits are decided within 8 weeks. Apply at least 10 weeks before work begins.</div>
+</template>
+
+</body>
+</html>

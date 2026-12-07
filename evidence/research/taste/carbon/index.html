@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Carbon Design System (docs site)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Serif:wght@200&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #f4f4f4;
+    --taste-ink: #161616;
+    --taste-ink-soft: #525252;
+    --taste-line: #c6c6c6;
+    --taste-accent: #0f62fe;
+    --taste-hero: #bae6ff;
+    --taste-hero-ink: #002d9c;
+    --taste-illo: #0043ce;
+    --taste-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --taste-serif: 'IBM Plex Serif', Georgia, serif;
+    --taste-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+    --taste-ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Carbon Design System docs site
+Source:   https://carbondesignsystem.com/ home, desktop 1440 and phone, captured 2026-12-07 (measure.mjs site)
+Feels:    engineered calm; grey page, white cards, one cyan hero band; a thin serif voice over blueprint-like UI drawings
+Rules:    - Display only in Plex Serif 200 at 94/104 and 64/68, ink #002d9c on #bae6ff; all else Plex Sans 300/400/600
+          - Ink #161616 / #525252 on #f4f4f4 page and #fff cards; hairlines 1px #c6c6c6; #0f62fe only for actions and links
+          - Square corners on every control; 8px radius only on page-level cards; no shadow except floating overlays
+          - Tiles: label 20/28 top-left, arrow bottom-right, 1px dividers; hover fills the whole tile (#bae6ff to #002d9c, white)
+          - Illustration: flat UI objects, 1.5px #0043ce stroke, fills #edf5ff / #a6c8ff, flat tint offset 8px down-left
+          - Motion: productive 70–240ms cubic-bezier(.2,0,.38,.9) on UI; expressive 400–700ms (.4,.14,.3,1) only for arrivals
+Swaps:    none: IBM Plex Sans and Serif are OFL, loaded from Google Fonts. Pieces at 1:1 unless named.
+Motion:   measured on the page: 70ms cubic-bezier(.2,0,.38,.9) (all/colour), 70ms cubic-bezier(0,0,.38,.9) on buttons,
+          110ms ease (colour, transform), 160ms ease (background-color). Expressive curve and 400/700ms are Carbon's
+          documented motion tokens, not seen running on this page. The hero is 25 <canvas> elements and its headline is
+          split per letter, which suggests an animated reveal, but no timing could be captured: not rebuilt.
+Read by eye: hero illustration geometry, stroke width (~1.5px from antialiasing), the 8px tint offset; button hover
+          #0050e6 and press #002d9c are Carbon's documented tokens (only rest was on screen, under the cookie banner).
+Avoid:    serif outside display, rounded buttons, gradients and soft drop shadows, colour hover on tiles that only tints
+source.png is the reference: not committed, remove it before sharing.
+-->
+
+<template id="source" data-name="Source · carbondesignsystem.com, first desktop screen 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+    .wrap { padding: 16px; }
+    img { display: block; width: 100%; height: auto; outline: 1px solid var(--taste-line); }
+    p { margin: 10px 0 0; letter-spacing: .32px; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The Carbon Design System home page: a cyan hero card with a thin serif headline, blue line drawings of UI parts, and two link tiles; a side navigation at left; a cookie banner across the bottom.">
+    <p>1440 × 900, shown at half size · carbondesignsystem.com home, captured 2026-12-07 · reference only, not committed</p>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · grey page, white cards, cyan hero, IBM blues" data-w="680">
+  <style>
+    :host { display: block; background: #ffffff; color: var(--taste-ink); font: 12px/16px var(--taste-sans); letter-spacing: .32px; }
+    .wrap { padding: 32px; }
+    .strip { display: flex; height: 128px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .keys i { display: block; height: 32px; margin-bottom: 8px; outline: 1px solid #e0e0e0; }
+    .role { color: var(--taste-ink-soft); }
+    h3 { font: 600 14px/18px var(--taste-sans); letter-spacing: .16px; margin: 28px 0 0; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:64;background:#f4f4f4"></div><div style="flex:16;background:#ffffff"></div><div style="flex:8;background:#bae6ff"></div><div style="flex:4.5;background:#001d6c"></div><div style="flex:4;background:#161616"></div><div style="flex:1.2;background:#002d9c"></div><div style="flex:.9;background:#0043ce"></div><div style="flex:.8;background:#0f62fe"></div><div style="flex:.6;background:#a6c8ff"></div><div style="flex:.5;background:#d0e2ff"></div>
+    </div>
+    <h3>Ground and ink</h3>
+    <div class="keys">
+      <div><i style="background:#f4f4f4"></i>#f4f4f4<div class="role">page ground · 64%</div></div>
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">cards, side nav, header · 16%</div></div>
+      <div><i style="background:#161616"></i>#161616<div class="role">ink; dark band lower on page</div></div>
+      <div><i style="background:#525252"></i>#525252<div class="role">nav rows at rest, quiet text</div></div>
+      <div><i style="background:#c6c6c6"></i>#c6c6c6<div class="role">hairlines between tiles</div></div>
+      <div><i style="background:rgba(141,141,141,.12)"></i>#8d8d8d @ 12%<div class="role">row hover fill</div></div>
+      <div><i style="background:#001d6c"></i>#001d6c<div class="role">deep band lower on page (not captured)</div></div>
+      <div><i style="background:#0f62fe"></i>#0f62fe<div class="role">buttons, links, checked boxes</div></div>
+    </div>
+    <h3>Hero and illustration</h3>
+    <div class="keys">
+      <div><i style="background:#bae6ff"></i>#bae6ff<div class="role">hero card · 8%</div></div>
+      <div><i style="background:#002d9c"></i>#002d9c<div class="role">hero ink, tile hover fill</div></div>
+      <div><i style="background:#0043ce"></i>#0043ce<div class="role">illustration stroke, solids</div></div>
+      <div><i style="background:#a7daf9"></i>#a7daf9<div class="role">flat offset tint on cyan</div></div>
+      <div><i style="background:#edf5ff"></i>#edf5ff<div class="role">illustration object fill</div></div>
+      <div><i style="background:#d0e2ff"></i>#d0e2ff<div class="role">screens, table rows</div></div>
+      <div><i style="background:#a6c8ff"></i>#a6c8ff<div class="role">chart slice, soft fills</div></div>
+      <div><i style="background:#78a9ff"></i>#78a9ff<div class="role">second slice, notepad</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Plex Sans three weights, Plex Serif ExtraLight" data-w="640">
+  <style>
+    :host { display: block; background: #ffffff; color: var(--taste-ink); font-family: var(--taste-sans); }
+    .fam { padding: 32px; display: grid; grid-template-columns: auto 1fr; gap: 8px 32px; align-items: end; }
+    .fam + .fam { border-top: 1px solid var(--taste-line); }
+    .aa { font-size: 112px; line-height: .85; }
+    .set { font-size: 14px; line-height: 20px; letter-spacing: .16px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 20px; border-top: 1px solid #e0e0e0; }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e0e0e0; font-size: 24px; line-height: 32px; }
+    .weights span { font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft); text-align: right; }
+    .name { grid-column: 1 / -1; margin-top: 12px; font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft); }
+    .serif .aa, .serif .weights div { font-family: var(--taste-serif); font-weight: 200; }
+  </style>
+  <div class="fam">
+    <div class="aa" style="font-weight:300">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:300">Street use permits <span>300 · large statements</span></div>
+      <div style="font-weight:400">Street use permits <span>400 · body, tiles, buttons</span></div>
+      <div style="font-weight:600">Street use permits <span>600 · nav rows, section labels</span></div>
+    </div>
+    <div class="name">IBM Plex Sans · OFL, no swap</div>
+  </div>
+  <div class="fam serif">
+    <div class="aa">Aa</div>
+    <div class="set" style="font-family:var(--taste-serif)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div>Open by default <span>200 · display only</span></div>
+    </div>
+    <div class="name">IBM Plex Serif · OFL, no swap · ExtraLight is the only serif weight on the page</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · serif display to 12px label" data-w="720">
+  <style>
+    :host { display: block; background: #ffffff; color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { padding: 16px 32px; border-top: 1px solid #e0e0e0; }
+    .row:first-child { border-top: 0; padding-top: 32px; }
+    .row:last-child { padding-bottom: 32px; }
+    .row > span:first-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .label { display: block; margin-top: 6px; font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .hero { background: var(--taste-hero); }
+    .hero > span:first-child { color: var(--taste-hero-ink); }
+    .hero .label { color: var(--taste-hero-ink); }
+  </style>
+  <div class="row hero"><span style="font: 200 94px/104px var(--taste-serif)">Our city</span><span class="label">display serif · 200 · 94/104 · 0 · #002d9c on #bae6ff</span></div>
+  <div class="row"><span style="font: 200 64px/68px var(--taste-serif)">Made in public</span><span class="label">serif statement · 200 · 64/68 · 0</span></div>
+  <div class="row"><span style="font: 300 48px/56px var(--taste-sans)">Parts for every office</span><span class="label">section statement · 300 · 48/56 · 0</span></div>
+  <div class="row"><span style="font: 400 32px/40px var(--taste-sans)">Connect a service to the shared parts</span><span class="label">large body · 400 · 32/40 · 0</span></div>
+  <div class="row hero"><span style="font: 400 21.88px/30.6px var(--taste-sans)">A shared, open system for the services people use every day.</span><span class="label">hero lede · 400 · 21.88/30.6 · 0</span></div>
+  <div class="row"><span style="font: 400 20px/28px var(--taste-sans)">Read the guidance</span><span class="label">tile label · 400 · 20/28 · 0</span></div>
+  <div class="row"><span style="font: 600 16px/24px var(--taste-sans)">Service patterns</span><span class="label">section label · 600 · 16/24 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/22px var(--taste-sans); color: var(--taste-accent)">Learn how the parts connect</span><span class="label">link · 400 · 16/22 · 0 · #0f62fe</span></div>
+  <div class="row"><span style="font: 600 14px/18px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink-soft)">Getting around</span><span class="label">nav row · 600 · 14/18 · 0.16px · #525252</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); letter-spacing: .16px">Questions? Write to the service team.</span><span class="label">small body · 400 · 14/20 · 0.16px</span></div>
+  <div class="row"><span style="font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft)">Search</span><span class="label">field label · 400 · 12/16 · 0.32px</span></div>
+</template>
+
+<template id="signature" data-name="Signature · cyan hero, serif voice, UI parts drawn as blueprints" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .pad { padding: 16px; }
+    .card { position: relative; height: 640px; background: var(--taste-hero); border-radius: 8px; overflow: hidden; color: var(--taste-hero-ink); }
+    .text { position: absolute; left: 54px; top: 38px; width: 440px; z-index: 1; }
+    h2 { margin: 0; font: 200 94px/104px var(--taste-serif); }
+    .text p { margin: 44px 0 0; font: 400 21.88px/30.6px var(--taste-sans); }
+    svg.illo { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tiles { position: absolute; top: 0; right: 0; bottom: 0; width: 25%; display: grid; grid-template-rows: 1fr 1fr; border-left: 1px solid var(--taste-hero-ink); background: var(--taste-hero); z-index: 2; }
+    .tile { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: flex-start; padding: 32px; cursor: pointer; font: 400 20px/28px var(--taste-sans); color: var(--taste-hero-ink);
+            transition: background-color 160ms ease, color 160ms ease; }
+    .tile + .tile { border-top: 1px solid var(--taste-hero-ink); }
+    .tile svg { position: absolute; right: 32px; bottom: 32px; width: 20px; height: 20px; }
+    .tile:hover { background: var(--taste-hero-ink); color: #ffffff; }
+    .tile:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+  </style>
+  <div class="pad">
+    <div class="card">
+      <svg class="illo" viewBox="0 0 928 640" aria-hidden="true" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- tag pills -->
+        <rect x="532" y="50" width="138" height="32" rx="16" fill="#a7daf9"/>
+        <rect x="540" y="42" width="138" height="32" rx="16" fill="#edf5ff" stroke="#0043ce"/>
+        <path d="M552 58h62" stroke="#0f62fe"/><path d="M648 53l10 10M658 53l-10 10" stroke="#0f62fe"/>
+        <rect x="532" y="118" width="170" height="32" rx="16" fill="#a7daf9"/>
+        <rect x="540" y="110" width="170" height="32" rx="16" fill="#edf5ff" stroke="#0043ce"/>
+        <path d="M552 126h112" stroke="#0f62fe"/><path d="M682 121l10 10M692 121l-10 10" stroke="#0f62fe"/>
+        <rect x="676" y="50" width="80" height="32" rx="16" fill="#a7daf9"/>
+        <rect x="684" y="42" width="80" height="32" rx="16" fill="#edf5ff" stroke="#0043ce"/>
+        <!-- chart card -->
+        <rect x="532" y="196" width="136" height="136" fill="#a7daf9"/>
+        <rect x="540" y="188" width="136" height="136" fill="#edf5ff" stroke="#0043ce"/>
+        <circle cx="608" cy="256" r="34" fill="#a6c8ff" stroke="#0043ce"/>
+        <path d="M608 222a34 34 0 0 1 34 34h-34z" fill="#ffffff" stroke="#0043ce"/>
+        <path d="M642 256a34 34 0 0 1 -11 25l-23 -25z" fill="#78a9ff" stroke="#0043ce"/>
+        <!-- dimension bracket -->
+        <path d="M574 366h68M574 360v12M642 360v12" stroke="#0043ce"/>
+        <!-- expandable rows, running behind the tiles -->
+        <rect x="694" y="236" width="40" height="132" fill="#a7daf9"/>
+        <rect x="700" y="230" width="60" height="132" fill="#ffffff" stroke="#0043ce"/>
+        <path d="M700 263h60M700 296h60M700 329h60" stroke="#0043ce"/>
+        <path d="M712 241l7 5-7 5z M712 274l7 5-7 5z" fill="#0043ce" stroke="none"/>
+        <!-- checkboxes -->
+        <rect x="592" y="432" width="34" height="34" fill="#ffffff" stroke="#0043ce"/>
+        <rect x="592" y="500" width="34" height="34" fill="#0f62fe" stroke="#0043ce"/>
+        <path d="M600 517l7 7 13 -14" stroke="#ffffff"/>
+        <rect x="592" y="568" width="34" height="34" fill="#0f62fe" stroke="#0043ce"/>
+        <path d="M600 585l7 7 13 -14" stroke="#ffffff"/>
+        <!-- inline notification -->
+        <rect x="660" y="440" width="80" height="68" fill="#a7daf9"/>
+        <rect x="668" y="432" width="80" height="68" fill="#edf5ff" stroke="#0043ce"/>
+        <rect x="668" y="432" width="6" height="68" fill="#0043ce" stroke="none"/>
+        <circle cx="694" cy="455" r="10" fill="#0043ce" stroke="none"/>
+        <path d="M694 452v8M694 448v0.5" stroke="#ffffff" stroke-width="2"/>
+        <!-- add tile -->
+        <rect x="660" y="560" width="66" height="66" fill="#a7daf9"/>
+        <rect x="668" y="552" width="66" height="66" fill="#edf5ff" stroke="#0043ce"/>
+        <path d="M701 576v18M692 585h18" stroke="#0043ce"/>
+        <!-- search bar and table, bleeding off the bottom -->
+        <path d="M496 616h96M496 610v12M592 610v12" stroke="#0043ce"/>
+        <rect x="46" y="574" width="420" height="80" fill="#a7daf9"/>
+        <rect x="54" y="566" width="420" height="34" fill="#ffffff" stroke="#0043ce"/>
+        <rect x="340" y="566" width="134" height="34" fill="#0f62fe" stroke="#0043ce"/>
+        <circle cx="314" cy="581" r="6" stroke="#0043ce"/><path d="M318.5 585.5l5 5" stroke="#0043ce"/>
+        <path d="M352 583h68" stroke="#ffffff"/><path d="M455 577v12M449 583h12" stroke="#ffffff"/>
+        <rect x="54" y="600" width="420" height="40" fill="#d0e2ff" stroke="#0043ce"/>
+        <path d="M70 617h48M170 617h100M346 617h112" stroke="#0043ce"/>
+        <circle cx="328" cy="617" r="6" fill="#0f62fe" stroke="none"/>
+      </svg>
+      <div class="text">
+        <h2>Build for everyone</h2>
+        <p>Atlas is the city’s open, shared system for public services. Read the guidance, take the parts, and build with us.</p>
+      </div>
+      <div class="tiles">
+        <button class="tile" type="button">Read the guidance<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+        <button class="tile" type="button">Get the code<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="illustration" data-name="Illustration · grey line field of UI parts, blue desk scene" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+  <svg viewBox="0 0 720 480" role="img" aria-label="A field of thin grey outline drawings of interface parts — dropdowns, a calendar, a slider, a table, paper clips — with a person at a desk in front of a blue-framed window, seen from behind." fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#c6c6c6" stroke-width="1">
+      <rect x="40" y="36" width="160" height="30"/><path d="M50 46h90M50 56h60M180 47l6 6 6-6"/>
+      <rect x="40" y="66" width="200" height="40"/><path d="M50 78h120M50 92h150"/>
+      <rect x="210" y="16" width="52" height="52"/><rect x="222" y="28" width="28" height="28"/><path d="M236 36v12M230 42h12"/>
+      <rect x="276" y="18" width="70" height="26" rx="13"/><circle cx="292" cy="31" r="5"/><circle cx="311" cy="31" r="5"/><circle cx="330" cy="31" r="5"/>
+      <rect x="370" y="20" width="136" height="44"/><path d="M370 34h136M394 20v44M418 20v44M442 20v44M466 20v44M490 20v44M370 48h136"/>
+      <path d="M520 16a32 32 0 0 0 64 0M584 16a32 32 0 0 0 64 0"/>
+      <rect x="650" y="16" width="50" height="56"/><path d="M660 62l32-36M676 26h16v16"/>
+      <path d="M262 150v-60a60 60 0 0 1 60 60zM262 150l46-46"/><circle cx="310" cy="102" r="4"/>
+      <rect x="40" y="128" width="190" height="104"/><path d="M40 208h190M135 208v24M52 140h40M52 156h120M52 168h90M214 138l8 8M222 138l-8 8"/>
+      <rect x="340" y="112" width="62" height="24" rx="12"/><circle cx="352" cy="124" r="6"/><path d="M366 124h26"/>
+      <rect x="250" y="164" width="102" height="122"/><path d="M250 180h102M250 194h102"/>
+      <g><rect x="260" y="204" width="10" height="10"/><rect x="276" y="204" width="10" height="10"/><rect x="292" y="204" width="10" height="10"/><rect x="308" y="204" width="10" height="10"/><rect x="324" y="204" width="10" height="10"/>
+      <rect x="260" y="222" width="10" height="10"/><rect x="276" y="222" width="10" height="10"/><rect x="292" y="222" width="10" height="10"/><rect x="308" y="222" width="10" height="10"/><rect x="324" y="222" width="10" height="10"/>
+      <rect x="260" y="240" width="10" height="10"/><rect x="276" y="240" width="10" height="10"/><rect x="292" y="240" width="10" height="10"/><rect x="308" y="240" width="10" height="10"/><rect x="324" y="240" width="10" height="10"/>
+      <rect x="260" y="258" width="10" height="10"/><rect x="276" y="258" width="10" height="10"/><rect x="292" y="258" width="10" height="10"/><rect x="308" y="258" width="10" height="10"/><rect x="324" y="258" width="10" height="10"/></g>
+      <circle cx="400" cy="200" r="40"/><circle cx="400" cy="200" r="26"/><rect x="376" y="166" width="48" height="16" rx="8"/>
+      <rect x="430" y="96" width="106" height="20" rx="10"/><circle cx="462" cy="106" r="7"/><path d="M430 106h100"/>
+      <rect x="450" y="150" width="190" height="70"/><path d="M462 168h160M462 186h160M462 204h120"/>
+      <rect x="560" y="80" width="140" height="44" rx="22"/><circle cx="584" cy="102" r="10"/><path d="M604 102h80"/>
+      <path d="M660 140v80a26 26 0 0 0 52 0v-50"/><path d="M672 150v66a14 14 0 0 0 28 0"/>
+      <rect x="40" y="250" width="44" height="44" rx="10"/><path d="M48 266h28M48 280h28M60 258v28M70 258v28"/>
+      <path d="M100 262h12M100 262v40M100 302h12M180 262h-12M180 262v40M180 302h-12"/><circle cx="120" cy="262" r="4"/><circle cx="140" cy="262" r="4"/><circle cx="160" cy="262" r="4"/><circle cx="120" cy="302" r="4"/><circle cx="140" cy="302" r="4"/><circle cx="160" cy="302" r="4"/>
+      <path d="M200 254c-10 0-10 14-10 22s-6 8-6 8 6 0 6 8 0 22 10 22"/>
+      <path d="M70 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M690 260l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+      <circle cx="56" cy="380" r="16"/><circle cx="56" cy="380" r="6"/>
+      <rect x="40" y="412" width="12" height="12"/><rect x="40" y="436" width="12" height="12"/><rect x="40" y="460" width="12" height="12"/>
+      <circle cx="150" cy="390" r="36"/><circle cx="150" cy="390" r="8"/>
+      <path d="M360 300v-30a70 70 0 0 1 70 70h-30a40 40 0 0 0 -40-40zM360 300h0"/>
+      <rect x="620" y="300" width="80" height="70" rx="16"/><path d="M620 335h80M660 300v70"/>
+    </g>
+    <!-- desk scene -->
+    <rect x="232" y="352" width="476" height="140" fill="#edf5ff" stroke="#a6c8ff"/>
+    <rect x="368" y="248" width="270" height="140" fill="#d0e2ff" opacity=".7" transform="translate(10 10)"/>
+    <rect x="368" y="236" width="270" height="152" rx="2" fill="#d0e2ff" stroke="#a6c8ff"/>
+    <path d="M368 252v-14a2 2 0 0 1 2-2h266a2 2 0 0 1 2 2v14z" fill="#0043ce"/>
+    <circle cx="380" cy="244" r="2.5" fill="#ffffff"/><circle cx="390" cy="244" r="2.5" fill="#ffffff"/><circle cx="400" cy="244" r="2.5" fill="#ffffff"/>
+    <rect x="270" y="400" width="400" height="80" rx="10" fill="#edf5ff" stroke="#a6c8ff"/>
+    <rect x="258" y="318" width="70" height="88" fill="#d0e2ff" transform="translate(8 8)"/>
+    <rect x="258" y="318" width="70" height="88" fill="#ffffff" stroke="#a6c8ff"/>
+    <rect x="258" y="318" width="70" height="20" fill="#78a9ff"/>
+    <g stroke="#0043ce" stroke-width="1.5"><path d="M270 306v18M284 306v18M298 306v18M312 306v18"/></g>
+    <g fill="#0043ce"><circle cx="270" cy="326" r="4"/><circle cx="284" cy="326" r="4"/><circle cx="298" cy="326" r="4"/><circle cx="312" cy="326" r="4"/></g>
+    <path d="M268 354h50M268 370h50M268 386h50" stroke="#a6c8ff"/>
+    <circle cx="352" cy="428" r="16" fill="#ffffff" stroke="#a6c8ff" stroke-width="1.5"/><circle cx="352" cy="428" r="10" fill="#0043ce"/>
+    <path d="M330 470c-4-16 0-30 8-32s8 10 10 16" fill="#ffffff" stroke="#a6c8ff" stroke-width="1.5"/>
+    <path d="M610 470c4-16 0-30-8-32s-8 10-10 16" fill="#ffffff" stroke="#a6c8ff" stroke-width="1.5"/>
+    <path d="M420 480c10-30 40-40 60-40s50 10 60 40z" fill="#ffffff" stroke="#a6c8ff" stroke-width="1.5"/>
+    <path d="M452 480v-86a28 28 0 0 1 56 0v86z" fill="#0043ce"/>
+    <path d="M662 352l-6-26M670 350l0-28M678 352l6-24" stroke="#78a9ff" stroke-width="1.5"/>
+    <rect x="654" y="350" width="32" height="34" rx="6" fill="#ffffff" stroke="#a6c8ff" stroke-width="1.5"/>
+    <path d="M662 364c4-8 12-8 16 0-4 6-12 6-16 0z" fill="#0f62fe"/>
+  </svg>
+</template>
+
+<template id="side-nav" data-name="Side nav · find field and section rows, rest, hover, open" data-w="360">
+  <style>
+    :host { display: block; background: #ffffff; color: var(--taste-ink); font-family: var(--taste-sans); }
+    .nav { padding: 16px 16px 24px; }
+    .find { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: var(--taste-ground); border-bottom: 1px solid #8d8d8d; }
+    .find input { all: unset; flex: 1; font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink); }
+    .find input::placeholder { color: #a8a8a8; }
+    .find:focus-within { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    ul { list-style: none; margin: 16px -16px 0; padding: 0; }
+    .row { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 32px; padding: 0 16px; cursor: pointer;
+           font: 600 14px/18px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink-soft);
+           transition: color 70ms var(--taste-ease), background-color 70ms var(--taste-ease); }
+    .row:hover, .row.is-hover { background: rgba(141,141,141,.12); color: var(--taste-ink); }
+    .row:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    .row svg { width: 16px; height: 16px; transition: transform 110ms ease; }
+    .row[aria-expanded="true"] { color: var(--taste-ink); }
+    .row[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .sub { display: none; margin: 0; padding: 0; list-style: none; }
+    .row[aria-expanded="true"] + .sub { display: block; }
+    .sub a { display: block; padding: 7px 16px 7px 32px; font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink-soft); text-decoration: none; transition: background-color 70ms var(--taste-ease); }
+    .sub a:hover { background: rgba(141,141,141,.12); color: var(--taste-ink); }
+    .sub a[aria-current] { color: var(--taste-ink); box-shadow: inset 3px 0 0 var(--taste-accent); }
+    .sub a:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    hr { border: 0; border-top: 1px solid #e0e0e0; margin: 16px 0; }
+    @media (prefers-reduced-motion: reduce) { .row, .row svg, .sub a { transition: none; } }
+  </style>
+  <div class="nav">
+    <label class="find"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#525252" stroke-width="1.2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.5 10.5L15 15"/></svg><input type="search" placeholder="Find" aria-label="Find"></label>
+    <ul>
+      <li><button class="row" type="button" aria-expanded="false">Getting around<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+        <ul class="sub"><li><a href="#" onclick="return false">Contact the city</a></li></ul></li>
+      <li><button class="row is-hover" type="button" aria-expanded="false">Service patterns<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+        <ul class="sub"><li><a href="#" onclick="return false">Apply for something</a></li></ul></li>
+      <li><button class="row" type="button" aria-expanded="true">Permits and licences<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+        <ul class="sub"><li><a href="#" onclick="return false">Street use</a></li><li><a href="#" onclick="return false" aria-current="page">Events and markets</a></li><li><a href="#" onclick="return false">Building works</a></li></ul></li>
+      <li><button class="row" type="button" aria-expanded="false">Help<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+        <ul class="sub"><li><a href="#" onclick="return false">Office hours</a></li></ul></li>
+    </ul>
+  </div>
+</template>
+<script>
+  taste.setup('side-nav', (root) => {
+    const rows = [...root.querySelectorAll('.row')]
+    const on = (e) => { const b = e.currentTarget; b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true') }
+    rows.forEach((b) => b.addEventListener('click', on))
+    return () => rows.forEach((b) => b.removeEventListener('click', on))
+  })
+</script>
+
+<template id="button" data-name="Button · square primary with trailing arrow, every state, and a link" data-w="560">
+  <style>
+    :host { display: block; background: #ffffff; font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; padding: 32px; }
+    .label { font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft); margin-bottom: -4px; }
+    button { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; height: 48px; padding: 15px 64px 15px 15px; cursor: pointer;
+             font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; color: #ffffff; background: var(--taste-accent); border: 1px solid transparent;
+             transition: background 70ms cubic-bezier(0, 0, 0.38, 0.9), box-shadow 70ms cubic-bezier(0, 0, 0.38, 0.9), border-color 70ms cubic-bezier(0, 0, 0.38, 0.9); }
+    button svg { position: absolute; right: 16px; top: 15px; width: 16px; height: 16px; }
+    button:hover, button.is-hover { background: #0050e6; }
+    button:active, button.is-press { background: #002d9c; }
+    button:focus-visible, button.is-focus { border-color: var(--taste-accent); box-shadow: inset 0 0 0 1px var(--taste-accent), inset 0 0 0 2px #ffffff; }
+    button:disabled { background: #c6c6c6; color: #8d8d8d; cursor: not-allowed; }
+    .links { grid-column: 1 / -1; display: flex; gap: 32px; margin-top: 12px; padding-top: 20px; border-top: 1px solid #e0e0e0; font: 400 14px/20px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink); }
+    a { color: var(--taste-accent); text-decoration: none; transition: color 70ms var(--taste-ease); }
+    a:hover { color: #0043ce; text-decoration: underline; }
+    a:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 1px; }
+    @media (prefers-reduced-motion: reduce) { button, a { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover</span>
+    <button type="button">Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    <button class="is-hover" type="button">Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    <span class="label">press</span><span class="label">focus</span>
+    <button class="is-press" type="button">Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    <button class="is-focus" type="button">Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    <span class="label">disabled</span><span class="label"></span>
+    <button type="button" disabled>Continue<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button><span></span>
+    <div class="links">Questions? <a href="#" onclick="return false">Write to the service team</a><a href="#" onclick="return false">Staff sign-in</a></div>
+  </div>
+</template>
+
+<template id="section-card" data-name="Card · white section with statement and hairline link tiles" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .pad { padding: 24px; }
+    .card { display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border-radius: 8px; overflow: hidden; }
+    .lead { display: flex; flex-direction: column; justify-content: space-between; min-height: 400px; padding: 32px; }
+    .lead p { margin: 0; }
+    .kicker { font: 600 16px/24px var(--taste-sans); }
+    .statement { font: 300 48px/56px var(--taste-sans); }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .tile { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: flex-start; padding: 24px 24px 56px; border-left: 1px solid var(--taste-line); cursor: pointer;
+            font: 400 20px/28px var(--taste-sans); color: var(--taste-ink); transition: background-color 110ms ease; }
+    .tile:nth-child(-n+2) { border-bottom: 1px solid var(--taste-line); }
+    .tile svg { position: absolute; right: 24px; bottom: 24px; width: 20px; height: 20px; }
+    .tile:hover { background: rgba(141,141,141,.12); }
+    .tile:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+  </style>
+  <div class="pad">
+    <div class="card">
+      <div class="lead"><p class="kicker">Building blocks</p><p class="statement">Parts every office can reuse.</p></div>
+      <div class="tiles">
+        <button class="tile" type="button">Foundations<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+        <button class="tile" type="button">Forms<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+        <button class="tile" type="button">Notices<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+        <button class="tile" type="button">Maps and data<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="motion" data-name="Motion · productive menu beside an expressive arrival" data-w="640" data-h="320">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px 32px; }
+    .cap { font: 600 14px/18px var(--taste-sans); letter-spacing: .16px; margin: 0 0 4px; }
+    .sub { font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; color: var(--taste-ink-soft); margin: 0 0 16px; }
+    /* productive: a dropdown, 110ms in, standard productive curve */
+    .field { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 16px; background: #ffffff; border-bottom: 1px solid #8d8d8d; font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; }
+    .field svg { width: 16px; height: 16px; transition: transform 110ms var(--taste-ease); }
+    .menu { margin: 0; padding: 0; list-style: none; background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,.3); overflow: hidden; max-height: 0; transition: max-height 110ms var(--taste-ease); }
+    .menu li { height: 40px; padding: 11px 16px; box-sizing: border-box; font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink-soft); border-top: 1px solid #e0e0e0; }
+    .menu li:first-child { border-top: 0; color: var(--taste-ink); background: rgba(141,141,141,.12); }
+    .on .menu { max-height: 120px; transition-duration: 240ms; }
+    .on .field svg { transform: rotate(180deg); }
+    /* expressive: a notice arrives, 700ms, standard expressive curve */
+    .stage { position: relative; height: 172px; overflow: hidden; background: var(--taste-hero); }
+    .notice { position: absolute; left: 16px; right: 16px; top: 40px; display: flex; gap: 12px; padding: 16px; background: #edf5ff; border-left: 3px solid var(--taste-illo);
+              box-shadow: -8px 8px 0 #a7daf9; color: var(--taste-hero-ink); font: 400 14px/20px var(--taste-sans); letter-spacing: .16px;
+              opacity: 0; transform: translateY(32px); transition: opacity 400ms var(--taste-ease-expressive), transform 700ms var(--taste-ease-expressive); }
+    .notice b { display: block; font-weight: 600; }
+    .notice svg { flex: none; width: 20px; height: 20px; }
+    .on .notice { opacity: 1; transform: none; }
+    .pause { position: absolute; right: 16px; bottom: 10px; font: 400 12px/16px var(--taste-sans); letter-spacing: .32px; background: none; border: 0; padding: 4px; color: var(--taste-ink-soft); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 0; }
+    @media (prefers-reduced-motion: reduce) { .menu, .field svg, .notice { transition: none; } }
+  </style>
+  <div class="cols">
+    <div>
+      <p class="cap">Productive</p><p class="sub">A choice list opens, then gets out of the way</p>
+      <div class="field">Street use<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></div>
+      <ul class="menu"><li>Street use</li><li>Events and markets</li><li>Building works</li></ul>
+    </div>
+    <div>
+      <p class="cap">Expressive</p><p class="sub">A new message arrives once, with weight</p>
+      <div class="stage"><div class="notice"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#0043ce"/><path d="M10 9v6M10 5.5v.5" stroke="#fff" stroke-width="2"/></svg><span><b>Your permit is ready</b>Download it from your applications.</span></div></div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const cols = root.querySelector('.cols'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cols.classList.add('on'); btn.hidden = true; return }
+    let on = false, paused = false
+    const tick = () => { if (paused) return; on = !on; cols.classList.toggle('on', on) }
+    tick()
+    const id = setInterval(tick, 2400)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<template id="application" data-name="Application · empty state, no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .pad { padding: 24px; }
+    .card { background: #ffffff; border-radius: 8px; overflow: hidden; }
+    .band { position: relative; height: 200px; background: var(--taste-hero); }
+    .band svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .body { padding: 32px; }
+    .kicker { margin: 0; font: 600 16px/24px var(--taste-sans); }
+    h1 { margin: 16px 0 0; font: 200 64px/68px var(--taste-serif); color: var(--taste-hero-ink); }
+    .lede { margin: 16px 0 0; max-width: 460px; font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft); }
+    .actions { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
+    .primary { all: unset; box-sizing: border-box; position: relative; height: 48px; padding: 15px 64px 15px 15px; cursor: pointer;
+               font: 400 14px/18px var(--taste-sans); letter-spacing: .16px; color: #ffffff; background: var(--taste-accent); border: 1px solid transparent;
+               transition: background 70ms cubic-bezier(0, 0, 0.38, 0.9), box-shadow 70ms cubic-bezier(0, 0, 0.38, 0.9); }
+    .primary svg { position: absolute; right: 16px; top: 15px; width: 16px; height: 16px; }
+    .primary:hover { background: #0050e6; }
+    .primary:active { background: #002d9c; }
+    .primary:focus-visible { border-color: var(--taste-accent); box-shadow: inset 0 0 0 1px var(--taste-accent), inset 0 0 0 2px #ffffff; }
+    .link { font: 400 14px/20px var(--taste-sans); letter-spacing: .16px; color: var(--taste-accent); text-decoration: none; transition: color 70ms var(--taste-ease); }
+    .link:hover { color: #0043ce; text-decoration: underline; }
+    .link:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 1px; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--taste-line); }
+    .tile { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: 128px; padding: 24px 24px 56px 32px; cursor: pointer; font: 400 20px/28px var(--taste-sans); transition: background-color 110ms ease; }
+    .tile + .tile { border-left: 1px solid var(--taste-line); padding-left: 24px; }
+    .tile small { display: block; margin-top: 4px; font: 400 14px/20px var(--taste-sans); letter-spacing: .16px; color: var(--taste-ink-soft); }
+    .tile svg { position: absolute; right: 24px; bottom: 24px; width: 20px; height: 20px; }
+    .tile:hover { background: rgba(141,141,141,.12); }
+    .tile:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { .primary, .link, .tile { transition: none; } }
+  </style>
+  <div class="pad">
+    <div class="card">
+      <div class="band">
+        <svg viewBox="0 0 592 200" role="img" aria-label="An empty application tray drawn in blue outline, with a blank form card and an unchecked box beside it." fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- empty tray -->
+          <path d="M210 128h172v40H210z" fill="#a7daf9" stroke="none" transform="translate(-8 8)"/>
+          <path d="M210 128h52l10 14h48l10-14h52v40H210z" fill="#edf5ff" stroke="#0043ce"/>
+          <path d="M222 128l18-60h112l18 60" stroke="#0043ce"/>
+          <path d="M258 96h76" stroke="#0f62fe"/>
+          <!-- blank form card -->
+          <rect x="404" y="48" width="96" height="120" fill="#a7daf9" transform="translate(-8 8)"/>
+          <rect x="404" y="48" width="96" height="120" fill="#ffffff" stroke="#0043ce"/>
+          <rect x="404" y="48" width="96" height="18" fill="#d0e2ff" stroke="#0043ce"/>
+          <path d="M418 84h56M418 100h68M418 116h40M418 140h68" stroke="#a6c8ff"/>
+          <!-- unchecked box and dimension -->
+          <rect x="132" y="92" width="34" height="34" fill="#a7daf9" transform="translate(-8 8)"/>
+          <rect x="132" y="92" width="34" height="34" fill="#ffffff" stroke="#0043ce"/>
+          <path d="M120 150h58M120 144v12M178 144v12" stroke="#0043ce"/>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="kicker">Your permits</p>
+        <h1>Nothing here yet</h1>
+        <p class="lede">You have no permit applications. When you apply for street use, an event or building works, it appears here with its status and the next step.</p>
+        <div class="actions">
+          <button class="primary" type="button">Start an application<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+          <a class="link" href="#" onclick="return false">Which permits do I need?</a>
+        </div>
+      </div>
+      <div class="tiles">
+        <button class="tile" type="button">Street use<small>Scaffolding, skips, café tables</small><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+        <button class="tile" type="button">Events<small>Markets, parades, block parties</small><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Canada.ca design (design.canada.ca)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans:wght@400;700&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #333333;
+    --taste-link: #284162;
+    --taste-link-hover: #0535d2;
+    --taste-navy: #26374a;          /* menu, search, buttons, footer */
+    --taste-navy-2: #33465c;        /* upper footer band */
+    --taste-hover: #444444;         /* navy controls on hover */
+    --taste-stripe: #f5f5f5;        /* table stripes, feedback panel */
+    --taste-line: #dddddd;
+    --taste-line-2: #dcdee1;
+    --taste-rule: #a62a1e;          /* the title rule */
+    --taste-blue: #2572b4;          /* current page, open panel */
+    --taste-head: "Lato", sans-serif;
+    --taste-sans: "Noto Sans", sans-serif;
+    --taste-radius: 4px;
+    --taste-ease: ease-in-out;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Canada.ca design
+Source:   https://design.canada.ca/ · home page, desktop 1440 and phone 390, captured 2026-12-07
+Feels:    plain, institutional, sure of itself: white page, navy controls, one red rule, every link underlined, nothing moves
+Rules:    - Headings and link titles Lato 700 (title ≈ 40/50, link titles 20/27.4); all running text Noto Sans 400, 18/27, lead 20/33
+          - Ink #333 on #fff; links #284162, always underlined, hover #0535d2; navy #26374a for menu, search, buttons and footer
+          - The page title alone carries a 72×6 red rule #a62a1e, 13 below the baseline; no other red apart from the flag
+          - Controls are square (radius 0, 4 only on panels and small buttons); 1px #ddd lines; shadows ≤ rgba(0,0,0,.05) 1px
+          - Hover is instant: navy controls → #444, links → #0535d2; only inputs move, border and shadow over 150ms ease-in-out
+          - Content column ≈ 60% of the width, set left; link lists 3-up with ≈ 30 between; footer bands #33465c then #26374a
+Swaps:    none for fonts (Lato and Noto Sans are OFL). Flag, wordmarks and the Parliament skyline are redrawn as an invented
+          civic skyline; Font Awesome and Glyphicons icons as inline SVG. Title size read from cap height (≈).
+          source.png is the reference: not committed, remove it before sharing.
+Avoid:    rounded or pill buttons, gradients, illustrations inside content, links without underline, coloured text blocks, motion
+-->
+
+<template id="source" data-name="Source · design.canada.ca, first desktop screen" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; color: #6f6f6f; border-top: 1px solid var(--taste-line); }
+  </style>
+  <img src="source.png" alt="The Designing for Canada.ca page: bilingual government header with search, navy menu button, breadcrumb, a large title with a short red rule, a lead paragraph and a three-column list of underlined links.">
+  <p>1440 × 900 at 1×, shown at 50% · https://design.canada.ca/</p>
+</template>
+
+<template id="palette" data-name="Palette · white page, navy, one red rule" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+    .keys i { display: block; height: 28px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: #6f6f6f; font-size: 13px; line-height: 18px; }
+  </style>
+  <div class="wrap">
+    <div class="strip" aria-hidden="true">
+      <div style="flex:58;background:#ffffff"></div><div style="flex:19;background:#f5f5f5"></div><div style="flex:14;background:#26374a"></div><div style="flex:4;background:#33465c"></div><div style="flex:3;background:#f8f8f8"></div><div style="flex:.8;background:#eaebed"></div><div style="flex:.6;background:#2572b4"></div><div style="flex:.4;background:#a62a1e"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i>#ffffff<div class="role">ground</div></div>
+      <div><i style="background:#f5f5f5"></i>#f5f5f5<div class="role">table stripes, feedback panel</div></div>
+      <div><i style="background:#26374a"></i>#26374a<div class="role">menu, search, buttons, footer</div></div>
+      <div><i style="background:#33465c"></i>#33465c<div class="role">upper footer band</div></div>
+      <div><i style="background:#f8f8f8"></i>#f8f8f8<div class="role">bottom footer strip</div></div>
+      <div><i style="background:#eaebed"></i>#eaebed<div class="role">secondary button, pages</div></div>
+      <div><i style="background:#2572b4"></i>#2572b4<div class="role">current page, open panel</div></div>
+      <div><i style="background:#a62a1e"></i>#a62a1e<div class="role">title rule, only there</div></div>
+      <div><i style="background:#333333"></i>#333333<div class="role">ink · all text</div></div>
+      <div><i style="background:#284162"></i>#284162<div class="role">links, underlined</div></div>
+      <div><i style="background:#0535d2"></i>#0535d2<div class="role">link hover</div></div>
+      <div><i style="background:#444444"></i>#444444<div class="role">navy control hover</div></div>
+      <div><i style="background:#335075"></i>#335075<div class="role">secondary button text</div></div>
+      <div><i style="background:#dddddd"></i>#dddddd<div class="role">1px · rows, panels</div></div>
+      <div><i style="background:#1c2a3a"></i>#1c2a3a<div class="role">skyline silhouette</div></div>
+      <div><i style="background:#eb2d37"></i>#eb2d37<div class="role">flag red, header only</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Lato for headings, Noto Sans for text" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .fam { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .fam + .fam { border-top: 1px solid var(--taste-line); }
+    .aa { font-size: 112px; line-height: .8; }
+    .set { font: 400 15px/22px var(--taste-sans); color: #6f6f6f; word-break: break-all; }
+    .w { grid-column: 1 / -1; margin-top: 18px; }
+    .w div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--taste-line); font-size: 22px; line-height: 30px; }
+    .w span { font: 400 13px/18px var(--taste-sans); color: #6f6f6f; }
+    .name { grid-column: 1 / -1; margin-top: 10px; font: 400 13px/18px var(--taste-sans); color: #6f6f6f; }
+  </style>
+  <div class="fam" style="font-family: var(--taste-head)">
+    <div class="aa" style="font-weight:700">Aa</div>
+    <div class="set" style="font-family: var(--taste-head)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w">
+      <div style="font-weight:700">Find a service near you <span>700 · titles, headings, link titles</span></div>
+      <div style="font-weight:400">Find a service near you <span>400 · small buttons (Filter, Reset)</span></div>
+    </div>
+    <div class="name">Lato · open licence (OFL), used as is</div>
+  </div>
+  <div class="fam" style="font-family: var(--taste-sans)">
+    <div class="aa" style="font-weight:400">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w">
+      <div style="font-weight:400">Clear words, short pages <span>400 · lead, body, tables, links</span></div>
+      <div style="font-weight:700">Clear words, short pages <span>700 · labels, table heads, questions</span></div>
+    </div>
+    <div class="name">Noto Sans · open licence (OFL), used as is</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · title 40 to table 17.4" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 210px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font: 400 12px/16px var(--taste-sans); color: #6f6f6f; font-variant-numeric: tabular-nums; }
+    .h { font-family: var(--taste-head); font-weight: 700; }
+    a { color: var(--taste-link); }
+    a:hover { color: var(--taste-link-hover); }
+    a:focus-visible { outline: 2px solid var(--taste-link); outline-offset: 2px; }
+  </style>
+  <div class="row"><span class="h" style="font-size:40px;line-height:50px">Apply for a licence</span><span class="label">title · Lato 700 · ≈40/50 · 0</span></div>
+  <div class="row"><span class="h" style="font-size:29px;line-height:35.7px">Services and support</span><span class="label">h2 · Lato 700 · 29/35.7 · 0</span></div>
+  <div class="row"><span class="h" style="font-size:26px;line-height:35.6px">Service Standards Office</span><span class="label">h3 · Lato 700 · 26/35.6 · 0</span></div>
+  <div class="row"><span class="h" style="font-size:20px;line-height:27.4px"><a href="#">Plain language checklist</a></span><span class="label">link title · Lato 700 · 20/27.4 · underlined</span></div>
+  <div class="row"><span style="font-size:20px;line-height:33px">How we write, test and keep pages accurate for everyone who needs them.</span><span class="label">lead · Noto 400 · 20/33</span></div>
+  <div class="row"><span style="font-size:18px;line-height:27px">Steps, forms and contacts for each service, checked with the people who use them.</span><span class="label">body · Noto 400 · 18/27</span></div>
+  <div class="row"><span style="font-size:17.4px;line-height:25px">Template and pattern library</span><span class="label">table cell · Noto 400 · 17.4/25</span></div>
+  <div class="row"><span style="font-size:16px;line-height:26.4px;font-weight:700">Was this page useful?</span><span class="label">label · Noto 700 · 16/26.4</span></div>
+</template>
+
+<template id="signature" data-name="Signature · navy footer with the civic skyline" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: #fff; }
+    .top { background: var(--taste-navy-2); padding: 34px 40px 30px; }
+    .top h3, .main h3 { margin: 0; font: 700 26px/35.6px var(--taste-head); }
+    .top a { display: inline-block; margin-top: 14px; }
+    .main { position: relative; background: var(--taste-navy); padding: 34px 40px 34px; overflow: hidden; }
+    .cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; margin-top: 24px; }
+    .cols a { display: block; padding: 11px 0; }
+    .rule { grid-column: 1 / -1; width: 40px; height: 4px; background: #fff; margin: 14px 0 10px; }
+    a { color: #fff; font: 400 16px/23px var(--taste-sans); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    svg.sky { position: absolute; right: 0; bottom: 0; width: 62%; height: auto; display: block; }
+    .base { background: #f8f8f8; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .base nav a { color: var(--taste-link); }
+    .base nav span { color: var(--taste-ink); margin: 0 10px; }
+    .base nav a:hover { color: var(--taste-link-hover); }
+    .base nav a:focus-visible { outline-color: var(--taste-link); }
+    .seal { font: 700 30px/1 Georgia, "Times New Roman", serif; color: #111; letter-spacing: -.01em; }
+  </style>
+  <div class="top">
+    <h3>Permits Service Office</h3>
+    <a href="#">Contact us</a>
+  </div>
+  <div class="main">
+    <svg class="sky" viewBox="0 0 600 170" aria-hidden="true">
+      <!-- an invented civic skyline: hills, a library dome, a clock tower, a town hall with gables, spires -->
+      <path fill="#22324a" d="M0 170 C60 150 90 140 130 138 C170 136 190 128 230 126 L600 120 V170 Z"/>
+      <g fill="#1c2a3a">
+        <path d="M70 170 V116 h8 V104 a22 22 0 0 1 44 0 V116 h8 V170Z"/>
+        <path d="M100 82 l-2 -12 h4 Z M99 70 h2 v-8 h-2Z"/>
+        <path d="M150 170 V118 h18 V96 l10 -10 l10 10 V118 h10 V170Z"/>
+        <path d="M232 170 V100 h10 V52 l12 -14 V22 h4 V38 l12 14 V100 h10 V170Z"/>
+        <circle cx="256" cy="66" r="7" fill="#2a3b50"/>
+        <path d="M286 170 V112 l14 -12 l14 12 V104 h40 V112 l14 -12 l14 12 V104 h40 V112 l14 -12 l14 12 V170Z"/>
+        <path d="M450 170 V92 l9 -24 l9 24 V170Z"/>
+        <path d="M478 170 V108 h14 V84 l10 -36 l10 36 V108 h14 V170Z"/>
+        <path d="M536 170 V122 h40 V112 l8 -8 l8 8 V170 H536Z"/>
+      </g>
+      <g fill="#2a3b50">
+        <rect x="300" y="122" width="6" height="10"/><rect x="316" y="122" width="6" height="10"/><rect x="340" y="122" width="6" height="10"/><rect x="356" y="122" width="6" height="10"/><rect x="380" y="122" width="6" height="10"/><rect x="396" y="122" width="6" height="10"/><rect x="420" y="122" width="6" height="10"/>
+        <rect x="244" y="110" width="5" height="10"/><rect x="262" y="110" width="5" height="10"/><rect x="496" y="118" width="5" height="10"/>
+      </g>
+    </svg>
+    <h3>City services</h3>
+    <div class="cols">
+      <a href="#">All contacts</a><a href="#">Departments</a><a href="#">About the city</a>
+      <div class="rule"></div>
+      <a href="#">Permits and licences</a><a href="#">Roads and transit</a><a href="#">Parks and recreation</a>
+      <a href="#">Housing</a><a href="#">Waste and recycling</a><a href="#">Libraries</a>
+      <a href="#">Property taxes</a><a href="#">Water and sewer</a><a href="#">Report a problem</a>
+    </div>
+  </div>
+  <div class="base">
+    <nav aria-label="Example footer"><a href="#">Social media</a><span>•</span><a href="#">Mobile apps</a><span>•</span><a href="#">Terms</a><span>•</span><a href="#">Privacy</a></nav>
+    <span class="seal">Riverford</span>
+  </div>
+</template>
+
+<template id="title" data-name="Heading · page title with the red rule, breadcrumb and lead" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px 28px 32px; }
+    .crumbs { display: flex; align-items: center; gap: 10px; font: 400 16px/23px var(--taste-sans); }
+    .crumbs svg { width: 8px; height: 12px; }
+    a { color: var(--taste-link); }
+    a:hover { color: var(--taste-link-hover); }
+    a:focus-visible { outline: 2px solid var(--taste-link); outline-offset: 2px; }
+    h1 { margin: 52px 0 0; font: 700 40px/50px var(--taste-head); padding-bottom: 9px; position: relative; }
+    h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 6px; background: var(--taste-rule); }
+    p { margin: 18px 0 0; font: 400 20px/33px var(--taste-sans); max-width: 37em; }
+  </style>
+  <div class="crumbs"><a href="#">City home</a><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 L6 6 L1.5 10.5" fill="none" stroke="#333" stroke-width="2.4"/></svg><a href="#">Permits</a></div>
+  <h1>Building permits</h1>
+  <p>What you need before you build, renovate or demolish, how long a decision takes, and who to call if something changes.</p>
+</template>
+
+<template id="buttons" data-name="Button · navy menu, search and small buttons, every state" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); padding: 28px; }
+    .grid { display: grid; grid-template-columns: 70px auto auto auto; gap: 18px 22px; align-items: center; justify-content: start; }
+    .label { font: 400 13px/18px var(--taste-sans); color: #6f6f6f; }
+    button { cursor: pointer; border: 0; color: #fff; background: var(--taste-navy); }
+    button:hover, button.is-hover { background: var(--taste-hover); }
+    button:focus-visible, button.is-focus { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; }
+    .menu { display: inline-flex; align-items: center; gap: 22px; height: 52px; padding: 0 22px; font: 400 20px/1 var(--taste-sans); }
+    .menu svg { width: 14px; height: 10px; }
+    .search { width: 45px; height: 45px; display: grid; place-items: center; }
+    .small { font: 400 16px/1 var(--taste-head); padding: 12px 26px; border-radius: var(--taste-radius); display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--taste-navy); }
+    .ghost { background: #eaebed; color: #335075; border: 1px solid var(--taste-line-2); }
+    .ghost:hover, .ghost.is-hover { background: #cfd1d5; color: #335075; }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span>
+    <button class="menu" type="button" aria-expanded="false">MENU <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 2 L7 7 L12 2" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+    <button class="search" type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M11.5 11.5 L16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <span style="display:flex;gap:10px"><button class="small" type="button">Filter</button><button class="small ghost" type="button">Reset</button></span>
+    <span class="label">hover</span>
+    <button class="menu is-hover" type="button" aria-expanded="false">MENU <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 2 L7 7 L12 2" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+    <button class="search is-hover" type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M11.5 11.5 L16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <span style="display:flex;gap:10px"><button class="small is-hover" type="button">Filter</button><button class="small ghost is-hover" type="button">Reset</button></span>
+    <span class="label">focus</span>
+    <button class="menu is-focus" type="button" aria-expanded="false">MENU <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 2 L7 7 L12 2" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+    <button class="search is-focus" type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M11.5 11.5 L16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <span style="display:flex;gap:10px"><button class="small is-focus" type="button">Filter</button><button class="small ghost is-focus" type="button">Reset</button></span>
+  </div>
+</template>
+
+<template id="links" data-name="Link list · underlined titles with descriptions, 3-up" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; }
+    a { color: var(--taste-link); font: 700 20px/27.4px var(--taste-head); text-underline-offset: 2px; }
+    a:hover, a.is-hover { color: var(--taste-link-hover); }
+    a:focus-visible { outline: 2px solid var(--taste-link); outline-offset: 2px; }
+    p { margin: 4px 0 0; font: 400 18px/27px var(--taste-sans); }
+  </style>
+  <div class="grid">
+    <div><a href="#">Permit types</a><p>Which permit fits your project, and when none is needed</p></div>
+    <div><a href="#" class="is-hover">Fees and payment</a><p>What each permit costs and how to pay online or in person</p></div>
+    <div><a href="#">Inspections</a><p>Booking, what inspectors check, and what to have ready</p></div>
+  </div>
+</template>
+
+<template id="table" data-name="Table · striped list with sort and count" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px; }
+    .count { font: 400 17px/33px var(--taste-sans); margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font: 400 17.4px/25px var(--taste-sans); border: 1px solid #8e8e8e; }
+    th { text-align: left; font-weight: 700; padding: 10px 8px; border-bottom: 1px solid #333; white-space: nowrap; }
+    th:first-child { background: #e7e7e7; }
+    th svg { vertical-align: -3px; margin-left: 6px; }
+    td { padding: 8px; vertical-align: top; border-top: 1px solid var(--taste-line); }
+    tbody tr:nth-child(odd) { background: var(--taste-stripe); }
+    a { color: var(--taste-link); }
+    a:hover { color: var(--taste-link-hover); }
+    a:focus-visible { outline: 2px solid var(--taste-link); outline-offset: 2px; }
+  </style>
+  <div class="count">Showing 1 to 4 of 52 entries</div>
+  <table>
+    <thead><tr><th>Name <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><rect x=".5" y=".5" width="10" height="19" fill="#fff" stroke="#333"/><path d="M5.5 3 L9 9 H7 V17 H4 V9 H2Z" fill="#333"/><path d="M16.5 17 L13 11 H15 V3 H18 V11 H20Z" fill="#555"/></svg></th><th>Kind</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">Deck or porch</a></td><td>Building permit</td><td>Any deck more than 60 cm above the ground, or attached to the house.</td></tr>
+      <tr><td><a href="#">Street party</a></td><td>Event permit</td><td>Closing a residential street for an afternoon or evening.</td></tr>
+      <tr><td><a href="#">Moving truck</a></td><td>Parking permit</td><td>Reserving curb space for up to 48 hours on moving day.</td></tr>
+      <tr><td><a href="#">Backyard pool</a></td><td>Building permit</td><td>In-ground pools and any pool deeper than 60 cm.</td></tr>
+    </tbody>
+  </table>
+</template>
+
+<template id="feedback" data-name="Feedback · was this page useful, yes and no" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px; }
+    .box { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--taste-stripe); border: 1px solid var(--taste-line-2); padding: 18px 19px; max-width: 520px; box-shadow: rgba(0,0,0,.05) 0 1px 1px 0; }
+    .q { font: 700 16px/26.4px var(--taste-sans); }
+    .btns { display: flex; gap: 9px; }
+    button { background: var(--taste-navy); color: #fff; border: 1px solid var(--taste-navy); border-radius: 3px; font: 400 16px/1 var(--taste-sans); padding: 10px 12px; cursor: pointer; }
+    button:hover { background: var(--taste-hover); }
+    button:focus-visible { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; }
+    .thanks { font: 700 16px/26.4px var(--taste-sans); }
+    .date { margin-top: 30px; font: 400 16px/23px var(--taste-sans); }
+  </style>
+  <div class="box">
+    <span class="q">Did you find what you needed?</span>
+    <span class="btns"><button type="button">Yes</button><button type="button">No</button></span>
+  </div>
+  <div class="date">Last updated: 2026-11-30</div>
+</template>
+<script>
+  taste.setup('feedback', (root) => {
+    const box = root.querySelector('.box'), original = box.innerHTML
+    const onClick = (e) => {
+      if (e.target.closest('button')) { box.innerHTML = '<span class="thanks" role="status">Thank you for your feedback.</span><span class="btns"><button type="button" data-reset>Undo</button></span>'; return }
+    }
+    const onReset = (e) => { if (e.target.closest('[data-reset]')) { e.stopPropagation(); box.innerHTML = original } }
+    box.addEventListener('click', onReset, true)
+    box.addEventListener('click', onClick)
+    return () => { box.removeEventListener('click', onReset, true); box.removeEventListener('click', onClick) }
+  })
+</script>
+
+<template id="filter" data-name="Filter · open panel and pagination" data-w="660">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px; }
+    .wrap { display: grid; grid-template-columns: 262px 1fr; gap: 30px; align-items: start; }
+    details { border: 1px solid var(--taste-line-2); border-radius: var(--taste-radius); }
+    summary { background: var(--taste-blue); color: #fff; border-radius: 4px 4px 0 0; padding: 8px; text-align: center; font: 400 18px/27px var(--taste-sans); cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▼"; font-size: 13px; margin-right: 8px; vertical-align: 2px; }
+    summary:focus-visible { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; }
+    .opts { padding: 18px 19px 20px; display: grid; gap: 6px; font: 400 17.4px/33px var(--taste-sans); }
+    label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    input { width: 15px; height: 15px; margin: 0; }
+    input:focus-visible { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; }
+    nav { display: flex; align-self: center; }
+    nav a { display: grid; place-items: center; min-width: 44px; height: 50px; padding: 0 12px; box-sizing: border-box; background: #eaebed; border: 1px solid var(--taste-line-2); margin-left: -1px; color: #335075; text-decoration: none; font: 400 20px/1 var(--taste-sans); }
+    nav a:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+    nav a:last-child { border-radius: 0 4px 4px 0; }
+    nav a[aria-current] { background: var(--taste-blue); border-color: var(--taste-blue); color: #fff; }
+    nav a:hover:not([aria-current]) { background: #cfd1d5; }
+    nav a:focus-visible { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; position: relative; }
+  </style>
+  <div class="wrap">
+    <details open>
+      <summary>Permit kinds</summary>
+      <div class="opts">
+        <label><input type="checkbox" checked> Building</label>
+        <label><input type="checkbox"> Event</label>
+        <label><input type="checkbox"> Parking</label>
+        <label><input type="checkbox"> Signs and patios</label>
+      </div>
+    </details>
+    <nav aria-label="Pages"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">Next →</a></nav>
+  </div>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 28px 28px 32px; }
+    h2 { margin: 0; font: 700 29px/35.7px var(--taste-head); }
+    p { margin: 14px 0 0; font: 400 18px/27px var(--taste-sans); max-width: 33em; }
+    .panel { margin-top: 22px; border: 1px solid var(--taste-line); background: var(--taste-stripe); padding: 18px 19px; }
+    .panel b { display: block; font: 700 16px/26.4px var(--taste-sans); }
+    .panel ul { margin: 6px 0 0; padding-left: 22px; font: 400 18px/27px var(--taste-sans); }
+    .panel li + li { margin-top: 4px; }
+    a { color: var(--taste-link); }
+    a:hover { color: var(--taste-link-hover); }
+    a:focus-visible { outline: 2px solid var(--taste-link); outline-offset: 2px; }
+    .actions { display: flex; gap: 10px; margin-top: 24px; }
+    button { cursor: pointer; font: 400 16px/1 var(--taste-head); padding: 14px 26px; border-radius: var(--taste-radius); border: 1px solid var(--taste-navy); background: var(--taste-navy); color: #fff; }
+    button:hover { background: var(--taste-hover); }
+    button.ghost { background: #eaebed; color: #335075; border-color: var(--taste-line-2); }
+    button.ghost:hover { background: #cfd1d5; }
+    button:focus-visible { outline: 2px solid var(--taste-link-hover); outline-offset: 2px; }
+  </style>
+  <h2>No permit applications yet</h2>
+  <p>You have not applied for a permit with this account. Applications you start or submit will be listed here with their status and next step.</p>
+  <div class="actions"><button type="button">Start an application</button><button type="button" class="ghost">Find the right permit</button></div>
+  <div class="panel">
+    <b>Applied another way?</b>
+    <ul>
+      <li><a href="#">Link a paper or counter application</a> to your account</li>
+      <li><a href="#">Contact the permits office</a>, Monday to Friday, 8:30 to 4:30</li>
+    </ul>
+  </div>
+</template>
+</body>
+</html>

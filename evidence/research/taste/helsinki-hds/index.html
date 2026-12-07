@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Helsinki Design System docs (hds.hel.fi)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #1a1a1a;
+    --taste-ink-soft: #595959;
+    --taste-line: #cccccc;
+    --taste-band: #f2f2f2;
+    --taste-block: #0072c6;
+    --taste-accent: #0000bf;
+    --taste-hover: #e6e6e6;
+    --taste-pink: #f5a3c7;
+    --taste-fog: #9fc9eb;
+    --taste-yellow: #ffe977;
+    --taste-sans: "Schibsted Grotesk", Arial, sans-serif;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · HELSINKI DESIGN SYSTEM DOCS
+Source:   https://hds.hel.fi/ (Helsinki Design System documentation home) · captured 2026-12-07 at 1440 and 390
+          source.png is the reference: not committed, remove it before sharing
+Feels:    plain, square and municipal, carried by one saturated blue block and a soft wave edge; no decoration
+Rules:    - Ink #1a1a1a on #fff; hero block #0072c6 with white text; footer band #f2f2f2; radius 0 on everything
+          - Display 400 at 64/64, tracking -0.019em; lead 20/30 400; card titles 20/30 500: size carries weight, not bold
+          - Koros wave edge: period 96px, depth 14px; cuts the hero photo at ≈42° and opens the footer band
+          - Hero: text column ≈ 45% of the width on the blue block; photo fills the other ≈ 55% and bleeds off the edge
+          - Cards and secondary buttons: square, 2px solid border; white hero button 56 tall, hover fill #e6e6e6, instant
+          - Illustration: flat #f5a3c7 #9fc9eb #ffe977 #ffc61e shapes, 4px #0000bf outlines, no shading or depth
+Swaps:    Helsinki Grotesk Pro → Schibsted Grotesk (city's licensed face); their photos → drawn SVG scenes in the same overcast light
+Avoid:    rounded corners, drop shadows, bold display type, gradients on UI, the wave as an ornament without a colour change
+-->
+
+<template id="source" data-name="Source · hds.hel.fi first screen, 1440×900 shown at 50%" data-w="720">
+  <style>
+    :host { display: block; background: #fff; font: 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 680px; height: 425px; outline: 1px solid var(--taste-line); }
+    p { margin: 10px 0 0; }
+  </style>
+  <div class="wrap">
+    <img src="source.png" alt="The source: first desktop screen of the Helsinki Design System documentation home, blue hero with a wave-edged photo and a cookie banner">
+    <p>hds.hel.fi · desktop 1440×900 at 1× · captured 7 Dec 2026 · cookie banner is the site's, left as found</p>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · white, coat-of-arms blue, grey band and brand accents" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:40;background:#fff"></div><div style="flex:36;background:#0072c6"></div><div style="flex:14;background:#f2f2f2"></div><div style="flex:4;background:#1a1a1a"></div><div style="flex:2;background:#0000bf"></div><div style="flex:1.4;background:#f5a3c7"></div><div style="flex:1.4;background:#9fc9eb"></div><div style="flex:1.4;background:#ffe977"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fff"></i>#ffffff<div class="role">ground, hero button · 40%</div></div>
+      <div><i style="background:#0072c6"></i>#0072c6<div class="role">coat of arms · hero block · 36%</div></div>
+      <div><i style="background:#f2f2f2"></i>#f2f2f2<div class="role">footer band under the wave · 14%</div></div>
+      <div><i style="background:#1a1a1a"></i>#1a1a1a<div class="role">ink, card borders · 4%</div></div>
+      <div><i style="background:#0000bf"></i>#0000bf<div class="role">bus blue · outlines, links, rules</div></div>
+      <div><i style="background:#f5a3c7"></i>#f5a3c7<div class="role">suomenlinna pink · illustration</div></div>
+      <div><i style="background:#9fc9eb"></i>#9fc9eb<div class="role">fog · illustration</div></div>
+      <div><i style="background:#ffe977"></i>#ffe977<div class="role">engel yellow · illustration</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one grotesk, three weights" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 120px; line-height: .8; letter-spacing: -0.019em; font-weight: 400; }
+    .set { font-size: 16px; line-height: 24px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--taste-line); font-size: 24px; }
+    .weights span { font-size: 13px; font-weight: 400; color: var(--taste-ink-soft); }
+    .name { grid-column: 1 / -1; margin-top: 14px; font-size: 13px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:400">Harbour, market, ferry <span>400 · display, lead, body, nav</span></div>
+      <div style="font-weight:500">Harbour, market, ferry <span>500 · card titles, site name</span></div>
+      <div style="font-weight:700">Harbour, market, ferry <span>700 · footer title, back to top</span></div>
+    </div>
+    <div class="name">Helsinki Grotesk Pro (licensed to the city) → Schibsted Grotesk, an open grotesk of similar width and plain terminals</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · display 64 to caption 14" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 200px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+  </style>
+  <div class="row"><span style="font: 400 64px/64px var(--taste-sans); letter-spacing: -0.019em">City services</span><span class="label">display h1 · 400 · 64/64 · −0.019em</span></div>
+  <div class="row"><span style="font: 700 24px/28.8px var(--taste-sans); letter-spacing: -0.008em">Service guidelines</span><span class="label">footer title · 700 · 24/28.8 · −0.008em</span></div>
+  <div class="row"><span style="font: 500 24px/24px var(--taste-sans); letter-spacing: -0.008em">Port of Varvik Design Kit</span><span class="label">site name · 500 · 24/24 · −0.008em</span></div>
+  <div class="row"><span style="font: 400 20px/30px var(--taste-sans)">Shared rules and parts for every digital service the city runs.</span><span class="label">lead · 400 · 20/30 · 0</span></div>
+  <div class="row"><span style="font: 500 20px/30px var(--taste-sans)">Forms and inputs</span><span class="label">card title · 500 · 20/30 · 0</span></div>
+  <div class="row"><span style="font: 400 18px/27px var(--taste-sans)">Foundation &nbsp; Components &nbsp; Patterns</span><span class="label">nav, button · 400 · 18/27 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/24px var(--taste-sans)">Ready-made parts for complete page layouts.</span><span class="label">body · 400 · 16/24 · 0</span></div>
+  <div class="row"><span style="font: 400 14px/21px var(--taste-sans); color: var(--taste-ink)">© Port of Varvik 2026 &nbsp;|&nbsp; <u style="font-weight:500">Accessibility</u></span><span class="label">footer meta · 400/500 · 14/21 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · blue hero block, photo cut by a diagonal koros edge" data-w="960" data-h="520">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-block); color: #fff; font-family: var(--taste-sans); }
+    svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .copy { position: relative; padding: 100px 0 0 48px; width: 45%; }
+    h1 { margin: 0; font: 400 64px/64px var(--taste-sans); letter-spacing: -0.019em; }
+    p { margin: 24px 0 32px; font: 400 20px/30px var(--taste-sans); }
+    a { display: inline-block; background: #fff; color: var(--taste-ink); font: 400 18px/27px var(--taste-sans); padding: 14.5px 32px; text-decoration: none; }
+    a:hover { background: var(--taste-hover); }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  </style>
+  <svg class="scene" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn aerial photo of a pale stone quay with a round tiled pavilion, its glass skylight and one walker, cut from the blue block by a diagonal wave edge">
+    <defs>
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .34  0 0 0 .55 0" result="g"/>
+        <feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
+      </filter>
+      <pattern id="tiles" width="14" height="12" patternUnits="userSpaceOnUse">
+        <rect width="14" height="12" fill="#c7c4bf"/>
+        <ellipse cx="7" cy="6" rx="5.6" ry="4.8" fill="#dedbd6" stroke="#aaa6a0" stroke-width=".8"/>
+      </pattern>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cfe0ea"/><stop offset=".55" stop-color="#8fb0c4"/><stop offset="1" stop-color="#5d7f95"/>
+      </linearGradient>
+      <radialGradient id="light" cx=".7" cy=".2" r=".9">
+        <stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
+      </radialGradient>
+    </defs>
+    <!-- the photo -->
+    <g>
+      <rect x="380" y="0" width="580" height="520" fill="#9d9b97" filter="url(#grain)"/>
+      <!-- a second, flatter mound at the top edge -->
+      <path d="M700 -20 C760 60 900 70 980 40 L980 -20 Z" fill="url(#tiles)"/>
+      <path d="M700 -20 C760 60 900 70 980 40" fill="none" stroke="#7d7a75" stroke-width="3"/>
+      <!-- shadow of the pavilion -->
+      <path d="M600 390 C650 460 770 480 890 430 C920 470 880 520 800 520 L660 520 C630 480 606 440 600 390 Z" fill="#4c4b49" opacity=".85"/>
+      <!-- tiled pavilion -->
+      <path d="M520 330 C540 210 640 130 760 120 C850 112 920 160 930 230 C940 320 860 400 740 410 C640 418 560 400 520 330 Z" fill="url(#tiles)"/>
+      <path d="M520 330 C540 210 640 130 760 120 C850 112 920 160 930 230 C940 320 860 400 740 410 C640 418 560 400 520 330 Z" fill="url(#light)"/>
+      <path d="M520 330 C560 400 640 418 740 410 C860 400 940 320 930 230" fill="none" stroke="#5d5a56" stroke-width="5"/>
+      <!-- the skylight -->
+      <ellipse cx="690" cy="235" rx="88" ry="62" transform="rotate(-28 690 235)" fill="#e9e6e1"/>
+      <ellipse cx="690" cy="235" rx="74" ry="50" transform="rotate(-28 690 235)" fill="url(#glass)" stroke="#2f3c45" stroke-width="3"/>
+      <ellipse cx="668" cy="222" rx="30" ry="12" transform="rotate(-28 668 222)" fill="#fff" opacity=".35"/>
+      <!-- one walker and her long shadow -->
+      <path d="M842 136 L880 160" stroke="#3e3d3b" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+      <circle cx="838" cy="104" r="5" fill="#6b4a36"/>
+      <path d="M833 110 h10 l2 18 h-14 Z" fill="#26292d"/>
+      <path d="M835 128 l-2 12 M841 128 l3 12" stroke="#4a5866" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- the blue block, its right edge a koros wave turned to the diagonal -->
+    <g transform="translate(626 250) rotate(42)">
+      <path fill="#0072c6" d="M0 -960 C0 -942.7 14 -929.3 14 -912.0 C14 -894.7 0 -881.3 0 -864.0 C0 -846.7 14 -833.3 14 -816.0 C14 -798.7 0 -785.3 0 -768.0 C0 -750.7 14 -737.3 14 -720.0 C14 -702.7 0 -689.3 0 -672.0 C0 -654.7 14 -641.3 14 -624.0 C14 -606.7 0 -593.3 0 -576.0 C0 -558.7 14 -545.3 14 -528.0 C14 -510.7 0 -497.3 0 -480.0 C0 -462.7 14 -449.3 14 -432.0 C14 -414.7 0 -401.3 0 -384.0 C0 -366.7 14 -353.3 14 -336.0 C14 -318.7 0 -305.3 0 -288.0 C0 -270.7 14 -257.3 14 -240.0 C14 -222.7 0 -209.3 0 -192.0 C0 -174.7 14 -161.3 14 -144.0 C14 -126.7 0 -113.3 0 -96.0 C0 -78.7 14 -65.3 14 -48.0 C14 -30.7 0 -17.3 0 0.0 C0 17.3 14 30.7 14 48.0 C14 65.3 0 78.7 0 96.0 C0 113.3 14 126.7 14 144.0 C14 161.3 0 174.7 0 192.0 C0 209.3 14 222.7 14 240.0 C14 257.3 0 270.7 0 288.0 C0 305.3 14 318.7 14 336.0 C14 353.3 0 366.7 0 384.0 C0 401.3 14 414.7 14 432.0 C14 449.3 0 462.7 0 480.0 C0 497.3 14 510.7 14 528.0 C14 545.3 0 558.7 0 576.0 C0 593.3 14 606.7 14 624.0 C14 641.3 0 654.7 0 672.0 C0 689.3 14 702.7 14 720.0 C14 737.3 0 750.7 0 768.0 C0 785.3 14 798.7 14 816.0 C14 833.3 0 846.7 0 864.0 C0 881.3 14 894.7 14 912.0 C14 929.3 0 942.7 0 960.0 L-2000 960 L-2000 -960 Z"/>
+    </g>
+  </svg>
+  <div class="copy">
+    <h1>Port of Varvik Design Kit</h1>
+    <p>One shared toolkit of guidelines, design files and coded parts for building clear, accessible services across the city.</p>
+    <a href="#start">Start here</a>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · white on blue (rest, hover, focus) and bus-blue outline" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .band { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 24px; padding: 28px; align-items: center; }
+    .blue { background: var(--taste-block); }
+    .white { background: var(--taste-ground); }
+    .label { font-size: 12px; line-height: 16px; }
+    .blue .label { color: #fff; } .white .label { color: var(--taste-ink-soft); }
+    button { border: 0; border-radius: 0; cursor: pointer; }
+    .hero { background: #fff; color: var(--taste-ink); font: 400 18px/27px var(--taste-sans); height: 56px; padding: 0 32px; }
+    .hero:hover, .hero.is-hover { background: var(--taste-hover); }
+    .hero:focus-visible, .hero.is-focus { outline: 3px solid #fff; outline-offset: 3px; }
+    .line { background: #fff; color: var(--taste-accent); font: 500 16px/24px var(--taste-sans); height: 56px; padding: 0 30px; box-shadow: inset 0 0 0 2px var(--taste-accent); }
+    .line:focus-visible, .line.is-focus { outline: 3px solid var(--taste-block); outline-offset: 2px; }
+  </style>
+  <div class="band blue">
+    <span class="label">rest</span><span class="label">hover · instant</span><span class="label">focus</span>
+    <button class="hero" type="button">Start here</button><button class="hero is-hover" type="button">Start here</button><button class="hero is-focus" type="button">Start here</button>
+  </div>
+  <div class="band white">
+    <span class="label">rest</span><span class="label">focus</span><span class="label"></span>
+    <button class="line" type="button">Save choices</button><button class="line is-focus" type="button">Save choices</button><span></span>
+  </div>
+</template>
+
+<template id="link-card" data-name="Card · square link card with brand illustration header" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .row { display: grid; grid-template-columns: 270px 270px; gap: 24px; padding: 28px; }
+    a { display: block; color: inherit; text-decoration: none; border: 2px solid var(--taste-ink); }
+    a:focus-visible { outline: 3px solid var(--taste-block); outline-offset: 2px; }
+    a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+    svg.ill { display: block; width: 100%; height: 152px; }
+    .body { padding: 16px 16px 20px; }
+    h3 { margin: 0 0 12px; font: 500 20px/30px var(--taste-sans); }
+    p { margin: 0 0 36px; font: 400 16px/24px var(--taste-sans); }
+    .arrow { width: 40px; height: 40px; display: block; }
+  </style>
+  <div class="row">
+    <a href="#tokens">
+      <svg class="ill" viewBox="0 0 266 152" role="img" aria-label="Flat illustration: a white wayfinding sign drawn in outline on a coat-of-arms blue field">
+        <rect width="266" height="152" fill="#0072c6"/>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">
+          <path d="M20 -4 V96 a14 14 0 0 0 14 14 H104 a14 14 0 0 1 14 14 V156"/>
+          <path d="M34 -4 V86 a12 12 0 0 0 12 12 H112 a18 18 0 0 1 18 18 V156"/>
+          <path d="M246 -4 V60 L210 108 H160 a14 14 0 0 0 -14 14 V156"/>
+          <path d="M232 -4 V54 L202 94 H150 a18 18 0 0 0 -18 18 V156"/>
+          <path d="M60 40 H200 L220 60 L200 80 H60 Z"/>
+        </g>
+        <text x="122" y="70" text-anchor="middle" fill="#fff" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="700" font-size="26">Harbour</text>
+      </svg>
+      <div class="body">
+        <h3>Brand guide</h3>
+        <p>How the city's mark, colours and type are used together</p>
+        <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 V10 M6 34 H30 M14 26 L33 7 M19 7 H33 V21" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="square"/></svg>
+      </div>
+    </a>
+    <a href="#parts">
+      <svg class="ill" viewBox="0 0 266 152" role="img" aria-label="Flat illustration: brand-coloured blobs and outlined cubes on white">
+        <rect width="266" height="152" fill="#fff"/>
+        <path d="M0 0 H52 C66 10 50 30 40 40 C26 54 40 70 28 84 C20 92 8 92 0 92 Z" fill="#9fc9eb"/>
+        <path d="M2 152 C0 120 20 104 40 110 C56 114 66 128 74 152 Z" fill="#00d7a7"/>
+        <circle cx="60" cy="58" r="11" fill="#ffc61e"/><ellipse cx="38" cy="98" rx="9" ry="7" fill="#f5a3c7"/>
+        <g stroke="#0000bf" stroke-width="4" stroke-linejoin="round">
+          <path d="M98 50 L130 44 L148 78 L126 108 L92 102 L80 72 Z" fill="#ffc61e"/>
+          <path d="M115 76 L130 44 M115 76 L148 78 M115 76 L92 102" fill="none"/><circle cx="115" cy="76" r="9" fill="#ffc61e"/>
+          <path d="M178 14 L210 10 L226 34 L212 58 L180 62 L166 38 Z" fill="#f5a3c7"/>
+          <path d="M196 36 L210 10 M196 36 L226 34 M196 36 L180 62" fill="none"/><circle cx="196" cy="36" r="7" fill="#f5a3c7"/>
+          <path d="M98 118 L124 116 L134 138 L118 156 L92 154 L84 134 Z" fill="#fd4f00" stroke-width="3"/>
+        </g>
+        <text x="236" y="128" text-anchor="end" fill="#1a1a1a" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="700" font-size="46" letter-spacing="-2">KIT</text>
+      </svg>
+      <div class="body">
+        <h3>Building blocks</h3>
+        <p>Colour, type, spacing and grid for digital services</p>
+        <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 H34 M22 8 L34 20 L22 32" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="square"/></svg>
+      </div>
+    </a>
+  </div>
+</template>
+
+<template id="venn" data-name="Illustration · overlapping brand circles and a bus-blue chevron, at 70%" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    svg { display: block; width: 640px; height: 360px; }
+  </style>
+  <svg viewBox="0 0 640 360" role="img" aria-label="Three overlapping flat circles in pink, fog blue and yellow, a thin blue chevron, and an outlined town hall pictogram">
+    <g font-family="Schibsted Grotesk, Arial, sans-serif" font-size="13" fill="#1a1a1a">
+      <circle cx="120" cy="110" r="96" fill="#f5a3c7"/>
+      <circle cx="218" cy="128" r="96" fill="#9fc9eb"/>
+      <circle cx="152" cy="246" r="96" fill="#ffe977"/>
+      <text x="72" y="98"><tspan font-weight="700">Plan</tspan> with the</text><text x="72" y="116">shared rules</text>
+      <text x="186" y="128"><tspan font-weight="700">Build</tspan> with the</text><text x="186" y="146">coded parts</text>
+      <text x="120" y="248"><tspan font-weight="700">Check</tspan> against</text><text x="120" y="266">the standards</text>
+    </g>
+    <path d="M346 30 L398 180 L346 330" fill="none" stroke="#0000bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(450 110)" fill="none" stroke="#0000bf" stroke-width="5" stroke-linejoin="round">
+      <path d="M10 140 H150 M24 140 V60 H136 V140 M56 140 V104 H104 V140 M24 60 L80 20 L136 60"/>
+      <path d="M80 20 V-12 M80 -12 H108 V4 H80"/>
+      <path d="M44 78 H60 M100 78 H116"/>
+    </g>
+  </svg>
+</template>
+
+<template id="koros-footer" data-name="Koros · wave edge opening the grey footer band" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wave { display: block; width: 100%; height: 14px; margin-top: 40px; }
+    footer { background: var(--taste-band); padding: 34px 40px 24px; }
+    h2 { margin: 0 0 22px; font: 700 24px/28.8px var(--taste-sans); letter-spacing: -0.008em; }
+    nav { display: flex; gap: 24px; font: 400 18px/27px var(--taste-sans); padding-bottom: 24px; border-bottom: 1px solid var(--taste-line); }
+    nav a, .meta a { color: inherit; }
+    nav a { text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .meta { display: flex; align-items: center; gap: 12px; padding-top: 14px; font: 400 14px/21px var(--taste-sans); }
+    .meta a { font-weight: 500; text-underline-offset: 2px; }
+    .top { margin-left: auto; font: 700 20px/30px var(--taste-sans); text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--taste-block); outline-offset: 2px; }
+  </style>
+  <svg class="wave" aria-hidden="true"><defs><pattern id="kf" width="96" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 C17.3 14 30.7 0 48 0 C65.3 0 78.7 14 96 14 Z" fill="#f2f2f2"/></pattern></defs><rect width="100%" height="14" fill="url(#kf)"/></svg>
+  <footer>
+    <h2>Port of Varvik Design Kit</h2>
+    <nav><a href="#a">Start</a><a href="#b">Foundations</a><a href="#c">Parts</a><a href="#d">Patterns</a></nav>
+    <div class="meta"><span>© 2026</span>|<a href="#e">Contribute</a>|<a href="#f">Accessibility</a><a class="top" href="#g">Back to top ↑</a></div>
+  </footer>
+</template>
+
+<template id="application" data-name="Application · Empty state · no permit applications yet" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .block { position: relative; background: var(--taste-block); color: #fff; padding: 40px 40px 52px; overflow: hidden; }
+    .block .text { width: 62%; position: relative; }
+    .eyebrow { font: 500 16px/24px var(--taste-sans); margin: 0 0 12px; }
+    h1 { margin: 0; font: 400 40px/44px var(--taste-sans); letter-spacing: -0.019em; }
+    .block p { margin: 16px 0 28px; font: 400 18px/27px var(--taste-sans); }
+    .hero { display: inline-block; background: #fff; color: var(--taste-ink); font: 400 18px/27px var(--taste-sans); padding: 14.5px 32px; text-decoration: none; }
+    .hero:hover { background: var(--taste-hover); }
+    .hero:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    svg.ill { position: absolute; right: 24px; top: 48px; width: 180px; height: 180px; }
+    .wave { display: block; width: 100%; height: 14px; }
+    .below { padding: 28px 40px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .below a { display: block; border: 2px solid var(--taste-ink); padding: 14px 16px 16px; color: inherit; text-decoration: none; }
+    .below a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+    .below a:focus-visible { outline: 3px solid var(--taste-block); outline-offset: 2px; }
+    strong { display: block; font: 500 20px/30px var(--taste-sans); }
+    .below span { display: block; font: 400 16px/24px var(--taste-sans); margin: 4px 0 14px; }
+  </style>
+  <div class="block">
+    <div class="text">
+      <p class="eyebrow">My permits</p>
+      <h1>No permit applications yet</h1>
+      <p>When you apply for a building, event or street-use permit, it will appear here with its status.</p>
+      <a class="hero" href="#apply">Start an application</a>
+    </div>
+    <svg class="ill" viewBox="0 0 180 180" role="img" aria-label="Flat illustration: an empty tray with one blank form floating above it">
+      <circle cx="122" cy="46" r="30" fill="#ffe977"/>
+      <g stroke="#0000bf" stroke-width="4" stroke-linejoin="round">
+        <path d="M46 26 H118 L132 40 V112 H46 Z" fill="#fff"/>
+        <path d="M118 26 V40 H132" fill="none"/>
+        <path d="M60 52 H104 M60 68 H116 M60 84 H96" fill="none" stroke-linecap="square"/>
+        <path d="M18 120 H52 L62 136 H116 L126 120 H162 V160 H18 Z" fill="#f5a3c7"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="wave" aria-hidden="true"><defs><pattern id="ka" width="96" height="14" patternUnits="userSpaceOnUse"><path d="M0 0 H96 C78.7 0 65.3 14 48 14 C30.7 14 17.3 0 0 0 Z" fill="#0072c6"/></pattern></defs><rect width="100%" height="14" fill="url(#ka)"/></svg>
+  <div class="below">
+    <a href="#which"><strong>Which permit do I need?</strong><span>Answer four questions to find out</span><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 H34 M22 8 L34 20 L22 32" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="square"/></svg></a>
+    <a href="#times"><strong>Processing times</strong><span>Most permits are decided in 3 to 6 weeks</span><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 H34 M22 8 L34 20 L22 32" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="square"/></svg></a>
+  </div>
+</template>
+</body>
+</html>
