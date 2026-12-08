@@ -192,7 +192,11 @@
     "useCases": [
       {
         "when": "A service directory or onboarding step needs a visual anchor",
-        "use": "civic-illustration asset=pictogram/<id> size=medium, decorative"
+        "use": "civic-illustration asset=pictogram/<id> size=small, decorative"
+      },
+      {
+        "when": "A photo-less news card or a not-found page needs a visual anchor",
+        "use": "civic-illustration asset=spot/news-placeholder or spot/not-found, decorative"
       },
       {
         "when": "First use, no results, offline or success moment",

@@ -3,8 +3,12 @@ stage: review
 next: Review behavior, accessibility and parity before moving the status on.
 approved-by: Davecelot
 approved-on: 2026-12-07
-approved-contract: sha256:1710828e0c6ca1a80f04b85e25312d1c59fc90c3ab1c506d97cf18d186dea6aa
+approved-contract: sha256:36f8302f61496c630a4840cf83318bced7ff96eab59775514531b98e3b3c8438
 approved-plan: sha256:51e1c17c0bede7291c51eb1b1c6e11182619c7b2b90e10d2b289cb295bce25cd
+carried-by: triage
+carried-reason: Editorial aiHints use-case registration only: register two already-shipped kit usages (spot/news-placeholder on photo-less news cards, spot/not-found on 404) and correct the directory use-case size medium->small to match the shipped kit; no props, events, states or status changes.
+carried-on: 2026-12-08
+carried-diff: sha256:0896c46fbe6b08c5e603a925421636f1ba08277a842438b9fb1e88c256f9199b
 ---
 
 # Plan: Illustration (planning gate)

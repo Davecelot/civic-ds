@@ -57,8 +57,12 @@
       ],
       "useCases": [
         {
-          "use": "civic-illustration asset=pictogram/<id> size=medium, decorative",
+          "use": "civic-illustration asset=pictogram/<id> size=small, decorative",
           "when": "A service directory or onboarding step needs a visual anchor"
+        },
+        {
+          "use": "civic-illustration asset=spot/news-placeholder or spot/not-found, decorative",
+          "when": "A photo-less news card or a not-found page needs a visual anchor"
         },
         {
           "use": "civic-illustration asset=spot/<id> inside civic-empty-media, decorative",
@@ -202,5 +206,95 @@
       "illustration.box.spot-small": "{size.illustration.spot.small}"
     }
   },
-  "plan": "# Plan: Illustration (planning gate)\n\nStatus: **draft**, Q1–Q7 answered (accepted by Davecelot, 2026-12-07). Tests and code start only after approval is recorded (planning gate, then test-first). Basis: SB-0137 (accepted) point 1–2; proposed record SB-0138.\n\n## Scope\n\nBuild `civic-illustration` as one Lit Web Component per `contract.json`: render one asset from `brand/illustration/` by `asset` (`kind/id`, e.g. `asset=\"pictogram/permit\"`), sized by `size` and the asset's kind, decorative unless `label` is given, mirrored under `dir=rtl` only for assets marked `data-flip-rtl`.\n\nIn scope: a build step that turns `brand/illustration/{pictograms,spots}/*.svg` into a generated registry of lazy imports; the component; stories; behavior spec; docs page entry.\nOut of scope: L3 scenes and photographs, Empty or Card changes (separate plans), new artwork, motion of any kind, a surface variant (Q4).\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | Token change (separate, before code): foundation sizes 64/96/160/200/240 via `brand.config.json`; semantic `size.illustration.{pictogram,spot}.{small,medium,large}` = 48/64/96 and 160/200/240px (Q2); then add contract tokens `illustration.box.{pictogram,spot}-{small,medium,large}` → `{size.illustration.<kind>.<size>}` (Q6). They are not in `contract.json` yet because references to missing semantic tokens fail the token build (G1). |\n| 2 | `harness` or `scripts` generator for `generated/illustration/registry.ts` (one dynamic import per asset, the SVG text as a string module, plus kind and `flipRtl`) |\n| 3 | `playwright/tests/illustration/illustration.behavior.spec.ts` (written first, must fail) |\n| 4 | `src/components/illustration/Illustration.scss` -> `Illustration.styles.ts` (generated) |\n| 5 | `src/components/illustration/Illustration.ts`, `index.ts` |\n| 6 | `src/components/illustration/Illustration.stories.ts` |\n\n## Tokens\n\n- Colour: the asset files read the semantic `illustration.ink`, `fill.subtle`, `fill.strong`, `accent`, `landscape`; the ground is `illustration.surface`, painted by the container. Contrast pairs (ui, 3:1) declared in `spec/tokens/contrast.json` for ink, fill.strong, accent and landscape on surface: pass in light and dark (13.9 / 4.36 / 5.11 / 4.79 light; 14.23 / 6.92 / 11.9 / 7.06 dark).\n- Component tokens `illustration.art.*` alias the semantic group (Q6). A component token named `illustration.ink` would compile to the same `--civic-illustration-ink` as the semantic token, hence the `art` group.\n- Sizes: semantic `size.illustration.{pictogram,spot}.{small,medium,large}` (48/64/96, 160/200/240px), added in step 1 together with the foundation values (foundation `size.*` stops at 56px today); component tokens `illustration.box.*` reference them (Q2, Q6).\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/illustration/illustration.behavior.spec.ts`:\n\n1. Rendering: `asset=\"pictogram/permit\"` inlines an `<svg>` in the shadow root with the registry's viewBox; `spot/no-results` likewise; changing `asset` swaps the art.\n2. Sizes: small/medium/large give 48/64/96px for pictograms and 160/200/240px width for spots; `fluid` follows the container width and stops at large; height follows the viewBox (no distortion).\n3. Theming: a spot's ink stroke resolves to `--civic-illustration-ink` in light and in `[data-theme=dark]`; an override of `--civic-illustration-art-ink` on the host is honoured (Q6; the exact variable the SVG style block reads is settled at implementation).\n4. Accessibility: without `label` the host is `aria-hidden=\"true\"` and absent from the accessibility tree; with `label` the host has `role=\"img\"` and the accessible name equals the label; the inner svg is always hidden and never focusable; no tab stop in either case.\n5. RTL: under `dir=rtl` an asset with `data-flip-rtl` is mirrored (`scaleX(-1)`), an unmarked asset is not.\n6. Unknown asset: empty box at the requested size, exactly one console warning, no exception (Q3).\n7. Loading: the box has its final size before the asset resolves (no layout shift).\n8. axe clean on decorative, labelled, every size, dark and RTL stories.\n\n## Accessibility deviations from the references\n\nNo shadcn/ui counterpart exists. Following GOV.UK and Carbon, art is decorative by default and never replaces text; the only deviation is the optional `label`, which turns the host into `role=\"img\"`.\n\n## Risks\n\n- CSS variables reach the art only when inlined; consumers who copy the SVG into an `<img>` get the `currentColor` fallbacks. Documented in `brand/illustration/README.md`.\n- A `<style>` block inside an inlined SVG is global in light DOM; the shadow root contains it, and the shared `cil-` class names are identical across files.\n- The generated registry adds a build step; it must run inside `npm run generate` so check G1 covers it.\n- The set is hand-authored and may be replaced by a commissioned set: the registry must not depend on file internals beyond the root attributes.\n\n## Resolved questions\n\nAll accepted as recommended by Davecelot, 2026-12-07.\n\n- Q1 Loading and theming: a generated registry of lazy imports (one module per asset) from `brand/illustration/**/*.svg`, inlined into the shadow root; no `<img>`, no runtime fetch.\n- Q2 Size values: semantic `size.illustration.{pictogram,spot}.{small,medium,large}` (48/64/96 and 160/200/240px) over new foundation sizes, as a separate token change (step 1) before implementation.\n- Q3 Unknown asset: an empty box of the requested size and one console warning naming the bad id; never throw, no broken-image glyph.\n- Q4 Surface: the container paints `illustration.surface`; the component paints nothing. Revisit a surface variant only if adopters repeat the pattern.\n- Q5 Asset format: one `kind/id` attribute (`asset=\"pictogram/permit\"`).\n- Q6 Token group: `illustration.art.*` (colour aliases) and `illustration.box.*` (sizes), never `illustration.<colour>` at component level.\n- Q7 Prop name: `asset`, not `name` (the shared vocabulary defines `name` as a form submission name); registered as an `illustration.asset` extension in `spec/api.json`."
+  "plan": "# Plan: Illustration (planning gate)\n\nStatus: **draft**, Q1–Q7 answered (accepted by Davecelot, 2026-12-07). Tests and code start only after approval is recorded (planning gate, then test-first). Basis: SB-0137 (accepted) point 1–2; proposed record SB-0138.\n\n## Scope\n\nBuild `civic-illustration` as one Lit Web Component per `contract.json`: render one asset from `brand/illustration/` by `asset` (`kind/id`, e.g. `asset=\"pictogram/permit\"`), sized by `size` and the asset's kind, decorative unless `label` is given, mirrored under `dir=rtl` only for assets marked `data-flip-rtl`.\n\nIn scope: a build step that turns `brand/illustration/{pictograms,spots}/*.svg` into a generated registry of lazy imports; the component; stories; behavior spec; docs page entry.\nOut of scope: L3 scenes and photographs, Empty or Card changes (separate plans), new artwork, motion of any kind, a surface variant (Q4).\n\n## Files (in build order)\n| Step | File |\n| --- | --- |\n| 1 | Token change (separate, before code): foundation sizes 64/96/160/200/240 via `brand.config.json`; semantic `size.illustration.{pictogram,spot}.{small,medium,large}` = 48/64/96 and 160/200/240px (Q2); then add contract tokens `illustration.box.{pictogram,spot}-{small,medium,large}` → `{size.illustration.<kind>.<size>}` (Q6). They are not in `contract.json` yet because references to missing semantic tokens fail the token build (G1). |\n| 2 | `harness` or `scripts` generator for `generated/illustration/registry.ts` (one dynamic import per asset, the SVG text as a string module, plus kind and `flipRtl`) |\n| 3 | `playwright/tests/illustration/illustration.behavior.spec.ts` (written first, must fail) |\n| 4 | `src/components/illustration/Illustration.scss` -> `Illustration.styles.ts` (generated) |\n| 5 | `src/components/illustration/Illustration.ts`, `index.ts` |\n| 6 | `src/components/illustration/Illustration.stories.ts` |\n\n## Tokens\n\n- Colour: the asset files read the semantic `illustration.ink`, `fill.subtle`, `fill.strong`, `accent`, `landscape`; the ground is `illustration.surface`, painted by the container. Contrast pairs (ui, 3:1) declared in `spec/tokens/contrast.json` for ink, fill.strong, accent and landscape on surface: pass in light and dark (13.9 / 4.36 / 5.11 / 4.79 light; 14.23 / 6.92 / 11.9 / 7.06 dark).\n- Component tokens `illustration.art.*` alias the semantic group (Q6). A component token named `illustration.ink` would compile to the same `--civic-illustration-ink` as the semantic token, hence the `art` group.\n- Sizes: semantic `size.illustration.{pictogram,spot}.{small,medium,large}` (48/64/96, 160/200/240px), added in step 1 together with the foundation values (foundation `size.*` stops at 56px today); component tokens `illustration.box.*` reference them (Q2, Q6).\n\n## Test plan (test-first)\n\nBehavior spec `playwright/tests/illustration/illustration.behavior.spec.ts`:\n\n1. Rendering: `asset=\"pictogram/permit\"` inlines an `<svg>` in the shadow root with the registry's viewBox; `spot/no-results` likewise; changing `asset` swaps the art.\n2. Sizes: small/medium/large give 48/64/96px for pictograms and 160/200/240px width for spots; `fluid` follows the container width and stops at large; height follows the viewBox (no distortion).\n3. Theming: a spot's ink stroke resolves to `--civic-illustration-ink` in light and in `[data-theme=dark]`; an override of `--civic-illustration-art-ink` on the host is honoured (Q6; the exact variable the SVG style block reads is settled at implementation).\n4. Accessibility: without `label` the host is `aria-hidden=\"true\"` and absent from the accessibility tree; with `label` the host has `role=\"img\"` and the accessible name equals the label; the inner svg is always hidden and never focusable; no tab stop in either case.\n5. RTL: under `dir=rtl` an asset with `data-flip-rtl` is mirrored (`scaleX(-1)`), an unmarked asset is not.\n6. Unknown asset: empty box at the requested size, exactly one console warning, no exception (Q3).\n7. Loading: the box has its final size before the asset resolves (no layout shift).\n8. axe clean on decorative, labelled, every size, dark and RTL stories.\n\n## Accessibility deviations from the references\n\nNo shadcn/ui counterpart exists. Following GOV.UK and Carbon, art is decorative by default and never replaces text; the only deviation is the optional `label`, which turns the host into `role=\"img\"`.\n\n## Risks\n\n- CSS variables reach the art only when inlined; consumers who copy the SVG into an `<img>` get the `currentColor` fallbacks. Documented in `brand/illustration/README.md`.\n- A `<style>` block inside an inlined SVG is global in light DOM; the shadow root contains it, and the shared `cil-` class names are identical across files.\n- The generated registry adds a build step; it must run inside `npm run generate` so check G1 covers it.\n- The set is hand-authored and may be replaced by a commissioned set: the registry must not depend on file internals beyond the root attributes.\n\n## Resolved questions\n\nAll accepted as recommended by Davecelot, 2026-12-07.\n\n- Q1 Loading and theming: a generated registry of lazy imports (one module per asset) from `brand/illustration/**/*.svg`, inlined into the shadow root; no `<img>`, no runtime fetch.\n- Q2 Size values: semantic `size.illustration.{pictogram,spot}.{small,medium,large}` (48/64/96 and 160/200/240px) over new foundation sizes, as a separate token change (step 1) before implementation.\n- Q3 Unknown asset: an empty box of the requested size and one console warning naming the bad id; never throw, no broken-image glyph.\n- Q4 Surface: the container paints `illustration.surface`; the component paints nothing. Revisit a surface variant only if adopters repeat the pattern.\n- Q5 Asset format: one `kind/id` attribute (`asset=\"pictogram/permit\"`).\n- Q6 Token group: `illustration.art.*` (colour aliases) and `illustration.box.*` (sizes), never `illustration.<colour>` at component level.\n- Q7 Prop name: `asset`, not `name` (the shared vocabulary defines `name` as a form submission name); registered as an `illustration.asset` extension in `spec/api.json`.",
+  "carries": [
+    {
+      "reason": "Editorial aiHints use-case registration only: register two already-shipped kit usages (spot/news-placeholder on photo-less news cards, spot/not-found on 404) and correct the directory use-case size medium->small to match the shipped kit; no props, events, states or status changes.",
+      "on": "2026-12-08",
+      "contract": [
+        {
+          "key": "aiHints",
+          "before": {
+            "antiPatterns": [
+              {
+                "alternative": "Use an icon in the control and the illustration beside the text",
+                "pattern": "Illustration inside a button or link",
+                "why": "Pictograms are not UI icons and art must not look clickable"
+              },
+              {
+                "alternative": "spot/error-offline or a pictogram",
+                "pattern": "Success spot on an error or neutral page",
+                "why": "Heather is reserved for success moments"
+              },
+              {
+                "alternative": "Pick the level that matches the moment",
+                "pattern": "More than one illustration level on one surface",
+                "why": "SB-0137 allows one level per surface"
+              }
+            ],
+            "category": "atom",
+            "keywords": [
+              "illustration",
+              "pictogram",
+              "spot",
+              "empty state art",
+              "brand"
+            ],
+            "useCases": [
+              {
+                "use": "civic-illustration asset=pictogram/<id> size=medium, decorative",
+                "when": "A service directory or onboarding step needs a visual anchor"
+              },
+              {
+                "use": "civic-illustration asset=spot/<id> inside civic-empty-media, decorative",
+                "when": "First use, no results, offline or success moment"
+              }
+            ]
+          },
+          "after": {
+            "antiPatterns": [
+              {
+                "alternative": "Use an icon in the control and the illustration beside the text",
+                "pattern": "Illustration inside a button or link",
+                "why": "Pictograms are not UI icons and art must not look clickable"
+              },
+              {
+                "alternative": "spot/error-offline or a pictogram",
+                "pattern": "Success spot on an error or neutral page",
+                "why": "Heather is reserved for success moments"
+              },
+              {
+                "alternative": "Pick the level that matches the moment",
+                "pattern": "More than one illustration level on one surface",
+                "why": "SB-0137 allows one level per surface"
+              }
+            ],
+            "category": "atom",
+            "keywords": [
+              "illustration",
+              "pictogram",
+              "spot",
+              "empty state art",
+              "brand"
+            ],
+            "useCases": [
+              {
+                "use": "civic-illustration asset=pictogram/<id> size=small, decorative",
+                "when": "A service directory or onboarding step needs a visual anchor"
+              },
+              {
+                "use": "civic-illustration asset=spot/news-placeholder or spot/not-found, decorative",
+                "when": "A photo-less news card or a not-found page needs a visual anchor"
+              },
+              {
+                "use": "civic-illustration asset=spot/<id> inside civic-empty-media, decorative",
+                "when": "First use, no results, offline or success moment"
+              }
+            ]
+          }
+        }
+      ],
+      "plan": []
+    }
+  ]
 }
