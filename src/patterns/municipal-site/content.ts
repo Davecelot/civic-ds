@@ -231,7 +231,7 @@ export const hours: [string, string][] = [
 type ServiceGroup = {
   title: string;
   id: string;
-  items: { title: string; text: string; badges: string[]; page: 'services' | 'news' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'associations' | 'permit' }[];
+  items: { title: string; text: string; badges: string[]; page: 'services' | 'news' | 'waste' | 'mairie' | 'contact' | 'documents' | 'civil' | 'associations' | 'heritage' | 'permit' }[];
 };
 
 export const serviceGroups: ServiceGroup[] = [
@@ -268,12 +268,6 @@ export const serviceGroups: ServiceGroup[] = [
         text: `Report a leak, give a meter reading, pay your bill. The network is run by the water syndicate, ${commune.water}.`,
         badges: ['Online', 'By phone'],
         page: 'contact',
-      },
-      {
-        title: 'Firewood from the communal woods',
-        text: 'One lot per household each winter.',
-        badges: ['At the counter'],
-        page: 'news',
       },
     ],
   },
@@ -356,6 +350,24 @@ export const serviceGroups: ServiceGroup[] = [
     ],
   },
   {
+    title: 'Heritage and environment',
+    id: 'heritage',
+    items: [
+      {
+        title: 'Heritage and environment of the commune',
+        text: 'The parish church, the Chemin du Chanvre, the dry-stone walls and the communal woods.',
+        badges: ['Information'],
+        page: 'heritage',
+      },
+      {
+        title: 'Firewood from the communal woods',
+        text: 'One lot per household each winter; requests close on 15 January.',
+        badges: ['At the counter'],
+        page: 'news',
+      },
+    ],
+  },
+  {
     title: 'Nearby services',
     id: 'nearby',
     items: [
@@ -419,6 +431,12 @@ export const topics: Topic[] = [
     text: 'The comité des fêtes, the chasse, the parents d’élèves and the others.',
     pictogram: 'association',
     to: '#associations',
+  },
+  {
+    title: 'Heritage and environment',
+    text: 'The parish church, the marked footpath, the dry-stone walls and the communal woods.',
+    pictogram: 'church',
+    to: '#heritage',
   },
   {
     title: 'Nearby services',
@@ -842,6 +860,78 @@ export const portal = {
     emailError: 'Enter your email address, like prenom.nom@exemple.fr',
     passwordError: 'Enter your password. It has not been checked — this is a demonstration.',
   },
+};
+
+// ---------------------------------------------------------------------------
+// Heritage and environment page (SB-0138 draft: pictograms church and forest).
+// The commune, Crocq and the Parc naturel régional are real; the people,
+// dates and arrangements are invented, as everywhere on this site. The
+// associations content is reused by reference — the Randonneurs are named with
+// a link, never re-described. Firewood keeps the permit pictogram (the permit
+// journey demonstrates the request); the forest pictogram is for the woods.
+// ---------------------------------------------------------------------------
+
+export const heritage = {
+  lead:
+    'The parish church, a marked footpath, dry-stone walls and the communal woods: what the commune looks after, and what you can visit.',
+  demo: {
+    title: 'Real places, invented details',
+    text:
+      'Saint-Oradoux-près-Crocq, Crocq and the Parc naturel régional de Millevaches en Limousin are real, and the figures below are the commune’s own. The people, dates and arrangements on this page are invented for the demonstration, as everywhere on this site.',
+  },
+  /** One row per site or path. The pictogram sits outside the link (L1); there is no link where none exists. */
+  sites: [
+    {
+      pictogram: 'church',
+      title: 'Église Saint-Oradour',
+      text:
+        'The parish church stands at the edge of Le Bourg. Masses and ceremonies are arranged with the parish of Crocq; the commune keeps the roof and the churchyard wall on its works list.',
+    },
+    {
+      pictogram: 'park',
+      title: 'Sentier “Chemin du Chanvre”',
+      text:
+        'A marked 8 km footpath, about 2h30 on foot, past the foulon — the old hemp mill that gives the walk its name. The Randonneurs du Chemin du Chanvre repainted the waymarkers with the commune in October, and a guided walk is on the What’s on list each spring.',
+      links: [
+        { label: 'the Randonneurs and the other associations', page: 'associations' as const },
+        { label: 'the guided walk (10 May)', page: 'home' as const },
+      ],
+    },
+  ] as { pictogram: string; title: string; text: string; links?: { label: string; page: 'associations' | 'home' }[] }[],
+  landscape: {
+    title: 'Stones and landscape',
+    paragraphs: [
+      'On the next ridge, in the neighbouring commune of Crocq, the Tours de Crocq are the vestiges of the twelfth-century château fort that watched over the plateau. Crocq is two to three kilometres away, and the view from the tower base takes in the whole commune.',
+      'Closer to hand, the drailles and coudercs — the dry-stone walls of the plateau — edge the lanes and fold the grazing. They are rebuilt by hand with the stones of the wall itself, the same craft as the autumn work on Rue du Muret.',
+    ],
+    link: { label: 'the wall repairs on Rue du Muret', page: 'news-article' as const },
+  },
+  environment: {
+    title: 'Woods and environment',
+    /** One row per topic. Firewood keeps the permit pictogram; the woods take forest. */
+    items: [
+      {
+        pictogram: 'forest',
+        title: 'Woodland and grazing',
+        text:
+          'Thirty-eight per cent of the commune is woodland and forty-eight per cent permanent grassland; five people work in the woods. The communal woods sit on the plateau, at the edge of the Parc naturel régional de Millevaches en Limousin.',
+      },
+      {
+        pictogram: 'permit',
+        title: 'Firewood lots',
+        text:
+          'One lot per household each winter, cut in the communal woods; requests close on 15 January. Requests are taken at the counter — the Permit Journey pattern shows how an online request would look.',
+        link: { label: 'how an online request would look (demonstration)', permit: true },
+      },
+    ] as { pictogram: string; title: string; text: string; link?: { label: string; permit: boolean } }[],
+  },
+};
+
+export const heritageOutro = {
+  title: 'Care of the paths and walls',
+  text:
+    'Report a fallen waymarker, a broken stile or a slumped wall to the town hall. The Randonneurs walk the footpath once a month and tell us what needs doing.',
+  action: 'Report a problem',
 };
 
 // ---------------------------------------------------------------------------

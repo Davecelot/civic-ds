@@ -24,6 +24,8 @@ import {
   errorPages,
   events,
   franceServices,
+  heritage,
+  heritageOutro,
   hours,
   localLife,
   mayor,
@@ -58,6 +60,7 @@ export type ShowcasePage =
   | 'mairie'
   | 'portal'
   | 'associations'
+  | 'heritage'
   | 'contact'
   | 'accessibility'
   | 'search'
@@ -98,6 +101,7 @@ const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'mairie', title: 'Town hall and contacts' },
   { id: 'portal', title: 'E-services portal', nav: 'Portal' },
   { id: 'associations', title: 'Associations' },
+  { id: 'heritage', title: 'Heritage and environment' },
   { id: 'contact', title: 'Contact the town hall', nav: 'Contact' },
   { id: 'accessibility', title: 'Accessibility statement' },
   { id: 'search', title: 'Search results' },
@@ -839,6 +843,54 @@ ${pageHead(c, 'Associations', 'The clubs and committees that run village life, w
   </civic-alert>
 </div>`;
 
+const heritagePage = (c: Ctx) => `
+${pageHead(c, 'Heritage and environment', heritage.lead)}
+<div class="ms-wrap ms-stack">
+  <civic-alert>
+    <civic-alert-title>${heritage.demo.title}</civic-alert-title>
+    <civic-alert-description>${heritage.demo.text}</civic-alert-description>
+  </civic-alert>
+  <section class="ms-section" aria-labelledby="ms-heritage-see">
+    <civic-typography kind="h2" id="ms-heritage-see">What to see</civic-typography>
+    <civic-item-group>
+      ${heritage.sites
+        .map(
+          (s) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/${s.pictogram}" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${s.title}</civic-item-title><civic-item-description>${s.text}</civic-item-description>${s.links ? `<span class="ms-meta">${s.links.map((l) => `<a href="${href(c, l.page)}">${l.label}</a>`).join(' · ')}</span>` : ''}</civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-heritage-landscape">
+    <civic-typography kind="h2" id="ms-heritage-landscape">${heritage.landscape.title}</civic-typography>
+    <civic-typography kind="p">${heritage.landscape.paragraphs[0]}</civic-typography>
+    <civic-typography kind="p">${heritage.landscape.paragraphs[1].replace(
+      'the autumn work on Rue du Muret',
+      `the autumn work on <a href="${href(c, heritage.landscape.link.page)}">Rue du Muret</a>`,
+    )}</civic-typography>
+  </section>
+  <section class="ms-section" aria-labelledby="ms-heritage-woods">
+    <civic-typography kind="h2" id="ms-heritage-woods">${heritage.environment.title}</civic-typography>
+    <civic-item-group>
+      ${heritage.environment.items
+        .map(
+          (e) => `<civic-item>
+        <civic-item-media><civic-illustration asset="pictogram/${e.pictogram}" size="small"></civic-illustration></civic-item-media>
+        <civic-item-content><civic-item-title>${e.title}</civic-item-title><civic-item-description>${e.text}</civic-item-description>${e.link ? `<span class="ms-meta"><a href="${e.link.permit ? c.permitHref : ''}">${e.link.label}</a></span>` : ''}</civic-item-content>
+      </civic-item>`,
+        )
+        .join('<civic-item-separator></civic-item-separator>')}
+    </civic-item-group>
+  </section>
+  <civic-alert>
+    <civic-alert-title>${heritageOutro.title}</civic-alert-title>
+    <civic-alert-description>${heritageOutro.text}</civic-alert-description>
+    <civic-alert-action><civic-button size="small" variant="tertiary" href="${href(c, 'contact')}">${heritageOutro.action}</civic-button></civic-alert-action>
+  </civic-alert>
+</div>`;
+
 const contact = (c: Ctx) => `
 ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, or come to the counter. We reply to messages within five working days.')}
 <div class="ms-wrap ms-split">
@@ -947,6 +999,7 @@ const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   mairie: mairiePage,
   portal: portalPage,
   associations: associationsPage,
+  heritage: heritagePage,
   contact,
   accessibility,
   search,
@@ -1006,7 +1059,7 @@ const meta: Meta = {
       story: { inline: false, iframeHeight: 900 },
       description: {
         component:
-          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home with a seasonal weather-alert banner, services, news, an article, council, official notices and documents, the civil registry, waste and recycling, town hall contacts, a static e-services portal (sign-in demonstration with a FranceConnect-style aside and a failed-sign-in state), an associations directory, contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
+          'A complete fictional municipal website for the Saint-Oradoux demonstration brand: home with a seasonal weather-alert banner, services, news, an article, council, official notices and documents, the civil registry, waste and recycling, town hall contacts, a static e-services portal (sign-in demonstration with a FranceConnect-style aside and a failed-sign-in state), an associations directory, a heritage and environment page (the parish church, the Chemin du Chanvre footpath, the dry-stone landscape and the communal woods), contact and an accessibility statement, under one header and footer. Composed from existing Civic DS components and semantic tokens only. The same markup is published on the docs site at /showcase/ (SB-0132).',
       },
     },
   },
@@ -1026,6 +1079,7 @@ export const Waste: Story = { name: 'Waste and recycling', render: () => renderS
 export const Mairie: Story = { name: 'Town hall and contacts', render: () => renderShowcasePage('mairie') };
 export const Portal: Story = { name: 'E-services portal (sign in)', render: () => renderShowcasePage('portal') };
 export const Associations: Story = { render: () => renderShowcasePage('associations') };
+export const Heritage: Story = { name: 'Heritage and environment', render: () => renderShowcasePage('heritage') };
 export const Contact: Story = { render: () => renderShowcasePage('contact') };
 export const Accessibility: Story = { render: () => renderShowcasePage('accessibility') };
 export const Search: Story = { name: 'Search (no results)', render: () => renderShowcasePage('search') };

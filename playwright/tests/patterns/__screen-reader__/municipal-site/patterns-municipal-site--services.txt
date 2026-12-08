@@ -43,6 +43,9 @@
         - link "Associations and clubs"
         - text "The comité des fêtes, the chasse, the parents d’élèves and the others."
       - listitem [level=1]
+        - link "Heritage and environment"
+        - text "The parish church, the marked footpath, the dry-stone walls and the communal woods."
+      - listitem [level=1]
         - link "Nearby services"
         - text "Shops, schools and services in the neighbouring towns."
       - listitem [level=1]
@@ -77,8 +80,6 @@
         - link "Report a problem on a road or path Tell us where it is; add a photo if you can. Online"
       - listitem [level=1]
         - link "Water supply and meter readings Report a leak, give a meter reading, pay your bill. The network is run by the water syndicate, SIAEPA de la région de Crocq. Online By phone"
-      - listitem [level=1]
-        - link "Firewood from the communal woods One lot per household each winter. At the counter"
   - region "Waste and recycling"
     - heading "Waste and recycling" [level=2]
     - list
@@ -109,6 +110,13 @@
         - link "Find a local association The comité des fêtes, the chasse, the parents d’élèves and the others: contacts and meeting times. Information"
       - listitem [level=1]
         - link "Book the village hall for your association Meetings, loto evenings and the annual repas. Online At the counter"
+  - region "Heritage and environment"
+    - heading "Heritage and environment" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Heritage and environment of the commune The parish church, the Chemin du Chanvre, the dry-stone walls and the communal woods. Information"
+      - listitem [level=1]
+        - link "Firewood from the communal woods One lot per household each winter; requests close on 15 January. At the counter"
   - region "Nearby services"
     - heading "Nearby services" [level=2]
     - list

@@ -15,6 +15,7 @@ const PAGES = [
   'mairie',
   'portal',
   'associations',
+  'heritage',
   'contact',
   'accessibility',
   'search',
@@ -69,7 +70,7 @@ test.describe('Municipal site pattern', () => {
 
   test('home and contact reflow at 320px without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const name of ['home', 'contact', 'portal', 'associations']) {
+    for (const name of ['home', 'contact', 'portal', 'associations', 'heritage']) {
       await gotoPattern(page, id(name), first(name));
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -153,6 +154,25 @@ test.describe('Municipal site pattern', () => {
       await expect(item.locator('a civic-illustration')).toHaveCount(0);
     }
     await expect(page.locator('main .ms-stack > civic-typography').first()).toContainText('fictional person');
+  });
+
+  test('the heritage page shows its sites and woods, with pictograms outside its links', async ({ page }) => {
+    await gotoPattern(page, id('heritage'), 'civic-typography');
+    const sites = page.locator('section[aria-labelledby="ms-heritage-see"] civic-item');
+    expect(await sites.count()).toBe(2);
+    await expect(sites.first().locator('civic-item-title')).toContainText('Église Saint-Oradour');
+    await expect(sites.first().locator('civic-illustration[asset="pictogram/church"]')).toHaveCount(1);
+    await expect(sites.nth(1)).toContainText('Randonneurs du Chemin du Chanvre');
+    const woods = page.locator('section[aria-labelledby="ms-heritage-woods"] civic-item');
+    expect(await woods.count()).toBe(2);
+    await expect(woods.first().locator('civic-illustration[asset="pictogram/forest"]')).toHaveCount(1);
+    await expect(woods.nth(1).locator('civic-illustration[asset="pictogram/permit"]')).toHaveCount(1);
+    await expect(woods.first()).toContainText('Thirty-eight per cent');
+    await expect(woods.nth(1)).toContainText('15 January');
+    for (const item of [...(await sites.all()), ...(await woods.all())]) {
+      await expect(item.locator('a civic-illustration')).toHaveCount(0);
+    }
+    await expect(page.locator('civic-alert').first()).toContainText('invented for the demonstration');
   });
 
   test('the mairie page lists who to contact for what and reuses the nearby services', async ({ page }) => {

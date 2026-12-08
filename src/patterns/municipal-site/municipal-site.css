@@ -895,7 +895,9 @@
 .ms-error a,
 .ms-empty a,
 .ms-site civic-alert-description a,
-.ms-site civic-error-summary a {
+.ms-site civic-error-summary a,
+.ms-site civic-item-content a,
+.ms-site civic-typography a {
   color: var(--civic-color-primary);
   text-underline-offset: var(--civic-space-text-underline-offset);
 }

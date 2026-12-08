@@ -9,6 +9,7 @@ carried-by: triage
 carried-reason: Editorial aiHints use-case registration only: register two already-shipped kit usages (spot/news-placeholder on photo-less news cards, spot/not-found on 404) and correct the directory use-case size medium->small to match the shipped kit; no props, events, states or status changes.
 carried-on: 2026-12-08
 carried-diff: sha256:0896c46fbe6b08c5e603a925421636f1ba08277a842438b9fb1e88c256f9199b
+confirmed-by: Diego (Civic DS owner, instructed in session)
 ---
 
 # Plan: Illustration (planning gate)
