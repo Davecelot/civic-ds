@@ -1,0 +1,78 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Waymarkers renewed on the Chemin du Chanvre" [disabled]
+  - text "Works"
+  - time
+    - text "2 October 2026"
+  - heading "Waymarkers renewed on the Chemin du Chanvre" [level=1]
+  - paragraph
+    - text "The 8 km footpath has new painted markers and a repainted board at the foulon, the old hemp mill that gives the walk its name."
+  - article
+    - figure
+      - image "A low dry-stone wall of rough grey granite blocks along a grassy path, half covered by shrubs."
+      - Figcaption
+        - text "The drailles edge the lanes; the waymarkers follow them for eight kilometres."
+        - paragraph
+          - text "Photo: Alan Mattingly, CC0, via Wikimedia Commons"
+    - heading "Eight kilometres repainted" [level=2]
+    - paragraph
+      - text "The waymarkers of the Chemin du Chanvre have been repainted, and the information board at the foulon — the old hemp mill that gives the walk its name — has been redone. The work was done with the Randonneurs du Chemin du Chanvre over two mornings in October."
+    - paragraph
+      - text "The markers follow the drailles, the dry-stone walls that fold the grazing, and cross two stiles that were checked and re-nailed at the same time."
+    - heading "Walk it yourself" [level=2]
+    - paragraph
+      - text "The path makes a loop of about 8 km, or two and a half hours at an easy pace, from the town hall car park. In wet weather the hollow way past the foulon holds water; boots are a good idea."
+    - paragraph
+      - text "A guided walk is on the What’s on list each spring. If you find a fallen marker or a broken stile, tell the town hall and the Randonneurs will pick it up on their next round."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the footpath, the church and the dry-stone landscape"
+        - listitem [level=1]
+          - link "the Randonneurs and the other associations"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

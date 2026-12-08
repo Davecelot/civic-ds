@@ -1,0 +1,78 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Firewood permits for the communal woods" [disabled]
+  - text "Environment"
+  - time
+    - text "7 November 2026"
+  - heading "Firewood permits for the communal woods" [level=1]
+  - paragraph
+    - text "Residents can ask for one lot per household. Requests close on 15 January."
+  - article
+    - figure
+      - image "Open upland pasture under a wide blue sky, with heather in the foreground and a low line of trees on the horizon."
+      - Figcaption
+        - text "The communal woods sit on the plateau, at the edge of the Parc naturel régional de Millevaches."
+        - paragraph
+          - text "Photo: L'Agent 007, CC0, via Wikimedia Commons"
+    - heading "One lot per household" [level=2]
+    - paragraph
+      - text "Residents may ask for one lot of firewood per household from the communal woods, cut this autumn and stacked at the forest track. The wood is a mix of oak and beech, sold by the stere at the rate the council sets each year."
+    - paragraph
+      - text "Requests are taken at the town hall counter until 15 January. Bring a proof of address; the lots are attributed in order of request, and the remaining wood is kept for the following winter."
+    - heading "Collecting your lot" [level=2]
+    - paragraph
+      - text "You collect the wood yourself, or arrange with a neighbour who has a trailer. The track is gated; the town hall gives the key against a deposit when your lot is attributed."
+    - paragraph
+      - text "The rules are the same as every year: no cutting outside the marked plots, and no fire on the site. The woods plan is revisited at the council meeting of 27 January 2027."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the woods and the environment of the commune"
+        - listitem [level=1]
+          - link "opening hours and how to reach us"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

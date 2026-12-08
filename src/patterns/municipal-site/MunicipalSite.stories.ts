@@ -299,7 +299,7 @@ const success = (c: Ctx, level: Level, arrive = true) => `
   </div>
 </div>
 <div class="ms-confirm__next">
-  ${h(Math.min(level + 1, 4) as Level, 'ms-h2', confirmationCopy.nextTitle)}
+  ${`<civic-typography kind="h${Math.min(level + 1, 4)}">${confirmationCopy.nextTitle}</civic-typography>`}
   <p>${confirmationCopy.copySent}</p>
   <p>${confirmationCopy.urgentBefore} <a href="${href(c, 'contact')}">${confirmationCopy.urgentLink}</a> ${confirmationCopy.urgentAfter}</p>
   <p><civic-button variant="secondary" href="${href(c, 'home')}">${confirmationCopy.backHome}</civic-button></p>
@@ -386,7 +386,7 @@ ${alertBar(c)}
 
 <section class="ms-wrap ms-section" aria-labelledby="ms-tasks-title">
   <div class="ms-section__head">
-    <h2 id="ms-tasks-title" class="ms-h2">Popular tasks</h2>
+    <civic-typography kind="h2" id="ms-tasks-title">Popular tasks</civic-typography>
     <a class="ms-more" href="${href(c, 'services')}">All services ${icons.arrow}</a>
   </div>
   <ul class="ms-tasks">
@@ -397,7 +397,7 @@ ${alertBar(c)}
 <div class="ms-wrap ms-split">
   <section class="ms-section" aria-labelledby="ms-news-title">
     <div class="ms-section__head">
-      <h2 id="ms-news-title" class="ms-h2">News</h2>
+      <civic-typography kind="h2" id="ms-news-title">News</civic-typography>
       <a class="ms-more" href="${href(c, 'news')}">All news ${icons.arrow}</a>
     </div>
     <ul class="ms-news">
@@ -414,14 +414,14 @@ ${alertBar(c)}
     </ul>
   </section>
   <aside class="ms-section ms-aside" aria-labelledby="ms-hours-title">
-    <h2 id="ms-hours-title" class="ms-h2">Visit us</h2>
+    <civic-typography kind="h2" id="ms-hours-title">Visit us</civic-typography>
     ${hoursCard()}
   </aside>
 </div>
 
 <section class="ms-wrap ms-section" aria-labelledby="ms-events-title">
   <div class="ms-section__head">
-    <h2 id="ms-events-title" class="ms-h2">What’s on</h2>
+    <civic-typography kind="h2" id="ms-events-title">What’s on</civic-typography>
   </div>
   <civic-item-group class="ms-events">
     ${events
@@ -439,7 +439,7 @@ ${alertBar(c)}
 const services = (c: Ctx) => `
 ${pageHead(c, 'Services', 'What you can do online, by phone or at the town hall counter.')}
 <section class="ms-wrap ms-section" aria-labelledby="ms-topics-title">
-  <h2 id="ms-topics-title" class="ms-h2">Browse by topic</h2>
+  <civic-typography kind="h2" id="ms-topics-title">Browse by topic</civic-typography>
   ${directory(c)}
 </section>
 <div class="ms-wrap">
@@ -914,7 +914,7 @@ ${pageHead(c, 'Town hall and contacts', 'Who to contact for what, opening hours,
       </civic-card>
     </section>
     <aside class="ms-section ms-aside" aria-labelledby="ms-mairie-visit">
-      <h2 id="ms-mairie-visit" class="ms-h2">Visit us</h2>
+      <civic-typography kind="h2" id="ms-mairie-visit">Visit us</civic-typography>
       <h3 class="ms-h3">Other ways to reach us</h3>
       <ul class="ms-contacts">
         <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
@@ -998,7 +998,7 @@ ${pageHead(c, 'E-services portal', portal.lead)}
     </section>
   </div>
   <aside class="ms-section ms-aside" aria-labelledby="ms-portal-new">
-    <h2 id="ms-portal-new" class="ms-h2">${portal.account.title}</h2>
+    <civic-typography kind="h2" id="ms-portal-new">${portal.account.title}</civic-typography>
     <civic-illustration asset="spot/first-use" size="small"></civic-illustration>
     <civic-typography kind="p">${portal.account.text}</civic-typography>
     <p><civic-button variant="secondary">${portal.account.button}</civic-button></p>
@@ -1127,7 +1127,7 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
     </form>
   </section>
   <aside class="ms-section ms-aside" aria-labelledby="ms-contact-visit">
-    <h2 id="ms-contact-visit" class="ms-h2">Other ways to reach us</h2>
+    <civic-typography kind="h2" id="ms-contact-visit">Other ways to reach us</civic-typography>
     <ul class="ms-contacts">
       <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
       <li>${icons.mail}<span><strong>Email</strong> ${CONTACT.email}</span></li>
@@ -1412,3 +1412,31 @@ export const HomeDark: Story = {
   render: () => renderShowcasePage('home'),
   globals: { theme: 'dark' },
 };
+// Dark variants of the remaining pages, matching the light exports above one for one.
+export const ServicesDark: Story = { name: 'Services (dark)', render: () => renderShowcasePage('services'), globals: { theme: 'dark' } };
+export const NewsDark: Story = { name: 'News (dark)', render: () => renderShowcasePage('news'), globals: { theme: 'dark' } };
+export const News2Dark: Story = { name: 'News (page 2) (dark)', render: () => renderShowcasePage('news-2'), globals: { theme: 'dark' } };
+export const NewsArticleDark: Story = { name: 'News article (dark)', render: () => renderShowcasePage('news-article'), globals: { theme: 'dark' } };
+export const NewsArticle2Dark: Story = { name: 'News article 2 (dark)', render: () => renderShowcasePage('news-article-2'), globals: { theme: 'dark' } };
+export const NewsArticle3Dark: Story = { name: 'News article 3 (dark)', render: () => renderShowcasePage('news-article-3'), globals: { theme: 'dark' } };
+export const NewsArticle4Dark: Story = { name: 'News article 4 (dark)', render: () => renderShowcasePage('news-article-4'), globals: { theme: 'dark' } };
+export const NewsArticle5Dark: Story = { name: 'News article 5 (dark)', render: () => renderShowcasePage('news-article-5'), globals: { theme: 'dark' } };
+export const NewsArticle6Dark: Story = { name: 'News article 6 (dark)', render: () => renderShowcasePage('news-article-6'), globals: { theme: 'dark' } };
+export const NewsArticle7Dark: Story = { name: 'News article 7 (dark)', render: () => renderShowcasePage('news-article-7'), globals: { theme: 'dark' } };
+export const NewsArticle8Dark: Story = { name: 'News article 8 (dark)', render: () => renderShowcasePage('news-article-8'), globals: { theme: 'dark' } };
+export const NewsArticle9Dark: Story = { name: 'News article 9 (dark)', render: () => renderShowcasePage('news-article-9'), globals: { theme: 'dark' } };
+export const NewsArticle10Dark: Story = { name: 'News article 10 (dark)', render: () => renderShowcasePage('news-article-10'), globals: { theme: 'dark' } };
+export const CouncilDark: Story = { name: 'Council and meetings (dark)', render: () => renderShowcasePage('council'), globals: { theme: 'dark' } };
+export const DocumentsDark: Story = { name: 'Official notices and documents (dark)', render: () => renderShowcasePage('documents'), globals: { theme: 'dark' } };
+export const CivilDark: Story = { name: 'Civil registry (état civil) (dark)', render: () => renderShowcasePage('civil'), globals: { theme: 'dark' } };
+export const WasteDark: Story = { name: 'Waste and recycling (dark)', render: () => renderShowcasePage('waste'), globals: { theme: 'dark' } };
+export const MairieDark: Story = { name: 'Town hall and contacts (dark)', render: () => renderShowcasePage('mairie'), globals: { theme: 'dark' } };
+export const PortalDark: Story = { name: 'E-services portal (sign in) (dark)', render: () => renderShowcasePage('portal'), globals: { theme: 'dark' } };
+export const AssociationsDark: Story = { name: 'Associations (dark)', render: () => renderShowcasePage('associations'), globals: { theme: 'dark' } };
+export const HeritageDark: Story = { name: 'Heritage and environment (dark)', render: () => renderShowcasePage('heritage'), globals: { theme: 'dark' } };
+export const ContactDark: Story = { name: 'Contact (dark)', render: () => renderShowcasePage('contact'), globals: { theme: 'dark' } };
+export const AccessibilityDark: Story = { name: 'Accessibility statement (dark)', render: () => renderShowcasePage('accessibility'), globals: { theme: 'dark' } };
+export const SearchDark: Story = { name: 'Search (no results) (dark)', render: () => renderShowcasePage('search'), globals: { theme: 'dark' } };
+export const ConfirmationDark: Story = { name: 'Message sent (dark)', render: () => renderShowcasePage('confirmation'), globals: { theme: 'dark' } };
+export const NotFoundDark: Story = { name: 'Not found (404) (dark)', render: () => renderShowcasePage('not-found'), globals: { theme: 'dark' } };
+export const ServerErrorDark: Story = { name: 'Server error (500) (dark)', render: () => renderShowcasePage('server-error'), globals: { theme: 'dark' } };

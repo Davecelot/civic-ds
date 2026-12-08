@@ -1,0 +1,60 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Search results" [disabled]
+  - heading "Search results" [level=1]
+  - paragraph
+    - text "Search every page of the town hall website."
+  - search "Site"
+    - text "Search the site"
+    - searchbox "Search the site" value "sheep shearing"
+    - paragraph [live=polite]
+    - link "Search"
+  - text "Demonstration: this search does not index the site, so it always shows the empty state."
+  - text "No pages match “sheep shearing”"
+  - text "Check the spelling, or try a shorter word such as “sheep”. You can also"
+  - link "browse all services"
+  - text "."
+  - link "Ask the town hall"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

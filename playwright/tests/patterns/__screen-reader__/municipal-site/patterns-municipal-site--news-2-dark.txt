@@ -1,0 +1,101 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News — page 2" [disabled]
+  - heading "News — page 2" [level=1]
+  - paragraph
+    - text "Older news from the commune. The newest items are on the first page."
+  - list
+    - listitem [level=1]
+      - text "Winter"
+      - time
+        - text "30 October 2026"
+      - heading "Winter plan: gritting the high lanes" [level=2]
+        - link "Winter plan: gritting the high lanes"
+      - text "Above 700 m the first frosts arrive early. Salt and grit are stacked at the three high hamlets, and the snow-clearing contractor is on call from mid-November."
+    - listitem [level=1]
+      - text "Planning"
+      - time
+        - text "21 October 2026"
+      - heading "Have your say on the intercommunal plan" [level=2]
+        - link "Have your say on the intercommunal plan"
+      - text "The communauté de communes is drawing up a plan for housing, shops and building land across the area. Permanences are held at the town hall on the first Wednesday of each month."
+    - listitem [level=1]
+      - text "Community"
+      - time
+        - text "12 October 2026"
+      - heading "Autumn loto raises funds for school transport" [level=2]
+        - link "Autumn loto raises funds for school transport"
+      - text "The parents’ association filled the village hall for its annual loto. The takings go towards the school bus to Crocq."
+    - listitem [level=1]
+      - text "Works"
+      - time
+        - text "2 October 2026"
+      - heading "Waymarkers renewed on the Chemin du Chanvre" [level=2]
+        - link "Waymarkers renewed on the Chemin du Chanvre"
+      - text "The 8 km footpath has new painted markers and a repainted board at the foulon, the old hemp mill that gives the walk its name."
+    - listitem [level=1]
+      - text "Community"
+      - time
+        - text "24 September 2026"
+      - heading "The new population figure is in" [level=2]
+        - link "The new population figure is in"
+      - text "The commune counts 109 inhabitants this year, a handful fewer than last. The mayor writes about what a small number means for the school and the budget in the News section."
+    - listitem [level=1]
+      - text "Community"
+      - time
+        - text "17 September 2026"
+      - heading "The book cupboard opens on Saturday mornings" [level=2]
+        - link "The book cupboard opens on Saturday mornings"
+      - text "The small shelf of the intercommunal médiathèque, at the back of the village hall, now opens every Saturday from 10:00 to 12:00."
+  - navigation "News pages"
+    - list
+      - listitem [level=1]
+        - link "Go to previous page"
+          - text "Previous"
+      - listitem [level=1]
+        - link "1"
+      - listitem [level=1]
+        - link "2" [current=page]
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

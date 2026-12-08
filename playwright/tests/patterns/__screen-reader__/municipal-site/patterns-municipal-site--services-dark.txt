@@ -1,0 +1,112 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services" [current=page]
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Services" [disabled]
+  - heading "Services" [level=1]
+  - paragraph
+    - text "What you can do online, by phone or at the town hall counter."
+  - region "Browse by topic"
+    - heading "Browse by topic" [level=2]
+    - list
+      - listitem [level=1]
+        - link "Planning and housing"
+        - text "Permits, certificates and what you may build."
+      - listitem [level=1]
+        - link "Roads and water"
+        - text "Report a problem on a road, water meters and bills."
+      - listitem [level=1]
+        - link "Waste and recycling"
+        - text "Bin days, the nearest déchèteries and how to throw away less."
+      - listitem [level=1]
+        - link "Family, school and community"
+        - text "Canteen, the village hall and the electoral roll."
+      - listitem [level=1]
+        - link "Associations and clubs"
+        - text "The comité des fêtes, the chasse, the parents d’élèves and the others."
+      - listitem [level=1]
+        - link "Heritage and environment"
+        - text "The parish church, the marked footpath, the dry-stone walls and the communal woods."
+      - listitem [level=1]
+        - link "Nearby services"
+        - text "Shops, schools and services in the neighbouring towns."
+      - listitem [level=1]
+        - link "Documents and notices"
+        - text "Budget, minutes, arrêtés and the bulletin municipal."
+      - listitem [level=1]
+        - link "Pay a bill"
+        - text "Water, canteen and village hall invoices."
+      - listitem [level=1]
+        - link "Book an appointment"
+        - text "See someone at the counter without waiting."
+      - listitem [level=1]
+        - link "Town hall and contacts"
+        - text "Who to contact for what, hours and where to go next."
+      - listitem [level=1]
+        - link "Access to the town hall"
+        - text "Step-free entry, hearing loop and help on arrival."
+  - alert [live=assertive]
+    - text "Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)"
+    - text "This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall."
+  - status [live=polite]
+    - text "Building permits, step by step"
+    - text "The permit service is shown in full in the Permit Journey pattern: eligibility, application, payment and confirmation."
+  - region "Services by category"
+    - heading "Services by category" [level=2]
+    - tablist "Service categories" [orientation=vertical]
+      - tab "Planning and housing" [selected]
+      - tab "Roads and water"
+      - tab "Waste and recycling"
+      - tab "Documents and notices"
+      - tab "Family, school and community"
+      - tab "Associations and clubs"
+      - tab "Heritage and environment"
+      - tab "Nearby services"
+    - tabpanel "Planning and housing"
+      - heading "Planning and housing" [level=3]
+      - list
+        - listitem [level=1]
+          - link "Apply for a building permit Garden sheds, extensions, terraces and fences. Online"
+        - listitem [level=1]
+          - link "Ask for a certificate of urbanism Find out what can be built on a plot before you buy. Online At the counter"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

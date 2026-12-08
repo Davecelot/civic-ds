@@ -1,0 +1,90 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Rue du Muret reopens after wall repairs" [disabled]
+  - text "Works"
+  - time
+    - text "2 December 2026"
+  - heading "Rue du Muret reopens after wall repairs" [level=1]
+  - paragraph
+    - text "The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions."
+  - article
+    - figure
+      - image "A stonemason's hands holding a hammer and chisel against a pale stone block on a wooden workbench, with brushes beside it."
+      - Figcaption
+        - text "Every stone is shaped and placed by hand."
+        - paragraph
+          - text "Photo: IanVG, CC0, via Wikimedia Commons"
+    - heading "What was done" [level=2]
+    - paragraph
+      - text "Thirty metres of the wall along Rue du Muret had slumped onto the lane after the autumn storms. Over four weeks a local mason rebuilt it in the traditional way, without mortar, reusing the original granite."
+    - paragraph
+      - text "The lane was closed to traffic during the work. Residents of the three houses beyond the wall kept access on foot at all times."
+    - blockquote
+      - text "“Every stone went back where the plateau put it. It should stand for another hundred years.”"
+    - heading "What happens next" [level=2]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Speed is limited to 30 km/h on the lane until the verges have settled, about two months."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The council will survey the other walls on communal land in the spring."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Tell us about a damaged wall by using the road problem form."
+    - status [live=polite]
+      - text "See a problem on a road or wall?"
+      - text "Report it online and say where it is. We reply within five working days."
+      - link "Report a problem"
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the woods and the dry-stone landscape"
+        - listitem [level=1]
+          - link "official notices and documents"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

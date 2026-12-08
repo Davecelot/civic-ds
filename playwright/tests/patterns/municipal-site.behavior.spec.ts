@@ -239,7 +239,8 @@ test.describe('Municipal site pattern', () => {
     for (const section of await sections.all()) {
       const id = (await section.getAttribute('id'))!;
       // The tabs block's own heading is not a category the directory points at.
-      if (id === 'ms-categories-title') continue;
+      // Nor is the "Browse by topic" section head above the directory itself.
+      if (id === 'ms-categories-title' || id === 'ms-topics-title') continue;
       await expect(page.locator(`.ms-directory__item a[href="#${id}"]`)).toHaveText((await section.textContent())!.trim());
     }
   });

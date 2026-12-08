@@ -1,0 +1,155 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Town hall and contacts" [disabled]
+  - heading "Town hall and contacts" [level=1]
+  - paragraph
+    - text "Who to contact for what, opening hours, and how to reach the services next door."
+  - navigation "Town hall practical information"
+    - strong
+      - text "Town hall of Saint-Oradoux"
+    - paragraph
+      - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+      - text "Phone 05 55 67 43 67"
+    - text "Monday"
+    - text "9:00–17:00"
+    - text "Tuesday"
+    - text "Closed"
+    - text "Wednesday"
+    - text "9:00–13:00"
+    - text "Thursday"
+    - text "9:00–12:30"
+    - text "Friday"
+    - text "9:00–12:30 and 14:00–17:00"
+    - group "Practical information"
+      - list
+        - listitem [level=1]
+          - link "Town hall and contacts" [current=page]
+        - listitem [level=1]
+          - link "Civil registry (état civil)"
+        - listitem [level=1]
+          - link "Waste and recycling"
+        - listitem [level=1]
+          - link "Official notices and documents"
+        - listitem [level=1]
+          - link "Accessibility statement"
+    - group "Online"
+      - list
+        - listitem [level=1]
+          - link "E-services portal"
+        - listitem [level=1]
+          - link "All services"
+    - text "The office is closed on public holidays."
+  - region "Who to contact for what"
+    - heading "Who to contact for what" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Civil status (état civil)"
+        - text "Birth, marriage and death certificates, recognitions, name changes. At the counter or by email; copies are free and issued the same day on request."
+      - listitem [level=1]
+        - text "Planning (urbanisme)"
+        - text "Building permits and certificates of urbanism. The plan is the intercommunal PLUI, so forms start at the town hall and are handled with the communauté de communes; a permanence is held here on the first Wednesday of each month."
+      - listitem [level=1]
+        - text "Elections"
+        - text "Registering on the electoral roll, proxy forms, polling cards. Before 31 December for the next year, or within the deadlines for a move. Bring photo ID."
+      - listitem [level=1]
+        - text "Cemetery"
+        - text "Concessions, renewals, burial and ashes arrangements. At the counter; the cemetery is at the edge of Le Bourg, on the Crocq road."
+      - listitem [level=1]
+        - text "Council registers"
+        - text "Reading the deliberations and the communal accounts. Minutes are posted on the board outside the town hall within eight days and kept at the counter on request."
+  - status [live=polite]
+    - text "France Services"
+    - text "Most state paperwork — CAF, carnet de conduite, impôts, retirement — can be done with help at a France Services desk. In a demonstration site this line would point to the nearest desk; from here it is the one at Crocq, in the community hall on the market square, open two days a week, and the travelling bus that stops at Auzances."
+    - link "Ask the town hall"
+    - text "where to start."
+  - region "The mayor"
+    - heading "The mayor" [level=2]
+    - text "Camille Exemple, Mayor"
+    - text "“Come to the counter on a Wednesday morning, or write to the town hall — at our size, everyone gets an answer.”"
+    - paragraph
+      - text "The mayor holds a permanence on Wednesday mornings, 9:00–13:00, or by appointment."
+    - link "Write to the town hall"
+  - complementary "Visit us"
+    - heading "Visit us" [level=2]
+    - heading "Other ways to reach us" [level=3]
+    - list
+      - listitem [level=1]
+        - strong
+          - text "Phone"
+        - text "05 55 67 43 67, during opening hours"
+      - listitem [level=1]
+        - strong
+          - text "Email"
+        - text "mairie@saint-oradoux-pres-crocq.example"
+      - listitem [level=1]
+        - strong
+          - text "Address"
+        - text "Town hall, 2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - heading "Getting there, and services next door" [level=3]
+    - paragraph
+      - strong
+        - text "Crocq"
+      - text "(2–3 km, the nearest town): Gendarmerie and bureau de poste · École élémentaire and collège Jacques Grancher · Weekly market on Thursday mornings · Intercommunal library (médiathèque) · Office de tourisme — Crocq is a “pays moutardier”, home of the moutarde de Crocq"
+    - paragraph
+      - strong
+        - text "Giat, Moutier-Rozeille and Auzances"
+      - text "(10, 15 and 19 km): The three nearest déchèteries (recycling centres)"
+    - paragraph
+      - strong
+        - text "Aubusson"
+      - text "(18 km): Sous-préfecture · Centre hospitalier"
+    - paragraph
+      - strong
+        - text "Auzances"
+      - text "(21 km): Weekly market on Tuesday mornings"
+    - paragraph
+      - strong
+        - text "Guéret"
+      - text "(40–50 km): Préfecture of the Creuse"
+    - paragraph
+      - strong
+        - text "Ussel"
+      - text "(36 km): Service des impôts for the area"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

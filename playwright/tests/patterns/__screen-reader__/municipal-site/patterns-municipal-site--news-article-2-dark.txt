@@ -1,0 +1,72 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Winter market moves indoors" [disabled]
+  - text "Community"
+  - time
+    - text "26 November 2026"
+  - heading "Winter market moves indoors" [level=1]
+  - paragraph
+    - text "From December the Saturday market runs in the village hall, 9:00 to 12:30."
+  - article
+    - heading "From the hall this winter" [level=2]
+    - paragraph
+      - text "The Saturday market moves into the village hall from December, 9:00 to 12:30. The usual stallholders keep their places: bread, cheese, vegetables, and the wool stall that appears when the weather allows it."
+    - paragraph
+      - text "The hall is warm and dry, and there is room to stop and talk — which, the comité des fêtes admits, is half of what a village market is for."
+    - heading "What does not change" [level=2]
+    - paragraph
+      - text "Prices, producers and the day do not change: it is still Saturday morning. The outdoor market returns in spring, once the square has dried out."
+    - paragraph
+      - text "If you sell at the market and have not confirmed a place for the winter, contact the comité des fêtes through the town hall."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the comité des fêtes and the other associations"
+        - listitem [level=1]
+          - link "booking the village hall"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

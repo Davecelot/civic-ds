@@ -293,16 +293,10 @@
   gap: var(--civic-space-stack-sm) var(--civic-space-stack-lg);
 }
 
-.ms-h2,
 .ms-h3 {
   margin: 0;
   font-weight: var(--civic-font-weight-heading);
   letter-spacing: var(--civic-font-letter-spacing-heading);
-}
-
-.ms-h2 {
-  font-size: var(--civic-font-size-heading-3);
-  line-height: var(--civic-font-line-height-heading-3);
 }
 
 .ms-h3 {

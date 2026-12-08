@@ -1,0 +1,86 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Heritage and environment" [disabled]
+  - heading "Heritage and environment" [level=1]
+  - paragraph
+    - text "The parish church, a marked footpath, dry-stone walls and the communal woods: what the commune looks after, and what you can visit."
+  - status [live=polite]
+    - text "Real places, invented details"
+    - text "Saint-Oradoux-près-Crocq, Crocq and the Parc naturel régional de Millevaches en Limousin are real, and the figures below are the commune’s own. The people, dates and arrangements on this page are invented for the demonstration, as everywhere on this site."
+  - region "What to see"
+    - heading "What to see" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Église Saint-Oradour"
+        - text "The parish church stands at the edge of Le Bourg. Masses and ceremonies are arranged with the parish of Crocq; the commune keeps the roof and the churchyard wall on its works list."
+      - listitem [level=1]
+        - text "Sentier “Chemin du Chanvre”"
+        - text "A marked 8 km footpath, about 2h30 on foot, past the foulon — the old hemp mill that gives the walk its name. The Randonneurs du Chemin du Chanvre repainted the waymarkers with the commune in October, and a guided walk is on the What’s on list each spring."
+        - link "the Randonneurs and the other associations"
+        - text "·"
+        - link "the guided walk (10 May)"
+  - region "Stones and landscape"
+    - heading "Stones and landscape" [level=2]
+    - paragraph
+      - text "On the next ridge, in the neighbouring commune of Crocq, the Tours de Crocq are the vestiges of the twelfth-century château fort that watched over the plateau. Crocq is two to three kilometres away, and the view from the tower base takes in the whole commune."
+    - paragraph
+      - text "Closer to hand, the drailles and coudercs — the dry-stone walls of the plateau — edge the lanes and fold the grazing. They are rebuilt by hand with the stones of the wall itself, the same craft as the autumn work on"
+      - link "Rue du Muret"
+      - text "."
+  - region "Woods and environment"
+    - heading "Woods and environment" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Woodland and grazing"
+        - text "Thirty-eight per cent of the commune is woodland and forty-eight per cent permanent grassland; five people work in the woods. The communal woods sit on the plateau, at the edge of the Parc naturel régional de Millevaches en Limousin."
+      - listitem [level=1]
+        - text "Firewood lots"
+        - text "One lot per household each winter, cut in the communal woods; requests close on 15 January. Requests are taken at the counter — the Permit Journey pattern shows how an online request would look."
+        - link "how an online request would look (demonstration)"
+  - status [live=polite]
+    - text "Care of the paths and walls"
+    - text "Report a fallen waymarker, a broken stile or a slumped wall to the town hall. The Randonneurs walk the footpath once a month and tell us what needs doing."
+    - link "Report a problem"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

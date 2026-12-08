@@ -1,0 +1,76 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Summary of the November council meeting" [disabled]
+  - text "Council"
+  - time
+    - text "18 November 2026"
+  - heading "Summary of the November council meeting" [level=1]
+  - paragraph
+    - text "Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed."
+  - article
+    - heading "The meeting of 18 November" [level=2]
+    - paragraph
+      - text "The council met on Wednesday 18 November with all eleven members present. The public session lasted about an hour and a half; the minutes will be posted on the board outside the town hall within eight days and published on the documents page."
+    - heading "What was decided" [level=2]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The snow-clearing contract was renewed with the same contractor for the next three winters, at an unchanged rate."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "A new bench will be set by the lavoir, replacing the one that rotted through; it is on the spring works list."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The budget timetable was agreed: the draft is debated in December, and the vote takes place at the meeting of 24 March 2027."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the council, its members and the next meetings"
+        - listitem [level=1]
+          - link "official notices and documents"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

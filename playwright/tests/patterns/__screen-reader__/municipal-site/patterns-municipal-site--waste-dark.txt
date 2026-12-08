@@ -1,0 +1,114 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Waste and recycling" [disabled]
+  - heading "Waste and recycling" [level=1]
+  - paragraph
+    - text "Bin days, the glass drop points, the nearest déchèteries and how to throw away less."
+  - status [live=polite]
+    - text "Waste is managed by the communauté de communes"
+    - text "Household collection and the déchèteries are organised by the Communauté de communes Marche et Combraille en Aquitaine (EPCI). The town hall passes the information on and helps you reach them."
+  - region "Collection calendar"
+    - heading "Collection calendar" [level=2]
+    - region "What goes out, on which day"
+      - table "What goes out, on which day"
+        - caption
+          - text "What goes out, on which day"
+        - rowgroup
+          - row
+            - columnheader "When"
+            - columnheader "What"
+            - columnheader "How often"
+        - rowgroup
+          - row
+            - cell "Monday"
+            - cell "Grey bin — household refuse"
+            - cell "Every week, from 5:00, Le Bourg and every hamlet"
+          - row
+            - cell "Thursday"
+            - cell "Yellow bin — packaging and paper"
+            - cell "Every other week, the same weeks as Crocq"
+          - row
+            - cell "First Monday of the month"
+            - cell "Green waste — garden clippings"
+            - cell "March to November, in the village hall car park"
+    - button "How the calendar works"
+    - heading "Glass drop points" [level=3]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Le Bourg — beside the town hall car park, next to the notice board."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Crocq — on the market square, emptied twice a week in season."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Basville — at the D982 crossroads, shared with the neighbours."
+    - paragraph
+      - text "Glass is never collected at the kerb; use the containers above, rinsed with the lids apart."
+  - region "The nearest déchèteries"
+    - heading "The nearest déchèteries" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Giat"
+        - text "about 10 km from the town hall · Wednesday 9:00–12:00 and 14:00–17:30, Saturday 9:00–12:00"
+      - listitem [level=1]
+        - text "Moutier-Rozeille"
+        - text "about 15 km from the town hall · Tuesday 9:00–12:00, Friday 14:00–17:30, Saturday 9:00–12:00"
+      - listitem [level=1]
+        - text "Auzances"
+        - text "about 19 km from the town hall · Monday to Saturday, 9:00–12:00 and 14:00–18:00"
+    - paragraph
+      - text "All three are run by the communauté de communes, not the town hall. Free for residents of the area with proof of address; bring a means of closing the trailer or the boot."
+  - region "Throw away less"
+    - heading "Throw away less" [level=2]
+    - heading "Compost what the bin never sees" [level=3]
+      - button "Compost what the bin never sees" [expanded=false]
+    - heading "Bulky items go to the déchèterie" [level=3]
+      - button "Bulky items go to the déchèterie" [expanded=false]
+    - heading "Hazardous waste has its own bay" [level=3]
+      - button "Hazardous waste has its own bay" [expanded=false]
+    - heading "Textiles go in the yellow containers" [level=3]
+      - button "Textiles go in the yellow containers" [expanded=false]
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

@@ -1,0 +1,94 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News" [disabled]
+  - heading "News" [level=1]
+  - paragraph
+    - text "Works, council decisions and life in the commune. New items appear here first."
+  - group "Filter the news"
+    - button "All" [pressed=true]
+    - button "Announcements" [pressed=false]
+    - button "Events" [pressed=false]
+  - text "Demonstration: the filter chips above are a preview. On a static page they do not change the list; a real site would filter the cards below."
+  - list
+    - listitem [level=1]
+      - text "Photo: Renhour48, CC0, via Wikimedia Commons"
+      - text "Works"
+      - time
+        - text "2 December 2026"
+      - heading "Rue du Muret reopens after wall repairs" [level=2]
+        - link "Rue du Muret reopens after wall repairs"
+      - text "The dry-stone wall along the lane has been rebuilt by hand. The road is open again in both directions."
+    - listitem [level=1]
+      - text "Community"
+      - time
+        - text "26 November 2026"
+      - heading "Winter market moves indoors" [level=2]
+        - link "Winter market moves indoors"
+      - text "From December the Saturday market runs in the village hall, 9:00 to 12:30."
+    - listitem [level=1]
+      - text "Council"
+      - time
+        - text "18 November 2026"
+      - heading "Summary of the November council meeting" [level=2]
+        - link "Summary of the November council meeting"
+      - text "Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed."
+    - listitem [level=1]
+      - text "Photo: L'Agent 007, CC0, via Wikimedia Commons"
+      - text "Environment"
+      - time
+        - text "7 November 2026"
+      - heading "Firewood permits for the communal woods" [level=2]
+        - link "Firewood permits for the communal woods"
+      - text "Residents can ask for one lot per household. Requests close on 15 January."
+  - navigation "News pages"
+    - list
+      - listitem [level=1]
+        - link "1" [current=page]
+      - listitem [level=1]
+        - link "2"
+      - listitem [level=1]
+        - link "Go to next page"
+          - text "Next"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."
