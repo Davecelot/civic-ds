@@ -22,7 +22,7 @@ Tell people something important that stays on screen: a result, a warning, an er
 | Element | Prop | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `civic-alert` | `feedback` | neutral, danger | neutral | colors and live-region role |
-| `civic-alert` | `layout` | inline, banner | inline | presentation only (Q4; proposal). inline: the card callout. banner: full-width single-row strip in the solid feedback surface; role and announcement unchanged. Origin: the municipal-site weather strip (SB-0137 dogfooding round). |
+| `civic-alert` | `layout` | inline, banner | inline | presentation only (Q4, confirmed 2026-12-08). inline: the card callout. banner: full-width single-row strip in the solid feedback surface; role and announcement unchanged. Origin: the municipal-site weather strip (SB-0137 dogfooding round). |
 | parts | none | | | content only |
 
 ## 4. Variant matrix
@@ -46,7 +46,7 @@ None interactive: an action control inside has its own states.
 ## 7. Dimensions and layout
 Inline: grid with columns icon (16px) / content / action. With no icon the first column is 0 wide and the gap disappears. Padding 12px block, 16px inline; radius `radius.surface` (10px); row gap 2px, column gap 12px. The icon sits 2px lower to align with the title's first line.
 
-Banner: one row — icon / title, description running inline after the title (column gap between them) / action at the end. Same padding-x, `banner.padding-y` (compact); no border; radius none. The description inherits the banner foreground (no muted tint: on a solid surface the muted pair may fail contrast). Below ~40em the row wraps: action drops to its own line, flush to the text edge.
+Banner: one row — icon / title, description running inline after the title (column gap between them) / action at the end. Same padding-x, `banner.padding-y` (compact); no border; radius none. The description inherits the banner foreground (no muted tint: on a solid surface the muted pair may fail contrast). The banner is an inline-size container; when the banner itself is narrower than ~40em the action drops to its own line — a container query, so a banner in a narrow column on a wide viewport wraps by its own width, not the screen. The dropped action stays flush to the text edge, indented by the icon column; the indent (`--_banner-indent`, icon size + inline gap) is the documented extension point for a host whose icon is larger than the 16px svg (for example a pictogram): set it from light DOM (SB-0140).
 
 ## 8. Typography
 14px. Title weight 500. Description 14px.
@@ -76,7 +76,7 @@ Deferred (SB-0129). The active coded-output scope does not claim a Figma realiza
 ### Web
 Complete. `src/components/alert/`: `Alert.ts` (`civic-alert`), `AlertTitle.ts`, `AlertDescription.ts`, `AlertAction.ts`; one shared `Alert.scss`. Slots `icon` and default.
 ### Coverage
-Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows; data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories). Banner (0.2.0): layout reflects and follows the attribute; banner is single-row (icon/title+description/action) with the action dropping below at ~40em and staying flush to the text edge (icon column + gap when an icon is slotted, padding edge without); the neutral banner drops the action the same way and both banners stay inside the row near the breakpoint; solid surface colors per feedback, no border, radius none; description takes the banner foreground; a banner without an icon puts the title at the padding edge; banner contrast in light and dark; role unchanged by layout; axe clean (banner stories).
+Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows; data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories). Banner (0.2.0): layout reflects and follows the attribute; banner is single-row (icon/title+description/action) with the action dropping when the banner itself is narrower than ~40em (container query on the host — a narrow column on a wide viewport wraps by its own width) and staying flush to the text edge (icon column + gap when an icon is slotted, padding edge without); the neutral banner drops the action the same way and both banners stay inside the row near the breakpoint; solid surface colors per feedback, no border, radius none; description takes the banner foreground; a banner without an icon puts the title at the padding edge; banner contrast in light and dark; role unchanged by layout; axe clean (banner stories).
 ### Known drift
 - Role by feedback (visual reference: always alert).
 - No title line-clamp, no /90 description tint (WCAG).
@@ -86,7 +86,7 @@ Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements
 ## Open questions
 Q1, Q2 answered in the contract.
 - Q3 (answered, accepted by Davecelot 2026-12-07): how an insertion is told apart from page load (recommendation: a module flag set on the first animation frame after the upgrade; alerts connected before it do not animate).
-- Q4 (open): the banner's solid surface per feedback — recommendation: danger = destructive/destructive-foreground (proved by the strip), neutral = band/band-foreground. Confirming closes the proposal.
+- Q4 (answered, confirmed by Davecelot 2026-12-08): the banner's solid surface per feedback — danger = destructive/destructive-foreground (proved by the strip), neutral = band/band-foreground, as implemented and parity-audited; the `layout` axis proposal is confirmed.
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-alert-*` variables (check T4). Tests first.

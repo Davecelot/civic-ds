@@ -2,10 +2,10 @@
 stage: review
 next: Review behavior, accessibility and parity before moving the status on.
 basis: SB-0011
-approved-by: dvillarroel_fudo
+approved-by: Davecelot
 approved-on: 2026-12-08
-approved-contract: sha256:0e58ec39ea7097c058ec53339d02bfa9b2a0fa23e5382228e03931e0ab4e5c31
-approved-plan: sha256:0f70b67080bf23a19da1a1f923fe346121f5ba2cca6658cbf20ecb8e667cbfc9
+approved-contract: sha256:058f84a9d7f9b4dfc3f3c8bc0623459119e5840e0bee55cc5d0f2f8ef0047f5c
+approved-plan: sha256:781230681644fda4b9d9387ea3797e18ec54051f83fc7c38caca2f11526ed856
 ---
 
 # Plan: Alert (retrospective, pre-record)
@@ -148,4 +148,8 @@ Add a `layout` axis to `civic-alert`: `inline` (current card callout, default, u
 - The strip's pattern-level CSS is already AA; the component must not regress it in the adoption step.
 
 ### Open questions
-- Q4 (contract, open): confirm the neutral banner surface (band pair recommended).
+- Q4 (contract, answered 2026-12-08): confirm the neutral banner surface (band pair recommended). Accepted by Davecelot, 2026-12-08.
+
+### Follow-up amendment 2026-12-08 (same day; covered by the recorded approval)
+- The banner wrap keys off the banner's own width: the host is an inline-size container and the drop/indent rules moved from a viewport `@media` to `@container civic-alert-banner (max-width: 40em)` (review finding 2). New test: a banner in a 300px column on a 1000px viewport carries the indent.
+- The wrapped action's indent is documented as the component's extension point `--_banner-indent` (set from light DOM by hosts with a larger icon; SB-0140), closing review finding 1 without a new public token.

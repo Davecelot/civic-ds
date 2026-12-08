@@ -17,7 +17,7 @@
     "selection": { "type": "variant", "values": "selection", "meaning": "Whether one or several items can be on at once. Behavior, not look, so a design file does not draw it.", "figma": null },
     "validation": { "type": "variant", "values": "validation", "meaning": "Whether the value is accepted. Shows the error look and marks the field invalid.", "figma": { "name": "Validation", "as": "axis" } },
     "orientation": { "type": "variant", "values": "orientation", "meaning": "The axis a component lays out or moves along; an accessibility attribute, kept under its own name.", "figma": { "name": "Orientation", "as": "axis" }, "proposal": true },
-    "layout": { "type": "variant", "values": "layout", "meaning": "The presentation form: an inline callout, or a full-width banner strip. Presentation only; it never changes role or behavior.", "figma": { "name": "Layout", "as": "axis" }, "proposal": true },
+    "layout": { "type": "variant", "values": "layout", "meaning": "The presentation form: an inline callout, or a full-width banner strip. Presentation only; it never changes role or behavior.", "figma": { "name": "Layout", "as": "axis" } },
     "disabled": { "type": "boolean", "meaning": "Unavailable: cannot be focused or activated.", "figma": { "name": "Disabled", "as": "axis" } },
     "readOnly": { "type": "boolean", "meaning": "Shows the value but does not let it change.", "figma": { "name": "Read only", "as": "axis" } },
     "selected": { "type": "boolean", "meaning": "On, checked or pressed.", "figma": { "name": "Selected", "as": "axis" } },

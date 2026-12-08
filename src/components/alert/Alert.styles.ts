@@ -2,6 +2,7 @@
 import { css } from 'lit';
 
 export const alertStyles = css`
+@charset "UTF-8";
 :host([hidden]) {
   display: none;
 }
@@ -94,6 +95,10 @@ export const alertStyles = css`
   border-radius: var(--civic-alert-banner-radius);
   background: var(--civic-alert-banner-neutral-bg);
   color: var(--civic-alert-banner-neutral-fg);
+  /* The wrap keys off the banner's own width, not the viewport: a banner in a narrow
+     column on a wide screen wraps the same way (contract §7). */
+  container-type: inline-size;
+  container-name: civic-alert-banner;
 }
 
 :host(civic-alert[layout=banner][feedback=danger]) {
@@ -116,7 +121,7 @@ export const alertStyles = css`
   align-self: center;
 }
 
-@media (max-width: 40em) {
+@container civic-alert-banner (max-width: 40em) {
   :host(civic-alert[layout=banner]) ::slotted(civic-alert-action) {
     flex-basis: 100%;
   }

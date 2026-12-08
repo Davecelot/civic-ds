@@ -5,10 +5,17 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0130, SB-0129
-- Components: SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
+- Components: SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0140 · 2026-12-08 · Patterns re-indent the banner action through the documented `--_banner-indent` hook
+**Status:** accepted
+**Context:** The municipal-site home weather banner slots a 48px pictogram into the alert's icon column (the component documents a 16px svg icon). When the banner is narrow, the wrapped action stays flush to the text edge, which the component computes as icon size + inline gap — 16px, so the pattern's pictogram needs its own indent. The pattern currently sets the component's private `--_banner-indent` custom property from light DOM (CSS custom properties cross the shadow boundary). Without a rule, every pattern would guess at component internals and silently break on a rename.
+**Decision:** A pattern may set a component's private `--_*` custom property only when the component's contract documents that property as its extension point; the contract names the property, its default and who may set it. The alert contract documents `--_banner-indent` (default: icon size + banner inline gap; set from light DOM by a host whose icon is larger than the svg default). Component-private properties stay out of the public API vocabulary; a hook that generalizes graduates to a contract token or prop instead. The banner wrap itself keys off the banner's own width through a container query on the host, not a viewport media query.
+**Why:** Custom properties are the one sanctioned light-DOM-to-shadow styling channel; documenting the hook keeps the coupling visible and checked (the contract's coverage names it), while an undocumented reach-in would make every component rename a silent pattern break.
+**Watch out:** The hook is per-component and private by design: renaming `--_banner-indent` is a contract change that must update every documented consumer in the same commit. A container query needs a size container; the banner host sets `container-type: inline-size`, which a pattern must not override.
 
 ### SB-0139 · 2026-12-07 · Card media
 **Status:** proposed

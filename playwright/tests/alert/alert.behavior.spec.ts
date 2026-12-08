@@ -307,6 +307,24 @@ test.describe('Alert banner', () => {
     });
   }
 
+  test('a banner in a narrow column on a wide viewport wraps by its own width, not the viewport', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    await page.setViewportSize({ width: 1000, height: 600 });
+    await page.evaluate(() => {
+      const alert = document.querySelector('civic-alert')!;
+      const box = document.createElement('div');
+      box.style.inlineSize = '300px';
+      alert.replaceWith(box);
+      box.append(alert);
+    });
+    await page.waitForTimeout(50);
+    // the wrap rules key off the banner's own width (container query), so the wrapped
+    // action carries the text-edge indent even though the viewport is wide
+    const [iconSize, inlineGap] = await alertPx(page, ['--civic-alert-icon-size', '--civic-alert-banner-inline-gap']);
+    const indent = await page.locator('civic-alert-action').evaluate((el) => getComputedStyle(el).marginLeft);
+    expect(indent).toBe(`${iconSize + inlineGap}px`);
+  });
+
   test('has no axe violations on the banner stories', async ({ page }) => {
     for (const id of ['banner-neutral', 'banner-danger']) {
       await gotoStory(page, `components-alert--${id}`, TAG);

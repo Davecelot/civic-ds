@@ -175,9 +175,10 @@ civic-alert[layout='banner'] a:focus-visible,
   text-decoration-thickness: var(--civic-border-width-thick);
 }
 
-/* When the action wraps below (~40em), the component indents by its 16px icon column; the pictogram is
-   48px, so the pattern re-indents to the pictogram's own text edge. */
-@media (max-width: 40em) {
+/* When the action wraps below (the banner's own container query), the component indents by its 16px
+   icon column; the pictogram is 48px, so the pattern re-indents to the pictogram's own text edge via
+   the contract-documented --_banner-indent hook (SB-0140). */
+@container civic-alert-banner (max-width: 40em) {
   .ms-alert-banner civic-alert-action {
     --_banner-indent: calc(var(--civic-size-illustration-pictogram-small) + var(--civic-space-stack-md));
     flex-basis: calc(100% - var(--_banner-indent));

@@ -29,7 +29,6 @@
       ],
       "default": "inline",
       "reflect": true,
-      "proposal": true,
       "note": "inline: the card callout. banner: a full-width single-row strip in the solid feedback surface (Q4); presentation only, role and announcement unchanged. Origin: the municipal-site weather strip (SB-0137 dogfooding round, 2026-12-07)."
     }
   },
@@ -190,7 +189,8 @@
         "title weight, no truncation",
         "banner colors in light and dark",
         "banner single row: icon, title and description inline, action at the end",
-        "action drops below at ~40em and stays flush to the text edge (icon column + gap with an icon, padding edge without)",
+        "action drops below when the banner itself is narrower than ~40em (container query on the host) and stays flush to the text edge (icon column + gap with an icon, padding edge without)",
+        "a banner in a narrow column on a wide viewport wraps by its own width, not the viewport",
         "the neutral banner drops the action the same way; both banners stay inside the row near the breakpoint",
         "a banner without an icon puts the title at the padding edge",
         "axe clean (all stories)"
@@ -258,7 +258,9 @@
       "id": "Q4",
       "question": "Which solid surface does the banner use, per feedback?",
       "recommendation": "danger: destructive background with destructive-foreground text (the AA pair the municipal-site strip proved). neutral: the band surface (band / band-foreground), the system's existing full-width emphasis surface; the card pair would look identical to the inline callout. Registered as proposal until a maintainer confirms.",
-      "status": "open"
+      "status": "answered",
+      "answer": "Confirmed by Davecelot (maintainer), 2026-12-08: danger = destructive/destructive-foreground, neutral = band/band-foreground, as implemented and parity-audited. The layout axis proposal is thereby confirmed; the proposal flags are removed.",
+      "answeredOn": "2026-12-08"
     }
   ],
   "decisions": [
