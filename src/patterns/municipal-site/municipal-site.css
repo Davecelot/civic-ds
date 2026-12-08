@@ -39,7 +39,7 @@
 
 .ms-header a:focus-visible,
 .ms-hero a:focus-visible,
-.ms-alert-bar a:focus-visible,
+civic-alert[layout='banner'] a:focus-visible,
 .ms-footer a:focus-visible {
   outline-color: currentColor;
 }
@@ -148,33 +148,15 @@
   pointer-events: none;
 }
 
-/* Weather alert strip: a slim full-bleed bar attached to the top of the hero band, no section gap.
-   The destructive pair is the same AA text pair the danger alerts use; it flips with the theme. */
-.ms-alert-bar {
-  background: var(--civic-color-destructive);
-  color: var(--civic-color-destructive-foreground);
+/* Weather alert banner: the civic-alert banner supplies the surface and layout (solid destructive pair,
+   radius none); the pattern sizes the pictogram — the component's icon column is a 16px svg — and keeps
+   the action link's arrow aligned with the text. */
+.ms-alert-banner civic-illustration {
+  inline-size: var(--civic-size-illustration-pictogram-small);
+  block-size: var(--civic-size-illustration-pictogram-small);
 }
 
-.ms-alert-bar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--civic-space-stack-sm) var(--civic-space-stack-md);
-  padding-block: var(--civic-space-inset-sm);
-}
-
-.ms-alert-bar__inner civic-illustration {
-  flex: none;
-}
-
-.ms-alert-bar__label {
-  flex: 1 1 min(100%, 30ch);
-  margin: 0;
-  font-size: var(--civic-font-size-body);
-  line-height: var(--civic-font-line-height-body);
-}
-
-.ms-alert-bar__link {
+.ms-alert-banner civic-alert-action a {
   display: inline-flex;
   align-items: center;
   gap: var(--civic-space-stack-xs);
@@ -184,13 +166,23 @@
   text-underline-offset: var(--civic-space-text-underline-offset);
 }
 
-.ms-alert-bar__link:hover {
+.ms-alert-banner civic-alert-action a .ms-arrow {
+  inline-size: var(--civic-size-icon-default);
+  block-size: var(--civic-size-icon-default);
+}
+
+.ms-alert-banner civic-alert-action a:hover {
   text-decoration-thickness: var(--civic-border-width-thick);
 }
 
-.ms-alert-bar__link .ms-arrow {
-  inline-size: var(--civic-size-icon-default);
-  block-size: var(--civic-size-icon-default);
+/* When the action wraps below (~40em), the component indents by its 16px icon column; the pictogram is
+   48px, so the pattern re-indents to the pictogram's own text edge. */
+@media (max-width: 40em) {
+  .ms-alert-banner civic-alert-action {
+    --_banner-indent: calc(var(--civic-size-illustration-pictogram-small) + var(--civic-space-stack-md));
+    flex-basis: calc(100% - var(--_banner-indent));
+    margin-inline-start: var(--_banner-indent);
+  }
 }
 
 /* Home hero: the band ends in the stone-course edge, which hangs over the page; the photo starts below it. */

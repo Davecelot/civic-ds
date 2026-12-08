@@ -82,6 +82,50 @@ export const alertStyles = css`
   align-self: start;
 }
 
+:host(civic-alert[layout=banner]) {
+  --_description-fg: var(--civic-alert-banner-neutral-fg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--civic-alert-banner-inline-gap);
+  row-gap: var(--civic-alert-row-gap);
+  padding: var(--civic-alert-banner-padding-y) var(--civic-alert-padding-x);
+  border: none;
+  border-radius: var(--civic-alert-banner-radius);
+  background: var(--civic-alert-banner-neutral-bg);
+  color: var(--civic-alert-banner-neutral-fg);
+}
+
+:host(civic-alert[layout=banner][feedback=danger]) {
+  --_description-fg: var(--civic-alert-banner-fg);
+  background: var(--civic-alert-banner-bg);
+  color: var(--civic-alert-banner-fg);
+}
+
+:host(civic-alert[layout=banner]) ::slotted(civic-alert-title),
+:host(civic-alert[layout=banner]) ::slotted(civic-alert-description) {
+  display: inline;
+}
+
+:host(civic-alert[layout=banner]) ::slotted([slot=icon]) {
+  margin-top: 0;
+}
+
+:host(civic-alert[layout=banner]) ::slotted(civic-alert-action) {
+  margin-inline-start: auto;
+  align-self: center;
+}
+
+@media (max-width: 40em) {
+  :host(civic-alert[layout=banner]) ::slotted(civic-alert-action) {
+    flex-basis: 100%;
+  }
+  :host(civic-alert[layout=banner][data-has-icon]) ::slotted(civic-alert-action) {
+    --_banner-indent: calc(var(--civic-alert-icon-size) + var(--civic-alert-banner-inline-gap));
+    flex-basis: calc(100% - var(--_banner-indent));
+    margin-inline-start: var(--_banner-indent);
+  }
+}
 :host(civic-alert-title) {
   display: block;
   font-weight: var(--civic-alert-title-font-weight);

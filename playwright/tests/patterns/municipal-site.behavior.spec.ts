@@ -126,16 +126,25 @@ test.describe('Municipal site pattern', () => {
     await expect(page.locator('section[aria-labelledby="ms-civil-domicile"]')).toContainText('Gendarmerie and bureau de poste');
   });
 
-  test('the home page opens with a slim, dated, demo weather alert strip', async ({ page }) => {
+  test('the home page opens with a dated, demo weather-alert banner', async ({ page }) => {
     await gotoPattern(page, id('home'), 'civic-item');
-    const bar = page.locator('.ms-alert-bar[role="region"][aria-label="Weather alert"]');
-    await expect(bar).toContainText('Verglas warning above 700 m');
-    await expect(bar).toContainText('17 December 2026');
-    await expect(bar).toContainText('demonstration');
-    // L1 pictogram outside the link; the strip is never dismissible (no dismiss affordance exists).
-    await expect(bar.locator('civic-illustration[asset="pictogram/news"]')).toHaveCount(1);
-    await expect(bar.locator('a civic-illustration')).toHaveCount(0);
-    await expect(bar.locator('.ms-alert-bar__link')).toContainText('Read the details');
+    const banner = page.locator('civic-alert[feedback="danger"][layout="banner"]');
+    // The component decides the role from feedback: danger announces as role=alert.
+    await expect(banner).toHaveAttribute('role', 'alert');
+    await expect(banner).toContainText('Verglas warning above 700 m');
+    await expect(banner).toContainText('17 December 2026');
+    await expect(banner).toContainText('demonstration');
+    // L1 pictogram outside the link; the banner is never dismissible (no dismiss affordance exists).
+    await expect(banner.locator('civic-illustration[asset="pictogram/news"]')).toHaveCount(1);
+    await expect(banner.locator('civic-illustration[aria-hidden="true"]')).toHaveCount(1);
+    await expect(banner.locator('a civic-illustration')).toHaveCount(0);
+    await expect(banner.locator('civic-alert-action a')).toContainText('Read the details');
+    await expect(banner.locator('civic-alert-action a')).toHaveAttribute('href', '#services');
+    // At 320px the banner wraps (the action may drop below) without forcing horizontal overflow.
+    await page.setViewportSize({ width: 320, height: 700 });
+    const overflow = await banner.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(banner.locator('civic-alert-action a')).toBeVisible();
   });
 
   test('the news listing spreads over two pages, and every card links to its own article', async ({ page }) => {

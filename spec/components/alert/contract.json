@@ -3,12 +3,12 @@
   "component": "Alert",
   "tag": "civic-alert",
   "status": "code-only",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "platforms": [
     "web",
     "design"
   ],
-  "summary": "A static message box for news people should notice without being interrupted: optional icon, title, description and action (a family of Web Components).",
+  "summary": "A static message box for news people should notice without being interrupted: optional icon, title, description and action, as an inline callout or a full-width banner strip (a family of Web Components).",
   "dependsOn": [],
   "props": {
     "feedback": {
@@ -20,6 +20,17 @@
       "default": "neutral",
       "reflect": true,
       "note": "neutral: card colors, announced politely (role=status). danger: error colors, announced assertively (role=alert)."
+    },
+    "layout": {
+      "type": "variant",
+      "values": [
+        "inline",
+        "banner"
+      ],
+      "default": "inline",
+      "reflect": true,
+      "proposal": true,
+      "note": "inline: the card callout. banner: a full-width single-row strip in the solid feedback surface (Q4); presentation only, role and announcement unchanged. Origin: the municipal-site weather strip (SB-0137 dogfooding round, 2026-12-07)."
     }
   },
   "anatomy": [
@@ -53,7 +64,7 @@
   "events": {},
   "states": {},
   "accessibility": {
-    "role": "status (feedback=neutral) or alert (feedback=danger); an explicit role attribute on the host wins",
+    "role": "status (feedback=neutral) or alert (feedback=danger); an explicit role attribute on the host wins; layout never changes the role",
     "accessibleNameSource": "None needed: the content is the message.",
     "keyboard": {},
     "aria": [
@@ -62,6 +73,8 @@
       "icon is decorative: authors mark it aria-hidden",
       "civic-alert-title is a plain block, not a heading; use a real heading element inside it when the alert belongs in the document outline",
       "data-has-icon and data-has-action are presentation-only host attributes set from slotchange",
+      "layout=banner is presentation only: same role, same announcement, same content reading order; the banner is never dismissible by the component (a dismiss control is the author's)",
+      "banner contrast pairs are checked in light and dark (banner.fg/bg and banner.neutral.fg/bg)",
       "motion (SB-0137): the enter animation never delays the live region: the role is set before first render as before and the text is in the tree from the first frame; data-enter is presentation-only; none under prefers-reduced-motion: reduce (WCAG 2.3.3)"
     ],
     "announcements": [
@@ -83,6 +96,16 @@
       {
         "fg": "alert.destructive.fg",
         "bg": "alert.bg",
+        "kind": "text"
+      },
+      {
+        "fg": "alert.banner.fg",
+        "bg": "alert.banner.bg",
+        "kind": "text"
+      },
+      {
+        "fg": "alert.banner.neutral.fg",
+        "bg": "alert.banner.neutral.bg",
         "kind": "text"
       }
     ],
@@ -124,7 +147,14 @@
     "alert.enter-offset": {
       "value": "{space.stack.tight}",
       "description": "Start offset of the one-time enter: translateY 4px to 0 (SB-0137)."
-    }
+    },
+    "alert.banner.bg": "{color.destructive}",
+    "alert.banner.fg": "{color.destructive-foreground}",
+    "alert.banner.neutral.bg": "{color.band}",
+    "alert.banner.neutral.fg": "{color.band-foreground}",
+    "alert.banner.radius": "{radius.square}",
+    "alert.banner.padding-y": "{space.inset.sm}",
+    "alert.banner.inline-gap": "{space.stack.md}"
   },
   "realizations": {
     "web": {
@@ -158,6 +188,11 @@
         "data-has-icon and data-has-action follow slotted content",
         "feedback colors in light and dark",
         "title weight, no truncation",
+        "banner colors in light and dark",
+        "banner single row: icon, title and description inline, action at the end",
+        "action drops below at ~40em and stays flush to the text edge (icon column + gap with an icon, padding edge without)",
+        "the neutral banner drops the action the same way; both banners stay inside the row near the breakpoint",
+        "a banner without an icon puts the title at the padding edge",
         "axe clean (all stories)"
       ],
       "drift": [
@@ -218,6 +253,12 @@
       "status": "answered",
       "answer": "A module-level flag set on the first animation frame after the module is evaluated (or after DOMContentLoaded if the document is still loading). Alerts in the initial HTML, or rendered in the same task as the upgrade, connect before that frame and do not animate; an alert whose first connection comes later gets data-enter and animates once. No new attribute; an explicit opt-in attribute is the alternative if a single-page app needs control. Accepted by Davecelot, 2026-12-07.",
       "answeredOn": "2026-12-07"
+    },
+    {
+      "id": "Q4",
+      "question": "Which solid surface does the banner use, per feedback?",
+      "recommendation": "danger: destructive background with destructive-foreground text (the AA pair the municipal-site strip proved). neutral: the band surface (band / band-foreground), the system's existing full-width emphasis surface; the card pair would look identical to the inline callout. Registered as proposal until a maintainer confirms.",
+      "status": "open"
     }
   ],
   "decisions": [
@@ -229,6 +270,10 @@
       "feedback": [
         "neutral",
         "danger"
+      ],
+      "layout": [
+        "inline",
+        "banner"
       ]
     }
   },

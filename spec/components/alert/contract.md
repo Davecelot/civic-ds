@@ -1,16 +1,16 @@
 ---
 component: Alert
 status: code-only
-version: 0.1.0
+version: 0.2.0
 platforms: [web, design]
 dependsOn: []
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 source: visual reference (shadcn/ui Alert), harness process (contract-first standard)
 ---
 
 # Alert
 
-> A static message box for news people should notice without being interrupted. A family of four elements. Typed spec: [contract.json](./contract.json).
+> A static message box for news people should notice without being interrupted. A family of four elements, as an inline callout or a full-width banner strip. Typed spec: [contract.json](./contract.json).
 
 ## 1. Purpose
 Tell people something important that stays on screen: a result, a warning, an error, with an optional action. Not for transient confirmations (toast) or for blocking decisions (dialog).
@@ -22,16 +22,21 @@ Tell people something important that stays on screen: a result, a warning, an er
 | Element | Prop | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `civic-alert` | `feedback` | neutral, danger | neutral | colors and live-region role |
+| `civic-alert` | `layout` | inline, banner | inline | presentation only (Q4; proposal). inline: the card callout. banner: full-width single-row strip in the solid feedback surface; role and announcement unchanged. Origin: the municipal-site weather strip (SB-0137 dogfooding round). |
 | parts | none | | | content only |
 
 ## 4. Variant matrix
-`feedback`: neutral, danger (2 combinations).
+`feedback`: neutral, danger × `layout`: inline, banner (4 combinations).
 
 ## 5. Roles and color
-| Feedback | Background | Text | Description |
-| --- | --- | --- | --- |
-| neutral | `card`, 1px `border` | `card-foreground` | `muted-foreground` |
-| danger | `card`, 1px `border` | `destructive` | `destructive` |
+| Feedback | Layout | Background | Text | Description |
+| --- | --- | --- | --- | --- |
+| neutral | inline | `card`, 1px `border` | `card-foreground` | `muted-foreground` |
+| danger | inline | `card`, 1px `border` | `destructive` | `destructive` |
+| neutral | banner | `band` (solid) | `band-foreground` | `band-foreground` |
+| danger | banner | `destructive` (solid) | `destructive-foreground` | `destructive-foreground` |
+
+The banner drops the border and the surface radius (`radius.none`): it is a full-width strip; edge-to-edge is the container's job, the component stays a block.
 
 ## 6. States
 None interactive: an action control inside has its own states.
@@ -39,7 +44,9 @@ None interactive: an action control inside has its own states.
 **One-time enter (SB-0137 amendment, 2026-12-07; motion, not a state).** An alert whose first connection comes after the page's first paint (inserted by script) plays one enter: opacity 0 to 1 and a 4px rise (`alert.enter-offset`) over `alert.enter-duration` (`motion.duration.fast`) on `motion.easing.enter`, through a presentation-only `data-enter` host attribute. An alert present at load never animates; moving or re-rendering does not replay it; removal is instant. Under `prefers-reduced-motion: reduce` it appears at once.
 
 ## 7. Dimensions and layout
-Grid with columns icon (16px) / content / action. With no icon the first column is 0 wide and the gap disappears. Padding 12px block, 16px inline; radius `radius.surface` (10px); row gap 2px, column gap 12px. The icon sits 2px lower to align with the title's first line.
+Inline: grid with columns icon (16px) / content / action. With no icon the first column is 0 wide and the gap disappears. Padding 12px block, 16px inline; radius `radius.surface` (10px); row gap 2px, column gap 12px. The icon sits 2px lower to align with the title's first line.
+
+Banner: one row — icon / title, description running inline after the title (column gap between them) / action at the end. Same padding-x, `banner.padding-y` (compact); no border; radius none. The description inherits the banner foreground (no muted tint: on a solid surface the muted pair may fail contrast). Below ~40em the row wraps: action drops to its own line, flush to the text edge.
 
 ## 8. Typography
 14px. Title weight 500. Description 14px.
@@ -51,6 +58,7 @@ Grid with columns icon (16px) / content / action. With no icon the first column 
 - `civic-alert-title` is a visual title, not a heading element. Put a real heading inside it when the alert belongs in the document outline.
 - Title is not truncated and the description is not tinted at 90% (WCAG 1.4.10, 1.4.3).
 - The enter animation never delays the live region: the role is set before first render and the text is in the tree from the first frame; none under reduced motion (WCAG 2.3.3).
+- `layout=banner` is presentation only: same role, same announcements, same reading order. The component has no dismiss; a dismiss control is the author's (the demonstration notices stay non-dismissible by pattern rule).
 
 ## 10. Usage
 ### Behavior
@@ -68,7 +76,7 @@ Deferred (SB-0129). The active coded-output scope does not claim a Figma realiza
 ### Web
 Complete. `src/components/alert/`: `Alert.ts` (`civic-alert`), `AlertTitle.ts`, `AlertDescription.ts`, `AlertAction.ts`; one shared `Alert.scss`. Slots `icon` and default.
 ### Coverage
-Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows; data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories).
+Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows; data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories). Banner (0.2.0): layout reflects and follows the attribute; banner is single-row (icon/title+description/action) with the action dropping below at ~40em and staying flush to the text edge (icon column + gap when an icon is slotted, padding edge without); the neutral banner drops the action the same way and both banners stay inside the row near the breakpoint; solid surface colors per feedback, no border, radius none; description takes the banner foreground; a banner without an icon puts the title at the padding edge; banner contrast in light and dark; role unchanged by layout; axe clean (banner stories).
 ### Known drift
 - Role by feedback (visual reference: always alert).
 - No title line-clamp, no /90 description tint (WCAG).
@@ -78,6 +86,7 @@ Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements
 ## Open questions
 Q1, Q2 answered in the contract.
 - Q3 (answered, accepted by Davecelot 2026-12-07): how an insertion is told apart from page load (recommendation: a module flag set on the first animation frame after the upgrade; alerts connected before it do not animate).
+- Q4 (open): the banner's solid surface per feedback — recommendation: danger = destructive/destructive-foreground (proved by the strip), neutral = band/band-foreground. Confirming closes the proposal.
 
 ## Spec for agents
 Build from contract.json only. CSS uses only `--civic-alert-*` variables (check T4). Tests first.

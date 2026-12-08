@@ -143,6 +143,7 @@
       "type": "color",
       "in": "modes",
       "usedBy": [
+        "contract:alert",
         "contrast",
         "patterns"
       ]
@@ -151,6 +152,7 @@
       "type": "color",
       "in": "modes",
       "usedBy": [
+        "contract:alert",
         "contrast",
         "patterns"
       ]
@@ -244,7 +246,6 @@
         "contract:switch",
         "contract:textarea",
         "contrast",
-        "patterns",
         "specs",
         "stories"
       ]
@@ -254,10 +255,10 @@
       "in": "modes",
       "usedBy": [
         "brand-links",
+        "contract:alert",
         "contract:badge",
         "contract:button",
-        "contrast",
-        "patterns"
+        "contrast"
       ]
     },
     "color.foreground": {
@@ -1490,6 +1491,13 @@
         "contract:typography"
       ]
     },
+    "radius.square": {
+      "type": "dimension",
+      "in": "base",
+      "usedBy": [
+        "contract:alert"
+      ]
+    },
     "radius.surface": {
       "type": "dimension",
       "in": "base",
@@ -1672,7 +1680,8 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
-        "contract:illustration"
+        "contract:illustration",
+        "patterns"
       ]
     },
     "size.illustration.spot.large": {
@@ -1974,6 +1983,7 @@
       "type": "dimension",
       "in": "base",
       "usedBy": [
+        "contract:alert",
         "contract:command",
         "contract:sidebar",
         "contract:table",

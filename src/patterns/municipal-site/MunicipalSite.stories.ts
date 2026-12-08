@@ -348,17 +348,17 @@ const hoursCard = (title = 'Town hall opening hours') => `
 // Pages
 // ---------------------------------------------------------------------------
 
-/** The weather alert as a slim full-bleed strip, attached to the top of the hero band: pictogram
- *  (L1, outside the link), one short line and the way to the details. A plain labelled region, and
- *  like the demonstration notice it is never dismissible. */
+/** The weather alert as the full-width danger banner, attached to the top of the hero band: pictogram
+ *  (L1, outside the link), one short line read as title then description, and the way to the details.
+ *  The component supplies the role (danger → alert), and like the demonstration notice it is never
+ *  dismissible. */
 const alertBar = (c: Ctx) => `
-<div class="ms-alert-bar" role="region" aria-label="Weather alert">
-  <div class="ms-wrap ms-alert-bar__inner">
-    <civic-illustration asset="pictogram/news" size="small"></civic-illustration>
-    <p class="ms-alert-bar__label">${weatherAlert.barLabel}</p>
-    <a class="ms-alert-bar__link" href="${href(c, 'services')}">${weatherAlert.barLink}${arrowIcon}</a>
-  </div>
-</div>`;
+<civic-alert class="ms-alert-banner" feedback="danger" layout="banner">
+  <civic-illustration asset="pictogram/news" size="small" slot="icon" aria-hidden="true"></civic-illustration>
+  <civic-alert-title>${weatherAlert.barTitle}</civic-alert-title>
+  <civic-alert-description>${weatherAlert.barDetail}</civic-alert-description>
+  <civic-alert-action><a href="${href(c, 'services')}">${weatherAlert.barLink}${arrowIcon}</a></civic-alert-action>
+</civic-alert>`;
 
 const home = (c: Ctx) => {
   const searchFields = `

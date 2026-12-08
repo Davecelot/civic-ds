@@ -459,6 +459,13 @@
   --civic-alert-enter-duration: var(--civic-motion-duration-fast); /** SB-0137 one-time enter (Q3): only for an alert whose first connection comes after the page's first paint; opacity 0 to 1 plus a rise from alert.enter-offset, once, through a presentation-only data-enter host attribute. Never on page load; no replay on move or re-render; no exit motion; none under reduced motion. */
   --civic-alert-enter-easing: var(--civic-motion-easing-enter); /** Curve of the one-time enter (SB-0137). */
   --civic-alert-enter-offset: var(--civic-space-stack-tight); /** Start offset of the one-time enter: translateY 4px to 0 (SB-0137). */
+  --civic-alert-banner-bg: var(--civic-color-destructive);
+  --civic-alert-banner-fg: var(--civic-color-destructive-foreground);
+  --civic-alert-banner-neutral-bg: var(--civic-color-band);
+  --civic-alert-banner-neutral-fg: var(--civic-color-band-foreground);
+  --civic-alert-banner-radius: var(--civic-radius-square);
+  --civic-alert-banner-padding-y: var(--civic-space-inset-sm);
+  --civic-alert-banner-inline-gap: var(--civic-space-stack-md);
   --civic-avatar-font-family: var(--civic-font-family-body);
   --civic-avatar-size: var(--civic-size-media-default);
   --civic-avatar-size-sm: var(--civic-size-media-sm);

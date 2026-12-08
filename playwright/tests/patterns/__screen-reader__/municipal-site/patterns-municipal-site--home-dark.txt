@@ -15,9 +15,9 @@
       - listitem [level=1]
         - link "Contact"
 - main
-  - region "Weather alert"
-    - paragraph
-      - text "Verglas warning above 700 m — Thursday 17 December 2026 (demonstration)"
+  - alert [live=assertive]
+    - text "Verglas warning above 700 m"
+    - text "Thursday 17 December 2026 (demonstration)"
     - link "Read the details"
   - region "What do you need from the town hall?"
     - heading "What do you need from the town hall?" [level=1]

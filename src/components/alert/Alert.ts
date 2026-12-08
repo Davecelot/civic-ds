@@ -7,6 +7,7 @@ import { alertStyles } from './Alert.styles';
 const TAG = 'civic-alert';
 
 export type AlertFeedback = 'neutral' | 'danger';
+export type AlertLayout = 'inline' | 'banner';
 
 // SB-0137: an alert connected after the page has painted (inserted by script) plays one enter; alerts present at
 // load connect before this flag is set and never animate.
@@ -22,6 +23,9 @@ export class CivicAlert extends LitElement {
   static override styles = alertStyles;
 
   @property({ reflect: true }) feedback: AlertFeedback = 'neutral';
+
+  // Presentation only: the banner changes how the alert is laid out, never its role or announcement.
+  @property({ reflect: true }) layout: AlertLayout = 'inline';
 
   // Decided once, on first update: an author's role attribute is never overwritten.
   #managesRole?: boolean;

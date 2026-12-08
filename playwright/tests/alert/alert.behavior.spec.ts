@@ -151,7 +151,7 @@ test.describe('Alert', () => {
     test(`uses feedback colors in ${mode} mode`, async ({ page }) => {
       await gotoStory(page, 'components-alert--variants', TAG);
       await page.evaluate((m) => document.documentElement.setAttribute('data-theme', m), mode);
-      const [plain, danger] = [page.locator(`${TAG}[feedback="neutral"]`), page.locator(`${TAG}[feedback="danger"]`)];
+      const [plain, danger] = [page.locator(`${TAG}[feedback="neutral"][layout="inline"]`), page.locator(`${TAG}[feedback="danger"][layout="inline"]`)];
       const color = (l: typeof plain, sel: string) => l.locator(sel).first().evaluate((el) => getComputedStyle(el).color);
       expect(await color(plain, ':scope')).toBe(await tokenColor(plain, '--civic-color-card-foreground'));
       expect(await color(plain, 'civic-alert-description')).toBe(await tokenColor(plain, '--civic-color-muted-foreground'));
@@ -170,6 +170,145 @@ test.describe('Alert', () => {
 
   test('has no axe violations', async ({ page }) => {
     for (const id of ['default', 'danger', 'without-icon', 'with-action', 'with-action-no-icon', 'title-only', 'variants']) {
+      await gotoStory(page, `components-alert--${id}`, TAG);
+      expect(await axeViolations(page, TAG, ['civic-button'])).toEqual([]);
+    }
+  });
+});
+
+// Banner layout amendment (2026-12-08): layout is presentation-only; the banner is a single-row
+// strip in the solid feedback surface, with the action dropping below at ~40em.
+test.describe('Alert banner', () => {
+  test('layout reflects, defaults to inline, and switching it never changes the role', async ({ page }) => {
+    await gotoStory(page, 'components-alert--default', TAG);
+    const seen = await page.evaluate(async () => {
+      const el = document.createElement('civic-alert');
+      el.textContent = 'Saved';
+      document.body.append(el);
+      await (el as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      const role = el.getAttribute('role');
+      const initial = el.getAttribute('layout');
+      el.setAttribute('layout', 'banner');
+      await (el as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      const asBanner = el.getAttribute('layout');
+      el.setAttribute('layout', 'inline');
+      await (el as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      return { role, initial, asBanner, final: el.getAttribute('role'), reflected: el.hasAttribute('layout') };
+    });
+    expect(seen.initial).toBe('inline');
+    expect(seen.asBanner).toBe('banner');
+    expect(seen.role).toBe('status');
+    expect(seen.final).toBe('status');
+    expect(seen.reflected).toBe(true);
+  });
+
+  test('banner danger is still an assertive alert, banner neutral a polite status', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    await expect(page.locator(TAG)).toHaveAttribute('role', 'alert');
+    await gotoStory(page, 'components-alert--banner-neutral', TAG);
+    await expect(page.locator(TAG)).toHaveAttribute('role', 'status');
+  });
+
+  test('a banner is a single row: icon, title and description inline, action at the end', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    const boxes = await Promise.all(
+      [page.locator(TAG), page.locator('svg[slot="icon"]'), page.locator('civic-alert-title'), page.locator('civic-alert-description'), page.locator('civic-alert-action')].map((l) => l.boundingBox()),
+    );
+    const [host, icon, title, description, action] = boxes;
+    const tops = [icon!.y, title!.y, description!.y, action!.y];
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(12);
+    expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+    expect(title!.x).toBeGreaterThan(icon!.x);
+    expect(description!.x).toBeGreaterThan(title!.x);
+    expect(action!.x).toBeGreaterThan(description!.x);
+    // icon / [title description] / action, with the banner inline gap between title and description
+    const [padX, inlineGap] = await alertPx(page, ['--civic-alert-padding-x', '--civic-alert-banner-inline-gap']);
+    expect(Math.abs(icon!.x - (host!.x + padX))).toBeLessThanOrEqual(1);
+    expect(description!.x - (title!.x + title!.width)).toBeGreaterThanOrEqual(inlineGap - 1);
+  });
+
+  test('below 40em the action drops below, and the banner wraps safely at 320px', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    await page.setViewportSize({ width: 320, height: 600 });
+    const [host, title, description, action] = await Promise.all(
+      [page.locator(TAG), page.locator('civic-alert-title'), page.locator('civic-alert-description'), page.locator('civic-alert-action')].map((l) => l.boundingBox()),
+    );
+    expect(action!.y).toBeGreaterThan(title!.y + title!.height);
+    // nothing spills outside the banner
+    expect(action!.x).toBeGreaterThanOrEqual(host!.x - 1);
+    expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+    expect(description!.x + description!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+    // the wrapped action stays flush to the text edge: indented by the icon column + gap
+    const [padX, iconSize, inlineGap] = await alertPx(page, ['--civic-alert-padding-x', '--civic-alert-icon-size', '--civic-alert-banner-inline-gap']);
+    expect(action!.x).toBeCloseTo(host!.x + padX + iconSize + inlineGap, 0);
+  });
+
+  test('the neutral banner drops the action the same way when the row runs out', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-neutral', TAG);
+    await page.setViewportSize({ width: 320, height: 600 });
+    const [host, action] = await Promise.all([page.locator(TAG), page.locator('civic-alert-action')].map((l) => l.boundingBox()));
+    expect(action!.y).toBeGreaterThan(host!.y + host!.height! / 2);
+    expect(action!.x).toBeGreaterThanOrEqual(host!.x - 1);
+    expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+    // no horizontal overflow at 320px
+    const alert = page.locator(TAG);
+    expect(await alert.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(await alert.evaluate((el) => el.clientWidth) + 1);
+  });
+
+  test('near the breakpoint both banners stay inside the row without overflow', async ({ page }) => {
+    for (const id of ['banner-danger', 'banner-neutral']) {
+      await gotoStory(page, `components-alert--${id}`, TAG);
+      await page.setViewportSize({ width: 620, height: 600 });
+      const host = await page.locator(TAG).boundingBox();
+      const action = await page.locator('civic-alert-action').boundingBox();
+      expect(action!.x).toBeGreaterThanOrEqual(host!.x - 1);
+      expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+    }
+  });
+
+  test('a banner without an icon puts the title at the padding edge', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    await page.evaluate(() => document.querySelector('civic-alert [slot="icon"]')?.remove());
+    await page.waitForTimeout(50);
+    const [host, title] = await Promise.all([page.locator(TAG), page.locator('civic-alert-title')].map((l) => l.boundingBox()));
+    const padX = (await alertPx(page, ['--civic-alert-padding-x']))[0];
+    expect(title!.x).toBeCloseTo(host!.x + padX, 0);
+  });
+
+  test('banner surfaces follow feedback: solid pair, no border, radius none, description not muted', async ({ page }) => {
+    await gotoStory(page, 'components-alert--banner-danger', TAG);
+    const danger = page.locator(TAG);
+    expect(await danger.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(await tokenColor(danger, '--civic-alert-banner-bg'));
+    expect(await danger.evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(danger, '--civic-alert-banner-fg'));
+    expect(await danger.locator('civic-alert-description').evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(danger, '--civic-alert-banner-fg'));
+    expect(await danger.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+    expect(await danger.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe(await tokenLength(danger, '--civic-alert-banner-radius'));
+    await gotoStory(page, 'components-alert--banner-neutral', TAG);
+    const neutral = page.locator(TAG);
+    expect(await neutral.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(await tokenColor(neutral, '--civic-alert-banner-neutral-bg'));
+    expect(await neutral.evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(neutral, '--civic-alert-banner-neutral-fg'));
+    expect(await neutral.locator('civic-alert-description').evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(neutral, '--civic-alert-banner-neutral-fg'));
+    expect(await neutral.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+    expect(await neutral.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe(await tokenLength(neutral, '--civic-alert-banner-radius'));
+  });
+
+  for (const mode of ['light', 'dark']) {
+    test(`banner contrast pairs hold in ${mode} mode`, async ({ page }) => {
+      await gotoStory(page, 'components-alert--banner-danger', TAG);
+      await page.evaluate((m) => document.documentElement.setAttribute('data-theme', m), mode);
+      const danger = page.locator(TAG);
+      expect(await danger.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(await tokenColor(danger, '--civic-alert-banner-bg'));
+      expect(await danger.evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(danger, '--civic-alert-banner-fg'));
+      await gotoStory(page, 'components-alert--banner-neutral', TAG);
+      await page.evaluate((m) => document.documentElement.setAttribute('data-theme', m), mode);
+      const neutral = page.locator(TAG);
+      expect(await neutral.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(await tokenColor(neutral, '--civic-alert-banner-neutral-bg'));
+      expect(await neutral.evaluate((el) => getComputedStyle(el).color)).toBe(await tokenColor(neutral, '--civic-alert-banner-neutral-fg'));
+    });
+  }
+
+  test('has no axe violations on the banner stories', async ({ page }) => {
+    for (const id of ['banner-neutral', 'banner-danger']) {
       await gotoStory(page, `components-alert--${id}`, TAG);
       expect(await axeViolations(page, TAG, ['civic-button'])).toEqual([]);
     }

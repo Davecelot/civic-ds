@@ -916,8 +916,10 @@ export const weatherAlert = {
   title: 'Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)',
   text:
     'This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall.',
-  /** The slim strip on the home page: one short line and the way to the details (the services page carries the full notice). */
-  barLabel: 'Verglas warning above 700 m — Thursday 17 December 2026 (demonstration)',
+  /** The banner on the home page: a short title, the rest of the one-line label (read inline after the
+   *  title) and the way to the details (the services page carries the full notice). */
+  barTitle: 'Verglas warning above 700 m',
+  barDetail: 'Thursday 17 December 2026 (demonstration)',
   barLink: 'Read the details',
 };
 

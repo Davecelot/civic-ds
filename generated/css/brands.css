@@ -459,6 +459,13 @@
   --civic-alert-enter-duration: var(--civic-motion-duration-fast);
   --civic-alert-enter-easing: var(--civic-motion-easing-enter);
   --civic-alert-enter-offset: var(--civic-space-stack-tight);
+  --civic-alert-banner-bg: var(--civic-color-destructive);
+  --civic-alert-banner-fg: var(--civic-color-destructive-foreground);
+  --civic-alert-banner-neutral-bg: var(--civic-color-band);
+  --civic-alert-banner-neutral-fg: var(--civic-color-band-foreground);
+  --civic-alert-banner-radius: var(--civic-radius-square);
+  --civic-alert-banner-padding-y: var(--civic-space-inset-sm);
+  --civic-alert-banner-inline-gap: var(--civic-space-stack-md);
   --civic-avatar-font-family: var(--civic-font-family-body);
   --civic-avatar-size: var(--civic-size-media-default);
   --civic-avatar-size-sm: var(--civic-size-media-sm);

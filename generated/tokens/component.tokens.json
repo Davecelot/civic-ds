@@ -142,6 +142,31 @@
     "enter-offset": {
       "$value": "{space.stack.tight}",
       "$description": "Start offset of the one-time enter: translateY 4px to 0 (SB-0137)."
+    },
+    "banner": {
+      "bg": {
+        "$value": "{color.destructive}"
+      },
+      "fg": {
+        "$value": "{color.destructive-foreground}"
+      },
+      "neutral": {
+        "bg": {
+          "$value": "{color.band}"
+        },
+        "fg": {
+          "$value": "{color.band-foreground}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.square}"
+      },
+      "padding-y": {
+        "$value": "{space.inset.sm}"
+      },
+      "inline-gap": {
+        "$value": "{space.stack.md}"
+      }
     }
   },
   "avatar": {

@@ -1,12 +1,11 @@
 ---
 stage: review
-next: Approval of the SB-0137 amendment, then test-first.
+next: Review behavior, accessibility and parity before moving the status on.
 basis: SB-0011
-test-first: unverified (pre-record)
-approved-by: Davecelot
-approved-on: 2026-12-07
-approved-contract: sha256:a058841b84ac3a3f12dd00023f40fe8023c660af364fa247ec829e9376c0c90d
-approved-plan: sha256:31e9dadbee05a2c9341416d48721916f4a675c0f66edc8fb972287efca2e343a
+approved-by: dvillarroel_fudo
+approved-on: 2026-12-08
+approved-contract: sha256:0e58ec39ea7097c058ec53339d02bfa9b2a0fa23e5382228e03931e0ab4e5c31
+approved-plan: sha256:0f70b67080bf23a19da1a1f923fe346121f5ba2cca6658cbf20ecb8e667cbfc9
 ---
 
 # Plan: Alert (retrospective, pre-record)
@@ -115,3 +114,38 @@ Adds `alert.enter-duration` → `{motion.duration.fast}`, `alert.enter-easing` �
 
 ### Open questions
 - Q3 (contract, answered 2026-12-07): detection rule. Recommendation: first-frame flag, no new attribute. Accepted by Davecelot, 2026-12-07.
+
+## Amendment 2026-12-08 (banner layout variant)
+
+Status: **approved by instruction** — the user directed the agent to record approval with their name after the contract passes check ("Run it", 2026-12-08). Basis: the municipal-site weather strip (phase 6, dogfooding round) proved the pattern; promoting it to a component variant.
+
+### Scope
+Add a `layout` axis to `civic-alert`: `inline` (current card callout, default, unchanged) and `banner` — a full-width, single-row strip in the solid feedback surface: icon / title with description running inline / action at the end; no border, radius none; description inherits the banner foreground (no muted tint on a solid surface); the action drops to its own line below ~40em. Presentation only: role, announcement, reading order and the enter animation are unchanged; never dismissible by the component. New canonical axis `layout: inline | banner` registered in `spec/api.json` as a proposal (like `orientation`). Neutral banner surface: `band`/`band-foreground` (Q4 recommendation; danger: `destructive`/`destructive-foreground`, the AA pair the strip uses).
+
+### Files (in order)
+1. `spec/api.json` (register the `layout` axis, proposal) — done with this amendment
+2. `spec/components/alert/contract.json`, `contract.md` (this amendment)
+3. `spec/components/alert/plan.md` (this file)
+4. `playwright/tests/alert/alert.behavior.spec.ts` (banner tests written first; record red)
+5. `src/components/alert/Alert.ts` (reflect `layout`)
+6. `src/components/alert/Alert.scss` (banner layout + surfaces)
+7. `npm run generate` (rebuild `Alert.styles.ts` + token CSS)
+8. `src/components/alert/Alert.stories.ts` (banner stories, light + dark)
+9. `src/patterns/municipal-site/*` (adopt: replace `ms-alert-bar` with the banner; delete the strip CSS; update pattern.json/docs)
+10. `npm run docs:build`
+
+### Test plan (behavior spec, written first)
+- `layout` reflects and defaults to inline; switching re-renders without changing the role
+- banner is single-row: icon, title and description on one row, action at the end; below 40em the action drops below (320px check)
+- banner surfaces: danger = destructive/destructive-foreground, neutral = band/band-foreground; no border; radius none; description not muted
+- banner contrast in light and dark (computed styles)
+- role/status behavior identical for both layouts (existing tests parameterized)
+- axe clean on the banner stories
+- existing inline coverage passes unchanged
+
+### Risks
+- The banner solid surface in dark mode: band-edge/band tokens flip per theme; contrast must be verified, not assumed (Q4).
+- The strip's pattern-level CSS is already AA; the component must not regress it in the adoption step.
+
+### Open questions
+- Q4 (contract, open): confirm the neutral banner surface (band pair recommended).
