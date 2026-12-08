@@ -85,10 +85,10 @@ Remaining:
 
 - Upstream engine C5 shared-style digest issue remains a real engine issue for future shared-style-only changes.
 - Story and breakpoint constants for the narrow-inline alert may be revisited later; the contract uses "~" deliberately.
-- An Alert author's `role` attribute is not re-restored after the author removes it; deferred as a LOW edge-case robustness improvement.
+- Alert authored `role` restoration after removal: resolved in `429de34` with red **1 of 32** and green **0 of 32**; `evidence ready alert` passed.
 
 ## Final review
 
 - Final parity review: PASS for Alert narrow-inline and Input Group instant focus; the two bookkeeping findings were fixed.
-- Final accessibility review: **Ready**, no HIGH/MEDIUM; two LOW coverage findings were fixed and one LOW edge case remains deferred.
+- Final accessibility review: **Ready**, no HIGH/MEDIUM; all three LOW findings were resolved, including the authored-role edge case in `429de34`.
 - Final validation: 1243 component tests passed; `npx sketchbook check`, lint, typecheck, build, Storybook and docs builds passed; security scan GO and npm audit clean.
