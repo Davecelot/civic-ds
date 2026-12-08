@@ -117,7 +117,7 @@ const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'services', title: 'Services', nav: 'Services' },
   { id: 'news', title: 'News', nav: 'News' },
   { id: 'news-2', title: 'News — page 2' },
-  ...news.map((n) => ({ id: n.page as ShowcasePage, title: n.title })),
+  ...news.map((n) => ({ id: n.page, title: n.title })),
   { id: 'council', title: 'Council and meetings', nav: 'Council' },
   { id: 'documents', title: 'Official notices and documents' },
   { id: 'civil', title: 'Civil registry (état civil)' },
@@ -239,7 +239,7 @@ const credit = (id: PhotoId, className = 'ms-credit') => `<p class="${className}
 // Service-pattern pieces (SB-0137 Phase 4), shared by the pages and the docs site.
 // ---------------------------------------------------------------------------
 
-/** News as cards. A photo when the item has one (16:9, decorative next to the headline); otherwise the
+/** News as cards. A photo when the item has one (4:3, decorative next to the headline); otherwise the
  *  news-placeholder spot (L2) on the illustration surface, never the motif in a content slot. The list
  *  shows the newest four by default; the second page passes its own slice (see the listing below). */
 const newsCards = (c: Ctx, level: Level, items: NewsItem[] = news.slice(0, 4)) => `
@@ -248,7 +248,7 @@ const newsCards = (c: Ctx, level: Level, items: NewsItem[] = news.slice(0, 4)) =
     .map(
       (n) => `<li>
     <civic-card class="ms-card">
-      <civic-card-media ratio="16/9">${
+      <civic-card-media ratio="4/3">${
         n.photo
           ? `${picture(n.photo, { base: c.assetBase, alt: '', sizes: '(min-width: 64em) 36ch, (min-width: 40em) 50vw, 100vw' })}<span slot="credit">${PHOTOS[n.photo].credit}</span>`
           : `<div class="ms-card__placeholder"><civic-illustration asset="spot/news-placeholder" size="small"></civic-illustration></div>`
@@ -354,11 +354,23 @@ const hoursCard = (title = 'Town hall opening hours') => `
  *  dismissible. */
 const alertBar = (c: Ctx) => `
 <civic-alert class="ms-alert-banner" feedback="danger" layout="banner">
+  <!-- No weather pictogram exists yet; pictogram/news is the deliberate temporary stand-in. -->
   <civic-illustration asset="pictogram/news" size="small" slot="icon" aria-hidden="true"></civic-illustration>
   <civic-alert-title>${weatherAlert.barTitle}</civic-alert-title>
   <civic-alert-description>${weatherAlert.barDetail}</civic-alert-description>
   <civic-alert-action><a href="${href(c, 'services')}">${weatherAlert.barLink}${arrowIcon}</a></civic-alert-action>
 </civic-alert>`;
+
+/** Link the landscape paragraph's street reference only when it is present; return the paragraph
+ *  unchanged rather than silently rendering an empty paragraph. */
+const heritageLandscapeSecond = (c: Ctx) => {
+  const paragraph = heritage.landscape.paragraphs[1];
+  if (!paragraph?.includes('the autumn work on Rue du Muret')) return paragraph ?? '';
+  return paragraph.replace(
+    'the autumn work on Rue du Muret',
+    `the autumn work on <a href="${href(c, heritage.landscape.link.page)}">Rue du Muret</a>`,
+  );
+};
 
 const home = (c: Ctx) => {
   const searchFields = `
@@ -985,7 +997,7 @@ ${pageHead(c, 'E-services portal', portal.lead)}
       <div class="ms-loading" aria-busy="true">
         ${[1, 2, 3]
           .map(
-            (i) => `<div class="ms-loading__card">
+            (_i) => `<div class="ms-loading__card">
           <civic-skeleton class="ms-loading__media"></civic-skeleton>
           <civic-skeleton class="ms-loading__line"></civic-skeleton>
           <civic-skeleton class="ms-loading__line ms-loading__line--short"></civic-skeleton>
@@ -1058,10 +1070,7 @@ ${pageHead(c, 'Heritage and environment', heritage.lead)}
   <section class="ms-section" aria-labelledby="ms-heritage-landscape">
     <civic-typography kind="h2" id="ms-heritage-landscape">${heritage.landscape.title}</civic-typography>
     <civic-typography kind="p">${heritage.landscape.paragraphs[0]}</civic-typography>
-    <civic-typography kind="p">${heritage.landscape.paragraphs[1]?.replace(
-      'the autumn work on Rue du Muret',
-      `the autumn work on <a href="${href(c, heritage.landscape.link.page)}">Rue du Muret</a>`,
-    )}</civic-typography>
+    <civic-typography kind="p">${heritageLandscapeSecond(c)}</civic-typography>
   </section>
   <section class="ms-section" aria-labelledby="ms-heritage-woods">
     <civic-typography kind="h2" id="ms-heritage-woods">${heritage.environment.title}</civic-typography>
@@ -1279,7 +1288,7 @@ function installMsTabAnchors(doc: Document): void {
   if (doc.documentElement.hasAttribute('data-ms-tab-anchors')) return;
   doc.documentElement.setAttribute('data-ms-tab-anchors', '');
   doc.addEventListener('click', (event) => {
-    const link = event.target instanceof Element ? (event.target.closest('a[href^="#"]') as HTMLAnchorElement | null) : null;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
     if (!link || !link.closest('.ms-site')) return;
     const heading = doc.getElementById(decodeURIComponent(link.hash.slice(1)));
     const panel = heading?.closest('civic-tabs-content');
@@ -1296,7 +1305,7 @@ function installMsTabAnchors(doc: Document): void {
     heading.setAttribute('tabindex', '-1');
     requestAnimationFrame(() => {
       heading.scrollIntoView();
-      (heading as HTMLElement).focus({ preventScroll: true });
+      heading.focus({ preventScroll: true });
     });
   });
 }

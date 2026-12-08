@@ -45,7 +45,11 @@ document.addEventListener('click', (event) => {
   if (event.target instanceof Element && event.target.closest('[data-open-search]')) openSearch();
 });
 
-const typing = (target) => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.tagName.startsWith('CIVIC-INPUT') || target.tagName.startsWith('CIVIC-COMMAND'));
+const typing = (target) => {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName.toLowerCase();
+  return target.isContentEditable || ['input', 'textarea', 'select'].includes(tag) || tag.startsWith('civic-input') || tag.startsWith('civic-command');
+};
 addEventListener('keydown', (event) => {
   const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
   const slash = event.key === '/' && !typing(event.target);
@@ -97,31 +101,75 @@ if (navScroller) {
 
 // In-place feedback (SB-0137): no motion, the text changes where the person is looking.
 const announcer = document.getElementById('docs-announcer');
-const announce = (message) => {
-  if (!announcer) return;
-  announcer.textContent = '';
+const errorAnnouncer = document.getElementById('docs-error-announcer');
+let pendingTimer = 0;
+let announcerTimer = 0;
+const clearAnnouncer = () => {
+  clearTimeout(pendingTimer);
+  clearTimeout(announcerTimer);
+  if (announcer) announcer.textContent = '';
+  if (errorAnnouncer) errorAnnouncer.textContent = '';
+};
+const announce = (message, urgent = false) => {
+  // Success stays on one polite channel; errors get their own assertive channel so a
+  // failed copy cannot be superseded before it is read.
+  const target = urgent ? errorAnnouncer : announcer;
+  if (!target) return;
+  clearAnnouncer();
   // A fresh text node after a tick, so the same message is read again on a second copy.
-  setTimeout(() => {
-    announcer.textContent = message;
+  pendingTimer = setTimeout(() => {
+    target.textContent = message;
   }, 50);
+  // Don't leave a stale message in the page: clear it shortly after it was read.
+  announcerTimer = setTimeout(clearAnnouncer, 4000);
 };
 
 const COPY_RESET_MS = 2000;
-const copyButton = () => {
+const copyButton = (context = '') => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'docs-copy';
   button.dataset.copy = '';
-  button.innerHTML = '<span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span>';
+  // The result is spoken by the live region only: the "Copied" span is hidden from AT, so the
+  // button's accessible name stays "Copy …" and the outcome is never announced twice.
+  // A visually hidden suffix keeps the visible "Copy" first (2.5.3) while naming the context.
+  const idle = document.createElement('span');
+  idle.className = 'docs-copy__idle';
+  idle.textContent = 'Copy';
+  const done = document.createElement('span');
+  done.className = 'docs-copy__done';
+  done.setAttribute('aria-hidden', 'true');
+  done.textContent = 'Copied';
+  const suffix = document.createElement('span');
+  suffix.className = 'visually-hidden';
+  // Build the name in text so heading text can never inject HTML.
+  suffix.textContent = context ? ` code: ${context}` : ' code';
+  button.append(idle, done, suffix);
   return button;
 };
 
-const copyText = async (text) => {
+// The nearest heading above the code block, so each Copy button is named for its section.
+const nearestHeading = (el) => {
+  for (let node = el; node && node.parentElement; node = node.parentElement) {
+    let sibling = node.previousElementSibling;
+    while (sibling) {
+      if (/^H[1-6]$/.test(sibling.tagName)) return sibling.textContent.trim().replace(/\s+/g, ' ');
+      const inner = sibling.querySelector?.('h1, h2, h3, h4, h5, h6');
+      if (inner) return inner.textContent.trim().replace(/\s+/g, ' ');
+      sibling = sibling.previousElementSibling;
+    }
+  }
+  return '';
+};
+
+const copyText = async (text, trigger) => {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
     // Clipboard API refused (insecure context or permission): fall back to a hidden selection.
+    // Selecting the textarea moves focus into it; remember where to send it back afterwards.
+    const prev = document.activeElement;
     const area = document.createElement('textarea');
     area.value = text;
     area.setAttribute('readonly', '');
@@ -135,6 +183,8 @@ const copyText = async (text) => {
       ok = false;
     }
     area.remove();
+    if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    else prev?.focus?.({ preventScroll: true });
     return ok;
   }
 };
@@ -143,8 +193,8 @@ document.addEventListener('click', async (event) => {
   const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
   if (!button) return;
   const text = button.dataset.copy || button.closest('.docs-code')?.querySelector('pre')?.innerText || '';
-  if (!(await copyText(text.trimEnd()))) {
-    announce('Copy failed. Select the code and copy it with your keyboard.');
+  if (!(await copyText(text.trimEnd(), button))) {
+    announce('Copy failed. Select the code and copy it with your keyboard.', true);
     return;
   }
   button.dataset.state = 'copied';
@@ -157,10 +207,19 @@ document.addEventListener('click', async (event) => {
   );
 });
 
-// Motion page demos: each press runs the dots to the other end (instant under reduced motion).
+// Motion page demos: one-way run and reset. Every press restarts the dots from the start, the
+// run ends on its own, and the button always reads "Play" — no toggle state to expose (4.1.2).
 document.addEventListener('click', (event) => {
   const play = event.target instanceof Element ? event.target.closest('[data-motion-play]') : null;
-  play?.closest('[data-motion-demo]')?.toggleAttribute('data-playing');
+  const demo = play?.closest('[data-motion-demo]');
+  if (!demo) return;
+  demo.removeAttribute('data-playing');
+  void demo.offsetWidth; // Force a reflow so a press mid-run restarts the transition.
+  demo.setAttribute('data-playing', '');
+  const longest = Math.max(0, ...Array.from(demo.querySelectorAll('.mo-run'), (run) => parseFloat(getComputedStyle(run).transitionDuration) || 0));
+  clearTimeout(Number(demo.dataset.resetTimer));
+  // The layout's reduced-motion override sets transition: none, so no transitionend fires; reset on a timer instead.
+  demo.dataset.resetTimer = String(setTimeout(() => demo.removeAttribute('data-playing'), longest * 1000 + 150));
 });
 
 const FEEDBACK_KEY = 'civic-docs-feedback:';
@@ -191,8 +250,9 @@ function enhance(scope) {
     if (pre.parentElement?.classList.contains('docs-code')) continue;
     const wrap = document.createElement('div');
     wrap.className = 'docs-code';
+    const context = nearestHeading(pre); // Read before the replace detaches the pre.
     pre.replaceWith(wrap);
-    wrap.append(pre, copyButton());
+    wrap.append(pre, copyButton(context));
   }
   const widget = scope.querySelector('[data-feedback]');
   let stored = null;
@@ -247,6 +307,7 @@ const applyPage = (doc, url, { scroll, push }) => {
       button.toggleAttribute('active', button.getAttribute('href') === activeHref);
     }
     shownPath = url.pathname;
+    clearAnnouncer(); // No stale "Copied to the clipboard" on the next page.
     if (push) history.pushState({}, '', url);
     if (sidebarProvider?.narrow) sidebarProvider.drawerOpen = false;
     if (url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)))) {

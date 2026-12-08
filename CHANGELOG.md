@@ -14,6 +14,12 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ### Changed
 
+- Component documentation pages now render the props and shadow parts of every sub-element in a contract (`contract.elements[]`), closing the gap across 23 component pages.
+- Docs-site accessibility fixes: the clipboard fallback restores focus to the trigger, the live region clears after use and navigation, the “Copied” state is announced through one channel, code-block Copy buttons carry contextual names, and motion demos run one way and reset.
+- Ordinary municipal-site news cards use the brand’s 4:3 card crop instead of 16:9.
+- The dark `color.band-edge` semantic token is two steps lighter so the stone-course edge reads against the dark page background.
+- Docs-site raw eyebrow letter-spacing now uses the existing `font.letter-spacing.key` token.
+- Card contract guidance now documents that a decorative photo’s credit may go in the card footer when the credit should not be the card’s first text.
 - Illustration contract: registered the `spot/news-placeholder` and `spot/not-found` kit use cases in `aiHints.useCases`, and corrected the registered pictogram size to `small` to match kit rendering.
 - Dark-mode contrast fixes: the mayor card footer link uses a `civic-button variant="link"`, and error-summary demo links share the pattern's primary link colour.
 

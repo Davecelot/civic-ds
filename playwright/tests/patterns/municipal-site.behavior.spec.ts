@@ -316,7 +316,7 @@ test.describe('Municipal site pattern', () => {
 
   test('news cards use civic-card-media: a credited photo, or the news-placeholder spot (never the motif)', async ({ page }) => {
     await gotoPattern(page, id('news'), 'civic-typography');
-    expect(await page.locator('.ms-cards civic-card-media[ratio="16/9"]').count()).toBe(4);
+    expect(await page.locator('.ms-cards civic-card-media[ratio="4/3"]').count()).toBe(4);
     await expect(page.locator('.ms-cards civic-card-media picture source[type="image/avif"]')).toHaveCount(2);
     await expect(page.locator('.ms-cards civic-card-media [slot="credit"]').first()).toContainText('CC0');
     await expect(page.locator('.ms-cards civic-card-media civic-illustration[asset="spot/news-placeholder"]')).toHaveCount(2);

@@ -200,6 +200,7 @@ ${feedback ? feedbackWidget : ''}
   </civic-dialog-content>
 </civic-dialog>
 <p class="visually-hidden" aria-live="polite" id="docs-announcer"></p>
+<p class="visually-hidden" id="docs-error-announcer" role="alert"></p>
 ${html}
 </body>
 </html>
@@ -347,7 +348,7 @@ a:hover { text-decoration-thickness: var(--civic-border-width-thick); }
   gap: var(--civic-space-stack-sm);
   color: var(--civic-color-muted-foreground);
   font-size: var(--civic-font-size-caption);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--civic-font-letter-spacing-key);
   text-transform: uppercase;
   font-weight: var(--civic-font-weight-label);
 }
@@ -477,8 +478,11 @@ ul.tag-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(-
 .docs-copy:hover { border-color: var(--civic-color-primary); }
 /* Both labels share one grid cell, so the button keeps the width of the longer one. */
 .docs-copy > span { grid-area: 1 / 1; text-align: center; }
-.docs-copy__done, .docs-copy[data-state="copied"] .docs-copy__idle { visibility: hidden; }
+/* The idle label fades out (not visibility) so "Copy" stays in the accessible name while the
+   "Copied" state — aria-hidden in the DOM — shows in place; the live region speaks the result once. */
+.docs-copy__done { visibility: hidden; }
 .docs-copy[data-state="copied"] .docs-copy__done { visibility: visible; }
+.docs-copy[data-state="copied"] .docs-copy__idle { opacity: 0; }
 .preview__code .docs-code { margin: 0; }
 
 /* Page feedback (SB-0137): answers stay in this browser. */

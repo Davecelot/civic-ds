@@ -1445,7 +1445,7 @@
   --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
   --civic-color-landscape: var(--civic-color-moss-300);
   --civic-color-band-motif: var(--civic-color-brand-800);
-  --civic-color-band-edge: var(--civic-color-brand-700); /** Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text. */
+  --civic-color-band-edge: var(--civic-color-brand-600); /** Stone-course edge (SB-0137): the band colour in light; two steps lighter than the band in dark so the edge stays visible (about 2.6:1 on the page). Decorative, no text. */
   --civic-illustration-surface: var(--civic-color-brand-900);
   --civic-illustration-ink: var(--civic-color-brand-200);
   --civic-illustration-fill-subtle: var(--civic-color-brand-700);
@@ -1494,7 +1494,7 @@
     --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
     --civic-color-landscape: var(--civic-color-moss-300);
     --civic-color-band-motif: var(--civic-color-brand-800);
-    --civic-color-band-edge: var(--civic-color-brand-700); /** Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text. */
+    --civic-color-band-edge: var(--civic-color-brand-600); /** Stone-course edge (SB-0137): the band colour in light; two steps lighter than the band in dark so the edge stays visible (about 2.6:1 on the page). Decorative, no text. */
     --civic-illustration-surface: var(--civic-color-brand-900);
     --civic-illustration-ink: var(--civic-color-brand-200);
     --civic-illustration-fill-subtle: var(--civic-color-brand-700);

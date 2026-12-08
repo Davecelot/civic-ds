@@ -137,7 +137,7 @@ const snippet = (asset, size) => `<civic-illustration asset="${asset}"${size ? `
 
 const galleryItem = (asset, size) => `<li class="il-item il-item--${asset.split('/')[0]}">
   <span class="il-item__art"><civic-illustration asset="${asset}" size="${size}"></civic-illustration></span>
-  <span class="il-item__foot"><code title="${asset}">${asset.split('/')[1]}</code><button type="button" class="docs-copy il-copy" data-copy="${esc(snippet(asset))}" aria-label="Copy the ${asset.split('/')[1].replace(/-/g, ' ')} snippet"><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button></span>
+  <span class="il-item__foot"><code title="${asset}">${asset.split('/')[1]}</code><button type="button" class="docs-copy il-copy" data-copy="${esc(snippet(asset))}" aria-label="Copy the ${asset.split('/')[1].replace(/-/g, ' ')} snippet"><span class="docs-copy__idle">Copy</span><span class="docs-copy__done" aria-hidden="true">Copied</span></button></span>
 </li>`;
 
 const levels = [

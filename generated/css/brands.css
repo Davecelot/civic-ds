@@ -1446,7 +1446,7 @@
   --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
   --civic-color-landscape: var(--civic-color-moss-300);
   --civic-color-band-motif: var(--civic-color-brand-800);
-  --civic-color-band-edge: var(--civic-color-brand-700);
+  --civic-color-band-edge: var(--civic-color-brand-600);
   --civic-illustration-surface: var(--civic-color-brand-900);
   --civic-illustration-ink: var(--civic-color-brand-200);
   --civic-illustration-fill-subtle: var(--civic-color-brand-700);
@@ -1495,7 +1495,7 @@
     --civic-color-highlight-subtle-foreground: var(--civic-color-heather-200);
     --civic-color-landscape: var(--civic-color-moss-300);
     --civic-color-band-motif: var(--civic-color-brand-800);
-    --civic-color-band-edge: var(--civic-color-brand-700);
+    --civic-color-band-edge: var(--civic-color-brand-600);
     --civic-illustration-surface: var(--civic-color-brand-900);
     --civic-illustration-ink: var(--civic-color-brand-200);
     --civic-illustration-fill-subtle: var(--civic-color-brand-700);

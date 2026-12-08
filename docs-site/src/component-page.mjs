@@ -137,17 +137,46 @@ export async function componentPage(entry) {
     deduped,
   );
 
-  const partsTable = table(
-    `CSS shadow parts of ${esc(contract.tag)}`,
-    ['Part', 'Role', 'Notes'],
-    (contract.anatomy ?? [])
+  const partRowsFor = (anatomy) =>
+    (anatomy ?? [])
       .filter((a) => a.part)
       .map((a) => [
         `<code>part="${esc(a.part)}"</code>`,
         esc(a.role ?? ''),
         esc(a.notes ?? ''),
-      ]),
+      ]);
+
+  const partsTable = table(
+    `CSS shadow parts of ${esc(contract.tag)}`,
+    ['Part', 'Role', 'Notes'],
+    partRowsFor(contract.anatomy),
   );
+
+  // Sub-elements (contract.elements[]): each contributes its props to the
+  // Props section and its anatomy parts to the Parts section, captioned
+  // with the element tag.
+  const elementPropsTables = (contract.elements ?? [])
+    .filter((el) => el.props && Object.keys(el.props).length > 0)
+    .map((el) =>
+      table(
+        `Props of ${esc(el.tag)}`,
+        ['Prop', 'Type / values', 'Default', 'Notes'],
+        sections(el.props).propRows,
+      ),
+    )
+    .join('\n');
+  const elementPartsTables = (contract.elements ?? [])
+    .map((el) =>
+      table(
+        `CSS shadow parts of ${esc(el.tag)}`,
+        ['Part', 'Role', 'Notes'],
+        partRowsFor(el.anatomy),
+      ),
+    )
+    .filter(Boolean)
+    .join('\n');
+  const hasElementProps = elementPropsTables !== '';
+  const hasElementParts = elementPartsTables !== '';
 
   const dims = contract.variantMatrix?.dimensions ?? {};
   const variantLists = Object.entries(dims).map(
@@ -226,13 +255,15 @@ authoritative interactive reference.</p>
 ${dependsHtml}
 
 <h2>Props</h2>
-${propsTable || '<p>No props are documented in the contract.</p>'}
+${propsTable || (hasElementProps ? '' : '<p>No props are documented in the contract.</p>')}
+${elementPropsTables}
 
 <h2>Slots</h2>
 ${slotsTable || '<p>No slots are documented in the contract.</p>'}
 
 <h2>Parts</h2>
-${partsTable || '<p>No shadow parts are documented in the contract.</p>'}
+${partsTable || (hasElementParts ? '' : '<p>No shadow parts are documented in the contract.</p>')}
+${elementPartsTables}
 ${variantsHtml}
 ${a11yHtml}
 ${whenToUse(contract)}

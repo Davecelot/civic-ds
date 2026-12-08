@@ -69,7 +69,7 @@ Title 16px, weight 600, line-height 1. Description 14px, muted. Proposed credit:
 - No roles or ARIA: a card is a visual grouping, so its content keeps its own semantics. Put a real heading inside `civic-card-title` when the card belongs in the document outline.
 - Text contrast: card text and muted description are checked against the card background in both modes.
 - Reflows with the container; no fixed widths (WCAG 1.4.10).
-- Proposed media: `alt` is the consumer's. Say what the photo shows and why it is on the page; a decorative photo or illustration takes `alt=""` (or no `label` on `civic-illustration`). The motif is `aria-hidden`. The credit is visible text, never a tooltip or `title`, and its links are underlined; reading order is media, credit, header. Never put text over the photo (SB-0137). Under `dir="rtl"` the frame and credit follow logical properties; photos are not mirrored, illustrations mirror only when the asset allows it (SB-0138).
+- Proposed media: `alt` is the consumer's. Say what the photo shows and why it is on the page; a decorative photo or illustration takes `alt=""` (or no `label` on `civic-illustration`). The motif is `aria-hidden`. The credit is visible text, never a tooltip or `title`, and its links are underlined; reading order is media, credit, header. When the photo is decorative (`alt=""`), that makes the credit the card's first text; if that reading order matters, put the credit in the card footer instead of the media credit slot (it stays visible and credited). Never put text over the photo (SB-0137). Under `dir="rtl"` the frame and credit follow logical properties; photos are not mirrored, illustrations mirror only when the asset allows it (SB-0138).
 
 ## 10. Usage
 ### Behavior
@@ -80,7 +80,7 @@ Header with a `civic-button` in `civic-card-action`; form fields in `civic-card-
 Use `size="small"` for dense grids and side panels. Proposed: add `civic-card-media` only where a photo or spot illustration helps people recognise the place or service (L2 or L3 in SB-0137, one level per surface); dense grids, tables and tiles stay text-only (L0). `ratio="4/3"` by default, `16/9` for wide or featured cards.
 ### Do / Don't
 - Do keep one clear title per card. Don't nest cards.
-- Do credit every CC BY photo in `slot="credit"` ("Photo: Author, CC BY 4.0"). Don't put text, logos or a repeated placeholder in the media; leave it empty for the motif tile.
+- Do credit every CC BY photo in `slot="credit"` ("Photo: Author, CC BY 4.0"); for a decorative photo whose credit should not be the card's first text, put the credit in the card footer instead. Don't put text, logos or a repeated placeholder in the media; leave it empty for the motif tile.
 
 ## Realizations
 ### Figma

@@ -195,7 +195,7 @@ export const homeCss = `
   margin: 0 0 var(--civic-space-stack-loose);
   color: var(--civic-color-band-muted-foreground);
   font-size: var(--civic-font-size-caption);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--civic-font-letter-spacing-key);
   text-transform: uppercase;
   font-weight: var(--civic-font-weight-label);
 }
@@ -223,7 +223,10 @@ export const homeCss = `
 @media (min-width: 64em) { .home-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .home-specimen { display: grid; gap: var(--civic-space-inset-surface); padding: var(--civic-space-prose-heading-3); border: var(--civic-border-width-default) solid var(--civic-color-border); border-radius: var(--civic-radius-surface); background: var(--civic-color-card); }
 .home-specimen__mark { color: var(--civic-color-primary); }
-.home-specimen__wordmark { inline-size: min(100%, 18rem); block-size: auto; }
+.home-specimen__wordmark { inline-size: min(100%, 18rem); block-size: auto;
+  /* The wordmark is a logo: it never mirrors. Its SVG <text> would otherwise inherit the document's
+     direction and bidi-reorder the Latin name under forced RTL (evidence log 2026-12-07). */
+  direction: ltr; unicode-bidi: isolate; }
 .home-specimen__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22ch), 1fr)); gap: var(--civic-space-stack-md); margin: 0; padding: 0; list-style: none; }
 .home-specimen__swatches li { display: flex; align-items: center; gap: var(--civic-space-stack-md); margin: 0; font-size: var(--civic-font-size-body); }
 .home-specimen__swatches strong, .home-specimen__swatches code { display: block; }

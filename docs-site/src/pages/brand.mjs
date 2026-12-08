@@ -42,7 +42,9 @@ export const brandCss = `
 .brand-plate figcaption { position: absolute; inset-inline: var(--civic-space-inset-md); inset-block-end: var(--civic-space-stack-md); color: var(--civic-color-muted-foreground); font-size: var(--civic-font-size-caption); }
 .brand-plate--band { border-color: var(--civic-color-band); background: var(--civic-color-band); color: var(--civic-color-band-foreground); }
 .brand-plate--band figcaption { color: var(--civic-color-band-muted-foreground); }
-.brand-plate__wordmark { position: relative; inline-size: min(100%, 17rem); block-size: auto; }
+.brand-plate__wordmark { position: relative; inline-size: min(100%, 17rem); block-size: auto;
+  /* Logo: never mirrors; isolate the SVG <text> from a forced-RTL document (see /). */
+  direction: ltr; unicode-bidi: isolate; }
 .brand-plate__mark { inline-size: 6rem; block-size: 6rem; }
 .brand-plate__motif { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; color: var(--civic-color-band-motif); }
 .brand-plate--band .brand-plate__motif { inset: auto 0 0; block-size: var(--civic-space-inset-spacious); }

@@ -159,15 +159,49 @@ test.describe('Docs site expression layer (SB-0137)', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await open(page, '/foundations/motion/');
     const button = page.locator('main .docs-code .docs-copy').first();
-    await expect(button).toHaveAccessibleName('Copy');
+    // The name carries the section so rotor users can tell code-block buttons apart, and it
+    // stays the same while copying: the "Copied" state is aria-hidden and the live region
+    // speaks the result once, so focused name changes never announce it twice.
+    await expect(button).toHaveAccessibleName('Copy code: Reduced motion');
     const before = await button.boundingBox();
     await button.click();
-    await expect(button).toHaveAccessibleName('Copied');
+    await expect(button).toHaveAccessibleName('Copy code: Reduced motion');
     expect((await button.boundingBox())?.width).toBe(before?.width);
+    await expect(button).toContainText('Copied');
+    await expect(button.locator('.docs-copy__done')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#docs-announcer')).toHaveText('Copied to the clipboard');
     await expect(page.locator('#docs-announcer')).toHaveAttribute('aria-live', 'polite');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('prefers-reduced-motion');
-    await expect(button).toHaveAccessibleName('Copy', { timeout: 4000 });
+    await expect(button).toContainText('Copy', { timeout: 4000 });
+    // The stale message leaves the page shortly after it was read.
+    await expect(page.locator('#docs-announcer')).toHaveText('', { timeout: 6000 });
+  });
+
+  test('typing / in a form field does not hijack typing to open search', async ({ page }) => {
+    await open(page, '/components/input/');
+    const field = page.getByRole('textbox', { name: 'Email address' }).first();
+    await field.click();
+    await expect(field).toBeFocused();
+    await page.keyboard.type('/');
+    await expect(field).toHaveValue('/');
+    await expect(page.locator('#docs-search')).toHaveJSProperty('open', false);
+    await expect(field).toBeFocused();
+  });
+
+  test('the clipboard fallback keeps keyboard focus on the copy button', async ({ page }) => {
+    // The Clipboard API is the fast path; force the code through the failure branch in the browser.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+      Object.defineProperty(document, 'execCommand', { value: () => false, configurable: true });
+    });
+    await open(page, '/foundations/motion/');
+    const button = page.locator('main .docs-code .docs-copy').first();
+    await button.focus();
+    await page.keyboard.press('Enter');
+    // The fallback restores focus even when the copy itself fails.
+    await expect(button).toBeFocused();
+    await expect(page.locator('#docs-error-announcer')).toContainText('Copy failed', { timeout: 4000 });
+    await expect(page.locator('#docs-announcer')).toHaveText('');
   });
 
   test('the page feedback turns into a thank-you in place, takes focus and is remembered locally', async ({ page }) => {
@@ -245,6 +279,115 @@ test.describe('Docs site expression layer (SB-0137)', () => {
       edges.add(box);
     }
     expect([...edges]).toHaveLength(1);
+  });
+
+  test('the search palette opens by keyboard, filters, and Enter navigates to the page', async ({ page }) => {
+    await open(page, '/');
+    // The slash shortcut opens it too, and Escape closes it.
+    await page.keyboard.press('/');
+    await expect(page.locator('#docs-search')).toHaveJSProperty('open', true);
+    await expect(page.locator('#docs-search civic-command-input')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#docs-search')).toHaveJSProperty('open', false);
+    // Cmd/Ctrl+K reopens it, named on the topbar button as well.
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(page.locator('#docs-search')).toHaveJSProperty('open', true);
+    await expect(page.locator('#docs-search civic-command-input')).toBeFocused();
+    // No match: the empty state shows instead of the items.
+    await page.getByRole('combobox', { name: 'Search the documentation' }).fill('zzzqqq');
+    await expect(page.locator('#docs-search civic-command-empty')).toBeVisible();
+    // One match: only the matching item stays visible.
+    await page.getByRole('combobox', { name: 'Search the documentation' }).fill('motion');
+    const items = page.locator('#docs-search civic-command-item');
+    expect(await items.count()).toBeGreaterThan(1);
+    await expect(items.filter({ hasText: 'Motion' })).toHaveCount(1);
+    await expect(items.filter({ hasText: 'Motion' })).toBeVisible();
+    await expect(items.filter({ hasText: 'Illustration' }).first()).toBeHidden();
+    // Enter selects the active item and the docs site navigates there.
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/foundations/motion/');
+    expect(new URL(page.url()).pathname).toBe('/foundations/motion/');
+    await ready(page);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('main')).toContainText('motion', { ignoreCase: true });
+  });
+
+  test('the theme toggle flips the theme in place and remembers it locally', async ({ page }) => {
+    await open(page, '/', 'light');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
+    const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const light = await background();
+    await page.locator('#docs-theme').click();
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+    expect(await page.evaluate(() => localStorage.getItem('civic-docs-theme'))).toBe('dark');
+    expect(await background()).not.toBe(light);
+    await page.locator('#docs-theme').click();
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
+    expect(await page.evaluate(() => localStorage.getItem('civic-docs-theme'))).toBe('light');
+    expect(await background()).toBe(light);
+  });
+
+  test('the sidebar collapses on a wide viewport and stays collapsed across soft navigation', async ({ page }) => {
+    await open(page, '/');
+    const trigger = page.locator('civic-sidebar-trigger');
+    // The trigger reflects expanded as ARIA state, not an attribute.
+    const expanded = (state: boolean) => page.getByRole('button', { name: 'Show or hide navigation', expanded: state });
+    await expect(expanded(true)).toHaveCount(1);
+    await trigger.click();
+    await expect(expanded(false)).toHaveCount(1);
+    await expect(page.locator('civic-sidebar')).toBeHidden();
+    // Control+B (Meta+B on macOS) toggles it back.
+    await page.keyboard.press('ControlOrMeta+b');
+    await expect(expanded(true)).toHaveCount(1);
+    await expect(page.locator('civic-sidebar')).toBeVisible();
+    // Collapse again, then navigate by a footer link: the swap must not reset the panel.
+    await trigger.click();
+    await expect(expanded(false)).toHaveCount(1);
+    await page.locator('.docs-footer nav a[href="/foundations/"]').click();
+    await page.waitForURL('**/foundations/');
+    await expect(expanded(false)).toHaveCount(1);
+    // The swap moves focus to main, which stays focused after the panel state survived.
+    await expect(page.locator('#main')).toBeFocused();
+    await trigger.click();
+    await expect(page.locator('civic-sidebar')).toBeVisible();
+    await expect(page.locator('civic-sidebar-menu-button[href="/foundations/"]')).toHaveAttribute('active', '');
+  });
+
+  test('on a narrow viewport the sidebar opens as a drawer, closes on Escape and on navigation', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, '/');
+    const trigger = page.locator('civic-sidebar-trigger');
+    await trigger.click();
+    // The drawer takes focus inside, so keyboard users start in the navigation.
+    await expect(page.locator('civic-sidebar-header .docs-brand')).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Show or hide navigation', expanded: true })).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Show or hide navigation', expanded: false })).toHaveCount(1);
+    // A navigation closes the drawer and returns focus to the trigger.
+    await trigger.click();
+    await expect(page.locator('civic-sidebar-header .docs-brand')).toBeFocused();
+    await page.locator('civic-sidebar-menu-button[href="/foundations/motion/"]').click();
+    await page.waitForURL('**/foundations/motion/');
+    // The site closes the drawer on navigation (as code, not as a link click), so focus lands on main.
+    await expect(page.locator('#main')).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Show or hide navigation', expanded: false })).toHaveCount(1);
+    await ready(page);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+
+  test('a motion demo plays when its button is pressed and resets when the run ends', async ({ page }) => {
+    await open(page, '/foundations/motion/');
+    const demo = page.locator('[data-motion-demo]').first();
+    const run = demo.locator('.mo-run').first();
+    await expect(demo).not.toHaveAttribute('data-playing', '');
+    const rest = await run.evaluate((el) => getComputedStyle(el).transform);
+    await demo.locator('[data-motion-play]').click();
+    await expect(demo).toHaveAttribute('data-playing', '');
+    // The dot actually moves while it plays.
+    await expect.poll(() => run.evaluate((el) => getComputedStyle(el).transform)).not.toBe(rest);
+    // The run ends on its own and the demo resets, ready to play again.
+    await expect(demo).not.toHaveAttribute('data-playing', '', { timeout: 5000 });
   });
 
   test('every showcase page sits in the same frame', async ({ page }) => {

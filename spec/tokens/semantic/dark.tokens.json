@@ -119,8 +119,8 @@
       "$value": "{color.brand.800}"
     },
     "band-edge": {
-      "$value": "{color.brand.700}",
-      "$description": "Stone-course edge (SB-0137): the band colour in light; one step lighter than the band in dark so the edge stays visible (about 1.9:1 on the page). Decorative, no text."
+      "$value": "{color.brand.600}",
+      "$description": "Stone-course edge (SB-0137): the band colour in light; two steps lighter than the band in dark so the edge stays visible (about 2.6:1 on the page). Decorative, no text."
     }
   },
   "illustration": {
