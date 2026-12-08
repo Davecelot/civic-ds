@@ -54,6 +54,11 @@ export const alertStyles = css`
   margin-inline-start: var(--civic-alert-column-gap);
 }
 
+:host(civic-alert[layout=inline][data-has-action]) {
+  container-type: inline-size;
+  container-name: civic-alert-inline;
+}
+
 :host(civic-alert[data-has-icon][data-has-action]) {
   --_cols: var(--civic-alert-icon-size) 1fr auto;
 }
@@ -129,6 +134,13 @@ export const alertStyles = css`
     --_banner-indent: calc(var(--civic-alert-icon-size) + var(--civic-alert-banner-inline-gap));
     flex-basis: calc(100% - var(--_banner-indent));
     margin-inline-start: var(--_banner-indent);
+  }
+}
+@container civic-alert-inline (max-width: 24em) {
+  :host(civic-alert[layout=inline][data-has-action]) ::slotted(civic-alert-action) {
+    grid-column: 2;
+    grid-row: auto;
+    margin-inline-start: 0;
   }
 }
 :host(civic-alert-title) {

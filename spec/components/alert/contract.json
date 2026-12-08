@@ -184,6 +184,7 @@
         "icon column geometry with and without icon",
         "action without an icon: no empty icon column, title at the padding edge",
         "action at the end spanning both rows",
+        "in a narrow container (~24em) the action drops to its own row flush to the text edge (no banner indent)",
         "data-has-icon and data-has-action follow slotted content",
         "feedback colors in light and dark",
         "title weight, no truncation",
@@ -304,7 +305,7 @@
     },
     {
       "tag": "civic-alert-action",
-      "summary": "An action (button or link) placed at the end of the alert, spanning title and description.",
+      "summary": "An action (button or link) placed at the end of the alert, spanning title and description; when the callout itself is narrower than ~24em it drops to its own row flush to the text edge.",
       "content": {
         "default": {
           "required": false,

@@ -49,6 +49,15 @@
   margin-inline-start: var(--civic-alert-column-gap);
 }
 
+// Narrow inline (amendment 2026-12-08): when an inline callout with an action is itself narrow
+// (~24em, the cramped width of a 320px article column), the action drops to its own row — the
+// same container-query behavior as the banner (§7). Container-ness is scoped to alerts that
+// have an action; keying off the callout's own width, not the viewport.
+:host(civic-alert[layout='inline'][data-has-action]) {
+  container-type: inline-size;
+  container-name: civic-alert-inline;
+}
+
 :host(civic-alert[data-has-icon][data-has-action]) {
   --_cols: var(--civic-alert-icon-size) 1fr auto;
 }
@@ -134,6 +143,16 @@
     --_banner-indent: calc(var(--civic-alert-icon-size) + var(--civic-alert-banner-inline-gap));
     flex-basis: calc(100% - var(--_banner-indent));
     margin-inline-start: var(--_banner-indent);
+  }
+}
+
+// In a narrow inline callout the action leaves the auto grid column and takes its own row in the
+// content column: flush to the padding edge without an icon, aligned under the title with one.
+@container civic-alert-inline (max-width: 24em) {
+  :host(civic-alert[layout='inline'][data-has-action]) ::slotted(civic-alert-action) {
+    grid-column: 2;
+    grid-row: auto;
+    margin-inline-start: 0;
   }
 }
 

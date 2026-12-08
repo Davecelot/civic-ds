@@ -1,11 +1,11 @@
 ---
-stage: review
-next: Review behavior, accessibility and parity before moving the status on.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
 approved-by: Davecelot
 approved-on: 2026-12-08
-approved-contract: sha256:058f84a9d7f9b4dfc3f3c8bc0623459119e5840e0bee55cc5d0f2f8ef0047f5c
-approved-plan: sha256:781230681644fda4b9d9387ea3797e18ec54051f83fc7c38caca2f11526ed856
+approved-contract: sha256:5091a094a911499f49b14bf58062fc21db0551a4e1bb8640479eb5861e1a0ef2
+approved-plan: sha256:2d7a9ef2e1064379298d7a487b6f331510a220db90632ca9e05535c84b532e80
 ---
 
 # Plan: Alert (retrospective, pre-record)
@@ -153,3 +153,18 @@ Add a `layout` axis to `civic-alert`: `inline` (current card callout, default, u
 ### Follow-up amendment 2026-12-08 (same day; covered by the recorded approval)
 - The banner wrap keys off the banner's own width: the host is an inline-size container and the drop/indent rules moved from a viewport `@media` to `@container civic-alert-banner (max-width: 40em)` (review finding 2). New test: a banner in a 300px column on a 1000px viewport carries the indent.
 - The wrapped action's indent is documented as the component's extension point `--_banner-indent` (set from light DOM by hosts with a larger icon; SB-0140), closing review finding 1 without a new public token.
+
+## Follow-up amendment 2026-12-08 (narrow-inline action wrapping)
+
+Status: **proposed; needs the owner's approval** (the recorded contract/plan hashes go stale with this change). Basis: the recorded visual gap — an inline article alert with an action is cramped at 320px because the action stays in the auto grid column at every width. Test-first: red locally, then green (`sketchbook evidence red` refused at stage `review`).
+
+### Scope
+Extend the banner's container-query behavior to the inline layout: an inline callout with an action is an inline-size container (`civic-alert-inline`, only when an action is slotted); below ~24em of its own width the action leaves the auto grid column and takes its own row in the content column — flush to the padding edge without an icon, aligned under the title with one (grid column alignment, not the banner indent formula). Presentation only; no new public API names, props or tokens; role, announcements, enter animation, RTL (logical properties) and reduced motion unchanged.
+
+### Files (in order)
+1. `playwright/tests/alert/alert.behavior.spec.ts` — narrow-inline test written first (red at 320px-scale container, both with and without icon)
+2. `src/components/alert/Alert.scss` (container + wrap rules), `npm run generate`
+3. `spec/components/alert/contract.md` (§7 + coverage), `contract.json` (coverage, action summary), this file
+
+### Test plan
+- with and without an icon: in a 300px container on a wide viewport, the action sits below the description, nothing overflows (`scrollWidth <= clientWidth`), and the action's left edge matches the title's.

@@ -137,6 +137,36 @@ test.describe('Alert', () => {
     expect(title!.x + title!.width).toBeLessThanOrEqual(action!.x + 1);
   });
 
+  // Narrow-inline amendment (2026-12-08): at container widths where the action would crowd the
+  // text (~320px), it drops to its own row — the same container-query behavior as the banner.
+  test('in a narrow container the action drops below the text, flush to the text edge', async ({ page }) => {
+    for (const id of ['with-action', 'with-action-no-icon']) {
+      await gotoStory(page, `components-alert--${id}`, TAG);
+      await page.setViewportSize({ width: 1000, height: 600 });
+      await page.evaluate(() => {
+        const alert = document.querySelector<HTMLElement>('civic-alert')!;
+        const box = document.createElement('div');
+        box.style.inlineSize = '300px';
+        alert.replaceWith(box);
+        alert.style.inlineSize = '100%';
+        box.append(alert);
+      });
+      await page.waitForTimeout(50);
+      const [host, title, description, action] = await Promise.all(
+        [page.locator(TAG), page.locator('civic-alert-title'), page.locator('civic-alert-description'), page.locator('civic-alert-action')].map((l) => l.boundingBox()),
+      );
+      // the action takes its own row below the description
+      expect(action!.y).toBeGreaterThan(description!.y + description!.height);
+      // nothing spills outside the narrow alert
+      const alert = page.locator(TAG);
+      expect(await alert.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual((await alert.evaluate((el) => el.clientWidth)) + 1);
+      expect(action!.x).toBeGreaterThanOrEqual(host!.x - 1);
+      expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
+      // flush to the text edge: aligned with the title (icon column + gap with an icon, padding edge without)
+      expect(action!.x).toBeCloseTo(title!.x, 0);
+    }
+  });
+
   test('data-has-icon and data-has-action follow slotted content', async ({ page }) => {
     await gotoStory(page, 'components-alert--without-icon', TAG);
     const host = page.locator(TAG);
@@ -247,7 +277,7 @@ test.describe('Alert banner', () => {
     await gotoStory(page, 'components-alert--banner-neutral', TAG);
     await page.setViewportSize({ width: 320, height: 600 });
     const [host, action] = await Promise.all([page.locator(TAG), page.locator('civic-alert-action')].map((l) => l.boundingBox()));
-    expect(action!.y).toBeGreaterThan(host!.y + host!.height! / 2);
+    expect(action!.y).toBeGreaterThan(host!.y + host!.height / 2);
     expect(action!.x).toBeGreaterThanOrEqual(host!.x - 1);
     expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
     // no horizontal overflow at 320px

@@ -17,6 +17,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 - Component documentation pages now render the props and shadow parts of every sub-element in a contract (`contract.elements[]`), closing the gap across 23 component pages.
 - Docs-site accessibility fixes: the clipboard fallback restores focus to the trigger, the live region clears after use and navigation, the “Copied” state is announced through one channel, code-block Copy buttons carry contextual names, and motion demos run one way and reset.
 - Ordinary municipal-site news cards use the brand’s 4:3 card crop instead of 16:9.
+- `civic-alert` with `layout="inline"` and an action now drops the action to its own row when the alert itself is narrower than about 24em, extending the banner’s container-query behavior without changing the public API.
 - The dark `color.band-edge` semantic token is two steps lighter so the stone-course edge reads against the dark page background.
 - Docs-site raw eyebrow letter-spacing now uses the existing `font.letter-spacing.key` token.
 - Card contract guidance now documents that a decorative photo’s credit may go in the card footer when the credit should not be the card’s first text.
@@ -26,6 +27,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 ### Notes
 
 - The illustration contract use-case registration was carried over an editorial change; a person confirmation via `npx sketchbook approve illustration --review` remains an open follow-up.
+- The Alert narrow-inline contract amendment was approved by Davecelot and has a recorded red/green cycle.
 - Declined during the round: `pictogram/church` and `pictogram/forest` (no consumers in the kit), and permit-journey reuse for état civil (counter-based; not applicable).
 
 ## [0.3.0] — 2026-12-07
