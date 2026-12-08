@@ -1,0 +1,111 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Civil registry (état civil)" [disabled]
+  - heading "Civil registry (état civil)" [level=1]
+  - paragraph
+    - text "Births, marriages, deaths, PACS and the recensement: what the mairie does, and what to bring."
+  - status [live=polite]
+    - text "It is done at the mairie"
+    - text "Most dossiers start online:"
+    - link "service-public.fr"
+    - text "(demo link) explains the pre-steps and lets you book an appointment. The declaration itself is always made at the counter of the mairie. The town hall secretariat handles état civil. Call during opening hours or write to the town hall — copies and extracts are free. Call 05 55 67 43 67 or write to mairie@saint-oradoux-pres-crocq.example."
+  - region "What you do at the counter"
+    - heading "What you do at the counter" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Declare a birth"
+        - text "Within three working days of the birth, at the mairie of the place of birth. The declaration is free and the full copy is drawn up on the spot."
+      - listitem [level=1]
+        - text "Recognition, and getting married"
+        - text "A child may be recognised before or after the birth by either parent, at any mairie. For a marriage, the dossier is collected here and the bans are published at both mairies for ten days."
+      - listitem [level=1]
+        - text "Declare a death"
+        - text "Within twenty-four hours, at the mairie of the place of death — here or in the neighbouring towns. We issue the copies the funeral director, the bank and the notary ask for."
+      - listitem [level=1]
+        - text "Register a PACS"
+        - text "A civil solidarity pact is registered at the mairie of your common residence, by appointment. The partnership is recorded the day you both come to the counter."
+      - listitem [level=1]
+        - text "Recensement citoyen at 16"
+        - text "A young person who turns sixteen is counted at the mairie. It is quick, and it opens the way to the defence day and to registering for exams and a first driving file."
+    - heading "Documents to bring" [level=3]
+    - heading "Declare a birth" [level=3]
+      - button "Declare a birth" [expanded=false]
+    - heading "Recognition, and getting married" [level=3]
+      - button "Recognition, and getting married" [expanded=false]
+    - heading "Declare a death" [level=3]
+      - button "Declare a death" [expanded=false]
+    - heading "Register a PACS" [level=3]
+      - button "Register a PACS" [expanded=false]
+    - heading "Recensement citoyen at 16" [level=3]
+      - button "Recensement citoyen at 16" [expanded=false]
+  - region "Delivered by the mairie of your domicile"
+    - heading "Delivered by the mairie of your domicile" [level=2]
+    - paragraph
+      - text "A certificate is delivered by the mairie of your domicile (or of the place of the event, for a birth or a death). If you live in one of the communes next door, your mairie handles it — they are listed with their services below."
+    - paragraph
+      - strong
+        - text "Crocq"
+      - text "(2–3 km, the nearest town): Gendarmerie and bureau de poste · École élémentaire and collège Jacques Grancher · Weekly market on Thursday mornings · Intercommunal library (médiathèque) · Office de tourisme — Crocq is a “pays moutardier”, home of the moutarde de Crocq"
+    - paragraph
+      - strong
+        - text "Giat, Moutier-Rozeille and Auzances"
+      - text "(10, 15 and 19 km): The three nearest déchèteries (recycling centres)"
+    - paragraph
+      - strong
+        - text "Aubusson"
+      - text "(18 km): Sous-préfecture · Centre hospitalier"
+    - paragraph
+      - strong
+        - text "Auzances"
+      - text "(21 km): Weekly market on Tuesday mornings"
+    - paragraph
+      - strong
+        - text "Guéret"
+      - text "(40–50 km): Préfecture of the Creuse"
+    - paragraph
+      - strong
+        - text "Ussel"
+      - text "(36 km): Service des impôts for the area"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

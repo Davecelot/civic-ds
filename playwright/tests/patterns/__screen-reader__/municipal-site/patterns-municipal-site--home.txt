@@ -11,12 +11,17 @@
       - listitem [level=1]
         - link "Council"
       - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
         - link "Contact"
 - main
+  - alert [live=assertive]
+    - text "Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)"
+    - text "This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall."
   - region "What do you need from the town hall?"
     - heading "What do you need from the town hall?" [level=1]
     - paragraph
-      - text "Book the hall, report a fallen branch, check bin days or apply for a permit. Online at any time, or at the counter on Place du Muret."
+      - text "Book the hall, report a fallen branch, check bin days or apply for a permit. Online at any time, or at the counter at 2 Le Bourg, 23260 Saint-Oradoux-près-Crocq."
     - search "Site"
       - text "Search the site"
       - searchbox "Search the site"
@@ -46,6 +51,9 @@
       - listitem [level=1]
         - link "School canteen and transport"
         - text "Enrol, pay and see this term’s menus."
+      - listitem [level=1]
+        - link "Who to contact for what"
+        - text "Civil status, planning, elections and the cemetery."
   - region "News"
     - heading "News" [level=2]
     - link "All news"
@@ -77,24 +85,24 @@
   - complementary "Visit us"
     - heading "Visit us" [level=2]
     - text "Town hall opening hours"
-    - text "Place du Muret. The office is closed on public holidays."
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq. The office is closed on public holidays."
     - DescriptionList
       - term "Monday"
       - definition
-        - text "9:00–12:00 and 14:00–17:00"
+        - text "9:00–17:00"
       - term "Tuesday"
       - definition
-        - text "9:00–12:00"
+        - text "Closed"
       - term "Wednesday"
       - definition
-        - text "Closed"
+        - text "9:00–13:00"
       - term "Thursday"
       - definition
-        - text "9:00–12:00 and 14:00–17:00"
+        - text "9:00–12:30"
       - term "Friday"
       - definition
-        - text "9:00–12:00"
-    - text "00 00 00 00 00"
+        - text "9:00–12:30 and 14:00–17:00"
+    - text "05 55 67 43 67"
   - region "What’s on"
     - heading "What’s on" [level=2]
     - list
@@ -116,13 +124,37 @@
           - text "Jan"
         - text "New Year gathering"
         - text "Saturday · Village hall · 18:00 · All residents welcome"
+      - listitem [level=1]
+        - time
+          - text "6"
+          - text "Feb"
+        - text "Loto of the associations"
+        - text "Saturday · Village hall · 20:00 · In aid of the school transport fund"
+      - listitem [level=1]
+        - time
+          - text "10"
+          - text "May"
+        - text "Guided walk on the Chemin du Chanvre"
+        - text "Monday · Departure from the town hall car park · 14:00 · 8 km, about 2h30"
+      - listitem [level=1]
+        - time
+          - text "23"
+          - text "Jun"
+        - text "Feu de la Saint-Jean"
+        - text "Wednesday · Le Bourg · From 21:00 · Bar and music"
+      - listitem [level=1]
+        - time
+          - text "11"
+          - text "Jul"
+        - text "Summer brocante and vide-grenier"
+        - text "Sunday · Le Bourg · All morning · Exhibitors welcome, ask at the town hall"
 - contentinfo
   - text "Saint-Oradoux"
   - paragraph
     - text "Town hall (fictional)"
-    - text "Place du Muret"
-    - text "Phone 00 00 00 00 00"
-    - text "contact@example.org"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
   - navigation "Footer"
     - list
       - listitem [level=1]

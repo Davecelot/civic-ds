@@ -11,6 +11,8 @@
       - listitem [level=1]
         - link "Council" [current=page]
       - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
         - link "Contact"
 - main
   - navigation "Breadcrumb"
@@ -22,8 +24,8 @@
   - heading "Council and meetings" [level=1]
   - paragraph
     - text "Eleven councillors elected by the residents run the commune. Meetings are public and anyone may attend."
-  - region "The mayor and deputies"
-    - heading "The mayor and deputies" [level=2]
+  - region "The council"
+    - heading "The council" [level=2]
     - list
       - listitem [level=1]
         - image "Camille Exemple"
@@ -39,12 +41,91 @@
         - image "Inès Modèle"
           - text "IM"
         - text "Inès Modèle"
-        - text "Deputy mayor, school and community"
+        - text "Deputy mayor, school and community life"
       - listitem [level=1]
         - image "Paul Spécimen"
           - text "PS"
         - text "Paul Spécimen"
         - text "Councillor, woods and environment"
+      - listitem [level=1]
+        - image "Léa Croquis"
+          - text "LC"
+        - text "Léa Croquis"
+        - text "Councillor, finance and budget"
+      - listitem [level=1]
+        - image "Marc Éprouvette"
+          - text "ME"
+        - text "Marc Éprouvette"
+        - text "Councillor, farming and local life"
+      - listitem [level=1]
+        - image "Nina Esquisse"
+          - text "NE"
+        - text "Nina Esquisse"
+        - text "Councillor, associations and events"
+      - listitem [level=1]
+        - image "Théo Figurant"
+          - text "TF"
+        - text "Théo Figurant"
+        - text "Councillor, planning and housing"
+      - listitem [level=1]
+        - image "Clara Mannequin"
+          - text "CM"
+        - text "Clara Mannequin"
+        - text "Councillor, heritage and tourism"
+      - listitem [level=1]
+        - image "Gabin Semaille"
+          - text "GS"
+        - text "Gabin Semaille"
+        - text "Councillor, young people and sport"
+      - listitem [level=1]
+        - image "Yvonne Toison"
+          - text "YT"
+        - text "Yvonne Toison"
+        - text "Councillor, seniors and communication"
+  - region "The commune in figures"
+    - heading "The commune in figures" [level=2]
+    - list "Commune facts"
+      - listitem [level=1]
+        - text "Commune"
+        - text "Saint-Oradoux-près-Crocq"
+      - listitem [level=1]
+        - text "INSEE and postal codes"
+        - text "23225 · 23260"
+      - listitem [level=1]
+        - text "Location"
+        - text "Canton d’Auzances, arrondissement d’Aubusson, Creuse (23), Nouvelle-Aquitaine"
+      - listitem [level=1]
+        - text "Population"
+        - text "109 inhabitants (INSEE 2023)"
+      - listitem [level=1]
+        - text "Area and altitude"
+        - text "13.36 km², 614–772 m · loi Montagne"
+      - listitem [level=1]
+        - text "Neighbours"
+        - text "Crocq, Basville, La Villeneuve, Saint-Bard, Mautes, La Villetelle, Saint-Pardoux-d’Arnet"
+      - listitem [level=1]
+        - text "Intercommunalité"
+        - text "Communauté de communes Marche et Combraille en Aquitaine (EPCI). The intercommunal plan (PLUI) started in 2025."
+      - listitem [level=1]
+        - text "Water"
+        - text "SIAEPA de la région de Crocq"
+    - heading "Life in the commune" [level=3]
+    - list
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Farming is mostly Limousin beef cattle, with forestry around them — five people work in the woods."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The marked footpath “Chemin du Chanvre” runs 8 km (about 2h30) past the foulon, the old hemp mill."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The twelfth-century Tours de Crocq watch over the plateau from the next ridge."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "Dry-stone walls (drailles) edge the lanes, rebuilt by hand when they fall."
+      - listitem [level=1]
+        - ListMarker "•"
+        - text "The parish church is dedicated to Saint-Oradour."
   - region "Next meetings"
     - heading "Next meetings" [level=2]
     - table "Council meetings in the council room at 20:00"
@@ -80,9 +161,9 @@
   - text "Saint-Oradoux"
   - paragraph
     - text "Town hall (fictional)"
-    - text "Place du Muret"
-    - text "Phone 00 00 00 00 00"
-    - text "contact@example.org"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
   - navigation "Footer"
     - list
       - listitem [level=1]

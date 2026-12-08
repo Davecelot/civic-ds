@@ -11,6 +11,8 @@
       - listitem [level=1]
         - link "Council"
       - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
         - link "Contact"
 - main
   - heading "Message sent" [level=1]
@@ -21,7 +23,7 @@
   - paragraph
     - text "We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days."
   - paragraph
-    - text "If it is urgent, call 00 00 00 00 00 during"
+    - text "If it is urgent, call 05 55 67 43 67 during"
     - link "opening hours"
     - text "and give your reference number."
   - paragraph
@@ -30,9 +32,9 @@
   - text "Saint-Oradoux"
   - paragraph
     - text "Town hall (fictional)"
-    - text "Place du Muret"
-    - text "Phone 00 00 00 00 00"
-    - text "contact@example.org"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
   - navigation "Footer"
     - list
       - listitem [level=1]

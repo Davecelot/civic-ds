@@ -8,7 +8,7 @@ Use it as the starting point for a small public body's whole website: the pages 
 
 ## What to replace
 
-- The content arrays at the top of `MunicipalSite.stories.ts` (tasks, news, events, opening hours, services, councillors and meetings) and the copy written inline in the page functions: the brand name and place in the header and footer, the hero, the article body and the accessibility statement. All of it is invented, including the names, which are deliberately synthetic.
+- The content arrays and copy in `content.ts` (tasks, news, events, opening hours, services, councillors, meetings, article body, council FAQ, contact topics, the accessibility statement, the confirmation and error pages). All of it is invented, including the names, which are deliberately synthetic.
 - `brand/` and `brand.config.json` with your own identity. The header, hero and footer read the mark and the motif from `brand/`, and colour comes only from tokens.
 - The demonstration notice (`.ms-demo`), once the site is real and official.
 - `#page` anchors (Storybook) or `/showcase/…` paths (docs site) with your routes. Pass `base` to `renderShowcasePage`.
@@ -39,7 +39,7 @@ These were composed from plain HTML and kit CSS rather than invented as componen
 - `NewsArticle`: breadcrumb, metadata, body copy, quote, list, a call-to-action alert, related news.
 - `Council`: councillors with avatars, a meetings table, questions in an accordion.
 - `Contact`: demonstration notice, labelled form in field sets, other contact channels, opening hours.
-- `AccessibilityStatement`: status alert, statement details in a summary list, limitations, contact action.
+- `Accessibility`: status alert, statement details in a summary list, limitations, contact action.
 - `HomeDark`: the home page in dark mode.
 - `Search`: search results with the no-results empty state (spot `no-results`).
 - `Confirmation`: a success panel with the reference number (spot `success`, the page's one 300ms arrival).

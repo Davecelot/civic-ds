@@ -1,0 +1,130 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Associations" [disabled]
+  - heading "Associations" [level=1]
+  - paragraph
+    - text "The clubs and committees that run village life, where they meet and how to join."
+  - paragraph
+    - text "In a commune of a hundred and nine inhabitants, the associations do a great deal of the work: the fêtes, the loto, the walks and the book cupboard. Every contact named below is a fictional person, as everywhere on this site, and the addresses are .example ones. To add your association or correct an entry, write to the town hall."
+  - region "The associations"
+    - heading "The associations" [level=2]
+    - list
+      - listitem [level=1]
+        - text "Comité des fêtes"
+        - text "Runs the village’s big days: the winter market indoors, the Feu de la Saint-Jean (23 June) and the summer brocante and vide-grenier (11 July)."
+        - strong
+          - text "Contact"
+        - text "Marlène Roux, president, via the town hall or fetes@saint-oradoux-pres-crocq.example ·"
+        - strong
+          - text "Meets"
+        - text "First Monday of the month, 18:30, village hall"
+      - listitem [level=1]
+        - text "Société de chasse La Plaine"
+        - text "Organises the hunting rounds on the communal woods and the neighbouring plots, keeps the grass strips cut along them, and shares the autumn firewood lots."
+        - strong
+          - text "Contact"
+        - text "Émile Roussel, president, by phone through the town hall ·"
+        - strong
+          - text "Meets"
+        - text "Second Friday of the month, 20:00, village hall, September to February"
+      - listitem [level=1]
+        - text "Anciens combattants"
+        - text "Holds the remembrance ceremonies on 8 May and 11 November at the monument by the church, and keeps the commemorative register."
+        - strong
+          - text "Contact"
+        - text "Henriette Lambert, president, via the town hall ·"
+        - strong
+          - text "Meets"
+        - text "Four times a year, before each ceremony, at members’ homes"
+      - listitem [level=1]
+        - text "Parents d’élèves"
+        - text "Raises money for the school bus to Crocq with the annual loto (the autumn one filled the village hall) and the February loto of the associations."
+        - strong
+          - text "Contact"
+        - text "Claire Bonal, president, parents@saint-oradoux-pres-crocq.example ·"
+        - strong
+          - text "Meets"
+        - text "Once a term, at the school in Crocq"
+      - listitem [level=1]
+        - text "Comité de jumelage"
+        - text "Keeps the address book of the former twinning with a small Bavarian commune, paused since 2019. It writes twice a year and hopes to find a new partner town."
+        - strong
+          - text "Contact"
+        - text "Gilbert Fontane, secretary, via the town hall ·"
+        - strong
+          - text "Meets"
+        - text "Twice a year, when the letters arrive"
+      - listitem [level=1]
+        - text "Amicale bouliste"
+        - text "Plays pétanque on the terrain behind the village hall every fine evening from May, with a concours in July during the brocante."
+        - strong
+          - text "Contact"
+        - text "Robert Dumas, president, at the terrain ·"
+        - strong
+          - text "Meets"
+        - text "Thursday evenings from May to September, from 18:00"
+      - listitem [level=1]
+        - text "Randonneurs du Chemin du Chanvre"
+        - text "Walks the 8 km marked footpath past the foulon, repainted the waymarkers with the commune in October, and keeps an eye on the stiles."
+        - strong
+          - text "Contact"
+        - text "Léonie Bard, contact person, via the town hall ·"
+        - strong
+          - text "Meets"
+        - text "One Sunday a month, 14:00, town hall car park"
+      - listitem [level=1]
+        - text "Bibliothèque volunteers"
+        - text "Stuffs and opens the book cupboard at the back of the village hall — the small shelf of the intercommunal médiathèque — on Saturday mornings."
+        - strong
+          - text "Contact"
+        - text "Marius Teillat, volunteer in charge, via the médiathèque at Crocq ·"
+        - strong
+          - text "Meets"
+        - text "Saturday mornings, 10:00–12:00, book cupboard"
+  - status [live=polite]
+    - text "Starting something new, or need a room?"
+    - text "An association is declared at the mairie of the commune’s seat with a simple form — the town hall secretariat walks you through it. The village hall can be booked for meetings, loto evenings and the annual repas."
+    - link "Book the village hall"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

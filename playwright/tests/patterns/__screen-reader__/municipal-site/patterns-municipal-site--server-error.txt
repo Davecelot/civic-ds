@@ -11,24 +11,26 @@
       - listitem [level=1]
         - link "Council"
       - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
         - link "Contact"
 - main
   - heading "Sorry, there is a problem with the service" [level=1]
   - paragraph
     - text "Try again later. Anything you were filling in has not been saved, so you will need to start again."
   - paragraph
-    - text "You can still call the town hall on 00 00 00 00 00 during"
+    - text "You can still call the town hall on 05 55 67 43 67 during"
     - link "opening hours"
-    - text ", or come to the counter on Place du Muret."
+    - text ", or come to the counter at 2 Le Bourg, 23260 Saint-Oradoux-près-Crocq."
   - paragraph
     - link "Go to the home page"
 - contentinfo
   - text "Saint-Oradoux"
   - paragraph
     - text "Town hall (fictional)"
-    - text "Place du Muret"
-    - text "Phone 00 00 00 00 00"
-    - text "contact@example.org"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
   - navigation "Footer"
     - list
       - listitem [level=1]

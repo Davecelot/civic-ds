@@ -192,7 +192,7 @@ test.describe('Docs site expression layer (SB-0137)', () => {
 
   test('the illustration gallery lists every registry asset with a copy-to-use snippet', async ({ page }) => {
     await open(page, '/foundations/illustration/');
-    expect(await page.locator('.il-gallery civic-illustration').count()).toBe(22);
+    expect(await page.locator('.il-gallery civic-illustration').count()).toBe(23);
     await expect(page.locator('.il-copy').first()).toHaveAttribute('data-copy', /<civic-illustration asset="pictogram\/[a-z-]+"><\/civic-illustration>/);
   });
 

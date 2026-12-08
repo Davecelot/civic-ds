@@ -7,15 +7,21 @@ import type { PhotoId } from './media';
 import markSvg from '../../../brand/saint-oradoux-mark.svg?raw';
 import coursesSvg from '../../../brand/stone-courses.svg?raw';
 import {
+  accessibilityStatement,
   associations,
   associationsIntro,
   associationsOutro,
+  articleBody,
   civil,
   commune,
   CONTACT,
+  confirmation as confirmationCopy,
+  contactTopics,
   contacts,
+  councilFaq,
   councillors,
   documents,
+  errorPages,
   events,
   franceServices,
   hours,
@@ -25,6 +31,7 @@ import {
   nearbyPlaces,
   news,
   portal,
+  searchNoResults,
   serviceGroups,
   tasks,
   topics,
@@ -241,14 +248,14 @@ const directory = (c: Ctx) => `
 </ul>`;
 
 /** Search with nothing found: a spot (L2), the reason in words, and a way on. */
-const noResults = (c: Ctx, query = 'sheep shearing') => `
+const noResults = (c: Ctx, query = searchNoResults.defaultQuery) => `
 <civic-empty class="ms-empty">
   <civic-empty-header>
     <civic-empty-media><civic-illustration asset="spot/no-results" size="small"></civic-illustration></civic-empty-media>
     <civic-empty-title>No pages match “${query}”</civic-empty-title>
-    <civic-empty-description>Check the spelling, or try a shorter word such as “sheep”. You can also <a href="${href(c, 'services')}">browse all services</a>.</civic-empty-description>
+    <civic-empty-description>${searchNoResults.hintBefore} <a href="${href(c, 'services')}">${searchNoResults.servicesLink}</a>.</civic-empty-description>
   </civic-empty-header>
-  <civic-empty-content><civic-button variant="secondary" href="${href(c, 'contact')}">Ask the town hall</civic-button></civic-empty-content>
+  <civic-empty-content><civic-button variant="secondary" href="${href(c, 'contact')}">${searchNoResults.button}</civic-button></civic-empty-content>
 </civic-empty>`;
 
 /** Confirmation panel: the success spot (L2) and the page's single 300ms arrival (arrive: false in previews). */
@@ -256,15 +263,15 @@ const success = (c: Ctx, level: Level, arrive = true) => `
 <div class="ms-confirm${arrive ? ' ms-arrive' : ''}">
   <civic-illustration asset="spot/success" size="small"></civic-illustration>
   <div class="ms-confirm__text">
-    ${h(level, 'ms-title', 'Message sent')}
-    <p class="ms-confirm__ref">Your reference number<strong>SO-2026-0412</strong></p>
+    ${h(level, 'ms-title', confirmationCopy.title)}
+    <p class="ms-confirm__ref">${confirmationCopy.referenceLabel}<strong>${confirmationCopy.reference}</strong></p>
   </div>
 </div>
 <div class="ms-confirm__next">
-  ${h(Math.min(level + 1, 4) as Level, 'ms-h2', 'What happens next')}
-  <p>We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days.</p>
-  <p>If it is urgent, call ${CONTACT.phone} during <a href="${href(c, 'contact')}">opening hours</a> and give your reference number.</p>
-  <p><civic-button variant="secondary" href="${href(c, 'home')}">Back to the home page</civic-button></p>
+  ${h(Math.min(level + 1, 4) as Level, 'ms-h2', confirmationCopy.nextTitle)}
+  <p>${confirmationCopy.copySent}</p>
+  <p>${confirmationCopy.urgentBefore} <a href="${href(c, 'contact')}">${confirmationCopy.urgentLink}</a> ${confirmationCopy.urgentAfter}</p>
+  <p><civic-button variant="secondary" href="${href(c, 'home')}">${confirmationCopy.backHome}</civic-button></p>
 </div>`;
 
 /** 404: plain words, no humour; a spot (L2) beside them; ways on. */
@@ -272,10 +279,10 @@ const notFound = (c: Ctx, level: Level) => `
 <div class="ms-error">
   <civic-illustration asset="spot/not-found" size="small"></civic-illustration>
   <div class="ms-error__text">
-    ${h(level, 'ms-title', 'Page not found')}
-    <p>If you typed the web address, check it is correct.</p>
-    <p>If you pasted the web address, check you copied the entire address.</p>
-    <p>You can <a href="${href(c, 'search')}">search the site</a>, go to the <a href="${href(c, 'home')}">home page</a> or <a href="${href(c, 'services')}">browse all services</a>.</p>
+    ${h(level, 'ms-title', errorPages.notFound.title)}
+    <p>${errorPages.notFound.typed}</p>
+    <p>${errorPages.notFound.pasted}</p>
+    <p>${errorPages.notFound.waysOnBefore} <a href="${href(c, 'search')}">${errorPages.notFound.searchLink}</a>, ${errorPages.notFound.homeIntro} <a href="${href(c, 'home')}">${errorPages.notFound.homeLink}</a> ${errorPages.notFound.servicesIntro} <a href="${href(c, 'services')}">${errorPages.notFound.servicesLink}</a>.</p>
   </div>
 </div>`;
 
@@ -283,10 +290,10 @@ const notFound = (c: Ctx, level: Level) => `
 const serverError = (c: Ctx, level: Level) => `
 <div class="ms-error ms-error--text">
   <div class="ms-error__text">
-    ${h(level, 'ms-title', 'Sorry, there is a problem with the service')}
-    <p>Try again later. Anything you were filling in has not been saved, so you will need to start again.</p>
-    <p>You can still call the town hall on ${CONTACT.phone} during <a href="${href(c, 'contact')}">opening hours</a>, or come to the counter at ${CONTACT.address}.</p>
-    <p><civic-button variant="secondary" href="${href(c, 'home')}">Go to the home page</civic-button></p>
+    ${h(level, 'ms-title', errorPages.serverError.title)}
+    <p>${errorPages.serverError.tryAgain}</p>
+    <p>${errorPages.serverError.callBefore} <a href="${href(c, 'contact')}">${errorPages.serverError.hoursLink}</a>, ${errorPages.serverError.counterAfter}</p>
+    <p><civic-button variant="secondary" href="${href(c, 'home')}">${errorPages.serverError.homeButton}</civic-button></p>
   </div>
 </div>`;
 
@@ -463,15 +470,13 @@ const article = (c: Ctx) => {
     ${picture('hands-mason', { base: c.assetBase, sizes: '(min-width: 48em) 76ch, 100vw', className: 'ms-photo' })}
     <figcaption>Every stone is shaped and placed by hand.${credit('hands-mason')}</figcaption>
   </figure>
-  <civic-typography kind="h2">What was done</civic-typography>
-  <civic-typography kind="p">Thirty metres of the wall along Rue du Muret had slumped onto the lane after the autumn storms. Over four weeks a local mason rebuilt it in the traditional way, without mortar, reusing the original granite.</civic-typography>
-  <civic-typography kind="p">The lane was closed to traffic during the work. Residents of the three houses beyond the wall kept access on foot at all times.</civic-typography>
-  <civic-typography kind="blockquote">“Every stone went back where the plateau put it. It should stand for another hundred years.”</civic-typography>
-  <civic-typography kind="h2">What happens next</civic-typography>
+  <civic-typography kind="h2">${articleBody.whatDoneTitle}</civic-typography>
+  <civic-typography kind="p">${articleBody.whatDone[0]}</civic-typography>
+  <civic-typography kind="p">${articleBody.whatDone[1]}</civic-typography>
+  <civic-typography kind="blockquote">${articleBody.quote}</civic-typography>
+  <civic-typography kind="h2">${articleBody.nextTitle}</civic-typography>
   <ul class="ms-list">
-    <li>Speed is limited to 30 km/h on the lane until the verges have settled, about two months.</li>
-    <li>The council will survey the other walls on communal land in the spring.</li>
-    <li>Tell us about a damaged wall by using the road problem form.</li>
+    ${articleBody.nextItems.map((li) => `<li>${li}</li>`).join('')}
   </ul>
   <civic-alert>
     <civic-alert-title>See a problem on a road or wall?</civic-alert-title>
@@ -542,18 +547,12 @@ ${pageHead(c, 'Council and meetings', 'Eleven councillors elected by the residen
   <section class="ms-section" aria-labelledby="ms-council-faq">
     <civic-typography kind="h2" id="ms-council-faq">Questions about meetings</civic-typography>
     <civic-accordion collapsible>
-      <civic-accordion-item value="attend">
-        <civic-accordion-trigger>Can I attend a council meeting?</civic-accordion-trigger>
-        <civic-accordion-content>Yes. Meetings are public. Arrive a few minutes early; the room has twenty seats and step-free access from the town hall car park.</civic-accordion-content>
-      </civic-accordion-item>
-      <civic-accordion-item value="question">
-        <civic-accordion-trigger>How do I ask the council a question?</civic-accordion-trigger>
-        <civic-accordion-content>Write to the town hall at least a week before the meeting. The mayor reads questions from residents at the end of the agenda.</civic-accordion-content>
-      </civic-accordion-item>
-      <civic-accordion-item value="minutes">
-        <civic-accordion-trigger>Where are the minutes published?</civic-accordion-trigger>
-        <civic-accordion-content>Minutes are posted on the board outside the town hall within eight days and published in the News section.</civic-accordion-content>
-      </civic-accordion-item>
+      ${councilFaq.map(
+        (f) => `<civic-accordion-item value="${f.value}">
+        <civic-accordion-trigger>${f.question}</civic-accordion-trigger>
+        <civic-accordion-content>${f.answer}</civic-accordion-content>
+      </civic-accordion-item>`,
+      ).join('')}
     </civic-accordion>
   </section>
 </div>`;
@@ -859,12 +858,8 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
       <civic-field-set legend="Your message">
         <civic-field-group>
           <civic-native-select name="topic" label="Topic">
-            <option value="">Choose a topic</option>
-            <option value="roads">Roads and paths</option>
-            <option value="water">Water supply</option>
-            <option value="hall">Village hall booking</option>
-            <option value="school">School and canteen</option>
-            <option value="other">Something else</option>
+            <option value="">${contactTopics.placeholder}</option>
+            ${contactTopics.options.map((t) => `<option value="${t.value}">${t.label}</option>`).join('')}
           </civic-native-select>
           <civic-textarea name="message" label="Message" description="Say where and when, if it is about a place." required></civic-textarea>
           <civic-checkbox name="copy" label="Send me a copy of this message"></civic-checkbox>
@@ -889,39 +884,36 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
 </div>`;
 
 const accessibility = (c: Ctx) => `
-${pageHead(c, 'Accessibility statement', 'We want everyone to be able to use this website. This statement explains how accessible it is and how to tell us about problems.')}
+${pageHead(c, 'Accessibility statement', accessibilityStatement.lead)}
 <div class="ms-wrap"><div class="ms-measure ms-stack">
   <civic-alert>
-    <civic-alert-title>Compliance status: partially compliant (demonstration)</civic-alert-title>
-    <civic-alert-description>This statement is an example. A real commune completes it after an audit of its own site.</civic-alert-description>
+    <civic-alert-title>${accessibilityStatement.demo.title}</civic-alert-title>
+    <civic-alert-description>${accessibilityStatement.demo.text}</civic-alert-description>
   </civic-alert>
-  <civic-summary-list label="Statement details">
-    <civic-summary-list-row question="Standard"><span slot="answer">WCAG 2.2, level AA</span></civic-summary-list-row>
-    <civic-summary-list-row question="Scope"><span slot="answer">All pages of this demonstration site</span></civic-summary-list-row>
-    <civic-summary-list-row question="Last reviewed"><span slot="answer">5 December 2026</span></civic-summary-list-row>
-    <civic-summary-list-row question="Feedback"><span slot="answer">Town hall, ${CONTACT.email}</span><civic-button slot="action" variant="link" href="${href(c, 'contact')}" aria-label="Contact the town hall about accessibility">Contact</civic-button></civic-summary-list-row>
+  <civic-summary-list label="${accessibilityStatement.summaryLabel}">
+    <civic-summary-list-row question="Standard"><span slot="answer">${accessibilityStatement.standard}</span></civic-summary-list-row>
+    <civic-summary-list-row question="Scope"><span slot="answer">${accessibilityStatement.scope}</span></civic-summary-list-row>
+    <civic-summary-list-row question="Last reviewed"><span slot="answer">${accessibilityStatement.lastReviewed}</span></civic-summary-list-row>
+    <civic-summary-list-row question="Feedback"><span slot="answer">${accessibilityStatement.feedback}</span><civic-button slot="action" variant="link" href="${href(c, 'contact')}" aria-label="Contact the town hall about accessibility">${accessibilityStatement.contactLabel}</civic-button></civic-summary-list-row>
   </civic-summary-list>
-  <civic-typography kind="h2">What works well</civic-typography>
+  <civic-typography kind="h2">${accessibilityStatement.worksWell.title}</civic-typography>
   <ul class="ms-list">
-    <li>Every page can be used with a keyboard alone, with a visible focus indicator.</li>
-    <li>Text can be enlarged to 200% and the layout reflows down to 320 pixels wide.</li>
-    <li>Colour is never the only way information is shown, and text contrast meets AA in light and dark modes.</li>
+    ${accessibilityStatement.worksWell.items.map((li) => `<li>${li}</li>`).join('')}
   </ul>
-  <civic-typography kind="h2">Known limitations</civic-typography>
+  <civic-typography kind="h2">${accessibilityStatement.limitations.title}</civic-typography>
   <ul class="ms-list">
-    <li>Council minutes published before 2026 are scanned PDF files. Ask us for an accessible copy.</li>
-    <li>Some older news items link to documents from other public bodies that we cannot fix. Ask us and we will send the information another way.</li>
+    ${accessibilityStatement.limitations.items.map((li) => `<li>${li}</li>`).join('')}
   </ul>
-  <civic-typography kind="h2">Report a problem</civic-typography>
-  <civic-typography kind="p">If something on this site is hard to use, tell us what page it was and what happened. We will reply within five working days.</civic-typography>
-  <p><civic-button variant="secondary" href="${href(c, 'contact')}">Contact the town hall</civic-button></p>
+  <civic-typography kind="h2">${accessibilityStatement.reportProblem.title}</civic-typography>
+  <civic-typography kind="p">${accessibilityStatement.reportProblem.text}</civic-typography>
+  <p><civic-button variant="secondary" href="${href(c, 'contact')}">${accessibilityStatement.reportProblem.button}</civic-button></p>
 </div></div>`;
 
 const search = (c: Ctx) => `
 ${pageHead(c, 'Search results', 'Search every page of the town hall website.')}
 <div class="ms-wrap"><div class="ms-measure ms-stack">
   <form class="ms-search ms-search--page" role="search" aria-label="Site" action="${href(c, 'search')}" method="get">
-    <civic-input class="ms-search__input" type="search" name="q" label="Search the site" value="sheep shearing"></civic-input>
+    <civic-input class="ms-search__input" type="search" name="q" label="Search the site" value="${searchNoResults.defaultQuery}"></civic-input>
     <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#search"' : 'type="submit"'}>Search</civic-button>
   </form>
   <p class="ms-meta">Demonstration: this search does not index the site, so it always shows the empty state.</p>
@@ -1035,7 +1027,7 @@ export const Mairie: Story = { name: 'Town hall and contacts', render: () => ren
 export const Portal: Story = { name: 'E-services portal (sign in)', render: () => renderShowcasePage('portal') };
 export const Associations: Story = { render: () => renderShowcasePage('associations') };
 export const Contact: Story = { render: () => renderShowcasePage('contact') };
-export const AccessibilityStatement: Story = { render: () => renderShowcasePage('accessibility') };
+export const Accessibility: Story = { render: () => renderShowcasePage('accessibility') };
 export const Search: Story = { name: 'Search (no results)', render: () => renderShowcasePage('search') };
 export const Confirmation: Story = { render: () => renderShowcasePage('confirmation') };
 export const NotFound: Story = { name: 'Not found (404)', render: () => renderShowcasePage('not-found') };

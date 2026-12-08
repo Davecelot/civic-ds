@@ -4,6 +4,24 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- Saint-Oradoux ground-truth content module in the municipal-site kit: real commune facts (450 inhabitants, Giat EPCI context, Limousin setting) distinguished from invented demo copy in one typed `content.ts` source.
+- Six new municipal-site showcase pages: **Waste and recycling** (EPCI collection calendar, déchèterie directory, tips accordion), **Town hall and contacts** (hours, who-to-contact-for-what), **Official notices and documents** (arrêtés, document table, demonstration filter), **Civil registry** (état civil démarches with required documents), **E-services portal** (static sign-in demonstration with error-summary example) and **Associations directory** (eight village associations).
+- Home weather alert: a `civic-alert[feedback="danger"]` verglas demonstration banner on the showcase home.
+- Full 11-seat Saint-Oradoux municipal council with mayor, deputies and commissions.
+- `pictogram/association` in the illustration registry, wired to the "Associations and clubs" services topic.
+
+### Changed
+
+- Illustration contract: registered the `spot/news-placeholder` and `spot/not-found` kit use cases in `aiHints.useCases`, and corrected the registered pictogram size to `small` to match kit rendering.
+- Dark-mode contrast fixes: the mayor card footer link uses a `civic-button variant="link"`, and error-summary demo links share the pattern's primary link colour.
+
+### Notes
+
+- The illustration contract use-case registration was carried over an editorial change; a person confirmation via `npx sketchbook approve illustration --review` remains an open follow-up.
+- Declined during the round: `pictogram/church` and `pictogram/forest` (no consumers in the kit), and permit-journey reuse for état civil (counter-based; not applicable).
+
 ## [0.3.0] — 2026-12-07
 
 ### Added

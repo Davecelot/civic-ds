@@ -1,0 +1,129 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "Official notices and documents" [disabled]
+  - heading "Official notices and documents" [level=1]
+  - paragraph
+    - text "What the commune must publish: budget, council minutes, arrêtés, notices and the bulletin municipal."
+  - region "Documents"
+    - heading "Documents" [level=2]
+    - search "Documents"
+      - text "Filter by type"
+      - combobox "Filter by type" [expanded=false] value "All types"
+        - MenuListPopup
+          - option "All types" [selected]
+          - option "PDF"
+          - option "Notice"
+          - option "Arrêté"
+          - option "Bulletin"
+      - paragraph [live=polite]
+      - link "Filter"
+    - text "Demonstration: this filter does not change the list on a static page. The panel below shows what the page looks like when a filter finds nothing."
+    - table "Documents published in 2026–2027"
+      - caption
+        - text "Documents published in 2026–2027"
+      - rowgroup
+        - row
+          - columnheader "Type"
+          - columnheader "Title"
+          - columnheader "Published"
+          - columnheader "Size"
+      - rowgroup
+        - row
+          - cell "PDF"
+          - cell "Budget primitif 2027 — deliberation of the council"
+          - cell "24 March 2027"
+          - cell "12 pages · 480 KB"
+        - row
+          - cell "PDF"
+          - cell "Compte rendu — council meeting of 16 December 2026"
+          - cell "30 December 2026"
+          - cell "4 pages · 210 KB"
+        - row
+          - cell "Bulletin"
+          - cell "Bulletin municipal — winter issue"
+          - cell "30 October 2026"
+          - cell "16 pages · 3.1 MB"
+        - row
+          - cell "Arrêté"
+          - cell "Dog population control on the communal paths"
+          - cell "12 November 2026"
+          - cell "2 pages · 95 KB"
+        - row
+          - cell "Notice"
+          - cell "PLUI — notice to owners about the intercommunal plan"
+          - cell "21 October 2026"
+          - cell "6 pages · 1.2 MB"
+        - row
+          - cell "Arrêté"
+          - cell "Temporary road closure, Rue du Muret (wall repairs)"
+          - cell "2 October 2026"
+          - cell "2 pages · 90 KB"
+  - text "No documents match this filter"
+  - text "Change the type above, or ask the town hall — we can post or email a copy of any document."
+  - link "Ask the town hall"
+  - region "Official notices (notices publiées)"
+    - heading "Official notices (notices publiées)" [level=2]
+    - paragraph
+      - text "Official notices are posted on the board outside the town hall and published here. The arrêtés, their numbers and their dates on this demonstration site are invented; on a real site each notice links to a signed PDF."
+    - list
+      - listitem [level=1]
+        - text "Arrêté n° 2026-48 — Clearing brush and fire risk"
+        - text "Published"
+        - time
+          - text "20 November 2026"
+        - text "· Owners and tenants must clear brush and stack cuttings along the lanes before 15 March, when the dry season starts. The mayor reminds everyone that burning garden waste in the open is forbidden."
+      - listitem [level=1]
+        - text "Arrêté n° 2026-45 — Dog population control"
+        - text "Published"
+        - time
+          - text "12 November 2026"
+        - text "· Dogs must be identified and kept on a lead on the communal paths and near the herds. Free microchipping days are organised with the communauté de communes; ask at the counter for the dates."
+      - listitem [level=1]
+        - text "Arrêté n° 2026-41 — Temporary road closure, Rue du Muret"
+        - text "Published"
+        - time
+          - text "2 October 2026"
+        - text "· The lane is closed to traffic from 5 to 30 October while the dry-stone wall is rebuilt. Residents of the three houses beyond the wall keep access on foot."
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

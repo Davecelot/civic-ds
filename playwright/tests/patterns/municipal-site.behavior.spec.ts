@@ -16,7 +16,7 @@ const PAGES = [
   'portal',
   'associations',
   'contact',
-  'accessibility-statement',
+  'accessibility',
   'search',
   'confirmation',
   'not-found',

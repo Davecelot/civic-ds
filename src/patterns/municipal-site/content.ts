@@ -844,3 +844,160 @@ export const portal = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// News article prose. The lead, tag and date come from news[0]; the body below
+// is the article's own copy, grouped by its two sections.
+// ---------------------------------------------------------------------------
+
+export const articleBody = {
+  /** The masonry section. */
+  whatDoneTitle: 'What was done',
+  whatDone: [
+    'Thirty metres of the wall along Rue du Muret had slumped onto the lane after the autumn storms. Over four weeks a local mason rebuilt it in the traditional way, without mortar, reusing the original granite.',
+    'The lane was closed to traffic during the work. Residents of the three houses beyond the wall kept access on foot at all times.',
+  ] as string[],
+  quote: '“Every stone went back where the plateau put it. It should stand for another hundred years.”',
+  /** The follow-up section, as list items. */
+  nextTitle: 'What happens next',
+  nextItems: [
+    'Speed is limited to 30 km/h on the lane until the verges have settled, about two months.',
+    'The council will survey the other walls on communal land in the spring.',
+    'Tell us about a damaged wall by using the road problem form.',
+  ] as string[],
+};
+
+// ---------------------------------------------------------------------------
+// Council FAQ. One entry per Accordion item; the values are stable keys, not
+// visible copy.
+// ---------------------------------------------------------------------------
+
+export const councilFaq: { value: string; question: string; answer: string }[] = [
+  {
+    value: 'attend',
+    question: 'Can I attend a council meeting?',
+    answer:
+      'Yes. Meetings are public. Arrive a few minutes early; the room has twenty seats and step-free access from the town hall car park.',
+  },
+  {
+    value: 'question',
+    question: 'How do I ask the council a question?',
+    answer: 'Write to the town hall at least a week before the meeting. The mayor reads questions from residents at the end of the agenda.',
+  },
+  {
+    value: 'minutes',
+    question: 'Where are the minutes published?',
+    answer: 'Minutes are posted on the board outside the town hall within eight days and published in the News section.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Contact form topics. The placeholder option is the empty choice; values are
+// sent nowhere (the form is a labelled demonstration).
+// ---------------------------------------------------------------------------
+
+export const contactTopics = {
+  placeholder: 'Choose a topic',
+  options: [
+    { value: 'roads', label: 'Roads and paths' },
+    { value: 'water', label: 'Water supply' },
+    { value: 'hall', label: 'Village hall booking' },
+    { value: 'school', label: 'School and canteen' },
+    { value: 'other', label: 'Something else' },
+  ] as { value: string; label: string }[],
+};
+
+// ---------------------------------------------------------------------------
+// Accessibility statement. The Feedback row's contact button and its aria-label
+// stay in the stories (markup); the copy lives here.
+// ---------------------------------------------------------------------------
+
+export const accessibilityStatement = {
+  lead: 'We want everyone to be able to use this website. This statement explains how accessible it is and how to tell us about problems.',
+  summaryLabel: 'Statement details',
+  demo: {
+    title: 'Compliance status: partially compliant (demonstration)',
+    text: 'This statement is an example. A real commune completes it after an audit of its own site.',
+  },
+  standard: 'WCAG 2.2, level AA',
+  scope: 'All pages of this demonstration site',
+  lastReviewed: '5 December 2026',
+  feedback: `Town hall, ${CONTACT.email}`,
+  contactLabel: 'Contact',
+  worksWell: {
+    title: 'What works well',
+    items: [
+      'Every page can be used with a keyboard alone, with a visible focus indicator.',
+      'Text can be enlarged to 200% and the layout reflows down to 320 pixels wide.',
+      'Colour is never the only way information is shown, and text contrast meets AA in light and dark modes.',
+    ] as string[],
+  },
+  limitations: {
+    title: 'Known limitations',
+    items: [
+      'Council minutes published before 2026 are scanned PDF files. Ask us for an accessible copy.',
+      'Some older news items link to documents from other public bodies that we cannot fix. Ask us and we will send the information another way.',
+    ] as string[],
+  },
+  reportProblem: {
+    title: 'Report a problem',
+    text: 'If something on this site is hard to use, tell us what page it was and what happened. We will reply within five working days.',
+    button: 'Contact the town hall',
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Search no-results. The empty state's example query and its way on; the spot
+// illustration and the title template stay in the stories.
+// ---------------------------------------------------------------------------
+
+export const searchNoResults = {
+  /** The query filled in on the search page and in the empty state. */
+  defaultQuery: 'sheep shearing',
+  hintBefore: 'Check the spelling, or try a shorter word such as “sheep”. You can also',
+  servicesLink: 'browse all services',
+  button: 'Ask the town hall',
+};
+
+// ---------------------------------------------------------------------------
+// Confirmation, 404 and 500 pages. Where a sentence carries an in-site link the
+// copy is split around the anchor so the markup stays in the stories; the
+// contact details come from CONTACT, not duplicated.
+// ---------------------------------------------------------------------------
+
+export const confirmation = {
+  title: 'Message sent',
+  referenceLabel: 'Your reference number',
+  reference: 'SO-2026-0412',
+  nextTitle: 'What happens next',
+  copySent: 'We have sent a copy to the email address you gave. Someone from the town hall will reply within five working days.',
+  /** "If it is urgent, call ${CONTACT.phone} during <a>opening hours</a> and give your reference number." */
+  urgentBefore: `If it is urgent, call ${CONTACT.phone} during`,
+  urgentLink: 'opening hours',
+  urgentAfter: 'and give your reference number.',
+  backHome: 'Back to the home page',
+};
+
+export const errorPages = {
+  notFound: {
+    title: 'Page not found',
+    typed: 'If you typed the web address, check it is correct.',
+    pasted: 'If you pasted the web address, check you copied the entire address.',
+    /** "You can <a>search the site</a>, go to the <a>home page</a> or <a>browse all services</a>." */
+    waysOnBefore: 'You can',
+    searchLink: 'search the site',
+    homeIntro: 'go to the',
+    homeLink: 'home page',
+    servicesIntro: 'or',
+    servicesLink: 'browse all services',
+  },
+  serverError: {
+    title: 'Sorry, there is a problem with the service',
+    tryAgain: 'Try again later. Anything you were filling in has not been saved, so you will need to start again.',
+    /** "You can still call the town hall on ${CONTACT.phone} during <a>opening hours</a>, or come to the counter at ${CONTACT.address}." */
+    callBefore: `You can still call the town hall on ${CONTACT.phone} during`,
+    hoursLink: 'opening hours',
+    counterAfter: `or come to the counter at ${CONTACT.address}.`,
+    homeButton: 'Go to the home page',
+  },
+};
+
