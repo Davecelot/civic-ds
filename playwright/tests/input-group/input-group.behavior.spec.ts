@@ -51,6 +51,10 @@ test.describe('Input Group', () => {
   test('focus in the control rings the shell once; an addon button does not', async ({ page }) => {
     await gotoStory(page, 'components-input-group--with-button', TAG);
     await expectNoFocusRing(shell(page));
+    // Focus is instant: the shell border-color must not be among the transitioned properties
+    // (box-shadow and other non-color-border properties may still transition).
+    const transitionProps = await shellStyle(page, 'transition-property');
+    expect(transitionProps.split(',').map((p) => p.trim())).not.toContain('border-color');
     await page.locator('input').focus();
     await expect(shell(page)).toHaveAttribute('data-focused', '');
     await expectFocusRing(shell(page), page.locator(TAG), '--civic-input-group-focus-ring-color', '--civic-input-group-focus-ring-width');

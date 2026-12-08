@@ -1,11 +1,11 @@
 ---
-stage: review
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
-test-first: unverified (pre-record)
-approved-by: die
-approved-on: 2026-11-08
-approved-contract: sha256:3fc2ffa3e05476f5d5c989eb1554be75acf66bc65e24dd03ae9d24bb285e6dee
-approved-plan: sha256:dacb6599f321824e07460b42301dcdaaf82c99f75c1b270b7e1d3acbd54cc32b
+approved-by: Davecelot
+approved-on: 2026-12-08
+approved-contract: sha256:f8946ef9122bf2930727ecab44f5548407dac7c12db1042223672e1b6a9b8ee3
+approved-plan: sha256:76c1aa6e514586a1329e6566f79f1ea95a33b92b71f08ec1ce1e8c77d3e4e0db
 ---
 
 # Plan: InputGroup (retrospective, pre-record)
@@ -64,6 +64,10 @@ No original red record is claimed. For any future substantive change, the normal
 - ARIA: clicking an addon outside a button moves focus to the control.
 - ARIA: civic-input-group-button passes its slotted text to the inner button as the name and updates it when the text changes, including edits to a text node in place; an aria-label on the host wins.
 - WCAG references: 1.3.1, 1.4.3, 1.4.11, 2.4.7, 3.3.1, 4.1.2.
+
+## Follow-up amendment 2026-12-08 (instant focus)
+
+SB-0137 says focus is instant. The shell border colour currently transitions with the control's transition, so it visibly eases to the ring colour when focus changes. The amendment keeps the public API and tokens unchanged: remove `border-color` from the shell's `transition-property`, document that the focus border is instant, and add the behavior assertion. Unrelated non-border transitions are unchanged.
 
 ## Risks and known drift
 

@@ -1,0 +1,32 @@
+{
+  "red": {
+    "on": "2026-12-08",
+    "spec": "sha256:05fadf28bedaef60dfdc24a23a0a1b7af56251022be771895f53814aaab0eae0",
+    "impl": {
+      "src/components/input-group/InputGroup.scss": "sha256:2ffddd43f658f25f4b3e8ab1fa0a63f632cfc513d47aaa390d0d3c1e9fec7daf",
+      "src/components/input-group/InputGroup.ts": "sha256:4e77f098cda71162e848ba251be9deccd209ee95e633949347f65c011f6166e1",
+      "src/components/input-group/InputGroupAddon.ts": "sha256:9877f2bee015cef1c8248126cbf2162cab228f154d894c968d0343c1acbd89c9",
+      "src/components/input-group/InputGroupButton.ts": "sha256:a7ac355f3b35404f10de59eb4ad45c067d35127104feb51c7eee01ebf8d2df5a",
+      "src/components/input-group/InputGroupText.ts": "sha256:d1f513c1e6bbc6b4cbf6d0abdcf301cd80c0d54904416bde570d17a72d1a3e76",
+      "src/components/input-group/index.ts": "sha256:ee589db1ea581d588e6347f9fba21653b25d2905985fd5bef659f54c85717042"
+    },
+    "context": "sha256:a212514ff2321d1c5aa321d8aebb6ac52e2fabd842663e9874db3d91af8cfb65",
+    "failed": 1,
+    "total": 26
+  },
+  "green": {
+    "on": "2026-12-08",
+    "spec": "sha256:05fadf28bedaef60dfdc24a23a0a1b7af56251022be771895f53814aaab0eae0",
+    "impl": {
+      "src/components/input-group/InputGroup.scss": "sha256:825a9f3d804916f27d91a53f1f472ae8b63070d9bf8e29bd05d5e517a4570c20",
+      "src/components/input-group/InputGroup.ts": "sha256:4e77f098cda71162e848ba251be9deccd209ee95e633949347f65c011f6166e1",
+      "src/components/input-group/InputGroupAddon.ts": "sha256:9877f2bee015cef1c8248126cbf2162cab228f154d894c968d0343c1acbd89c9",
+      "src/components/input-group/InputGroupButton.ts": "sha256:a7ac355f3b35404f10de59eb4ad45c067d35127104feb51c7eee01ebf8d2df5a",
+      "src/components/input-group/InputGroupText.ts": "sha256:d1f513c1e6bbc6b4cbf6d0abdcf301cd80c0d54904416bde570d17a72d1a3e76",
+      "src/components/input-group/index.ts": "sha256:ee589db1ea581d588e6347f9fba21653b25d2905985fd5bef659f54c85717042"
+    },
+    "context": "sha256:a212514ff2321d1c5aa321d8aebb6ac52e2fabd842663e9874db3d91af8cfb65",
+    "failed": 0,
+    "total": 26
+  }
+}

@@ -51,7 +51,7 @@
         "input-group.focus-ring.width"
       ],
       "borderColor": "input-group.focus-ring.color",
-      "note": "Tracked with focusin and focusout on the control, set as data-focused on the shell; :has() does not reach into other shadow trees."
+      "note": "Tracked with focusin and focusout on the control, set as data-focused on the shell; :has() does not reach into other shadow trees. The border colour changes instantly on focus changes; only non-border properties may transition."
     },
     "error": {
       "trigger": "validation=\"error\"",
@@ -336,6 +336,7 @@
         "shell height and token border; slotted civic-input and native input draw none",
         "addon order by align; block addons stack",
         "focus ring on the shell for the control only, no second ring",
+        "focus border colour changes instantly (not in transition-property)",
         "validation error: shell color and aria-invalid on the slotted control",
         "addon click focuses the control, button click does not",
         "role=group only with aria-label",

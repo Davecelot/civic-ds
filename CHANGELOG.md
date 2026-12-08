@@ -20,6 +20,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 - `civic-alert` with `layout="inline"` and an action now drops the action to its own row when the alert itself is narrower than about 24em, extending the banner’s container-query behavior without changing the public API.
 - The dark `color.band-edge` semantic token is two steps lighter so the stone-course edge reads against the dark page background.
 - Docs-site raw eyebrow letter-spacing now uses the existing `font.letter-spacing.key` token.
+- Input Group shell border colour is instant on focus, matching the “focus is instant” rule; unrelated transitions remain unchanged.
 - Card contract guidance now documents that a decorative photo’s credit may go in the card footer when the credit should not be the card’s first text.
 - Illustration contract: registered the `spot/news-placeholder` and `spot/not-found` kit use cases in `aiHints.useCases`, and corrected the registered pictogram size to `small` to match kit rendering.
 - Dark-mode contrast fixes: the mayor card footer link uses a `civic-button variant="link"`, and error-summary demo links share the pattern's primary link colour.

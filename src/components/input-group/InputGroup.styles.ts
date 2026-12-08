@@ -20,7 +20,7 @@ export const inputGroupStyles = css`
   border-radius: var(--civic-input-group-radius);
   background: var(--civic-input-group-bg);
   box-shadow: var(--civic-input-group-shadow);
-  transition-property: border-color, box-shadow;
+  transition-property: box-shadow;
   transition-duration: var(--civic-input-group-transition-duration);
   transition-timing-function: var(--civic-input-group-transition-easing);
 }

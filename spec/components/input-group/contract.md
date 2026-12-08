@@ -55,7 +55,7 @@ focus-within (control only), invalid.
 - The shell has `role="group"` only when the host has `aria-label`; an unnamed group would add noise.
 - The inner button is named by the slotted text (kept current when the text changes, also in place) unless the host has an `aria-label`.
 - Icon-only `civic-input-group-button` needs `aria-label`; it is forwarded to the inner button (civic-button warns in development when missing).
-- One focus ring for the shell while the control is focused. `:has()` cannot see into shadow trees, so the shell listens to `focusin` and `focusout` on its control and sets `data-focused`. Addon buttons keep their own ring.
+- One focus ring for the shell while the control is focused. `:has()` cannot see into shadow trees, so the shell listens to `focusin` and `focusout` on its control and sets `data-focused`. Addon buttons keep their own ring. The shell border colour changes instantly on focus changes; only unrelated non-border properties may transition.
 - Clicking addon text or icons moves focus to the control.
 - `validation="error"` sets `aria-invalid="true"` on the slotted control: a native one directly, a `civic-input` or `civic-textarea` on its host, which passes it to its inner control. Explain the error in text (an external `civic-field-error`), not only by color.
 - Native placeholders keep the browser color (`::slotted` cannot style `::placeholder`).
