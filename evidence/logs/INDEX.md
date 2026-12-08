@@ -11,6 +11,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-05 | [`2026-12-05-brand-docs-showcase.md`](2026-12-05-brand-docs-showcase.md) | Brand expression layer, dogfooded docs site, Saint-Oradoux municipal showcase (SB-0131–0133 proposed) |
 | 2026-12-06 | [`2026-12-06.md`](2026-12-06.md) | Sketchbook 0.12.0 → 0.12.1 upgrade checkpoint: kit index fix, local customizations kept, upstream engine issues recorded, local sites verified |
 | 2026-12-07 | [`2026-12-07.md`](2026-12-07.md) | Service-pattern reference synthesis, Report-a-problem pattern slice, shared form contracts drafted, visual critique fixes; 0.2.0 local pre-release registration; expression-layer Phase 0 taste research (SB-0137 proposed); expression-layer commit series, stale-worktree cleanup and 0.3.0 local pre-release registration |
+| 2026-12-08 | [`2026-12-08.md`](2026-12-08.md) | Findings round: sub-element docs APIs, docs-site a11y/coverage, news-card crop, visual gaps, Alert narrow-inline amendment pending approval |
 
 ## Rules
 
