@@ -74,14 +74,21 @@ Stored alert screen-reader views were regenerated with the supported `--update-s
 
 ## Blocking and non-blocking follow-up
 
-Blocking (human):
+Resolved later on 2026-12-08 (see the day log):
 
-- Alert narrow-inline amendment: review `npx sketchbook approve alert --diff`, approve as the owner, then record red/green and commit.
-- Input Group focus-instant: same approval/test-first gate; the prepared red assertion was reverted so `main` stays green.
-- Illustration use-case editorial confirmation: `npx sketchbook approve illustration --review`.
-- C5 staleness for illustration, stepper and summary-list still needs the owner plan-stage rewind.
+- Alert narrow-inline amendment: approved by Davecelot, red/green recorded, `evidence ready` passed, and committed.
+- Input Group focus-instant: approved by Davecelot, red/green recorded, `evidence ready` passed, and committed.
+- Illustration approval held; no further carry was needed.
+- C5 staleness was cleared for illustration, stepper, summary-list, date-input, error-summary and file-upload through genuine red/green cycles.
 
-Non-blocking:
+Remaining:
 
-- Upstream engine C5 shared-style digest issue still leaves date-input, error-summary and file-upload blocked; no engine fix is available at 0.12.1.
+- Upstream engine C5 shared-style digest issue remains a real engine issue for future shared-style-only changes.
 - Story and breakpoint constants for the narrow-inline alert may be revisited later; the contract uses "~" deliberately.
+- An Alert author's `role` attribute is not re-restored after the author removes it; deferred as a LOW edge-case robustness improvement.
+
+## Final review
+
+- Final parity review: PASS for Alert narrow-inline and Input Group instant focus; the two bookkeeping findings were fixed.
+- Final accessibility review: **Ready**, no HIGH/MEDIUM; two LOW coverage findings were fixed and one LOW edge case remains deferred.
+- Final validation: 1243 component tests passed; `npx sketchbook check`, lint, typecheck, build, Storybook and docs builds passed; security scan GO and npm audit clean.
