@@ -82,6 +82,11 @@
       "kind": "ui"
     },
     {
+      "fg": "color.ring",
+      "bg": "color.input-background",
+      "kind": "ui"
+    },
+    {
       "fg": "color.primary",
       "bg": "color.background",
       "kind": "text"

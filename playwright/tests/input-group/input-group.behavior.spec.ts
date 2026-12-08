@@ -59,7 +59,8 @@ test.describe('Input Group', () => {
     await expect(shell(page)).toHaveAttribute('data-focused', '');
     await expectFocusRing(shell(page), page.locator(TAG), '--civic-input-group-focus-ring-color', '--civic-input-group-focus-ring-width');
     await expectNoFocusRing(page.locator('input'));
-    // The shell border eases to the ring colour over the control transition; read it once settled.
+    // The shell border reaches the ring colour immediately; the poll tolerates Playwright's
+    // asynchronous style application rather than a CSS transition.
     const ringColor = await tokenColor(page.locator(TAG), '--civic-input-group-focus-ring-color');
     await expect.poll(() => shellStyle(page, 'border-top-color')).toBe(ringColor);
     await page.keyboard.press('Tab');

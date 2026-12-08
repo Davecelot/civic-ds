@@ -1,7 +1,7 @@
 {
   "red": {
     "on": "2026-12-08",
-    "spec": "sha256:05fadf28bedaef60dfdc24a23a0a1b7af56251022be771895f53814aaab0eae0",
+    "spec": "sha256:046f508b8ff00c51c931929950ed648a488f5ac43d255fe0905fa6dc083ec491",
     "impl": {
       "src/components/input-group/InputGroup.scss": "sha256:2ffddd43f658f25f4b3e8ab1fa0a63f632cfc513d47aaa390d0d3c1e9fec7daf",
       "src/components/input-group/InputGroup.ts": "sha256:4e77f098cda71162e848ba251be9deccd209ee95e633949347f65c011f6166e1",
@@ -16,7 +16,7 @@
   },
   "green": {
     "on": "2026-12-08",
-    "spec": "sha256:05fadf28bedaef60dfdc24a23a0a1b7af56251022be771895f53814aaab0eae0",
+    "spec": "sha256:046f508b8ff00c51c931929950ed648a488f5ac43d255fe0905fa6dc083ec491",
     "impl": {
       "src/components/input-group/InputGroup.scss": "sha256:825a9f3d804916f27d91a53f1f472ae8b63070d9bf8e29bd05d5e517a4570c20",
       "src/components/input-group/InputGroup.ts": "sha256:4e77f098cda71162e848ba251be9deccd209ee95e633949347f65c011f6166e1",

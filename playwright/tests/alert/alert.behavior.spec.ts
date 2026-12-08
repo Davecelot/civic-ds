@@ -164,6 +164,11 @@ test.describe('Alert', () => {
       expect(action!.x + action!.width).toBeLessThanOrEqual(host!.x + host!.width + 1);
       // flush to the text edge: aligned with the title (icon column + gap with an icon, padding edge without)
       expect(action!.x).toBeCloseTo(title!.x, 0);
+      // Layout only: the wrapped action is still reachable in DOM order, and axe is clean.
+      await page.locator('body').click();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('civic-alert-action').getByRole('button', { name: 'Retry' })).toBeFocused();
+      expect(await axeViolations(page, TAG, ['civic-button'])).toEqual([]);
     }
   });
 

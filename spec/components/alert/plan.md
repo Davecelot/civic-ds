@@ -5,7 +5,12 @@ basis: SB-0011
 approved-by: Davecelot
 approved-on: 2026-12-08
 approved-contract: sha256:5091a094a911499f49b14bf58062fc21db0551a4e1bb8640479eb5861e1a0ef2
-approved-plan: sha256:2d7a9ef2e1064379298d7a487b6f331510a220db90632ca9e05535c84b532e80
+approved-plan: sha256:252606c716f3cae82e5ed50083b39028aed19d21d4079c812319242068e0d760
+carried-by: triage
+carried-reason: Plan amendment status, contract version stamp and wording only; the approved API, tokens, anatomy, behavior and coverage remain unchanged.
+carried-on: 2026-12-08
+carried-diff: sha256:9a7c2b95c0f10b64eb4b01c72bd5a11fd5bceaefd75f6454bd765e6e7bc295a4
+confirmed-by: Davecelot
 ---
 
 # Plan: Alert (retrospective, pre-record)
@@ -156,7 +161,7 @@ Add a `layout` axis to `civic-alert`: `inline` (current card callout, default, u
 
 ## Follow-up amendment 2026-12-08 (narrow-inline action wrapping)
 
-Status: **proposed; needs the owner's approval** (the recorded contract/plan hashes go stale with this change). Basis: the recorded visual gap — an inline article alert with an action is cramped at 320px because the action stays in the auto grid column at every width. Test-first: red locally, then green (`sketchbook evidence red` refused at stage `review`).
+Status: **approved and recorded** (`npx sketchbook approve alert --by Davecelot`, 2026-12-08). Basis: the recorded visual gap — an inline article alert with an action is cramped at 320px because the action stays in the auto grid column at every width. Test-first: red **1 of 32** against the pre-amendment implementation, then green **0 of 32** (`npx sketchbook evidence red/green alert`); `npx sketchbook evidence ready alert` passed.
 
 ### Scope
 Extend the banner's container-query behavior to the inline layout: an inline callout with an action is an inline-size container (`civic-alert-inline`, only when an action is slotted); below ~24em of its own width the action leaves the auto grid column and takes its own row in the content column — flush to the padding edge without an icon, aligned under the title with one (grid column alignment, not the banner indent formula). Presentation only; no new public API names, props or tokens; role, announcements, enter animation, RTL (logical properties) and reduced motion unchanged.

@@ -1,7 +1,7 @@
 ---
 component: Alert
 status: code-only
-version: 0.2.0
+version: 0.2.1
 platforms: [web, design]
 dependsOn: []
 last_updated: 2026-12-08

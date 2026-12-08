@@ -1,7 +1,7 @@
 {
   "red": {
     "on": "2026-12-08",
-    "spec": "sha256:eb2ff29883907571e176af1674f2f90a4295ca63f3b2d71c01adb739dff278e8",
+    "spec": "sha256:6d3294eab637f98690fc9f628d30dbc60ac7ff9fa0ef8b68e5baf87389169c10",
     "impl": {
       "src/components/alert/Alert.scss": "sha256:c6141172d11c7317cc16dc900ddc99a2e296b0d3f7db8894eddadef5a0c3425f",
       "src/components/alert/Alert.ts": "sha256:4cb9bd0bd13ceaf1003d1dc87de8b37de95728a405c3b7e9f64806b9162fc3c8",
@@ -16,7 +16,7 @@
   },
   "green": {
     "on": "2026-12-08",
-    "spec": "sha256:eb2ff29883907571e176af1674f2f90a4295ca63f3b2d71c01adb739dff278e8",
+    "spec": "sha256:6d3294eab637f98690fc9f628d30dbc60ac7ff9fa0ef8b68e5baf87389169c10",
     "impl": {
       "src/components/alert/Alert.scss": "sha256:be5a53225f001a74b75a1340673b47603159ab6075164e64b1d72aad376e704b",
       "src/components/alert/Alert.ts": "sha256:4cb9bd0bd13ceaf1003d1dc87de8b37de95728a405c3b7e9f64806b9162fc3c8",

@@ -5,7 +5,12 @@ basis: SB-0011
 approved-by: Davecelot
 approved-on: 2026-12-08
 approved-contract: sha256:f8946ef9122bf2930727ecab44f5548407dac7c12db1042223672e1b6a9b8ee3
-approved-plan: sha256:76c1aa6e514586a1329e6566f79f1ea95a33b92b71f08ec1ce1e8c77d3e4e0db
+approved-plan: sha256:a1219bfc2ba19c1a98fdec179d913942e406d914d0d501bf37d2a0721ee1fdd0
+carried-by: triage
+carried-reason: Plan amendment status line and test comment wording only; the approved API, tokens, anatomy, behavior and coverage remain unchanged.
+carried-on: 2026-12-08
+carried-diff: sha256:b3970732a9920e82726d3899318bc6f7733e0a6f80f15cfb57a33246afdf41da
+confirmed-by: Davecelot
 ---
 
 # Plan: InputGroup (retrospective, pre-record)
@@ -66,6 +71,8 @@ No original red record is claimed. For any future substantive change, the normal
 - WCAG references: 1.3.1, 1.4.3, 1.4.11, 2.4.7, 3.3.1, 4.1.2.
 
 ## Follow-up amendment 2026-12-08 (instant focus)
+
+Status: **approved and recorded** (`npx sketchbook approve input-group --by Davecelot`, 2026-12-08). Test-first: red **1 of 26** against the pre-amendment implementation, then green **0 of 26** (`npx sketchbook evidence red/green input-group`); `npx sketchbook evidence ready input-group` passed.
 
 SB-0137 says focus is instant. The shell border colour currently transitions with the control's transition, so it visibly eases to the ring colour when focus changes. The amendment keeps the public API and tokens unchanged: remove `border-color` from the shell's `transition-property`, document that the focus border is instant, and add the behavior assertion. Unrelated non-border transitions are unchanged.
 
