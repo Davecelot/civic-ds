@@ -1,25 +1,25 @@
 {
   "red": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
     "impl": {
       "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
-      "src/components/error-summary/ErrorSummary.ts": "sha256:afb875dce9c32e6fae42e43736697fb0522f137d546317b304746a6c75845ee4",
+      "src/components/error-summary/ErrorSummary.ts": "sha256:0f078106ea0b21b4110a530400bfeb796075922f9d89290961b3e5a8f060e702",
       "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
     },
-    "context": "sha256:bc183e4c2f4950769e5f156f4fcd6394e1e700a3c96450e4f8c03e1607c69ea1",
+    "context": "sha256:12b4883cd80adbd05a4de4d5c79728fa4439ec77112b63283147f0a91b1f25bc",
     "failed": 1,
     "total": 10
   },
   "green": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
     "impl": {
       "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
       "src/components/error-summary/ErrorSummary.ts": "sha256:afb875dce9c32e6fae42e43736697fb0522f137d546317b304746a6c75845ee4",
       "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
     },
-    "context": "sha256:bc183e4c2f4950769e5f156f4fcd6394e1e700a3c96450e4f8c03e1607c69ea1",
+    "context": "sha256:12b4883cd80adbd05a4de4d5c79728fa4439ec77112b63283147f0a91b1f25bc",
     "failed": 0,
     "total": 10
   }

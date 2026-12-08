@@ -1,14 +1,14 @@
 {
   "red": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:69e5ee1760cb41fd9abd053c885fcc0700c29ac2e2bf5aabecdc49de11cb8b7a",
     "impl": {
-      "src/components/stepper/Stepper.scss": "sha256:76e0a27350727393790cae8f2b3c2966d713bc8e3ad10cb6cd934e1876b27e06",
+      "src/components/stepper/Stepper.scss": "sha256:318a74b782c97467bd27dcaa62a015ceee3d7099be6dd787918bdf006d9d0a38",
       "src/components/stepper/Stepper.ts": "sha256:1ec6141702d49c294cb48b426eea6f837c1db47b2dbb38d99b00f0a09e2a684b",
-      "src/components/stepper/StepperStep.ts": "sha256:20f894a50890c78e7e3c27444b2d01d56598954360b96ec4774acf605a342092",
+      "src/components/stepper/StepperStep.ts": "sha256:aca7967de12bb9f7e6f2eae0cfc30cb98425e7987bc0cd998d75aa47a73c58ef",
       "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301"
     },
-    "context": "sha256:140af825d89d29f9c7ac2da974a5806d9531457421ad0a49eefe53b3871d575c",
+    "context": "sha256:39e312c28c2c7b48a6d842711d6835b1d83bcd11f6704d7d9ab8f01fd45ec21b",
     "failed": 1,
     "total": 11
   },
@@ -20,7 +20,7 @@
     "passing": []
   },
   "green": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:69e5ee1760cb41fd9abd053c885fcc0700c29ac2e2bf5aabecdc49de11cb8b7a",
     "impl": {
       "src/components/stepper/Stepper.scss": "sha256:318a74b782c97467bd27dcaa62a015ceee3d7099be6dd787918bdf006d9d0a38",
@@ -28,7 +28,7 @@
       "src/components/stepper/StepperStep.ts": "sha256:20f894a50890c78e7e3c27444b2d01d56598954360b96ec4774acf605a342092",
       "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301"
     },
-    "context": "sha256:140af825d89d29f9c7ac2da974a5806d9531457421ad0a49eefe53b3871d575c",
+    "context": "sha256:39e312c28c2c7b48a6d842711d6835b1d83bcd11f6704d7d9ab8f01fd45ec21b",
     "failed": 0,
     "total": 11
   }

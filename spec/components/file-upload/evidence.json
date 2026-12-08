@@ -1,25 +1,25 @@
 {
   "red": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
     "impl": {
       "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
-      "src/components/file-upload/FileUpload.ts": "sha256:101c752615b2e8738c4df785aba8699d99e28ac060fe604952894662f085b2aa",
+      "src/components/file-upload/FileUpload.ts": "sha256:a70ccf8dc8c42841bc7dec20b26bd8e5dc63081d3a12211bd864826fc23213a6",
       "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
     },
-    "context": "sha256:aa0092c06c9aec68bc04f5a83e9fc08c89e1b42664cad08cefb840069cbc3e91",
-    "failed": 2,
+    "context": "sha256:be0e03dcae0cfe612f9370bc29e85764d758c92967a363b9188f67d78d56b79c",
+    "failed": 1,
     "total": 14
   },
   "green": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
     "impl": {
       "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
       "src/components/file-upload/FileUpload.ts": "sha256:101c752615b2e8738c4df785aba8699d99e28ac060fe604952894662f085b2aa",
       "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
     },
-    "context": "sha256:aa0092c06c9aec68bc04f5a83e9fc08c89e1b42664cad08cefb840069cbc3e91",
+    "context": "sha256:be0e03dcae0cfe612f9370bc29e85764d758c92967a363b9188f67d78d56b79c",
     "failed": 0,
     "total": 14
   }

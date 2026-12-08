@@ -1,25 +1,25 @@
 {
   "red": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:e5e5a6dfdf7091ee481c7fb3a214efdeca04b5e0e724920e35d20e1494e0a729",
     "impl": {
       "src/components/date-input/DateInput.scss": "sha256:2c83c6b5d132643b759e62a1d398dc5946bc711ba75eae4286fc7c1b26777661",
-      "src/components/date-input/DateInput.ts": "sha256:6e8add5cdb789dfc54728ae3f350747142ab1d495272fffbc57b93759fcc6314",
+      "src/components/date-input/DateInput.ts": "sha256:7ba8c781a718f19c27afed4809100c2a57ab339d5141b1668e1d7afaa6027a97",
       "src/components/date-input/index.ts": "sha256:d162a4b314107ec034ac86e63c3cada3f540dee974f3edb8f84475e4a76bee13"
     },
-    "context": "sha256:76934ee96742773f3f6adad741bb91dbb0c4727ac9e81ef0b68046800c001938",
-    "failed": 1,
+    "context": "sha256:44c7c1c3e6789eb8f7d2a86ea19d09512697192bdb5226da6ac28552ca411f7a",
+    "failed": 3,
     "total": 12
   },
   "green": {
-    "on": "2026-12-07",
+    "on": "2026-12-08",
     "spec": "sha256:e5e5a6dfdf7091ee481c7fb3a214efdeca04b5e0e724920e35d20e1494e0a729",
     "impl": {
       "src/components/date-input/DateInput.scss": "sha256:2c83c6b5d132643b759e62a1d398dc5946bc711ba75eae4286fc7c1b26777661",
       "src/components/date-input/DateInput.ts": "sha256:6e8add5cdb789dfc54728ae3f350747142ab1d495272fffbc57b93759fcc6314",
       "src/components/date-input/index.ts": "sha256:d162a4b314107ec034ac86e63c3cada3f540dee974f3edb8f84475e4a76bee13"
     },
-    "context": "sha256:76934ee96742773f3f6adad741bb91dbb0c4727ac9e81ef0b68046800c001938",
+    "context": "sha256:44c7c1c3e6789eb8f7d2a86ea19d09512697192bdb5226da6ac28552ca411f7a",
     "failed": 0,
     "total": 12
   }

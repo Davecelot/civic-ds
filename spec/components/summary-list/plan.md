@@ -1,6 +1,6 @@
 ---
-stage: review
-next: Review behavior, accessibility and parity before moving the status on.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 approved-by: die
 approved-on: 2026-12-05
 approved-contract: sha256:17f4f0b5404ce21535f527c901e2ffb0154ae8f1f3955472b6151e35c8636d18

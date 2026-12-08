@@ -1,8 +1,8 @@
 ---
-stage: implement
-next: Green passes after the shared focus-ring change (SB-0137) but C5 cannot attribute it: the change is in src/styles/_a11y.scss, outside the hashed implementation files (docs/engine-issues.md). Move to review once the engine tracks shared styles or the component code next changes.
-approved-by: owner
-approved-on: 2026-12-07
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
+approved-by: Davecelot
+approved-on: 2026-12-08
 approved-contract: sha256:d4c60314cf941f52940be24b0d7310434bc02985b0ac08894ba6bb2d191b80a5
 approved-plan: sha256:f4a3f308d64f07d3c98d84d19d4c5830bc8a85e0dd164385fdd32d299b69b45c
 ---

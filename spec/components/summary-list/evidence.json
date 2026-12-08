@@ -1,16 +1,16 @@
 {
   "red": {
-    "on": "2026-12-05",
+    "on": "2026-12-08",
     "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
     "impl": {
-      "src/components/summary-list/SummaryList.scss": "absent",
-      "src/components/summary-list/SummaryList.ts": "absent",
-      "src/components/summary-list/SummaryListGroup.ts": "absent",
-      "src/components/summary-list/SummaryListRow.ts": "absent",
-      "src/components/summary-list/index.ts": "sha256:8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
+      "src/components/summary-list/SummaryList.ts": "sha256:06dba1b85b9f13a72273ca7b15a5e7bbbeeb05b7b276d66ffcec828b974acd80",
+      "src/components/summary-list/SummaryListGroup.ts": "sha256:ab06cd02ba64b2fb580a670f758df29109195cab4a2fa523e20c4a25b2751908",
+      "src/components/summary-list/SummaryListRow.ts": "sha256:1bb03bfc5766e6c3b0fd0db3127b0d587a1f2651eb5cfa729b4654f4f4428bc4",
+      "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
     },
-    "context": "sha256:3f43be5bcdb8a3739a6cac45187a143855cb8553bdc5210163d40ee5c32111ab",
-    "failed": 10,
+    "context": "sha256:5bcb2c07190e3bc99ef9ddf580e052121f6f9b41f80baa4d959a1edc1a60fb99",
+    "failed": 2,
     "total": 10
   },
   "stub": {
@@ -21,7 +21,7 @@
     "passing": []
   },
   "green": {
-    "on": "2026-12-05",
+    "on": "2026-12-08",
     "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
     "impl": {
       "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
@@ -30,7 +30,7 @@
       "src/components/summary-list/SummaryListRow.ts": "sha256:573106b9d5fed0ec5bedb5b25e7cd91fa63b385997f027e770f349dd095f469e",
       "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
     },
-    "context": "sha256:3f43be5bcdb8a3739a6cac45187a143855cb8553bdc5210163d40ee5c32111ab",
+    "context": "sha256:5bcb2c07190e3bc99ef9ddf580e052121f6f9b41f80baa4d959a1edc1a60fb99",
     "failed": 0,
     "total": 10
   }
