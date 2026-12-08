@@ -18,7 +18,7 @@ Group related content (a summary, a form section, a settings block) on a bordere
 ## 2. Anatomy
 `civic-card` is the surface. Its default slot holds `civic-card-header` (with `civic-card-title`, `civic-card-description`, optional `civic-card-action`), `civic-card-content` and `civic-card-footer`. Every part is its own custom element with a default slot.
 
-**Proposed (SB-0139):** an optional `civic-card-media` as the first child, before the header. It holds one `img`, `video` or `civic-illustration` in a frame at the chosen ratio, full-bleed to the card edge (no inner padding), and an optional `slot="credit"` line under the frame. Parts: `frame`, `motif` (drawn only when nothing is slotted), `credit`.
+**Proposed (SB-0139, accepted):** an optional `civic-card-media` as the first child, before the header. It holds one `img`, `video` or `civic-illustration` in a frame at the chosen ratio, full-bleed to the card edge (no inner padding), and an optional `slot="credit"` line under the frame. Parts: `frame`, `motif` (drawn only when nothing is slotted), `credit`.
 
 ## 3. Props / API
 | Element | Prop | Type | Default | Notes |
@@ -32,7 +32,7 @@ Group related content (a summary, a form section, a settings block) on a bordere
 `civic-card-header` sets `data-has-action` on itself from `slotchange` when a `civic-card-action` child exists, and lays title and description in the first column and the action in the last, spanning both rows.
 
 ## 4. Variant matrix
-`size`: medium, small (2 combinations). Proposed: `civic-card-media` `ratio` 4/3, 16/9, each with image, illustration or empty (motif), with and without credit.
+`size`: medium, small (2 combinations). Media: `civic-card-media` `ratio` 4/3, 16/9, each with image, illustration or empty (motif), with and without credit.
 
 ## 5. Roles and color
 | Part | Color |
@@ -60,16 +60,16 @@ The token pipeline has no filter `$type` (T1 accepts color, dimension, fontFamil
 None: the card is not interactive.
 
 ## 7. Dimensions and layout
-Radius `radius.large` (14px), shadow `elevation.sm`. Vertical padding and gap 24px (16px for `small`); header, content and footer inset by the same amount, read from the card through a private custom property. Header gap 8px. Proposed media: frame width 100% of the card, height from `ratio`, top corners rounded to `card.radius` minus `card.border-width` (a `calc()` over card variables), no inner padding; a slotted `img` or `video` fills it with `object-fit: cover`; a `civic-illustration` is centred (use `size="fluid"`). The credit sits 8px under the frame, inset like the header.
+Radius `radius.large` (14px), shadow `elevation.sm`. Vertical padding and gap 24px (16px for `small`); header, content and footer inset by the same amount, read from the card through a private custom property. Header gap 8px. Media: frame width 100% of the card, height from `ratio`, top corners rounded to `card.radius` minus `card.border-width` (a `calc()` over card variables), no inner padding; a slotted `img` or `video` fills it with `object-fit: cover`; a `civic-illustration` is centred (use `size="fluid"`). The credit sits 8px under the frame, inset like the header.
 
 ## 8. Typography
-Title 16px, weight 600, line-height 1. Description 14px, muted. Proposed credit: caption size (12px), muted.
+Title 16px, weight 600, line-height 1. Description 14px, muted. Media credit: caption size (12px), muted.
 
 ## 9. Accessibility
 - No roles or ARIA: a card is a visual grouping, so its content keeps its own semantics. Put a real heading inside `civic-card-title` when the card belongs in the document outline.
 - Text contrast: card text and muted description are checked against the card background in both modes.
 - Reflows with the container; no fixed widths (WCAG 1.4.10).
-- Proposed media: `alt` is the consumer's. Say what the photo shows and why it is on the page; a decorative photo or illustration takes `alt=""` (or no `label` on `civic-illustration`). The motif is `aria-hidden`. The credit is visible text, never a tooltip or `title`, and its links are underlined; reading order is media, credit, header. When the photo is decorative (`alt=""`), that makes the credit the card's first text; if that reading order matters, put the credit in the card footer instead of the media credit slot (it stays visible and credited). Never put text over the photo (SB-0137). Under `dir="rtl"` the frame and credit follow logical properties; photos are not mirrored, illustrations mirror only when the asset allows it (SB-0138).
+- Media: `alt` is the consumer's. Say what the photo shows and why it is on the page; a decorative photo or illustration takes `alt=""` (or no `label` on `civic-illustration`). The motif is `aria-hidden`. The credit is visible text, never a tooltip or `title`, and its links are underlined; reading order is media, credit, header. When the photo is decorative (`alt=""`), that makes the credit the card's first text; if that reading order matters, put the credit in the card footer instead of the media credit slot (it stays visible and credited). Never put text over the photo (SB-0137). Under `dir="rtl"` the frame and credit follow logical properties; photos are not mirrored, illustrations mirror only when the asset allows it (SB-0138).
 
 ## 10. Usage
 ### Behavior
@@ -77,7 +77,7 @@ Static. The action stays at the end of the header whatever the title length.
 ### Composition
 Header with a `civic-button` in `civic-card-action`; form fields in `civic-card-content`; buttons in `civic-card-footer`.
 ### Choosing the props
-Use `size="small"` for dense grids and side panels. Proposed: add `civic-card-media` only where a photo or spot illustration helps people recognise the place or service (L2 or L3 in SB-0137, one level per surface); dense grids, tables and tiles stay text-only (L0). `ratio="4/3"` by default, `16/9` for wide or featured cards.
+Use `size="small"` for dense grids and side panels. Add `civic-card-media` only where a photo or spot illustration helps people recognise the place or service (L2 or L3 in SB-0137, one level per surface); dense grids, tables and tiles stay text-only (L0). `ratio="4/3"` by default, `16/9` for wide or featured cards.
 ### Do / Don't
 - Do keep one clear title per card. Don't nest cards.
 - Do credit every CC BY photo in `slot="credit"` ("Photo: Author, CC BY 4.0"); for a decorative photo whose credit should not be the card's first text, put the credit in the card footer instead. Don't put text, logos or a repeated placeholder in the media; leave it empty for the motif tile.
@@ -94,7 +94,7 @@ Behavior spec `playwright/tests/card/card.behavior.spec.ts`: all seven elements 
 - Parts read their inset from the card through a private custom property.
 
 ## Open questions
-Q1 and Q2 answered. Q3–Q9 (media proposal) accepted by Davecelot on 2026-12-07 with the recommendations; detail in contract.json:
+Q1 and Q2 answered. Q3–Q9 were accepted by Davecelot on 2026-12-07 with the recommendations, and SB-0139 is accepted; detail in contract.json:
 
 - Q3: name the prop `ratio` (matches `civic-aspect-ratio`), not `aspect`.
 - Q4: an empty media frame draws the stone-courses motif tile.

@@ -4,8 +4,8 @@ next: Parity review of civic-card-media against contract.json (separate reviewer
 basis: SB-0011
 test-first: unverified (pre-record)
 approved-by: Davecelot
-approved-on: 2026-12-07
-approved-contract: sha256:ba749a82d915ddc39856566252337c9cd83f1fb6f70dcbf907c38dba029eedfa
+approved-on: 2026-12-08
+approved-contract: sha256:7a3f04a70063aa82daf6d963280800647bb35f11139dc2022baba37702ce3804
 approved-plan: sha256:aa56f1beefd557e7268034e928005a8dd14304c87c6c0f587be4a496f7301e11
 ---
 

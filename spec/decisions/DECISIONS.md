@@ -18,18 +18,18 @@ Design-system decisions for this project, newest first (harness format). Accepte
 **Watch out:** The hook is per-component and private by design: renaming `--_banner-indent` is a contract change that must update every documented consumer in the same commit. A container query needs a size container; the banner host sets `container-type: inline-size`, which a pattern must not override.
 
 ### SB-0139 · 2026-12-07 · Card media
-**Status:** proposed
-**Context:** PROPOSAL: SB-0137 point 4 allows owned or CC0/CC BY documentary photos and a motif tile when no image exists, and SB-0138 adds `civic-illustration`; Card has no place for either, so news, place and service cards would put an image inside the padded content with no crop, treatment or credit.
-**Decision:** PROPOSAL: add a sub-element `civic-card-media` to the Card family (spec/components/card/): an image, video or `civic-illustration` as the card's first child, full-bleed to the card edge (the card sets `data-has-media` from slotchange and drops its top padding), cropped by `ratio` 4/3 (default) or 16/9 with CSS aspect-ratio and object-fit cover; slotted photos get `filter: saturate()` from a new semantic number token `imagery.saturation` (0.9) through `card.media.saturation`, illustrations are never filtered; an empty frame draws the stone-courses motif; `slot="credit"` renders a visible caption line under the media for CC BY attribution. No roles or ARIA: `alt` stays with the consumer (`alt=""` when decorative).
-**Why:** PROPOSAL: one part enforces the brand crops, the treatment and the credit, so pages do not reinvent them; a number token inside `saturate()` keeps the treatment themable without a filter token type the pipeline does not have.
-**Watch out:** PROPOSAL: one expression level per surface, so dense grids, tables and tiles stay text-only; never text over the photo; `::slotted()` cannot reach the `img` inside a `<picture>`. Open questions Q3–Q9 in the Card contract (prop name `ratio` vs `aspect`, motif fallback, treatment token, default ratio, aspect-ratio vs civic-aspect-ratio, credit semantics, when the tokens land).
+**Status:** accepted
+**Context:** SB-0137 point 4 allows owned or CC0/CC BY documentary photos and a motif tile when no image exists, and SB-0138 adds `civic-illustration`; Card had no place for either, so news, place and service cards would put an image inside the padded content with no crop, treatment or credit.
+**Decision:** Add a sub-element `civic-card-media` to the Card family (spec/components/card/): an image, video or `civic-illustration` as the card's first child, full-bleed to the card edge (the card sets `data-has-media` from slotchange and drops its top padding), cropped by `ratio` 4/3 (default) or 16/9 with CSS aspect-ratio and object-fit cover; slotted photos get `filter: saturate()` from a new semantic number token `imagery.saturation` (0.9) through `card.media.saturation`, illustrations are never filtered; an empty frame draws the stone-courses motif; `slot="credit"` renders a visible caption line under the media for CC BY attribution. No roles or ARIA: `alt` stays with the consumer (`alt=""` when decorative).
+**Why:** One part enforces the brand crops, the treatment and the credit, so pages do not reinvent them; a number token inside `saturate()` keeps the treatment themable without a filter token type the pipeline does not have.
+**Watch out:** One expression level per surface, so dense grids, tables and tiles stay text-only; never text over the photo; `::slotted()` cannot reach the `img` inside a `<picture>`. Q3–Q9 were answered with the recommendations in the Card contract; decorative-photo credit placement follows the documented footer alternative.
 
 ### SB-0138 · 2026-12-07 · Add Illustration
-**Status:** proposed
-**Context:** PROPOSAL: SB-0137 added an illustration language, `illustration.*` tokens and a first hand-authored set in `brand/illustration/` (8 pictograms, 4 spots); without a component, pages would paste SVG by hand and lose token theming.
-**Decision:** PROPOSAL: add Illustration (spec/components/illustration/) as one element, `civic-illustration`: renders one asset by `name` (`kind/id`) from a generated registry of lazy imports, inlined into the shadow root so `--civic-illustration-*` applies; `size` small/medium/large/fluid per kind; decorative (`aria-hidden`) unless `label` gives it `role="img"`; mirrored under `dir=rtl` only for assets marked `data-flip-rtl`.
-**Why:** PROPOSAL: one place to enforce the levels, sizes and decorative default; inlining is the only way tokens reach the art; an `<img>` would lose dark mode.
-**Watch out:** PROPOSAL: no shadcn/ui counterpart. Open questions Q1–Q7 (loading, size tokens, unknown names, surface, name format, token group, `name` vs `asset`). Empty and Card integration need their own plans.
+**Status:** accepted
+**Context:** SB-0137 added an illustration language, `illustration.*` tokens and a first hand-authored set in `brand/illustration/`; without a component, pages would paste SVG by hand and lose token theming.
+**Decision:** Add Illustration (spec/components/illustration/) as one element, `civic-illustration`: renders one asset by `asset` (`kind/id`) from a generated registry of lazy imports, inlined into the shadow root so `--civic-illustration-*` applies; `size` small/medium/large/fluid per kind; decorative (`aria-hidden`) unless `label` gives it `role="img"`; mirrored under `dir=rtl` only for assets marked `data-flip-rtl`.
+**Why:** One place to enforce the levels, sizes and decorative default; inlining is the only way tokens reach the art; an `<img>` would lose dark mode.
+**Watch out:** No shadcn/ui counterpart. Q1–Q7 were answered with the recommendations in the Illustration contract; Empty and Card integrations are implemented.
 
 ### SB-0137 · 2026-12-07 · Expression layer: illustration, imagery, motion and state craft
 **Status:** accepted
@@ -39,29 +39,29 @@ Design-system decisions for this project, newest first (harness format). Accepte
 **Watch out:** Component changes (Illustration component, Card media, motion per component) still need their own contracts, plans and human approval; the illustration set is hand-authored SVG to the spec and may be replaced by a commissioned set; Unsplash-licensed and AI-generated photographs stay excluded unless a later decision allows them.
 
 ### SB-0136 · 2026-12-07 · Add FileUpload
-**Status:** proposed
+**Status:** accepted
 **Context:** Civic forms need file attachments (permit evidence, photos). No existing component covers selection; upload transport is not a design-system concern.
-**Decision:** PROPOSAL: add FileUpload (spec/components/file-upload/) as one element, `civic-file-upload`: a labelled dropzone around a visually hidden but focusable native file input (the tab stop and picker), a drag-and-drop affordance that sets the same value, `selection` single/multiple, a built-in removable file list (role=list, rows listitem, per-row "Remove <file name>" buttons), `accept` forwarded and mirrored as guidance, a trigger slot for an extra pick control, and polite status announcements for selection count and removals. It holds the form value through the FormAssociated mixin as a FormData of files (mixin `formValue()` widens to string|FormData|null) and sets a customError so invalid or missing-required files block submission. It never performs uploads itself.
-**Why:** PROPOSAL: native-first selection keeps keyboard access free (SB-0007); slots keep Button as the single control implementation; form association matches Input's rules (SB-0009).
-**Watch out:** PROPOSAL: the dropzone itself carries no widget role; drag-and-drop has no keyboard equivalent by design (the picker is the keyboard path). Open questions: FormData form value (Q1), hiding the drawn browse action (Q2), status wording (Q3), built-in size/type validation (Q4, recommended consumer-side).
+**Decision:** Add FileUpload (spec/components/file-upload/) as one element, `civic-file-upload`: a labelled dropzone around a visually hidden but focusable native file input (the tab stop and picker), a drag-and-drop affordance that sets the same value, `selection` single/multiple, a built-in removable file list (role=list, rows listitem, per-row "Remove <file name>" buttons), `accept` forwarded and mirrored as guidance, a trigger slot for an extra pick control, and polite status announcements for selection count and removals. It holds the form value through the FormAssociated mixin as a FormData of files (mixin `formValue()` widens to string|FormData|null) and sets a customError so invalid or missing-required files block submission. It never performs uploads itself.
+**Why:** Native-first selection keeps keyboard access free (SB-0007); slots keep Button as the single control implementation; form association matches Input's rules (SB-0009).
+**Watch out:** The dropzone itself carries no widget role; drag-and-drop has no keyboard equivalent by design (the picker is the keyboard path). Q1, Q2 and Q3 were answered as implemented; Q4 stays consumer-side unless a real consumer requires built-in validation.
 
 ### SB-0135 · 2026-12-07 · Add DateInput
-**Status:** proposed
+**Status:** accepted
 **Context:** Civic forms need known dates (date of birth, permit dates) entered quickly without locale guessing or a picker as the only path.
-**Decision:** PROPOSAL: add DateInput (spec/components/date-input/) as one element, `civic-date-input`: a labelled group (role=group) of three native text inputs (inputmode=numeric, maxlengths 2/2/4, auto-advance on maxlength) in locale order, with drawn aria-hidden separators, built-in Day/Month/Year sub-labels resolved from the locale, ISO `yyyy-mm-dd` value model, min/max bounds checked once the date is complete, and FormAssociated participation with a customError for incomplete-under-required, errorMessage and out-of-range dates. Field order never re-orders mid-edit.
-**Why:** PROPOSAL: three visible parts make the format explicit and keyboard-friendly (GOV.UK pattern); native text inputs avoid type=date's variable picker and number-input leading-zero problems; the FormAssociated mixin already covers value, validity, reset and disable (SB-0009).
-**Watch out:** PROPOSAL: no picker and no animation; ArrowUp/Down stepping and Backspace-to-previous are proposals (Q2). Open questions: sub-label source and override (Q1), locale order fixed at first render (Q3), range validation path (Q4).
+**Decision:** Add DateInput (spec/components/date-input/) as one element, `civic-date-input`: a labelled group (role=group) of three native text inputs (inputmode=numeric, maxlengths 2/2/4, auto-advance on maxlength) in locale order, with drawn aria-hidden separators, built-in Day/Month/Year sub-labels resolved from the locale, ISO `yyyy-mm-dd` value model, min/max bounds checked once the date is complete, and FormAssociated participation with a customError for incomplete-under-required, errorMessage and out-of-range dates. Field order never re-orders mid-edit.
+**Why:** Three visible parts make the format explicit and keyboard-friendly (GOV.UK pattern); native text inputs avoid type=date's variable picker and number-input leading-zero problems; the FormAssociated mixin already covers value, validity, reset and disable (SB-0009).
+**Watch out:** No picker and no animation; auto-advance and Backspace-to-previous are implemented, while ArrowUp/Down stepping stays deferred until a consumer needs it. Built-in locale sub-labels are the v1 path; a `labels` override remains deferred.
 
 ### SB-0134 · 2026-12-07 · Add ErrorSummary
-**Status:** proposed
+**Status:** accepted
 **Context:** After a failed submit on a multi-field form, inline errors alone leave keyboard and screen-reader users without a place to land.
-**Decision:** PROPOSAL: add ErrorSummary (spec/components/error-summary/) as one element, `civic-error-summary`: a focusable block (role=alert, tabindex=-1) with a drawn heading (default "There is a problem"), optional description and a shadow list (role=list) whose items are consumer `<li>` links to each invalid field — one link per invalid field, never per error message. The component builds no links and performs no focus forwarding: ID references must not be invented across shadow roots (SB-0009); the documented recipe is light-DOM fragment links for native controls and app-driven focus() on form-associated control hosts.
-**Why:** PROPOSAL: slots keep the link implementation in Button/native anchors (SB-0006, SB-0115 safeHref); role=alert gives the announcement when the summary is filled after a failed submit.
-**Watch out:** PROPOSAL: the heading level (ElementInternals level 2) is an open question (Q1); focus forwarding stays app-owned (Q3); no animations; form-adjacent, not form-associated.
+**Decision:** Add ErrorSummary (spec/components/error-summary/) as one element, `civic-error-summary`: a focusable block (role=alert, tabindex=-1) with a drawn heading (default "There is a problem"), optional description and a shadow list (role=list) whose items are consumer `<li>` links to each invalid field — one link per invalid field, never per error message. The component builds no links and performs no focus forwarding: ID references must not be invented across shadow roots (SB-0009); the documented recipe is light-DOM fragment links for native controls and app-driven focus() on form-associated control hosts.
+**Why:** Slots keep the link implementation in Button/native anchors (SB-0006, SB-0115 safeHref); role=alert gives the announcement when the summary is filled after a failed submit.
+**Watch out:** The v1 heading is drawn text named through ElementInternals; a separate exposed heading level remains deferred. Focus forwarding stays app-owned (Q3); no animations; form-adjacent, not form-associated.
 
 ### SB-0133 · 2026-12-05 · Brand expression layer over unchanged foundations
-**Status:** proposed
-**Context:** The Saint-Oradoux brand ("Stone and Moor") exists only as foundations: colour, type, spacing, radius. There is no wordmark, motif, imagery guidance or voice, so every surface looks like an unbranded component sheet.
+**Status:** accepted
+**Context:** The Saint-Oradoux brand ("Stone and Moor") existed only as foundations: colour, type, spacing, radius. There was no wordmark, motif, imagery guidance or voice, so every surface looked like an unbranded component sheet.
 **Decision:** Add a brand expression layer in `brand/`: an original wordmark and geometric mark (moor horizon over stone courses), one repeatable stone-course motif, imagery rules and a plain-language voice. Artwork uses `currentColor` and token variables only. Foundations in `brand.config.json` do not change. The identity stays original and unofficial: no arms, seals, flags, shields or government marks, and no gradients.
 **Why:** A design system for small communities has to show that one modest commune can look distinctive by changing brand assets, not components.
 **Watch out:** The mark must not drift toward heraldry: no shield outline, crown or quartering. Any recolouring goes through tokens, never through literal fills in the SVG.
@@ -69,8 +69,8 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ---
 
 ### SB-0132 · 2026-12-05 · Saint-Oradoux demonstration site as the reference showcase
-**Status:** proposed
-**Context:** Permit Journey shows a service flow, but nothing shows a whole municipal website: home, news, council, contact and accessibility statement under one header and footer.
+**Status:** accepted
+**Context:** Permit Journey showed a service flow, but nothing showed a whole municipal website: home, news, council, contact and accessibility statement under one header and footer.
 **Decision:** Add the `municipal-site` kit (`src/patterns/municipal-site/`), composed only of existing components and semantic tokens. Its pages render in Storybook (Showcase/Saint-Oradoux) and as static pages at `/showcase/` on the docs site from one shared template module. Every page carries a visible "Fictional demonstration — not an official site" notice. All content is synthetic.
 **Why:** Adopters judge a system by a realistic page, and both outputs need to render the same source so they cannot drift.
 **Watch out:** Gaps found while composing (site header, footer, link) are recorded as proposals in the kit README and do not become ad-hoc components. New components still pass the planning gate. Recheck the municipality's website status before any public promotion (MUNICIPALITY-DECISION).
@@ -78,7 +78,7 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ---
 
 ### SB-0131 · 2026-12-05 · The docs site dogfoods the library
-**Status:** proposed
+**Status:** accepted
 **Context:** The docs site hard-coded its own palette, used system fonts and shipped no JavaScript, so it never showed the brand or the components. SB-0101, SB-0102 and SB-0103 added Sidebar, Dialog and Command for the docs site, but it never used them.
 **Decision:** The docs site loads the generated `fonts.css` and `tokens.css` and the library bundle (`dist/sketchbook.js`). It styles itself with semantic token variables only, uses Sidebar for navigation and Command inside Dialog for search, and renders live component previews. Content stays server-rendered HTML, so every page is readable without JavaScript and components only enhance it. This supersedes the "zero JS, system fonts" stance in `docs-site/README.md`. Fonts keep `typography.source.kind: google` for now. Self-hosting IBM Plex (OFL) through `kind: local` is the recommended follow-up so the site makes no third-party requests.
 **Why:** Documentation that uses the library proves the library, and catches token and component regressions on a real site.
@@ -105,18 +105,18 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ---
 
 ### SB-0128 · 2026-12-05 · Add SummaryList
-**Status:** proposed
-**Context:** The first civic vertical slice needs a check-your-answers review step: rows pairing a question with the answer given and an optional change action. No existing component covers it (Table is a data grid; Field is a form control wrapper).
-**Decision:** PROPOSAL: add SummaryList (spec/components/summary-list/) as three elements: `civic-summary-list` (host, role=list, named by `label`), `civic-summary-list-row` (listitem; drawn `question` prop, `answer` and `action` slots; builds the change action's accessible name "Change <question>") and `civic-summary-list-group` (heading label, holds rows). Deliberately no table or grid semantics; unanswered rows show explicit fallback text; change actions are consumer-slotted controls, recommended `civic-button variant="link" href`.
-**Why:** PROPOSAL: list semantics keep rows navigable and read in order; slots keep Button as the single link implementation (SB-0006, SB-0115).
-**Watch out:** PROPOSAL: the change-action naming recipe and the group heading level (ElementInternals, level 3) are open questions Q2/Q3 in the contract; the component must not silently host unnamed "Change"-only links.
+**Status:** accepted
+**Context:** The first civic vertical slice needed a check-your-answers review step: rows pairing a question with the answer given and an optional change action. No existing component covered it (Table is a data grid; Field is a form control wrapper).
+**Decision:** Add SummaryList (spec/components/summary-list/) as three elements: `civic-summary-list` (host, role=list, named by `label`), `civic-summary-list-row` (listitem; drawn `question` prop, `answer` and `action` slots; builds the change action's accessible name "Change <question>") and `civic-summary-list-group` (heading label at level 3, holds rows). Deliberately no table or grid semantics; unanswered rows show explicit fallback text; change actions are consumer-slotted controls, recommended `civic-button variant="link" href`.
+**Why:** List semantics keep rows navigable and read in order; slots keep Button as the single link implementation (SB-0006, SB-0115).
+**Watch out:** The change-action naming recipe is implemented; the component does not silently host unnamed "Change"-only links. Destructive actions remain allowed in the action slot with the same recipe.
 
 ### SB-0127 · 2026-12-05 · Add Stepper
-**Status:** proposed
-**Context:** The first civic vertical slice needs a persistent journey progress indicator for multi-step service journeys. `civic-progress` is a single bar and must stay one; a competing progress-bar component is out.
-**Decision:** PROPOSAL: add Stepper (spec/components/stepper/) as two elements: `civic-stepper` (host, role=list, orientation and size variants, named by `label`) and `civic-stepper-step` (listitem; `state` completed | current | upcoming; `aria-current="step"` on the current one; number indicator, check when completed, decorative connector). It is a non-interactive list: no widget role, no tab stop, no roving focus. A polite live region announces "Step N of M: label" when the current step changes (proposal).
-**Why:** PROPOSAL: list semantics plus aria-current convey the journey without inventing a widget role; keeping it non-interactive matches the brief and leaves any step links to native consumer content.
-**Watch out:** PROPOSAL: the announcement is contract open question Q1; the APG has no stepper pattern, so this is list guidance plus aria-current; interactive steps are deferred (Q2).
+**Status:** accepted
+**Context:** The first civic vertical slice needed a persistent journey progress indicator for multi-step service journeys. `civic-progress` is a single bar and must stay one; a competing progress-bar component is out.
+**Decision:** Add Stepper (spec/components/stepper/) as two elements: `civic-stepper` (host, role=list, orientation and size variants, named by `label`) and `civic-stepper-step` (listitem; `state` completed | current | upcoming; `aria-current="step"` on the current one; number indicator, check when completed, decorative connector). It is a non-interactive list: no widget role, no tab stop, no roving focus. A polite live region announces "Step N of M: label" when the current step changes.
+**Why:** List semantics plus aria-current convey the journey without inventing a widget role; keeping it non-interactive matches the brief and leaves any step links to native consumer content.
+**Watch out:** The announcement is implemented; the APG has no stepper pattern, so this is list guidance plus aria-current; interactive steps remain deferred.
 
 ### SB-0005 · 2026-11-08 · Button and Input follow shadcn/ui, with three accessibility deviations
 **Context:** UI follows shadcn/ui; process follows the contract-first standard; D-001 makes accessibility a requirement.

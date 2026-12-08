@@ -27,7 +27,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ### Notes
 
-- The illustration contract use-case registration was carried over an editorial change; a person confirmation via `npx sketchbook approve illustration --review` remains an open follow-up.
+- SB-0127, SB-0128, SB-0131–SB-0136, SB-0138 and SB-0139 were accepted by Davecelot after the implementation and evidence review; SB-0139 remains identified in historical 0.3.0 notes as a proposal at that time.
 - The Alert narrow-inline contract amendment was approved by Davecelot and has a recorded red/green cycle.
 - Declined during the round: `pictogram/church` and `pictogram/forest` (no consumers in the kit), and permit-journey reuse for état civil (counter-based; not applicable).
 

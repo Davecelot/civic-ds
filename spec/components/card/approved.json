@@ -6,7 +6,7 @@
       "aria": [
         "no roles or ARIA on any card element: content keeps its own semantics",
         "civic-card-header sets data-has-action (presentation only)",
-        "civic-card sets data-has-media (presentation only) when its first element child is civic-card-media (PROPOSAL, SB-0139)"
+        "civic-card sets data-has-media (presentation only) when its first element child is civic-card-media (SB-0139)"
       ],
       "contrast": [
         {
@@ -85,7 +85,7 @@
           "when": "A dense list of cards or a sidebar panel"
         },
         {
-          "use": "civic-card-media ratio=4/3 as the first child (16/9 for a wide card); credit in slot=credit for CC BY photos (PROPOSAL, SB-0139)",
+          "use": "civic-card-media ratio=4/3 as the first child (16/9 for a wide card); credit in slot=credit for CC BY photos (SB-0139)",
           "when": "A news, place or service card with a documentary photo or a spot illustration"
         }
       ]
@@ -150,7 +150,7 @@
             "required": false
           }
         },
-        "notes": "PROPOSAL (SB-0139). Put it as the first child of civic-card; the card sets data-has-media from slotchange (as the header sets data-has-action) and drops its top padding so the media is flush with the border. No role or ARIA of its own: the image keeps its own semantics.",
+        "notes": "SB-0139. Put it as the first child of civic-card; the card sets data-has-media from slotchange (as the header sets data-has-action) and drops its top padding so the media is flush with the border. No role or ARIA of its own: the image keeps its own semantics.",
         "props": {
           "ratio": {
             "default": "4/3",
@@ -163,7 +163,7 @@
             ]
           }
         },
-        "summary": "PROPOSAL (SB-0139): an image or civic-illustration at the top of the card, full-bleed to the card edge, cropped to a brand ratio, with an optional visible credit line under it.",
+        "summary": "An image or civic-illustration at the top of the card, full-bleed to the card edge, cropped to a brand ratio, with an optional visible credit line under it.",
         "tag": "civic-card-media"
       },
       {
