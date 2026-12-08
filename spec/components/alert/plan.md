@@ -4,19 +4,23 @@ next: Done. A person moves the registry status on (beta, then stable with the au
 basis: SB-0011
 approved-by: Davecelot
 approved-on: 2026-12-08
-approved-contract: sha256:5091a094a911499f49b14bf58062fc21db0551a4e1bb8640479eb5861e1a0ef2
-approved-plan: sha256:252606c716f3cae82e5ed50083b39028aed19d21d4079c812319242068e0d760
-carried-by: triage
-carried-reason: Plan amendment status, contract version stamp and wording only; the approved API, tokens, anatomy, behavior and coverage remain unchanged.
-carried-on: 2026-12-08
-carried-diff: sha256:9a7c2b95c0f10b64eb4b01c72bd5a11fd5bceaefd75f6454bd765e6e7bc295a4
-confirmed-by: Davecelot
+approved-contract: sha256:b7764d7958d7a108c77de35c7b93963e583fc1f4244db353ce95db05859dd5f5
+approved-plan: sha256:ea798f0f655e1a1041939db78822e4db68c8eab33c4980b4a7a338852bfb3cb8
 ---
 
 # Plan: Alert (retrospective, pre-record)
 
 Status: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**
 Record note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.
+
+## Follow-up amendment 2026-12-08 (authored-role restoration)
+
+Basis: final accessibility review LOW edge case. The component kept author role management off forever after the first authored role, so an author who later removed `role` left the live region without a role. The amendment keeps the public API unchanged: while an author `role` is present the component never overwrites it; if the author removes it, the next update restores the feedback-based role.
+
+### Files
+1. `playwright/tests/alert/alert.behavior.spec.ts` — authored-role removal test written first
+2. `src/components/alert/Alert.ts` — check the role on every update
+3. `spec/components/alert/contract.md` and `contract.json` (role wording + coverage), `plan.md`
 
 ## Scope
 
@@ -45,7 +49,7 @@ Behavior spec: `playwright/tests/alert/alert.behavior.spec.ts`.
 - neutral is role=status, danger role=alert
 - empty alert already has its role; adding content keeps it
 - role set before first render, no flicker
-- role follows feedback; authored role kept
+- role follows feedback; authored role kept; removing the authored role restores the component role on the next update
 - border, radius, padding, grid
 - icon column geometry with and without icon
 - action without an icon: no empty icon column, title at the padding edge
@@ -62,7 +66,7 @@ No original red record is claimed. For any future substantive change, the normal
 - Role/semantics: status (feedback=neutral) or alert (feedback=danger); an explicit role attribute on the host wins.
 - Accessible name: None needed: the content is the message..
 - ARIA: host role is set before the first render: status for feedback=neutral, alert for feedback=danger, and follows feedback while the author has not set a role.
-- ARIA: an authored role attribute is never overwritten.
+- ARIA: an authored role attribute is never overwritten while it is present; if the author removes it, the component resumes role management on the next update.
 - ARIA: icon is decorative: authors mark it aria-hidden.
 - ARIA: civic-alert-title is a plain block, not a heading; use a real heading element inside it when the alert belongs in the document outline.
 - ARIA: data-has-icon and data-has-action are presentation-only host attributes set from slotchange.

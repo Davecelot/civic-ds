@@ -21,6 +21,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 - The dark `color.band-edge` semantic token is two steps lighter so the stone-course edge reads against the dark page background.
 - Docs-site raw eyebrow letter-spacing now uses the existing `font.letter-spacing.key` token.
 - Input Group shell border colour is instant on focus, matching the “focus is instant” rule; unrelated transitions remain unchanged. The focus ring’s 3:1 pair is now checked against the group background as well as the page background.
+- Alert authored `role` attributes win while present; removing the attribute resumes the component’s feedback-based role management on the next update.
 - Card contract guidance now documents that a decorative photo’s credit may go in the card footer when the credit should not be the card’s first text.
 - Illustration contract: registered the `spot/news-placeholder` and `spot/not-found` kit use cases in `aiHints.useCases`, and corrected the registered pictogram size to `small` to match kit rendering.
 - Dark-mode contrast fixes: the mayor card footer link uses a `civic-button variant="link"`, and error-summary demo links share the pattern's primary link colour.

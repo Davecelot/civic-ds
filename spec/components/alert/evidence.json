@@ -1,9 +1,9 @@
 {
   "red": {
     "on": "2026-12-08",
-    "spec": "sha256:6d3294eab637f98690fc9f628d30dbc60ac7ff9fa0ef8b68e5baf87389169c10",
+    "spec": "sha256:f0d54c714474d6f60cfbf276dc6ff99a30dfe047d052a24169254e62e10dc185",
     "impl": {
-      "src/components/alert/Alert.scss": "sha256:c6141172d11c7317cc16dc900ddc99a2e296b0d3f7db8894eddadef5a0c3425f",
+      "src/components/alert/Alert.scss": "sha256:be5a53225f001a74b75a1340673b47603159ab6075164e64b1d72aad376e704b",
       "src/components/alert/Alert.ts": "sha256:4cb9bd0bd13ceaf1003d1dc87de8b37de95728a405c3b7e9f64806b9162fc3c8",
       "src/components/alert/AlertAction.ts": "sha256:7eba1d64299f90072d0455ce1aa61c10837487527c0762d82ae461071218ae5b",
       "src/components/alert/AlertDescription.ts": "sha256:05cd12ba31031bb014ceec1e36a26606254c5816099d639a1d7ecdce259bc331",
@@ -16,10 +16,10 @@
   },
   "green": {
     "on": "2026-12-08",
-    "spec": "sha256:6d3294eab637f98690fc9f628d30dbc60ac7ff9fa0ef8b68e5baf87389169c10",
+    "spec": "sha256:f0d54c714474d6f60cfbf276dc6ff99a30dfe047d052a24169254e62e10dc185",
     "impl": {
       "src/components/alert/Alert.scss": "sha256:be5a53225f001a74b75a1340673b47603159ab6075164e64b1d72aad376e704b",
-      "src/components/alert/Alert.ts": "sha256:4cb9bd0bd13ceaf1003d1dc87de8b37de95728a405c3b7e9f64806b9162fc3c8",
+      "src/components/alert/Alert.ts": "sha256:34cf1148617ab0c2a971fb665eb9051b8d903661e6582e0e364e7ff85b0017ac",
       "src/components/alert/AlertAction.ts": "sha256:7eba1d64299f90072d0455ce1aa61c10837487527c0762d82ae461071218ae5b",
       "src/components/alert/AlertDescription.ts": "sha256:05cd12ba31031bb014ceec1e36a26606254c5816099d639a1d7ecdce259bc331",
       "src/components/alert/AlertTitle.ts": "sha256:0d88034c06c7a16ab8a032ed45da313a98006d6ee67ca432f6b39f22584ee238",

@@ -3,7 +3,7 @@
   "component": "Alert",
   "tag": "civic-alert",
   "status": "code-only",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "platforms": [
     "web",
     "design"
@@ -63,12 +63,12 @@
   "events": {},
   "states": {},
   "accessibility": {
-    "role": "status (feedback=neutral) or alert (feedback=danger); an explicit role attribute on the host wins; layout never changes the role",
+    "role": "status (feedback=neutral) or alert (feedback=danger); an explicit role attribute on the host wins while it is present; if the author removes it, the next update restores the component's role; layout never changes the role",
     "accessibleNameSource": "None needed: the content is the message.",
     "keyboard": {},
     "aria": [
       "host role is set before the first render: status for feedback=neutral, alert for feedback=danger, and follows feedback while the author has not set a role",
-      "an authored role attribute is never overwritten",
+      "an authored role attribute is never overwritten while it is present; removing it resumes component management on the next update",
       "icon is decorative: authors mark it aria-hidden",
       "civic-alert-title is a plain block, not a heading; use a real heading element inside it when the alert belongs in the document outline",
       "data-has-icon and data-has-action are presentation-only host attributes set from slotchange",
@@ -179,7 +179,7 @@
         "neutral is role=status, danger role=alert",
         "empty alert already has its role; adding content keeps it",
         "role set before first render, no flicker",
-        "role follows feedback; authored role kept",
+        "role follows feedback; authored role kept; removing the authored role restores the component role on the next update",
         "border, radius, padding, grid",
         "icon column geometry with and without icon",
         "action without an icon: no empty icon column, title at the padding edge",

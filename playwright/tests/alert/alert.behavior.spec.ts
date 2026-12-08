@@ -80,6 +80,18 @@ test.describe('Alert', () => {
       return el.getAttribute('role');
     });
     expect(authored).toBe('note');
+    // If the author removes their role, the component resumes managing the live-region role
+    // on the next update.
+    const restored = await page.evaluate(async () => {
+      const el = document.createElement('civic-alert');
+      el.setAttribute('role', 'note');
+      document.body.append(el);
+      await (el as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      el.removeAttribute('role');
+      await (el as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      return el.getAttribute('role');
+    });
+    expect(restored).toBe('status');
   });
 
   test('is a bordered callout with token radius and padding', async ({ page }) => {

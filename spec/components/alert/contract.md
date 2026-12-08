@@ -1,7 +1,7 @@
 ---
 component: Alert
 status: code-only
-version: 0.2.1
+version: 0.2.2
 platforms: [web, design]
 dependsOn: []
 last_updated: 2026-12-08
@@ -54,7 +54,7 @@ Inline narrow amendment (2026-12-08): an inline callout with an action is also a
 14px. Title weight 500. Description 14px.
 
 ## 9. Accessibility
-- Role is decided by `feedback` and set on the host before the first render: `status` (polite) for neutral, `alert` (assertive) for danger. Assertive announcements for neutral information interrupt screen-reader users, so one role for both values is avoided. An explicit `role` attribute on the host is never overwritten.
+- Role is decided by `feedback` and set on the host before the first render: `status` (polite) for neutral, `alert` (assertive) for danger. Assertive announcements for neutral information interrupt screen-reader users, so one role for both values is avoided. An explicit `role` attribute on the host is never overwritten while it is present; if the author removes it, the component resumes role management on the next update.
 - Live regions announce changes to a region that exists. To announce a message that appears after load, insert the `civic-alert` first (empty) and add the text next, or rely on `role=alert`, which most assistive technology also announces on insertion. An alert rendered with the page is read in normal order, not announced.
 - Color is not the only signal: danger alerts should say what went wrong in the title or description (WCAG 1.4.1).
 - `civic-alert-title` is a visual title, not a heading element. Put a real heading inside it when the alert belongs in the document outline.
@@ -64,7 +64,7 @@ Inline narrow amendment (2026-12-08): an inline callout with an action is also a
 
 ## 10. Usage
 ### Behavior
-Static content; the host role updates when `feedback` changes, unless the author set a role.
+Static content; the host role updates when `feedback` changes, while an author role attribute wins and, once removed, the component resumes role management.
 ### Composition
 `civic-button` in `civic-alert-action` for "Undo" or "Retry". Icon from the icon library, `slot="icon"`, `aria-hidden="true"`.
 ### Choosing the props
@@ -78,7 +78,7 @@ Deferred (SB-0129). The active coded-output scope does not claim a Figma realiza
 ### Web
 Complete. `src/components/alert/`: `Alert.ts` (`civic-alert`), `AlertTitle.ts`, `AlertDescription.ts`, `AlertAction.ts`; one shared `Alert.scss`. Slots `icon` and default.
 ### Coverage
-Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows, dropping to its own row flush to the text edge when the inline callout itself is narrower than ~24em (container query, no banner indent); data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories). Banner (0.2.0): layout reflects and follows the attribute; banner is single-row (icon/title+description/action) with the action dropping when the banner itself is narrower than ~40em (container query on the host — a narrow column on a wide viewport wraps by its own width) and staying flush to the text edge (icon column + gap when an icon is slotted, padding edge without); the neutral banner drops the action the same way and both banners stay inside the row near the breakpoint; solid surface colors per feedback, no border, radius none; description takes the banner foreground; a banner without an icon puts the title at the padding edge; banner contrast in light and dark; role unchanged by layout; axe clean (banner stories).
+Behavior spec `playwright/tests/alert/alert.behavior.spec.ts`: all four elements registered; neutral is role=status, danger role=alert; empty alert already has its role; adding content keeps it; role set before first render, no flicker; role follows variant; authored role kept, and removing the authored role restores the component role on the next update; border, radius, padding, grid; icon column geometry with and without icon; action at the end spanning both rows, dropping to its own row flush to the text edge when the inline callout itself is narrower than ~24em (container query, no banner indent); data-has-icon and data-has-action follow slotted content; variant colors in light and dark; title weight, no truncation; axe clean (all stories). Banner (0.2.0): layout reflects and follows the attribute; banner is single-row (icon/title+description/action) with the action dropping when the banner itself is narrower than ~40em (container query on the host — a narrow column on a wide viewport wraps by its own width) and staying flush to the text edge (icon column + gap when an icon is slotted, padding edge without); the neutral banner drops the action the same way and both banners stay inside the row near the breakpoint; solid surface colors per feedback, no border, radius none; description takes the banner foreground; a banner without an icon puts the title at the padding edge; banner contrast in light and dark; role unchanged by layout; axe clean (banner stories).
 ### Known drift
 - Role by feedback (visual reference: always alert).
 - No title line-clamp, no /90 description tint (WCAG).
