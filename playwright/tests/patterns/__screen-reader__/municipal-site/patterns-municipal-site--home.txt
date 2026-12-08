@@ -15,9 +15,10 @@
       - listitem [level=1]
         - link "Contact"
 - main
-  - alert [live=assertive]
-    - text "Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)"
-    - text "This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall."
+  - region "Weather alert"
+    - paragraph
+      - text "Verglas warning above 700 m — Thursday 17 December 2026 (demonstration)"
+    - link "Read the details"
   - region "What do you need from the town hall?"
     - heading "What do you need from the town hall?" [level=1]
     - paragraph

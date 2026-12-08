@@ -1,0 +1,72 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "The book cupboard opens on Saturday mornings" [disabled]
+  - text "Community"
+  - time
+    - text "17 September 2026"
+  - heading "The book cupboard opens on Saturday mornings" [level=1]
+  - paragraph
+    - text "The small shelf of the intercommunal médiathèque, at the back of the village hall, now opens every Saturday from 10:00 to 12:00."
+  - article
+    - heading "Saturday mornings" [level=2]
+    - paragraph
+      - text "The book cupboard at the back of the village hall — the small shelf of the intercommunal médiathèque — now opens every Saturday from 10:00 to 12:00, kept by the volunteer who stuffs it with the returns each week."
+    - paragraph
+      - text "You can borrow two books for three weeks, with or without a card from the médiathèque at Crocq; the volunteer keeps a simple register."
+    - heading "How it works" [level=2]
+    - paragraph
+      - text "The shelf is restocked from the médiathèque’s rotation every few weeks, so what is there changes: novels, documentaries, and a growing corner for children on Wednesday afternoons when the bus comes back from school."
+    - paragraph
+      - text "To suggest a title, or to lend a hand on a Saturday, write to the town hall — the volunteers pass every request on to the médiathèque."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the Bibliothèque volunteers and the other associations"
+        - listitem [level=1]
+          - link "contacting the town hall"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

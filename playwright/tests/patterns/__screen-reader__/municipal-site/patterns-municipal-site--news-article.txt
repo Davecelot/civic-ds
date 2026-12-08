@@ -58,17 +58,13 @@
       - text "See a problem on a road or wall?"
       - text "Report it online and say where it is. We reply within five working days."
       - link "Report a problem"
-    - region "Related news"
-      - heading "Related news" [level=2]
+    - region "Related information"
+      - heading "Related information" [level=2]
       - list
         - listitem [level=1]
-          - link "Winter market moves indoors 26 November 2026"
-            - time
-              - text "26 November 2026"
+          - link "the woods and the dry-stone landscape"
         - listitem [level=1]
-          - link "Summary of the November council meeting 18 November 2026"
-            - time
-              - text "18 November 2026"
+          - link "official notices and documents"
 - contentinfo
   - text "Saint-Oradoux"
   - paragraph

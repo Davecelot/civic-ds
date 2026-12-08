@@ -58,6 +58,43 @@
       - button "Register a PACS" [expanded=false]
     - heading "Recensement citoyen at 16" [level=3]
       - button "Recensement citoyen at 16" [expanded=false]
+  - region "Request a copy"
+    - heading "Request a copy" [level=2]
+    - paragraph
+      - text "The secretariat prepares copies of the acts it holds. The form below shows how a request would look online; like every form on this site, it sends nothing — the request itself stays at the counter."
+    - list "How a copy order runs"
+      - listitem [level=1]
+        - text "Choose the act"
+        - text "and the date of the event"
+      - listitem [level=1]
+        - text "Send a proof of identity"
+        - text "or bring it to the counter"
+      - listitem [level=1]
+        - text "Receive the copy"
+        - text "at the counter, or by post"
+    - form
+      - group "Request a copy (demonstration)"
+        - Legend
+          - text "Request a copy (demonstration)"
+        - radiogroup "Which act do you need?"
+          - radio "Full copy of a birth act" [checked=false]
+          - text "Full copy of a birth act"
+          - radio "Full copy of a marriage act" [checked=false]
+          - text "Full copy of a marriage act"
+          - radio "Copy of a death act" [checked=false]
+          - text "Copy of a death act"
+        - group "Date of the event" desc "The date as it is written on the act — check the family record book."
+          - text "Month"
+          - textbox "Month" desc "The date as it is written on the act — check the family record book."
+          - text "Day"
+          - textbox "Day" desc "The date as it is written on the act — check the family record book."
+          - text "Year"
+          - textbox "Year" desc "The date as it is written on the act — check the family record book."
+          - paragraph
+            - text "The date as it is written on the act — check the family record book."
+          - paragraph [live=polite]
+      - button "Send the request"
+      - text "Copies are free. Bring a proof of identity to the counter, or send one with the request by post."
   - region "Delivered by the mairie of your domicile"
     - heading "Delivered by the mairie of your domicile" [level=2]
     - paragraph

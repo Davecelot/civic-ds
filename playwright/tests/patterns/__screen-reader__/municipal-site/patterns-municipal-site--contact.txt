@@ -64,6 +64,7 @@
         - checkbox "Send me a copy of this message" [checked=false]
         - paragraph [live=polite]
       - button "Send message"
+      - button "Preview the confirmation"
   - complementary "Other ways to reach us"
     - heading "Other ways to reach us" [level=2]
     - list
@@ -123,6 +124,12 @@
       - definition
         - text "9:00–12:30 and 14:00–17:00"
     - text "05 55 67 43 67"
+  - region "Before you write"
+    - heading "Before you write" [level=2]
+    - button "Do I need an appointment at the counter?" [expanded=false]
+    - button "Can I report a problem outside opening hours?" [expanded=false]
+    - button "Who answers, and how fast?" [expanded=false]
+    - button "What can I do at the counter?" [expanded=false]
 - contentinfo
   - text "Saint-Oradoux"
   - paragraph

@@ -60,6 +60,20 @@
     - listitem [level=1]
       - ListMarker "•"
       - text "Some older news items link to documents from other public bodies that we cannot fix. Ask us and we will send the information another way."
+  - heading "Try the preference controls (demonstration)" [level=2]
+  - paragraph
+    - text "A real municipal site offers reading preferences that apply at once. The two switches below are a demonstration of those controls; on this fictional site they change nothing."
+  - group "Reading preferences (demonstration)"
+    - Legend
+      - text "Reading preferences (demonstration)"
+    - switch "Larger text" [checked=false] desc "A real site would enlarge the text immediately and remember the choice on the device."
+    - paragraph
+      - text "A real site would enlarge the text immediately and remember the choice on the device."
+    - paragraph [live=polite]
+    - switch "Subtitles on videos" [checked=false] desc "The commune’s few videos — council replays, the guided walk — would show subtitles."
+    - paragraph
+      - text "The commune’s few videos — council replays, the guided walk — would show subtitles."
+    - paragraph [live=polite]
   - heading "Report a problem" [level=2]
   - paragraph
     - text "If something on this site is hard to use, tell us what page it was and what happened. We will reply within five working days."

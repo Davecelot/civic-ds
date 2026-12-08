@@ -39,6 +39,7 @@
 
 .ms-header a:focus-visible,
 .ms-hero a:focus-visible,
+.ms-alert-bar a:focus-visible,
 .ms-footer a:focus-visible {
   outline-color: currentColor;
 }
@@ -145,6 +146,51 @@
   block-size: var(--civic-space-inset-spacious);
   color: var(--civic-color-band-motif);
   pointer-events: none;
+}
+
+/* Weather alert strip: a slim full-bleed bar attached to the top of the hero band, no section gap.
+   The destructive pair is the same AA text pair the danger alerts use; it flips with the theme. */
+.ms-alert-bar {
+  background: var(--civic-color-destructive);
+  color: var(--civic-color-destructive-foreground);
+}
+
+.ms-alert-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--civic-space-stack-sm) var(--civic-space-stack-md);
+  padding-block: var(--civic-space-inset-sm);
+}
+
+.ms-alert-bar__inner civic-illustration {
+  flex: none;
+}
+
+.ms-alert-bar__label {
+  flex: 1 1 min(100%, 30ch);
+  margin: 0;
+  font-size: var(--civic-font-size-body);
+  line-height: var(--civic-font-line-height-body);
+}
+
+.ms-alert-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--civic-space-stack-xs);
+  color: inherit;
+  font-weight: var(--civic-font-weight-label);
+  text-decoration-thickness: var(--civic-border-width-default);
+  text-underline-offset: var(--civic-space-text-underline-offset);
+}
+
+.ms-alert-bar__link:hover {
+  text-decoration-thickness: var(--civic-border-width-thick);
+}
+
+.ms-alert-bar__link .ms-arrow {
+  inline-size: var(--civic-size-icon-default);
+  block-size: var(--civic-size-icon-default);
 }
 
 /* Home hero: the band ends in the stone-course edge, which hangs over the page; the photo starts below it. */
@@ -614,6 +660,13 @@
   min-inline-size: 0;
 }
 
+/* A wide table scrolls inside its own named, keyboard-focusable region
+   instead of widening the page. The civic-table keeps its semantics. */
+.ms-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
 /* ---------------------------------------------------------------------------
    Expression layer (SB-0137): photos, cards, directory, empty, success, errors.
    One expression level per surface; photos keep their colour, about 10% desaturated.
@@ -635,10 +688,13 @@
   line-height: var(--civic-font-line-height-caption);
 }
 
-/* Home hero photo, 16:9 source cropped to a strip so the tasks stay above the fold. It starts below the
-   16px stone-course edge, so the courses read against the page and never bite into the picture. */
+/* Home hero photo, 16:9 source cropped to a strip so the tasks stay above the fold. It starts behind
+   the 16px stone-course edge (the band's z-index paints the courses over the picture), so the edge
+   makes the transition from band to photo. */
 .ms-hero-photo {
-  padding-block-start: var(--civic-space-stack-loose);
+  /* sketchbook-allow-literal: pull-up equals the edge tile's own height (16px, see brand/illustration/edge/edge.css); no edge-size token yet */
+  margin-block-start: -16px;
+  padding-block-start: 0;
 }
 
 .ms-hero-photo .ms-photo img {
@@ -907,8 +963,159 @@
   margin: 0 0 var(--civic-space-stack-md);
 }
 
+/* An article without a photo carries the news-placeholder spot (L2) on the illustration surface. */
+.ms-article__spot {
+  block-size: auto;
+  padding-block: var(--civic-space-prose-heading-2);
+  border-radius: var(--civic-radius-surface);
+}
+
 .ms-figure figcaption {
   margin-block-start: var(--civic-space-stack-sm);
   color: var(--civic-color-muted-foreground);
   font-size: var(--civic-font-size-body);
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 3 (SB-0137 continuation): the dogfooding batch. The components style
+   themselves; these rules only arrange the new pieces on their pages.
+   --------------------------------------------------------------------------- */
+
+/* Services: the categories as vertical Tabs, one category panel at a time.
+   On narrow screens the panel drops below the category list, so nothing overflows. */
+.ms-cattabs {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ms-cattabs civic-tabs-content {
+  min-inline-size: 0;
+}
+
+@media (max-width: 39.99em) {
+  .ms-cattabs::part(root) {
+    flex-wrap: wrap;
+  }
+
+  .ms-cattabs civic-tabs-content {
+    flex-basis: 100%;
+  }
+}
+
+/* News listing: the filter chips demonstration above the cards. */
+.ms-filter {
+  display: grid;
+  gap: var(--civic-space-stack-sm);
+  justify-items: start;
+}
+
+/* Contact FAQ: Collapsible is deliberately unstyled; the look lives here. */
+.ms-faq {
+  display: grid;
+  gap: var(--civic-space-stack-tight);
+}
+
+.ms-faq civic-collapsible {
+  display: block;
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-color-card);
+}
+
+.ms-faq civic-collapsible-trigger::part(trigger) {
+  display: flex;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  inline-size: 100%;
+  padding: var(--civic-space-inset-md);
+  border: 0;
+  background: none;
+  color: var(--civic-color-foreground);
+  font-family: var(--civic-font-family-body);
+  font-size: var(--civic-font-size-large);
+  font-weight: var(--civic-font-weight-heading);
+  line-height: var(--civic-font-line-height-large);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ms-faq__chevron {
+  flex: none;
+  inline-size: var(--civic-size-icon-default);
+  block-size: var(--civic-size-icon-default);
+}
+
+.ms-faq civic-collapsible-content {
+  display: block;
+  padding: 0 var(--civic-space-inset-md) var(--civic-space-inset-md);
+}
+
+.ms-faq__answer {
+  color: var(--civic-color-muted-foreground);
+}
+
+/* Town hall page: the practical-information Sidebar. The provider lays the
+   navigation panel and the page out side by side; the content keeps the usual wrap. */
+.ms-sidebar__contact {
+  margin: 0;
+  color: var(--civic-color-sidebar-foreground);
+  font-size: var(--civic-font-size-body);
+}
+
+.ms-sidebar__hours span:first-child {
+  font-weight: var(--civic-font-weight-label);
+}
+
+.ms-sidebar__hours span:last-child {
+  color: var(--civic-color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ms-sidebar-trigger {
+  margin: 0;
+}
+
+/* E-services portal: the loading-states demonstration. The skeletons are sized
+   to the cards they stand in for; the spinner carries the one announcement. */
+.ms-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26ch), 1fr));
+  gap: var(--civic-space-stack-loose);
+  align-items: start;
+  padding: var(--civic-space-inset-surface);
+  border: var(--civic-border-width-default) solid var(--civic-color-border);
+  border-radius: var(--civic-radius-surface);
+  background: var(--civic-color-card);
+}
+
+.ms-loading civic-skeleton {
+  display: block;
+}
+
+.ms-loading__card {
+  display: grid;
+  gap: var(--civic-space-stack-sm);
+}
+
+.ms-loading__media {
+  block-size: var(--civic-size-media-lg);
+}
+
+.ms-loading__line {
+  block-size: var(--civic-space-stack-md);
+  inline-size: 100%;
+}
+
+.ms-loading__line--short {
+  inline-size: 60%;
+}
+
+.ms-loading__status {
+  display: flex;
+  align-items: center;
+  gap: var(--civic-space-stack-sm);
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--civic-color-muted-foreground);
 }

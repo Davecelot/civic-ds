@@ -24,6 +24,11 @@
   - heading "News" [level=1]
   - paragraph
     - text "Works, council decisions and life in the commune. New items appear here first."
+  - group "Filter the news"
+    - button "All" [pressed=true]
+    - button "Announcements" [pressed=false]
+    - button "Events" [pressed=false]
+  - text "Demonstration: the filter chips above are a preview. On a static page they do not change the list; a real site would filter the cards below."
   - list
     - listitem [level=1]
       - text "Photo: Renhour48, CC0, via Wikimedia Commons"
@@ -57,9 +62,6 @@
       - text "Residents can ask for one lot per household. Requests close on 15 January."
   - navigation "News pages"
     - list
-      - listitem [level=1]
-        - link "Go to previous page"
-          - text "Previous"
       - listitem [level=1]
         - link "1" [current=page]
       - listitem [level=1]

@@ -4,10 +4,13 @@ import './municipal-site.css';
 
 import type { PhotoId } from './media';
 
+import type { NewsItem } from './content';
+
 import markSvg from '../../../brand/saint-oradoux-mark.svg?raw';
 import coursesSvg from '../../../brand/stone-courses.svg?raw';
 import {
   accessibilityStatement,
+  articleCopy,
   associations,
   associationsIntro,
   associationsOutro,
@@ -18,6 +21,7 @@ import {
   confirmation as confirmationCopy,
   contactTopics,
   contacts,
+  contactFaq,
   councilFaq,
   councillors,
   documents,
@@ -27,18 +31,24 @@ import {
   heritage,
   heritageOutro,
   hours,
+  accessibilityPreferences,
+  civilOrder,
   localLife,
   mayor,
   meetings,
+  mairiePractical,
   nearbyPlaces,
   news,
+  newsFilter,
   portal,
+  portalExtras,
   searchNoResults,
   serviceGroups,
   tasks,
   topics,
   waste,
   weatherAlert,
+  wasteCalendarDialog,
 } from './content';
 import { PHOTOS, picture } from './media';
 
@@ -52,7 +62,17 @@ export type ShowcasePage =
   | 'home'
   | 'services'
   | 'news'
+  | 'news-2'
   | 'news-article'
+  | 'news-article-2'
+  | 'news-article-3'
+  | 'news-article-4'
+  | 'news-article-5'
+  | 'news-article-6'
+  | 'news-article-7'
+  | 'news-article-8'
+  | 'news-article-9'
+  | 'news-article-10'
   | 'council'
   | 'documents'
   | 'civil'
@@ -89,11 +109,15 @@ type Level = 1 | 2 | 3 | 4;
 const h = (level: Level, className: string, text: string, id = '') =>
   `<h${level}${id ? ` id="${id}"` : ''} class="${className}">${text}</h${level}>`;
 
+/** The article page ids, newest first, matching the news items (see content.ts). */
+const ARTICLE_IDS = news.map((n) => n.page);
+
 const PAGES: { id: ShowcasePage; title: string; nav?: string }[] = [
   { id: 'home', title: 'Home' },
   { id: 'services', title: 'Services', nav: 'Services' },
   { id: 'news', title: 'News', nav: 'News' },
-  { id: 'news-article', title: 'Rue du Muret reopens after wall repairs' },
+  { id: 'news-2', title: 'News — page 2' },
+  ...news.map((n) => ({ id: n.page as ShowcasePage, title: n.title })),
   { id: 'council', title: 'Council and meetings', nav: 'Council' },
   { id: 'documents', title: 'Official notices and documents' },
   { id: 'civil', title: 'Civil registry (état civil)' },
@@ -126,6 +150,10 @@ const icons = {
 };
 const arrowIcon = icons.arrow.replace('<svg ', '<svg class="ms-arrow" ');
 
+/** Disclosure chevron for the FAQ Collapsibles: a direct slotted child marked
+ *  data-indicator, which the trigger turns with the open state (contract). */
+const chevron = `<svg class="ms-faq__chevron" data-indicator aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+
 const mark = (className: string) => markSvg.replace('<svg ', `<svg class="${className}" `);
 const coursesPath = coursesSvg.match(/<path[^>]*\/>/)?.[0] ?? '';
 const motif = (id: string) =>
@@ -147,7 +175,7 @@ const header = (c: Ctx) => `
       <ul>
         ${PAGES.filter((p) => p.nav)
           .map((p) => {
-            const current = c.current === p.id || (p.id === 'news' && c.current === 'news-article');
+            const current = c.current === p.id || (p.id === 'news' && (c.current === 'news-2' || c.current.startsWith('news-article')));
             return `<li><a href="${href(c, p.id)}"${current ? ' aria-current="page"' : ''}>${p.nav}</a></li>`;
           })
           .join('')}
@@ -213,11 +241,10 @@ const credit = (id: PhotoId, className = 'ms-credit') => `<p class="${className}
 
 /** News as cards. A photo when the item has one (16:9, decorative next to the headline); otherwise the
  *  news-placeholder spot (L2) on the illustration surface, never the motif in a content slot. The list
- *  shows the newest four; older items sit behind the pagination (see content.ts). */
-const newsCards = (c: Ctx, level: Level) => `
+ *  shows the newest four by default; the second page passes its own slice (see the listing below). */
+const newsCards = (c: Ctx, level: Level, items: NewsItem[] = news.slice(0, 4)) => `
 <ul class="ms-cards">
-  ${news
-    .slice(0, 4)
+  ${items
     .map(
       (n) => `<li>
     <civic-card class="ms-card">
@@ -321,17 +348,24 @@ const hoursCard = (title = 'Town hall opening hours') => `
 // Pages
 // ---------------------------------------------------------------------------
 
+/** The weather alert as a slim full-bleed strip, attached to the top of the hero band: pictogram
+ *  (L1, outside the link), one short line and the way to the details. A plain labelled region, and
+ *  like the demonstration notice it is never dismissible. */
+const alertBar = (c: Ctx) => `
+<div class="ms-alert-bar" role="region" aria-label="Weather alert">
+  <div class="ms-wrap ms-alert-bar__inner">
+    <civic-illustration asset="pictogram/news" size="small"></civic-illustration>
+    <p class="ms-alert-bar__label">${weatherAlert.barLabel}</p>
+    <a class="ms-alert-bar__link" href="${href(c, 'services')}">${weatherAlert.barLink}${arrowIcon}</a>
+  </div>
+</div>`;
+
 const home = (c: Ctx) => {
   const searchFields = `
       <civic-input class="ms-search__input" type="search" name="q" label="Search the site" placeholder="For example: bins"></civic-input>
       <civic-button class="ms-search__button" ${c.base === '#' ? 'href="#search"' : 'type="submit"'}>Search</civic-button>`;
   return `
-<div class="ms-wrap ms-section">
-  <civic-alert feedback="danger">
-    <civic-alert-title>${weatherAlert.title}</civic-alert-title>
-    <civic-alert-description>${weatherAlert.text}</civic-alert-description>
-  </civic-alert>
-</div>
+${alertBar(c)}
 <section class="ms-hero civic-stone-edge" aria-labelledby="ms-hero-title">
   <div class="ms-wrap ms-hero__inner">
     <div class="ms-hero__copy">
@@ -410,49 +444,107 @@ ${pageHead(c, 'Services', 'What you can do online, by phone or at the town hall 
 </section>
 <div class="ms-wrap">
   <div class="ms-stack">
+    <civic-alert feedback="danger">
+      <civic-alert-title>${weatherAlert.title}</civic-alert-title>
+      <civic-alert-description>${weatherAlert.text}</civic-alert-description>
+    </civic-alert>
     <civic-alert>
       <civic-alert-title>Building permits, step by step</civic-alert-title>
       <civic-alert-description>The permit service is shown in full in the Permit Journey pattern: eligibility, application, payment and confirmation.</civic-alert-description>
     </civic-alert>
-    ${serviceGroups
-      .map(
-        (g) => `<section class="ms-section" aria-labelledby="${g.id}">
-      <civic-typography kind="h2" id="${g.id}">${g.title}</civic-typography>
-      <civic-item-group>
-        ${g.items
+    <section class="ms-section" aria-labelledby="ms-categories-title">
+      <civic-typography kind="h2" id="ms-categories-title">Services by category</civic-typography>
+      <civic-tabs class="ms-cattabs" orientation="vertical" aria-label="Service categories">
+        <civic-tabs-list aria-label="Service categories">
+          ${serviceGroups.map((g) => `<civic-tabs-trigger value="${g.id}">${g.title}</civic-tabs-trigger>`).join('')}
+        </civic-tabs-list>
+        ${serviceGroups
           .map(
-            (s) => `<civic-item href="${target(c, s.page)}">
-          <civic-item-content>
-            <civic-item-title>${s.title}</civic-item-title>
-            <civic-item-description>${s.text}</civic-item-description>
-            <span class="ms-badges">${s.badges.map((b) => `<civic-badge variant="${b === 'Online' ? 'secondary' : 'ghost'}">${b}</civic-badge>`).join('')}</span>
-          </civic-item-content>
-        </civic-item>`,
+            (g) => `<civic-tabs-content value="${g.id}" class="ms-cattabs__panel">
+          <civic-typography kind="h3" id="${g.id}">${g.title}</civic-typography>
+          <civic-item-group>
+            ${g.items
+              .map(
+                (s) => `<civic-item href="${target(c, s.page)}">
+              <civic-item-content>
+                <civic-item-title>${s.title}</civic-item-title>
+                <civic-item-description>${s.text}</civic-item-description>
+                <span class="ms-badges">${s.badges.map((b) => `<civic-badge variant="${b === 'Online' ? 'secondary' : 'ghost'}">${b}</civic-badge>`).join('')}</span>
+              </civic-item-content>
+            </civic-item>`,
+              )
+              .join('<civic-item-separator></civic-item-separator>')}
+          </civic-item-group>
+        </civic-tabs-content>`,
           )
-          .join('<civic-item-separator></civic-item-separator>')}
-      </civic-item-group>
-    </section>`,
-      )
-      .join('')}
+          .join('')}
+      </civic-tabs>
+    </section>
   </div>
 </div>`;
+
+/** The news listing: the newest four on page one, the remaining six on page two. The pagination is
+ *  navigation between the two addresses; the ends have no previous or next (civic-pagination contract). */
+const newsPagination = (c: Ctx, page: 1 | 2) => `
+<civic-pagination label="News pages">
+  <civic-pagination-content>
+    ${page === 2 ? `<civic-pagination-item><civic-pagination-previous href="${href(c, 'news')}"></civic-pagination-previous></civic-pagination-item>` : ''}
+    <civic-pagination-item><civic-pagination-link href="${href(c, 'news')}"${page === 1 ? ' active' : ''}>1</civic-pagination-link></civic-pagination-item>
+    <civic-pagination-item><civic-pagination-link href="${href(c, 'news-2')}"${page === 2 ? ' active' : ''}>2</civic-pagination-link></civic-pagination-item>
+    ${page === 1 ? `<civic-pagination-item><civic-pagination-next href="${href(c, 'news-2')}"></civic-pagination-next></civic-pagination-item>` : ''}
+  </civic-pagination-content>
+</civic-pagination>`;
 
 const newsPage = (c: Ctx) => `
 ${pageHead(c, 'News', 'Works, council decisions and life in the commune. New items appear here first.')}
 <div class="ms-wrap ms-stack">
-  ${newsCards(c, 2)}
-  <civic-pagination label="News pages">
-    <civic-pagination-content>
-      <civic-pagination-item><civic-pagination-previous href="${href(c, 'news')}"></civic-pagination-previous></civic-pagination-item>
-      <civic-pagination-item><civic-pagination-link href="${href(c, 'news')}" active>1</civic-pagination-link></civic-pagination-item>
-      <civic-pagination-item><civic-pagination-link href="${href(c, 'news')}">2</civic-pagination-link></civic-pagination-item>
-      <civic-pagination-item><civic-pagination-next href="${href(c, 'news')}"></civic-pagination-next></civic-pagination-item>
-    </civic-pagination-content>
-  </civic-pagination>
+  <div class="ms-filter">
+    <civic-toggle-group class="ms-filter__chips" selection="single" value="all" aria-label="${newsFilter.label}">
+      ${newsFilter.options.map((o) => `<civic-toggle-group-item value="${o.value}">${o.label}</civic-toggle-group-item>`).join('')}
+    </civic-toggle-group>
+    <p class="ms-meta">${newsFilter.note}</p>
+  </div>
+  ${newsCards(c, 2, news.slice(0, 4))}
+  ${newsPagination(c, 1)}
 </div>`;
 
-const article = (c: Ctx) => {
-  const n = news[0]!;
+const newsPage2 = (c: Ctx) => `
+${pageHead(c, 'News — page 2', 'Older news from the commune. The newest items are on the first page.')}
+<div class="ms-wrap ms-stack">
+  ${newsCards(c, 2, news.slice(4, 10))}
+  ${newsPagination(c, 2)}
+</div>`;
+
+/** An article page: breadcrumb, metadata, a photo from the ledger (L3) or the news-placeholder spot
+ *  (L2) when the subject has none, the body sections, and related links to real topical pages.
+ *  The first article keeps its own lead figure and prose (articleBody in content.ts). */
+const article = (c: Ctx, index: number) => {
+  const n = news[index]!;
+  const copy = n.page === 'news-article' ? null : articleCopy[n.page];
+  const sections = n.page === 'news-article'
+    ? [
+        { title: articleBody.whatDoneTitle, paragraphs: [articleBody.whatDone[0]!, articleBody.whatDone[1]!] },
+      ]
+    : copy!.sections;
+  const list = n.page === 'news-article' ? { title: articleBody.nextTitle, items: articleBody.nextItems } : copy!.list;
+  const related = n.page === 'news-article'
+    ? [
+        { label: 'the woods and the dry-stone landscape', page: 'heritage' as const },
+        { label: 'official notices and documents', page: 'documents' as const },
+      ]
+    : copy!.related;
+  const figure =
+    n.page === 'news-article'
+      ? `<figure class="ms-figure">
+      ${picture('hands-mason', { base: c.assetBase, sizes: '(min-width: 48em) 76ch, 100vw', className: 'ms-photo' })}
+      <figcaption>Every stone is shaped and placed by hand.${credit('hands-mason')}</figcaption>
+    </figure>`
+      : copy!.photo
+        ? `<figure class="ms-figure">
+      ${picture(copy!.photo.id, { base: c.assetBase, sizes: '(min-width: 48em) 76ch, 100vw', className: 'ms-photo' })}
+      <figcaption>${copy!.photo.caption}${credit(copy!.photo.id)}</figcaption>
+    </figure>`
+        : `<div class="ms-card__placeholder ms-article__spot"><civic-illustration asset="spot/news-placeholder" size="small"></civic-illustration></div>`;
   return `
 <div class="ms-pagehead">
   <div class="ms-wrap"><div class="ms-measure">
@@ -470,32 +562,39 @@ const article = (c: Ctx) => {
   </div></div>
 </div>
 <div class="ms-wrap"><article class="ms-measure ms-article">
-  <figure class="ms-figure">
-    ${picture('hands-mason', { base: c.assetBase, sizes: '(min-width: 48em) 76ch, 100vw', className: 'ms-photo' })}
-    <figcaption>Every stone is shaped and placed by hand.${credit('hands-mason')}</figcaption>
-  </figure>
-  <civic-typography kind="h2">${articleBody.whatDoneTitle}</civic-typography>
-  <civic-typography kind="p">${articleBody.whatDone[0]}</civic-typography>
-  <civic-typography kind="p">${articleBody.whatDone[1]}</civic-typography>
-  <civic-typography kind="blockquote">${articleBody.quote}</civic-typography>
-  <civic-typography kind="h2">${articleBody.nextTitle}</civic-typography>
+  ${figure}
+  ${sections
+    .map(
+      (s) => `<civic-typography kind="h2">${s.title}</civic-typography>
+  ${s.paragraphs.map((p) => `<civic-typography kind="p">${p}</civic-typography>`).join('\n  ')}`,
+    )
+    .join('\n  ')}
+  ${n.page === 'news-article' ? `<civic-typography kind="blockquote">${articleBody.quote}</civic-typography>` : ''}
+  ${
+    list
+      ? `<civic-typography kind="h2">${list.title}</civic-typography>
   <ul class="ms-list">
-    ${articleBody.nextItems.map((li) => `<li>${li}</li>`).join('')}
-  </ul>
-  <civic-alert>
+    ${list.items.map((li) => `<li>${li}</li>`).join('')}
+  </ul>`
+      : ''
+  }
+  ${
+    n.page === 'news-article'
+      ? `<civic-alert>
     <civic-alert-title>See a problem on a road or wall?</civic-alert-title>
     <civic-alert-description>Report it online and say where it is. We reply within five working days.</civic-alert-description>
     <civic-alert-action><civic-button size="small" variant="tertiary" href="${href(c, 'contact')}">Report a problem</civic-button></civic-alert-action>
-  </civic-alert>
+  </civic-alert>`
+      : ''
+  }
   <civic-separator></civic-separator>
   <section aria-labelledby="ms-related-title">
-    <h2 id="ms-related-title" class="ms-h3">Related news</h2>
+    <h2 id="ms-related-title" class="ms-h3">Related information</h2>
     <civic-item-group>
-      ${news
-        .slice(1, 3)
+      ${related
         .map(
           (r) =>
-            `<civic-item size="small" href="${href(c, r.page)}"><civic-item-content><civic-item-title>${r.title}</civic-item-title><civic-item-description><time datetime="${r.iso}">${r.date}</time></civic-item-description></civic-item-content></civic-item>`,
+            `<civic-item size="small" href="${href(c, r.page)}"><civic-item-content><civic-item-title>${r.label}</civic-item-title></civic-item-content></civic-item>`,
         )
         .join('')}
     </civic-item-group>
@@ -570,6 +669,7 @@ ${pageHead(c, 'Waste and recycling', 'Bin days, the glass drop points, the neare
   </civic-alert>
   <section class="ms-section" aria-labelledby="ms-waste-calendar">
     <civic-typography kind="h2" id="ms-waste-calendar">Collection calendar</civic-typography>
+    <div class="ms-table-scroll" role="region" aria-label="What goes out, on which day" tabindex="0">
     <civic-table>
       <civic-table-caption>What goes out, on which day</civic-table-caption>
       <civic-table-header>
@@ -581,6 +681,20 @@ ${pageHead(c, 'Waste and recycling', 'Bin days, the glass drop points, the neare
           .join('')}
       </civic-table-body>
     </civic-table>
+    </div>
+    <civic-dialog>
+      <civic-dialog-trigger><civic-button variant="secondary">${wasteCalendarDialog.open}</civic-button></civic-dialog-trigger>
+      <civic-dialog-content>
+        <civic-dialog-header>
+          <civic-dialog-title>${wasteCalendarDialog.title}</civic-dialog-title>
+          <civic-dialog-description>${wasteCalendarDialog.description}</civic-dialog-description>
+        </civic-dialog-header>
+        ${wasteCalendarDialog.paragraphs.map((p) => `<civic-typography kind="p">${p}</civic-typography>`).join('\n        ')}
+        <civic-dialog-footer>
+          <civic-dialog-close><civic-button variant="secondary">${wasteCalendarDialog.close}</civic-button></civic-dialog-close>
+        </civic-dialog-footer>
+      </civic-dialog-content>
+    </civic-dialog>
     <civic-typography kind="h3">Glass drop points</civic-typography>
     <ul class="ms-list">
       ${waste.glass.map((g) => `<li>${g}</li>`).join('')}
@@ -707,6 +821,25 @@ ${pageHead(c, 'Civil registry (état civil)', 'Births, marriages, deaths, PACS a
         .join('')}
     </civic-accordion>
   </section>
+  <section class="ms-section" aria-labelledby="ms-civil-order">
+    <civic-typography kind="h2" id="ms-civil-order">Request a copy</civic-typography>
+    <civic-typography kind="p">${civilOrder.intro}</civic-typography>
+    <civic-stepper label="${civilOrder.stepsLabel}" orientation="vertical" size="small">
+      ${civilOrder.steps.map((s) => `<civic-stepper-step state="${s.state}">${s.label}<span slot="description">${s.description}</span></civic-stepper-step>`).join('')}
+    </civic-stepper>
+    <form class="ms-form" action="${href(c, 'civil')}" onsubmit="return false">
+      <civic-field-set legend="${civilOrder.fieldset}">
+        <civic-field-group>
+          <civic-radio-group name="act" aria-label="${civilOrder.actLabel}">
+            ${civilOrder.acts.map((a) => `<civic-radio-group-item value="${a.value}" label="${a.label}"></civic-radio-group-item>`).join('')}
+          </civic-radio-group>
+          <civic-date-input name="event-date" label="${civilOrder.dateLabel}" description="${civilOrder.dateDescription}"></civic-date-input>
+        </civic-field-group>
+      </civic-field-set>
+      <civic-button type="submit">Send the request</civic-button>
+      <p class="ms-meta">${civilOrder.note}</p>
+    </form>
+  </section>
   <section class="ms-section" aria-labelledby="ms-civil-domicile">
     <civic-typography kind="h2" id="ms-civil-domicile">Delivered by the mairie of your domicile</civic-typography>
     <civic-typography kind="p">${civil.domicileNote}</civic-typography>
@@ -716,10 +849,42 @@ ${pageHead(c, 'Civil registry (état civil)', 'Births, marriages, deaths, PACS a
   </section>
 </div>`;
 
+/** Town hall page: the practical-information Sidebar (opening hours and the way to the pages
+ *  residents ask for), then the contacts and the mayor. The sidebar is a navigation landmark
+ *  named by its label; with collapsible="none" it never hides on wide screens, and the trigger
+ *  (hidden there by the contract) opens it as a drawer on narrow ones. */
 const mairiePage = (c: Ctx) => `
 ${pageHead(c, 'Town hall and contacts', 'Who to contact for what, opening hours, and how to reach the services next door.')}
-<div class="ms-wrap ms-split">
-  <div class="ms-stack">
+<civic-sidebar-provider class="ms-sidebar-page">
+  <civic-sidebar label="${mairiePractical.sidebarLabel}" collapsible="none">
+    <civic-sidebar-header>
+      <strong>${mairiePractical.headerTitle}</strong>
+      <p class="ms-sidebar__contact">${CONTACT.address}<br>Phone ${CONTACT.phone}</p>
+    </civic-sidebar-header>
+    <civic-sidebar-content>
+      <div class="ms-hours__list ms-sidebar__hours">
+        ${hours.map(([day, time]) => `<div><span>${day}</span><span>${time}</span></div>`).join('')}
+      </div>
+      ${mairiePractical.groups
+        .map(
+          (g) => `<civic-sidebar-group>
+        <civic-sidebar-group-label>${g.title}</civic-sidebar-group-label>
+        <civic-sidebar-menu>
+          ${g.items
+            .map(
+              (i) =>
+                `<civic-sidebar-menu-item><civic-sidebar-menu-button href="${href(c, i.page)}"${i.page === 'mairie' ? ' active' : ''}>${i.label}</civic-sidebar-menu-button></civic-sidebar-menu-item>`,
+            )
+            .join('')}
+        </civic-sidebar-menu>
+      </civic-sidebar-group>`,
+        )
+        .join('')}
+    </civic-sidebar-content>
+    <civic-sidebar-footer><small>${mairiePractical.footerNote}</small></civic-sidebar-footer>
+  </civic-sidebar>
+  <div class="ms-wrap ms-stack ms-sidebar-main">
+    <p class="ms-sidebar-trigger"><civic-sidebar-trigger label="${mairiePractical.triggerLabel}"></civic-sidebar-trigger></p>
     <section class="ms-section" aria-labelledby="ms-mairie-who">
       <civic-typography kind="h2" id="ms-mairie-who">Who to contact for what</civic-typography>
       <civic-item-group>
@@ -748,22 +913,21 @@ ${pageHead(c, 'Town hall and contacts', 'Who to contact for what, opening hours,
         <civic-card-footer><civic-button variant="link" href="${href(c, 'contact')}">Write to the town hall</civic-button></civic-card-footer>
       </civic-card>
     </section>
+    <aside class="ms-section ms-aside" aria-labelledby="ms-mairie-visit">
+      <h2 id="ms-mairie-visit" class="ms-h2">Visit us</h2>
+      <h3 class="ms-h3">Other ways to reach us</h3>
+      <ul class="ms-contacts">
+        <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
+        <li>${icons.mail}<span><strong>Email</strong> ${CONTACT.email}</span></li>
+        <li>${icons.pin}<span><strong>Address</strong> Town hall, ${CONTACT.address}</span></li>
+      </ul>
+      <h3 class="ms-h3">Getting there, and services next door</h3>
+      <div class="ms-stack">
+        ${nearbyPlaces.map((p) => `<p><strong>${p.name}</strong> (${p.distance}): ${p.items.join(' · ')}</p>`).join('')}
+      </div>
+    </aside>
   </div>
-  <aside class="ms-section ms-aside" aria-labelledby="ms-mairie-visit">
-    <h2 id="ms-mairie-visit" class="ms-h2">Visit us</h2>
-    ${hoursCard()}
-    <h3 class="ms-h3">Other ways to reach us</h3>
-    <ul class="ms-contacts">
-      <li>${icons.phone}<span><strong>Phone</strong> ${CONTACT.phone}, during opening hours</span></li>
-      <li>${icons.mail}<span><strong>Email</strong> ${CONTACT.email}</span></li>
-      <li>${icons.pin}<span><strong>Address</strong> Town hall, ${CONTACT.address}</span></li>
-    </ul>
-    <h3 class="ms-h3">Getting there, and services next door</h3>
-    <div class="ms-stack">
-      ${nearbyPlaces.map((p) => `<p><strong>${p.name}</strong> (${p.distance}): ${p.items.join(' · ')}</p>`).join('')}
-    </div>
-  </aside>
-</div>`;
+</civic-sidebar-provider>`;
 
 /** E-services portal: a static sign-in demonstration like the contact form. The form submits
  *  nowhere; the failed state is a second static panel (error summary + fields with error
@@ -803,6 +967,34 @@ ${pageHead(c, 'E-services portal', portal.lead)}
           <civic-input id="portal-failed-password" name="failed-password" type="password" label="${portal.signin.password}" error-message="${portal.failed.passwordError}" required></civic-input>
         </civic-field-group>
       </form>
+    </section>
+    <section class="ms-section" aria-labelledby="ms-portal-upload">
+      <civic-typography kind="h2" id="ms-portal-upload">${portalExtras.upload.title}</civic-typography>
+      <civic-typography kind="p">${portalExtras.upload.intro}</civic-typography>
+      <civic-file-upload
+        name="supporting-documents"
+        label="${portalExtras.upload.label}"
+        description="${portalExtras.upload.description}"
+        selection="multiple"
+        accept="${portalExtras.upload.accept}"
+      ></civic-file-upload>
+    </section>
+    <section class="ms-section" aria-labelledby="ms-portal-loading">
+      <civic-typography kind="h2" id="ms-portal-loading">${portalExtras.loading.title}</civic-typography>
+      <civic-typography kind="p">${portalExtras.loading.intro}</civic-typography>
+      <div class="ms-loading" aria-busy="true">
+        ${[1, 2, 3]
+          .map(
+            (i) => `<div class="ms-loading__card">
+          <civic-skeleton class="ms-loading__media"></civic-skeleton>
+          <civic-skeleton class="ms-loading__line"></civic-skeleton>
+          <civic-skeleton class="ms-loading__line ms-loading__line--short"></civic-skeleton>
+        </div>`,
+          )
+          .join('')}
+        <p class="ms-loading__status"><civic-spinner label="${portalExtras.loading.spinnerLabel}"></civic-spinner><span>${portalExtras.loading.spinnerLabel}…</span></p>
+      </div>
+      <p class="ms-meta">${portalExtras.loading.note}</p>
     </section>
   </div>
   <aside class="ms-section ms-aside" aria-labelledby="ms-portal-new">
@@ -866,7 +1058,7 @@ ${pageHead(c, 'Heritage and environment', heritage.lead)}
   <section class="ms-section" aria-labelledby="ms-heritage-landscape">
     <civic-typography kind="h2" id="ms-heritage-landscape">${heritage.landscape.title}</civic-typography>
     <civic-typography kind="p">${heritage.landscape.paragraphs[0]}</civic-typography>
-    <civic-typography kind="p">${heritage.landscape.paragraphs[1].replace(
+    <civic-typography kind="p">${heritage.landscape.paragraphs[1]?.replace(
       'the autumn work on Rue du Muret',
       `the autumn work on <a href="${href(c, heritage.landscape.link.page)}">Rue du Muret</a>`,
     )}</civic-typography>
@@ -918,6 +1110,20 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
         </civic-field-group>
       </civic-field-set>
       <civic-button type="submit">Send message</civic-button>
+      <civic-dialog>
+        <civic-dialog-trigger><civic-button variant="secondary">${confirmationCopy.dialogTrigger}</civic-button></civic-dialog-trigger>
+        <civic-dialog-content>
+          <civic-dialog-header>
+            <civic-dialog-title>${confirmationCopy.title}</civic-dialog-title>
+            <civic-dialog-description>${confirmationCopy.dialogDescription}</civic-dialog-description>
+          </civic-dialog-header>
+          <p class="ms-confirm__ref">${confirmationCopy.referenceLabel}<strong>${confirmationCopy.reference}</strong></p>
+          <civic-typography kind="p">${confirmationCopy.copySent}</civic-typography>
+          <civic-dialog-footer>
+            <civic-dialog-close><civic-button variant="secondary">${confirmationCopy.dialogClose}</civic-button></civic-dialog-close>
+          </civic-dialog-footer>
+        </civic-dialog-content>
+      </civic-dialog>
     </form>
   </section>
   <aside class="ms-section ms-aside" aria-labelledby="ms-contact-visit">
@@ -933,7 +1139,20 @@ ${pageHead(c, 'Contact the town hall', 'Write to us, call during opening hours, 
     </div>
     ${hoursCard('Opening hours')}
   </aside>
-</div>`;
+</div>
+<section class="ms-wrap ms-section" aria-labelledby="ms-contact-faq">
+  <civic-typography kind="h2" id="ms-contact-faq">Before you write</civic-typography>
+  <div class="ms-faq">
+    ${contactFaq
+      .map(
+        (f) => `<civic-collapsible>
+      <civic-collapsible-trigger class="ms-faq__question">${chevron}${f.question}</civic-collapsible-trigger>
+      <civic-collapsible-content><div class="ms-faq__answer">${f.answer}</div></civic-collapsible-content>
+    </civic-collapsible>`,
+      )
+      .join('')}
+  </div>
+</section>`;
 
 const accessibility = (c: Ctx) => `
 ${pageHead(c, 'Accessibility statement', accessibilityStatement.lead)}
@@ -956,6 +1175,17 @@ ${pageHead(c, 'Accessibility statement', accessibilityStatement.lead)}
   <ul class="ms-list">
     ${accessibilityStatement.limitations.items.map((li) => `<li>${li}</li>`).join('')}
   </ul>
+  <civic-typography kind="h2">${accessibilityPreferences.title}</civic-typography>
+  <civic-typography kind="p">${accessibilityPreferences.intro}</civic-typography>
+  <civic-field-set legend="Reading preferences (demonstration)">
+    <civic-field-group>
+      ${accessibilityPreferences.items
+        .map(
+          (i) => `<civic-switch name="${i.label.toLowerCase().replace(/[^a-z]+/g, '-')}" label="${i.label}" description="${i.description}"></civic-switch>`,
+        )
+        .join('')}
+    </civic-field-group>
+  </civic-field-set>
   <civic-typography kind="h2">${accessibilityStatement.reportProblem.title}</civic-typography>
   <civic-typography kind="p">${accessibilityStatement.reportProblem.text}</civic-typography>
   <p><civic-button variant="secondary" href="${href(c, 'contact')}">${accessibilityStatement.reportProblem.button}</civic-button></p>
@@ -987,11 +1217,11 @@ const serverErrorPage = (c: Ctx) => `
   ${serverError(c, 1)}
 </div></div>`;
 
-const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
+const RENDER: { [id in ShowcasePage]?: (c: Ctx) => string } = {
   home,
   services,
   news: newsPage,
-  'news-article': article,
+  'news-2': newsPage2,
   council,
   documents: documentsPage,
   civil: civilPage,
@@ -1008,6 +1238,16 @@ const RENDER: Record<ShowcasePage, (c: Ctx) => string> = {
   'server-error': serverErrorPage,
 };
 
+// The article pages, one per news item, in the order of the news list. After this, RENDER covers every page.
+ARTICLE_IDS.forEach((id, index) => {
+  RENDER[id] = (c: Ctx) => article(c, index);
+});
+const render = (page: ShowcasePage) => {
+  const fn = RENDER[page];
+  if (!fn) throw new Error(`No renderer for showcase page ${page}`);
+  return fn;
+};
+
 /** Every page in site order, with the title the docs site uses for <title>. */
 export function showcasePageList() {
   return PAGES.map(({ id, title }) => ({ id, title }));
@@ -1022,10 +1262,81 @@ const context = (page: ShowcasePage, options: ShowcaseOptions): Ctx => ({
   current: page,
 });
 
+// ---------------------------------------------------------------------------
+// On-page anchors into tab panels (progressive enhancement)
+// ---------------------------------------------------------------------------
+
+/**
+ * "Browse by topic" links such as #roads name a heading inside a civic-tabs-content panel that is
+ * hidden unless its tab is selected, so the plain anchor would scroll nowhere and could move focus
+ * into hidden content. On click, activate the matching tab through the contract's public API — the
+ * documented `value` attribute on civic-tabs, which the component re-resolves like any selection —
+ * then let the browser scroll to the heading and give it focus (tabindex="-1", programmatic only).
+ * Without JavaScript the default tab's link still works natively. Keep in sync with the inline copy
+ * below (ms-tab-anchors-script).
+ */
+function installMsTabAnchors(doc: Document): void {
+  if (doc.documentElement.hasAttribute('data-ms-tab-anchors')) return;
+  doc.documentElement.setAttribute('data-ms-tab-anchors', '');
+  doc.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? (event.target.closest('a[href^="#"]') as HTMLAnchorElement | null) : null;
+    if (!link || !link.closest('.ms-site')) return;
+    const heading = doc.getElementById(decodeURIComponent(link.hash.slice(1)));
+    const panel = heading?.closest('civic-tabs-content');
+    const tabs = panel?.closest('civic-tabs');
+    const value = panel?.getAttribute('value');
+    if (!heading || !panel || !tabs || !value) return;
+    if (tabs.getAttribute('value') !== value) {
+      // Contract activation API: civic-tabs' documented `value` attribute selects the tab (and the
+      // component re-resolves the tab, the panel and the roving focus).
+      event.preventDefault();
+      tabs.setAttribute('value', value);
+    }
+    // Wait for the panel to render, then move focus to the heading and let it scroll into view.
+    heading.setAttribute('tabindex', '-1');
+    requestAnimationFrame(() => {
+      heading.scrollIntoView();
+      (heading as HTMLElement).focus({ preventScroll: true });
+    });
+  });
+}
+
+/** Inline copy of installMsTabAnchors for the docs site: pages are published as full HTML documents
+ * (SB-0132), where the script runs natively. Storybook sets story HTML through innerHTML, which
+ * does not execute scripts, so it installs the same handler from the module below instead. */
+const MS_TAB_ANCHORS_SCRIPT = `<script>
+(function () {
+  if (document.documentElement.hasAttribute('data-ms-tab-anchors')) return;
+  document.documentElement.setAttribute('data-ms-tab-anchors', '');
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!link || !link.closest('.ms-site')) return;
+    var heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    var panel = heading && heading.closest('civic-tabs-content');
+    var tabs = panel && panel.closest('civic-tabs');
+    var value = panel && panel.getAttribute('value');
+    if (!heading || !panel || !tabs || !value) return;
+    if (tabs.getAttribute('value') !== value) {
+      event.preventDefault();
+      tabs.setAttribute('value', value);
+    }
+    heading.setAttribute('tabindex', '-1');
+    requestAnimationFrame(function () {
+      heading.scrollIntoView();
+      heading.focus({ preventScroll: true });
+    });
+  });
+})();
+</script>`;
+
 export function renderShowcasePage(page: ShowcasePage, options: ShowcaseOptions = {}) {
   const c = context(page, options);
-  return `<div class="ms-site">${header(c)}<main id="main" class="ms-main" tabindex="-1">${RENDER[page](c)}</main>${footer(c)}</div>`;
+  return `<div class="ms-site">${header(c)}<main id="main" class="ms-main" tabindex="-1">${render(page)(c)}</main>${footer(c)}</div>${MS_TAB_ANCHORS_SCRIPT}`;
 }
+
+// The module runs in the browser for Storybook (installing the delegated handler once); in the docs
+// build it runs in Node, where each published page carries the inline script instead.
+if (typeof document !== 'undefined') installMsTabAnchors(document);
 
 /**
  * One service-pattern piece without the site shell, for a documentation page: headings start at
@@ -1071,7 +1382,17 @@ type Story = StoryObj;
 export const Home: Story = { render: () => renderShowcasePage('home') };
 export const Services: Story = { render: () => renderShowcasePage('services') };
 export const News: Story = { render: () => renderShowcasePage('news') };
+export const News2: Story = { name: 'News (page 2)', render: () => renderShowcasePage('news-2') };
 export const NewsArticle: Story = { render: () => renderShowcasePage('news-article') };
+export const NewsArticle2: Story = { render: () => renderShowcasePage('news-article-2') };
+export const NewsArticle3: Story = { render: () => renderShowcasePage('news-article-3') };
+export const NewsArticle4: Story = { render: () => renderShowcasePage('news-article-4') };
+export const NewsArticle5: Story = { render: () => renderShowcasePage('news-article-5') };
+export const NewsArticle6: Story = { render: () => renderShowcasePage('news-article-6') };
+export const NewsArticle7: Story = { render: () => renderShowcasePage('news-article-7') };
+export const NewsArticle8: Story = { render: () => renderShowcasePage('news-article-8') };
+export const NewsArticle9: Story = { render: () => renderShowcasePage('news-article-9') };
+export const NewsArticle10: Story = { render: () => renderShowcasePage('news-article-10') };
 export const Council: Story = { render: () => renderShowcasePage('council') };
 export const Documents: Story = { name: 'Official notices and documents', render: () => renderShowcasePage('documents') };
 export const Civil: Story = { name: 'Civil registry (état civil)', render: () => renderShowcasePage('civil') };

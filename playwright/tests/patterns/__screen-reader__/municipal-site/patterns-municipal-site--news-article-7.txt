@@ -1,0 +1,72 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Autumn loto raises funds for school transport" [disabled]
+  - text "Community"
+  - time
+    - text "12 October 2026"
+  - heading "Autumn loto raises funds for school transport" [level=1]
+  - paragraph
+    - text "The parents’ association filled the village hall for its annual loto. The takings go towards the school bus to Crocq."
+  - article
+    - heading "A full hall" [level=2]
+    - paragraph
+      - text "The parents’ association filled the village hall for its annual loto on Saturday 12 October. About a hundred and forty people played through twenty rounds, with the tombola drawn at midnight."
+    - paragraph
+      - text "The association thanks the stallholders who gave prizes and the volunteers who ran the bar and the raffle table."
+    - heading "Where the money goes" [level=2]
+    - paragraph
+      - text "The takings go towards the school bus to Crocq: the association tops up the cost of the transport that takes the commune’s children to school each day."
+    - paragraph
+      - text "The next loto is the one of the associations, on Saturday 6 February 2027, in aid of the same fund."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the parents d’élèves and the other associations"
+        - listitem [level=1]
+          - link "school and canteen services"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

@@ -67,6 +67,24 @@
       - textbox "Password" [invalid=true, required] desc "Enter your password. It has not been checked — this is a demonstration."
       - paragraph [live=polite]
         - text "Enter your password. It has not been checked — this is a demonstration."
+  - region "Attach a supporting document (demonstration)"
+    - heading "Attach a supporting document (demonstration)" [level=2]
+    - paragraph
+      - text "Some services ask for a proof — a plan for a permit application, a photo for a reported problem. The picker below shows how that looks; chosen files stay on the page, nothing is sent."
+    - group "Supporting documents"
+      - button "Supporting documents" value "No file chosen" desc "A photo or a scan, JPG, PNG or PDF, up to 5 MB per file."
+      - button "Choose files"
+      - paragraph
+        - text "A photo or a scan, JPG, PNG or PDF, up to 5 MB per file."
+      - paragraph [live=polite]
+      - paragraph [live=polite]
+  - region "What loading looks like (demonstration)"
+    - heading "What loading looks like (demonstration)" [level=2]
+    - paragraph
+      - text "While the portal fetches the list of your applications it shows placeholders of the same shape, so the page does not jump when the real cards arrive."
+    - status "Loading your applications" [live=polite]
+    - text "Loading your applications…"
+    - text "Demonstration: the placeholders below are static. The spinner is announced politely by screen readers; the skeleton blocks are decorative."
   - complementary "New here?"
     - heading "New here?" [level=2]
     - paragraph

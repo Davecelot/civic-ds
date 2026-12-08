@@ -7,7 +7,17 @@ const PAGES = [
   'home',
   'services',
   'news',
+  'news-2',
   'news-article',
+  'news-article-2',
+  'news-article-3',
+  'news-article-4',
+  'news-article-5',
+  'news-article-6',
+  'news-article-7',
+  'news-article-8',
+  'news-article-9',
+  'news-article-10',
   'council',
   'documents',
   'civil',
@@ -70,7 +80,7 @@ test.describe('Municipal site pattern', () => {
 
   test('home and contact reflow at 320px without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const name of ['home', 'contact', 'portal', 'associations', 'heritage']) {
+    for (const name of ['home', 'contact', 'portal', 'associations', 'heritage', 'services', 'civil', 'mairie', 'news', 'waste']) {
       await gotoPattern(page, id(name), first(name));
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -116,12 +126,38 @@ test.describe('Municipal site pattern', () => {
     await expect(page.locator('section[aria-labelledby="ms-civil-domicile"]')).toContainText('Gendarmerie and bureau de poste');
   });
 
-  test('the home page opens with a dated, demo weather alert', async ({ page }) => {
+  test('the home page opens with a slim, dated, demo weather alert strip', async ({ page }) => {
     await gotoPattern(page, id('home'), 'civic-item');
-    const alert = page.locator('main > .ms-wrap civic-alert[feedback="danger"]');
-    await expect(alert).toContainText('Verglas warning above 700 m');
-    await expect(alert).toContainText('17 December 2026');
-    await expect(alert).toContainText('demonstration');
+    const bar = page.locator('.ms-alert-bar[role="region"][aria-label="Weather alert"]');
+    await expect(bar).toContainText('Verglas warning above 700 m');
+    await expect(bar).toContainText('17 December 2026');
+    await expect(bar).toContainText('demonstration');
+    // L1 pictogram outside the link; the strip is never dismissible (no dismiss affordance exists).
+    await expect(bar.locator('civic-illustration[asset="pictogram/news"]')).toHaveCount(1);
+    await expect(bar.locator('a civic-illustration')).toHaveCount(0);
+    await expect(bar.locator('.ms-alert-bar__link')).toContainText('Read the details');
+  });
+
+  test('the news listing spreads over two pages, and every card links to its own article', async ({ page }) => {
+    await gotoPattern(page, id('news'), 'civic-typography');
+    await expect(page.locator('.ms-cards civic-card')).toHaveCount(4);
+    await expect(page.locator('civic-pagination-link[active]')).toHaveText('1');
+    await expect(page.locator('civic-pagination-next')).toHaveCount(1);
+    await expect(page.locator('civic-pagination-previous')).toHaveCount(0);
+    await gotoPattern(page, id('news-2'), 'civic-typography');
+    await expect(page.locator('.ms-cards civic-card')).toHaveCount(6);
+    await expect(page.locator('civic-pagination-link[active]')).toHaveText('2');
+    await expect(page.locator('civic-pagination-previous')).toHaveCount(1);
+    await expect(page.locator('civic-pagination-next')).toHaveCount(0);
+  });
+
+  test('the ten news cards on both listing pages link to their own article pages', async ({ page }) => {
+    await gotoPattern(page, id('news'), 'civic-typography');
+    const hrefs = await page.locator('.ms-cards .ms-card__link').evaluateAll((links) => links.map((l) => (l as HTMLAnchorElement).hash));
+    expect(hrefs).toEqual(['#news-article', '#news-article-2', '#news-article-3', '#news-article-4']);
+    await gotoPattern(page, id('news-2'), 'civic-typography');
+    const hrefs2 = await page.locator('.ms-cards .ms-card__link').evaluateAll((links) => links.map((l) => (l as HTMLAnchorElement).hash));
+    expect(hrefs2).toEqual(['#news-article-5', '#news-article-6', '#news-article-7', '#news-article-8', '#news-article-9', '#news-article-10']);
   });
 
   test('the portal signs in to nothing: labelled fields, a remember-me box and static failed state', async ({ page }) => {
@@ -202,8 +238,60 @@ test.describe('Municipal site pattern', () => {
     expect(await sections.count()).toBeGreaterThan(0);
     for (const section of await sections.all()) {
       const id = (await section.getAttribute('id'))!;
+      // The tabs block's own heading is not a category the directory points at.
+      if (id === 'ms-categories-title') continue;
       await expect(page.locator(`.ms-directory__item a[href="#${id}"]`)).toHaveText((await section.textContent())!.trim());
     }
+  });
+
+  test('the services categories are vertical tabs: one panel at a time, activated by keyboard', async ({ page }) => {
+    await gotoPattern(page, id('services'), 'civic-illustration');
+    const tabs = page.locator('.ms-cattabs');
+    expect(await tabs.locator('civic-tabs-trigger').count()).toBeGreaterThanOrEqual(4);
+    await expect(tabs.locator('civic-tabs-trigger').first()).toHaveAttribute('data-state', 'active');
+    // Automatic activation: an arrow key moves focus and selects the next tab (tabs contract).
+    await tabs.locator('civic-tabs-trigger').first().focus();
+    await page.keyboard.press('ArrowDown');
+    const second = tabs.locator('civic-tabs-trigger').nth(1);
+    await expect(second).toHaveAttribute('data-state', 'active');
+    const panelValue = (await second.getAttribute('value'))!;
+    await expect(tabs.locator(`civic-tabs-content[value="${panelValue}"]`)).toBeVisible();
+    await expect(tabs.locator('civic-tabs-content').first()).toBeHidden();
+    for (const trigger of await tabs.locator('civic-tabs-trigger').all()) {
+      await expect(trigger).toContainText(/\S/);
+    }
+  });
+
+  test('the waste calendar details and the contact confirmation preview open and close as named dialogs', async ({ page }) => {
+    await gotoPattern(page, id('waste'), 'civic-typography');
+    const calendar = page.locator('section[aria-labelledby="ms-waste-calendar"] civic-dialog');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await calendar.locator('civic-dialog-trigger civic-button').click();
+    const open = page.getByRole('dialog', { name: 'How the collection calendar works' });
+    await expect(open).toBeVisible();
+    await expect(calendar.locator('civic-dialog-content')).toContainText('communauté de communes');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
+    await gotoPattern(page, id('contact'), 'civic-input');
+    const preview = page.locator('form.ms-form civic-dialog');
+    await preview.locator('civic-dialog-trigger civic-button').click();
+    await expect(page.getByRole('dialog', { name: 'Message sent' })).toBeVisible();
+    await expect(preview.locator('civic-dialog-content')).toContainText('SO-2026-0412');
+    await preview.locator('civic-dialog-close civic-button').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
+  test('the contact FAQ questions expand and collapse', async ({ page }) => {
+    await gotoPattern(page, id('contact'), 'civic-input');
+    const first = page.locator('.ms-faq civic-collapsible').first();
+    const trigger = first.locator('civic-collapsible-trigger');
+    await expect(trigger).toHaveAttribute('data-state', 'closed');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('data-state', 'open');
+    await expect(first.locator('civic-collapsible-content')).toContainText('appointment');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('data-state', 'closed');
   });
 
   test('the service directory shows pictograms outside its links (L1)', async ({ page }) => {
@@ -223,6 +311,25 @@ test.describe('Municipal site pattern', () => {
     await expect(page.locator('.ms-cards civic-card-media [slot="credit"]').first()).toContainText('CC0');
     await expect(page.locator('.ms-cards civic-card-media civic-illustration[asset="spot/news-placeholder"]')).toHaveCount(2);
     expect(await page.locator('.ms-cards civic-card-media:empty').count()).toBe(0);
+  });
+
+  test('a directory tile for a non-default category activates its tab and reveals the heading', async ({ page }) => {
+    await gotoPattern(page, id('services'), 'civic-typography');
+    const tabs = page.locator('.ms-cattabs');
+    const heading = page.locator('civic-typography#waste');
+    // Before the click the waste heading lives in a hidden panel: only the default tab's ids resolve.
+    await expect(heading).not.toBeVisible();
+    // The "Waste and recycling" tile links to #waste, a heading inside a hidden civic-tabs panel.
+    await page.locator('.ms-directory__link', { hasText: 'Waste and recycling' }).click();
+    // The enhancement activates the matching tab through the Tabs public API and reveals the heading.
+    await expect(tabs).toHaveAttribute('value', 'waste');
+    await expect(tabs.locator('civic-tabs-trigger[value="waste"]')).toHaveAttribute('data-state', 'active');
+    await expect(heading).toBeVisible();
+    // Focus follows the target heading (tabindex=-1, programmatic only), as the Tabs focus guidance asks.
+    await expect(heading).toBeFocused();
+    // And the default tab's link still scrolls natively: no regression for the first category.
+    await page.locator('.ms-directory__link', { hasText: 'Planning and housing' }).click();
+    await expect(page.locator('civic-typography#planning')).toBeFocused();
   });
 
   test('the confirmation is the one arrival on its page, and instant under reduced motion', async ({ page }) => {

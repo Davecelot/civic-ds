@@ -244,6 +244,7 @@
         "contract:switch",
         "contract:textarea",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]
@@ -255,7 +256,8 @@
         "brand-links",
         "contract:badge",
         "contract:button",
-        "contrast"
+        "contrast",
+        "patterns"
       ]
     },
     "color.foreground": {
@@ -584,7 +586,8 @@
       "type": "color",
       "in": "modes",
       "usedBy": [
-        "contract:sidebar"
+        "contract:sidebar",
+        "patterns"
       ]
     },
     "color.success": {

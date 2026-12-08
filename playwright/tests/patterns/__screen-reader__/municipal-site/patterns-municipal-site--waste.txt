@@ -29,27 +29,29 @@
     - text "Household collection and the déchèteries are organised by the Communauté de communes Marche et Combraille en Aquitaine (EPCI). The town hall passes the information on and helps you reach them."
   - region "Collection calendar"
     - heading "Collection calendar" [level=2]
-    - table "What goes out, on which day"
-      - caption
-        - text "What goes out, on which day"
-      - rowgroup
-        - row
-          - columnheader "When"
-          - columnheader "What"
-          - columnheader "How often"
-      - rowgroup
-        - row
-          - cell "Monday"
-          - cell "Grey bin — household refuse"
-          - cell "Every week, from 5:00, Le Bourg and every hamlet"
-        - row
-          - cell "Thursday"
-          - cell "Yellow bin — packaging and paper"
-          - cell "Every other week, the same weeks as Crocq"
-        - row
-          - cell "First Monday of the month"
-          - cell "Green waste — garden clippings"
-          - cell "March to November, in the village hall car park"
+    - region "What goes out, on which day"
+      - table "What goes out, on which day"
+        - caption
+          - text "What goes out, on which day"
+        - rowgroup
+          - row
+            - columnheader "When"
+            - columnheader "What"
+            - columnheader "How often"
+        - rowgroup
+          - row
+            - cell "Monday"
+            - cell "Grey bin — household refuse"
+            - cell "Every week, from 5:00, Le Bourg and every hamlet"
+          - row
+            - cell "Thursday"
+            - cell "Yellow bin — packaging and paper"
+            - cell "Every other week, the same weeks as Crocq"
+          - row
+            - cell "First Monday of the month"
+            - cell "Green waste — garden clippings"
+            - cell "March to November, in the village hall car park"
+    - button "How the calendar works"
     - heading "Glass drop points" [level=3]
     - list
       - listitem [level=1]

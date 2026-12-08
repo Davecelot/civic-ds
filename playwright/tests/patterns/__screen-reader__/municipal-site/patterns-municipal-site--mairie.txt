@@ -24,6 +24,41 @@
   - heading "Town hall and contacts" [level=1]
   - paragraph
     - text "Who to contact for what, opening hours, and how to reach the services next door."
+  - navigation "Town hall practical information"
+    - strong
+      - text "Town hall of Saint-Oradoux"
+    - paragraph
+      - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+      - text "Phone 05 55 67 43 67"
+    - text "Monday"
+    - text "9:00–17:00"
+    - text "Tuesday"
+    - text "Closed"
+    - text "Wednesday"
+    - text "9:00–13:00"
+    - text "Thursday"
+    - text "9:00–12:30"
+    - text "Friday"
+    - text "9:00–12:30 and 14:00–17:00"
+    - group "Practical information"
+      - list
+        - listitem [level=1]
+          - link "Town hall and contacts" [current=page]
+        - listitem [level=1]
+          - link "Civil registry (état civil)"
+        - listitem [level=1]
+          - link "Waste and recycling"
+        - listitem [level=1]
+          - link "Official notices and documents"
+        - listitem [level=1]
+          - link "Accessibility statement"
+    - group "Online"
+      - list
+        - listitem [level=1]
+          - link "E-services portal"
+        - listitem [level=1]
+          - link "All services"
+    - text "The office is closed on public holidays."
   - region "Who to contact for what"
     - heading "Who to contact for what" [level=2]
     - list
@@ -56,25 +91,6 @@
     - link "Write to the town hall"
   - complementary "Visit us"
     - heading "Visit us" [level=2]
-    - text "Town hall opening hours"
-    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq. The office is closed on public holidays."
-    - DescriptionList
-      - term "Monday"
-      - definition
-        - text "9:00–17:00"
-      - term "Tuesday"
-      - definition
-        - text "Closed"
-      - term "Wednesday"
-      - definition
-        - text "9:00–13:00"
-      - term "Thursday"
-      - definition
-        - text "9:00–12:30"
-      - term "Friday"
-      - definition
-        - text "9:00–12:30 and 14:00–17:00"
-    - text "05 55 67 43 67"
     - heading "Other ways to reach us" [level=3]
     - list
       - listitem [level=1]

@@ -83,13 +83,26 @@ export const tasks: Task[] = [
   { title: 'Who to contact for what', text: 'Civil status, planning, elections and the cemetery.', page: 'mairie' },
 ];
 
-type NewsItem = {
+/** Every news item has its own article page; the first keeps the original id. */
+export type ArticlePage =
+  | 'news-article'
+  | 'news-article-2'
+  | 'news-article-3'
+  | 'news-article-4'
+  | 'news-article-5'
+  | 'news-article-6'
+  | 'news-article-7'
+  | 'news-article-8'
+  | 'news-article-9'
+  | 'news-article-10';
+
+export type NewsItem = {
   date: string;
   iso: string;
   tag: string;
   title: string;
   text: string;
-  page: 'news' | 'news-article' | 'council';
+  page: ArticlePage;
   photo?: PhotoId;
 };
 
@@ -110,7 +123,7 @@ export const news: NewsItem[] = [
     tag: 'Community',
     title: 'Winter market moves indoors',
     text: 'From December the Saturday market runs in the village hall, 9:00 to 12:30.',
-    page: 'news',
+    page: 'news-article-2',
   },
   {
     date: '18 November 2026',
@@ -118,7 +131,7 @@ export const news: NewsItem[] = [
     tag: 'Council',
     title: 'Summary of the November council meeting',
     text: 'Snow clearing contract renewed, new bench at the lavoir, budget timetable agreed.',
-    page: 'council',
+    page: 'news-article-3',
   },
   {
     date: '7 November 2026',
@@ -126,7 +139,7 @@ export const news: NewsItem[] = [
     tag: 'Environment',
     title: 'Firewood permits for the communal woods',
     text: 'Residents can ask for one lot per household. Requests close on 15 January.',
-    page: 'news',
+    page: 'news-article-4',
     photo: 'moorland',
   },
   {
@@ -135,7 +148,7 @@ export const news: NewsItem[] = [
     tag: 'Winter',
     title: 'Winter plan: gritting the high lanes',
     text: 'Above 700 m the first frosts arrive early. Salt and grit are stacked at the three high hamlets, and the snow-clearing contractor is on call from mid-November.',
-    page: 'news',
+    page: 'news-article-5',
   },
   {
     date: '21 October 2026',
@@ -143,7 +156,7 @@ export const news: NewsItem[] = [
     tag: 'Planning',
     title: 'Have your say on the intercommunal plan',
     text: 'The communauté de communes is drawing up a plan for housing, shops and building land across the area. Permanences are held at the town hall on the first Wednesday of each month.',
-    page: 'news',
+    page: 'news-article-6',
   },
   {
     date: '12 October 2026',
@@ -151,7 +164,7 @@ export const news: NewsItem[] = [
     tag: 'Community',
     title: 'Autumn loto raises funds for school transport',
     text: 'The parents’ association filled the village hall for its annual loto. The takings go towards the school bus to Crocq.',
-    page: 'news',
+    page: 'news-article-7',
   },
   {
     date: '2 October 2026',
@@ -159,7 +172,7 @@ export const news: NewsItem[] = [
     tag: 'Works',
     title: 'Waymarkers renewed on the Chemin du Chanvre',
     text: 'The 8 km footpath has new painted markers and a repainted board at the foulon, the old hemp mill that gives the walk its name.',
-    page: 'news',
+    page: 'news-article-8',
   },
   {
     date: '24 September 2026',
@@ -167,7 +180,15 @@ export const news: NewsItem[] = [
     tag: 'Community',
     title: 'The new population figure is in',
     text: 'The commune counts 109 inhabitants this year, a handful fewer than last. The mayor writes about what a small number means for the school and the budget in the News section.',
-    page: 'council',
+    page: 'news-article-9',
+  },
+  {
+    date: '17 September 2026',
+    iso: '2026-09-17',
+    tag: 'Community',
+    title: 'The book cupboard opens on Saturday mornings',
+    text: 'The small shelf of the intercommunal médiathèque, at the back of the village hall, now opens every Saturday from 10:00 to 12:00.',
+    page: 'news-article-10',
   },
 ];
 
@@ -714,6 +735,177 @@ export const civil = {
 };
 
 // ---------------------------------------------------------------------------
+// Waste page extras. The collection-calendar details dialog: why the calendar
+// is the EPCI's, what happens on a public holiday and where changes are
+// announced. The dialog opens from the calendar section; the copy lives here.
+// ---------------------------------------------------------------------------
+
+export const wasteCalendarDialog = {
+  title: 'How the collection calendar works',
+  description: 'The calendar is the communauté de communes’; the town hall passes it on.',
+  /** Body paragraphs of the details dialog. */
+  paragraphs: [
+    'Household refuse and packaging are collected by the communauté de communes, which sets the rounds, the weeks and the hours. The table above is the commune’s share of that calendar: the same rounds cover Crocq and the neighbouring communes.',
+    'When a collection day falls on a public holiday, the round moves to the next working day, for that hamlet only. The change is announced on the board outside the town hall and in the winter and summer issues of the bulletin municipal.',
+    'Bins are put out the evening before, at the edge of the road, with the handles towards the house. A bin that is over-full or badly sorted is left behind; the collector leaves a note saying why.',
+  ],
+  close: 'Close',
+  open: 'How the calendar works',
+};
+
+// ---------------------------------------------------------------------------
+// News filter demonstration. The chips are a static demo: they select nothing
+// that changes the list (the listing is rendered as plain pages).
+// ---------------------------------------------------------------------------
+
+export const newsFilter = {
+  label: 'Filter the news',
+  options: [
+    { value: 'all', label: 'All' },
+    { value: 'announcements', label: 'Announcements' },
+    { value: 'events', label: 'Events' },
+  ] as { value: string; label: string }[],
+  note: 'Demonstration: the filter chips above are a preview. On a static page they do not change the list; a real site would filter the cards below.',
+};
+
+// ---------------------------------------------------------------------------
+// Civil registry extras: the order-a-copy demonstration form (radio group for
+// the act, date input for the date of the event) and the steps of an order in
+// the Stepper. It is labelled as a demonstration; it sends nothing.
+// ---------------------------------------------------------------------------
+
+export const civilOrder = {
+  intro:
+    'The secretariat prepares copies of the acts it holds. The form below shows how a request would look online; like every form on this site, it sends nothing — the request itself stays at the counter.',
+  fieldset: 'Request a copy (demonstration)',
+  actLabel: 'Which act do you need?',
+  acts: [
+    { value: 'birth', label: 'Full copy of a birth act' },
+    { value: 'marriage', label: 'Full copy of a marriage act' },
+    { value: 'death', label: 'Copy of a death act' },
+  ] as { value: string; label: string }[],
+  dateLabel: 'Date of the event',
+  dateDescription: 'The date as it is written on the act — check the family record book.',
+  note: 'Copies are free. Bring a proof of identity to the counter, or send one with the request by post.',
+  stepsLabel: 'How a copy order runs',
+  steps: [
+    { state: 'current', label: 'Choose the act', description: 'and the date of the event' },
+    { state: 'upcoming', label: 'Send a proof of identity', description: 'or bring it to the counter' },
+    { state: 'upcoming', label: 'Receive the copy', description: 'at the counter, or by post' },
+  ] as { state: string; label: string; description: string }[],
+};
+
+// ---------------------------------------------------------------------------
+// E-services portal extras: the supporting-documents upload demonstration and
+// the loading-states block (skeletons for the applications list, one spinner).
+// ---------------------------------------------------------------------------
+
+export const portalExtras = {
+  upload: {
+    title: 'Attach a supporting document (demonstration)',
+    intro:
+      'Some services ask for a proof — a plan for a permit application, a photo for a reported problem. The picker below shows how that looks; chosen files stay on the page, nothing is sent.',
+    label: 'Supporting documents',
+    description: 'A photo or a scan, JPG, PNG or PDF, up to 5 MB per file.',
+    accept: '.pdf,.jpg,.jpeg,.png',
+  },
+  loading: {
+    title: 'What loading looks like (demonstration)',
+    intro:
+      'While the portal fetches the list of your applications it shows placeholders of the same shape, so the page does not jump when the real cards arrive.',
+    spinnerLabel: 'Loading your applications',
+    cardTitle: 'Permit application',
+    note: 'Demonstration: the placeholders below are static. The spinner is announced politely by screen readers; the skeleton blocks are decorative.',
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Contact page FAQ. One Collapsible per entry; the questions are the ones the
+// secretariat answers most often. The values are stable keys, not visible copy.
+// ---------------------------------------------------------------------------
+
+export const contactFaq: { value: string; question: string; answer: string }[] = [
+  {
+    value: 'appointment',
+    question: 'Do I need an appointment at the counter?',
+    answer:
+      'No. Come during opening hours; for a marriage dossier or a PACS, an appointment lets the secretariat reserve the time the dossier needs.',
+  },
+  {
+    value: 'hours',
+    question: 'Can I report a problem outside opening hours?',
+    answer:
+      'Yes — the form on this page is read the next working day. For a danger on a road, call 15 or the gendarmerie at Crocq; the town hall is not an emergency service.',
+  },
+  {
+    value: 'reply',
+    question: 'Who answers, and how fast?',
+    answer:
+      'The town hall secretariat answers every message within five working days. If your message is for the communauté de communes or another body, we pass it on and tell you where it went.',
+  },
+  {
+    value: 'copies',
+    question: 'What can I do at the counter?',
+    answer:
+      'Civil status copies, the electoral roll, cemetery concessions, firewood requests and the village hall booking. Planning files start here and are handled with the communauté de communes.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Accessibility page extras: two preference switches as a demonstration of what
+// a preferences panel looks like. They are labelled as a demonstration; a real
+// site would apply the setting at once.
+// ---------------------------------------------------------------------------
+
+export const accessibilityPreferences = {
+  title: 'Try the preference controls (demonstration)',
+  intro:
+    'A real municipal site offers reading preferences that apply at once. The two switches below are a demonstration of those controls; on this fictional site they change nothing.',
+  items: [
+    {
+      label: 'Larger text',
+      description: 'A real site would enlarge the text immediately and remember the choice on the device.',
+    },
+    {
+      label: 'Subtitles on videos',
+      description: 'The commune’s few videos — council replays, the guided walk — would show subtitles.',
+    },
+  ] as { label: string; description: string }[],
+};
+
+// ---------------------------------------------------------------------------
+// Mairie page practical-information sidebar. The address and phone come from
+// CONTACT, the hours from hours, at render time — never duplicated here. Every
+// link is a real page of this site.
+// ---------------------------------------------------------------------------
+
+export const mairiePractical = {
+  sidebarLabel: 'Town hall practical information',
+  headerTitle: 'Town hall of Saint-Oradoux',
+  triggerLabel: 'Practical information menu',
+  groups: [
+    {
+      title: 'Practical information',
+      items: [
+        { label: 'Town hall and contacts', page: 'mairie' as const },
+        { label: 'Civil registry (état civil)', page: 'civil' as const },
+        { label: 'Waste and recycling', page: 'waste' as const },
+        { label: 'Official notices and documents', page: 'documents' as const },
+        { label: 'Accessibility statement', page: 'accessibility' as const },
+      ],
+    },
+    {
+      title: 'Online',
+      items: [
+        { label: 'E-services portal', page: 'portal' as const },
+        { label: 'All services', page: 'services' as const },
+      ],
+    },
+  ],
+  footerNote: 'The office is closed on public holidays.',
+};
+
+// ---------------------------------------------------------------------------
 // Home weather alert. A seasonal demonstration banner: the vigilance bulletin
 // itself is invented (a real site would republish Météo-France), dated inside
 // the December 2026 window and marked as a demonstration. The alert component
@@ -724,6 +916,9 @@ export const weatherAlert = {
   title: 'Verglas warning above 700 m — morning of Thursday 17 December 2026 (demonstration)',
   text:
     'This banner is a demonstration of what a weather alert on this page would look like; the bulletin itself is invented. Ice (verglas) is expected from dawn on the lanes above 700 m — the Crocq road, the three high hamlets and every shaded bend. The gritter goes out at 5:00, but expect ice if you drive before 9:00. School transport may run late; updates would be posted here and on the board outside the town hall.',
+  /** The slim strip on the home page: one short line and the way to the details (the services page carries the full notice). */
+  barLabel: 'Verglas warning above 700 m — Thursday 17 December 2026 (demonstration)',
+  barLink: 'Read the details',
 };
 
 // ---------------------------------------------------------------------------
@@ -957,6 +1152,248 @@ export const articleBody = {
 };
 
 // ---------------------------------------------------------------------------
+// Article copy for the other nine news items. The lead, tag and date come from
+// the matching news item above; the body below is each article's own copy,
+// grouped by section, with its optional photo (from the imagery ledger, L3) or
+// the news-placeholder spot (L2), and its related pages — every one a real
+// page of this site, never a dead end.
+// ---------------------------------------------------------------------------
+
+/** A real page the article may point at. */
+export type RelatedPage =
+  | 'council'
+  | 'documents'
+  | 'services'
+  | 'contact'
+  | 'waste'
+  | 'heritage'
+  | 'associations'
+  | 'mairie'
+  | 'portal'
+  | 'accessibility';
+
+type ArticleSection = { title: string; paragraphs: string[] };
+
+type ArticleCopy = {
+  /** A picture from the imagery ledger when the subject has one; otherwise the news-placeholder spot (L2). */
+  photo?: { id: PhotoId; caption: string };
+  sections: ArticleSection[];
+  list?: { title: string; items: string[] };
+  related: { label: string; page: RelatedPage }[];
+};
+
+export const articleCopy: Record<
+  Exclude<ArticlePage, 'news-article'>,
+  ArticleCopy
+> = {
+  'news-article-2': {
+    sections: [
+      {
+        title: 'From the hall this winter',
+        paragraphs: [
+          'The Saturday market moves into the village hall from December, 9:00 to 12:30. The usual stallholders keep their places: bread, cheese, vegetables, and the wool stall that appears when the weather allows it.',
+          'The hall is warm and dry, and there is room to stop and talk — which, the comité des fêtes admits, is half of what a village market is for.',
+        ],
+      },
+      {
+        title: 'What does not change',
+        paragraphs: [
+          'Prices, producers and the day do not change: it is still Saturday morning. The outdoor market returns in spring, once the square has dried out.',
+          'If you sell at the market and have not confirmed a place for the winter, contact the comité des fêtes through the town hall.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the comité des fêtes and the other associations', page: 'associations' },
+      { label: 'booking the village hall', page: 'contact' },
+    ],
+  },
+  'news-article-3': {
+    sections: [
+      {
+        title: 'The meeting of 18 November',
+        paragraphs: [
+          'The council met on Wednesday 18 November with all eleven members present. The public session lasted about an hour and a half; the minutes will be posted on the board outside the town hall within eight days and published on the documents page.',
+        ],
+      },
+    ],
+    list: {
+      title: 'What was decided',
+      items: [
+        'The snow-clearing contract was renewed with the same contractor for the next three winters, at an unchanged rate.',
+        'A new bench will be set by the lavoir, replacing the one that rotted through; it is on the spring works list.',
+        'The budget timetable was agreed: the draft is debated in December, and the vote takes place at the meeting of 24 March 2027.',
+      ],
+    },
+    related: [
+      { label: 'the council, its members and the next meetings', page: 'council' },
+      { label: 'official notices and documents', page: 'documents' },
+    ],
+  },
+  'news-article-4': {
+    photo: {
+      id: 'moorland',
+      caption: 'The communal woods sit on the plateau, at the edge of the Parc naturel régional de Millevaches.',
+    },
+    sections: [
+      {
+        title: 'One lot per household',
+        paragraphs: [
+          'Residents may ask for one lot of firewood per household from the communal woods, cut this autumn and stacked at the forest track. The wood is a mix of oak and beech, sold by the stere at the rate the council sets each year.',
+          'Requests are taken at the town hall counter until 15 January. Bring a proof of address; the lots are attributed in order of request, and the remaining wood is kept for the following winter.',
+        ],
+      },
+      {
+        title: 'Collecting your lot',
+        paragraphs: [
+          'You collect the wood yourself, or arrange with a neighbour who has a trailer. The track is gated; the town hall gives the key against a deposit when your lot is attributed.',
+          'The rules are the same as every year: no cutting outside the marked plots, and no fire on the site. The woods plan is revisited at the council meeting of 27 January 2027.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the woods and the environment of the commune', page: 'heritage' },
+      { label: 'opening hours and how to reach us', page: 'mairie' },
+    ],
+  },
+  'news-article-5': {
+    sections: [
+      {
+        title: 'The three high hamlets',
+        paragraphs: [
+          'Above 700 m the first frosts arrive early, so the winter plan starts before the calendar says winter. Salt and grit are stacked at the three high hamlets, and the boxes along the lanes are filled from mid-November.',
+          'The snow-clearing contractor is on call from mid-November to the end of March. Clearing starts with the bus route and the Crocq road, then the hamlet loops, then the farm tracks.',
+        ],
+      },
+      {
+        title: 'If the weather turns',
+        paragraphs: [
+          'In an icy spell the gritter goes out before dawn, but shaded bends can stay slick until mid-morning. Drive slowly on the high lanes, and let the school transport run late rather than take the car.',
+          'To report an icy spot or a blocked lane, use the town hall’s contact details — the roads crew is told the same day.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'reporting a problem on a road', page: 'contact' },
+      { label: 'all services, online and at the counter', page: 'services' },
+    ],
+  },
+  'news-article-6': {
+    sections: [
+      {
+        title: 'What the plan decides',
+        paragraphs: [
+          'The communauté de communes is drawing up a plan local de l’urbanisme intercommunal (PLUI) for its communes: where housing may be built, where shops and workshops are welcome, and what stays agricultural or woodland.',
+          'For a commune like ours, the plan matters more than anything else the intercommunality does. It decides whether a plot can be built on, whether a barn may become a house, and where the next ten years of building go.',
+        ],
+      },
+      {
+        title: 'Have your say',
+        paragraphs: [
+          'A permanence is held at the town hall on the first Wednesday of each month, 9:00 to 12:00, where the plan’s team presents the maps and takes observations. You can also write to the town hall; every remark is recorded.',
+          'The plan is expected to go to public inquiry next year. Nothing is decided until then — but the maps are drawn now, which is the moment to speak.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'planning services at the town hall', page: 'services' },
+      { label: 'who to contact about planning', page: 'mairie' },
+    ],
+  },
+  'news-article-7': {
+    sections: [
+      {
+        title: 'A full hall',
+        paragraphs: [
+          'The parents’ association filled the village hall for its annual loto on Saturday 12 October. About a hundred and forty people played through twenty rounds, with the tombola drawn at midnight.',
+          'The association thanks the stallholders who gave prizes and the volunteers who ran the bar and the raffle table.',
+        ],
+      },
+      {
+        title: 'Where the money goes',
+        paragraphs: [
+          'The takings go towards the school bus to Crocq: the association tops up the cost of the transport that takes the commune’s children to school each day.',
+          'The next loto is the one of the associations, on Saturday 6 February 2027, in aid of the same fund.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the parents d’élèves and the other associations', page: 'associations' },
+      { label: 'school and canteen services', page: 'services' },
+    ],
+  },
+  'news-article-8': {
+    photo: {
+      id: 'dry-stone-wall',
+      caption: 'The drailles edge the lanes; the waymarkers follow them for eight kilometres.',
+    },
+    sections: [
+      {
+        title: 'Eight kilometres repainted',
+        paragraphs: [
+          'The waymarkers of the Chemin du Chanvre have been repainted, and the information board at the foulon — the old hemp mill that gives the walk its name — has been redone. The work was done with the Randonneurs du Chemin du Chanvre over two mornings in October.',
+          'The markers follow the drailles, the dry-stone walls that fold the grazing, and cross two stiles that were checked and re-nailed at the same time.',
+        ],
+      },
+      {
+        title: 'Walk it yourself',
+        paragraphs: [
+          'The path makes a loop of about 8 km, or two and a half hours at an easy pace, from the town hall car park. In wet weather the hollow way past the foulon holds water; boots are a good idea.',
+          'A guided walk is on the What’s on list each spring. If you find a fallen marker or a broken stile, tell the town hall and the Randonneurs will pick it up on their next round.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the footpath, the church and the dry-stone landscape', page: 'heritage' },
+      { label: 'the Randonneurs and the other associations', page: 'associations' },
+    ],
+  },
+  'news-article-9': {
+    sections: [
+      {
+        title: 'A hundred and nine',
+        paragraphs: [
+          'The commune counts 109 inhabitants this year, a handful fewer than last, according to the INSEE figure the mayor has just received. The count moves a few souls up or down almost every year; a birth here, a move to Aubusson there.',
+        ],
+      },
+      {
+        title: 'What a small number means',
+        paragraphs: [
+          'The mayor writes: “At our size, every figure is a neighbour. The school bus runs for four children this year; the budget is built the same way, line by line, around the people who are actually here.”',
+          'The population figure sets the commune’s share of several intercommunal and departmental contributions, which is why the council follows it each autumn as closely as the weather.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the council and the commune in figures', page: 'council' },
+      { label: 'all the town hall’s services', page: 'services' },
+    ],
+  },
+  'news-article-10': {
+    sections: [
+      {
+        title: 'Saturday mornings',
+        paragraphs: [
+          'The book cupboard at the back of the village hall — the small shelf of the intercommunal médiathèque — now opens every Saturday from 10:00 to 12:00, kept by the volunteer who stuffs it with the returns each week.',
+          'You can borrow two books for three weeks, with or without a card from the médiathèque at Crocq; the volunteer keeps a simple register.',
+        ],
+      },
+      {
+        title: 'How it works',
+        paragraphs: [
+          'The shelf is restocked from the médiathèque’s rotation every few weeks, so what is there changes: novels, documentaries, and a growing corner for children on Wednesday afternoons when the bus comes back from school.',
+          'To suggest a title, or to lend a hand on a Saturday, write to the town hall — the volunteers pass every request on to the médiathèque.',
+        ],
+      },
+    ],
+    related: [
+      { label: 'the Bibliothèque volunteers and the other associations', page: 'associations' },
+      { label: 'contacting the town hall', page: 'contact' },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Council FAQ. One entry per Accordion item; the values are stable keys, not
 // visible copy.
 // ---------------------------------------------------------------------------
@@ -1065,6 +1502,11 @@ export const confirmation = {
   urgentLink: 'opening hours',
   urgentAfter: 'and give your reference number.',
   backHome: 'Back to the home page',
+  /** The confirmation preview on the contact form: the trigger button opens the
+   *  dialog that shows the same reference the confirmation page carries. */
+  dialogTrigger: 'Preview the confirmation',
+  dialogDescription: 'What the page after this form would show.',
+  dialogClose: 'Close',
 };
 
 export const errorPages = {

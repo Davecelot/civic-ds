@@ -1,0 +1,70 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "The new population figure is in" [disabled]
+  - text "Community"
+  - time
+    - text "24 September 2026"
+  - heading "The new population figure is in" [level=1]
+  - paragraph
+    - text "The commune counts 109 inhabitants this year, a handful fewer than last. The mayor writes about what a small number means for the school and the budget in the News section."
+  - article
+    - heading "A hundred and nine" [level=2]
+    - paragraph
+      - text "The commune counts 109 inhabitants this year, a handful fewer than last, according to the INSEE figure the mayor has just received. The count moves a few souls up or down almost every year; a birth here, a move to Aubusson there."
+    - heading "What a small number means" [level=2]
+    - paragraph
+      - text "The mayor writes: “At our size, every figure is a neighbour. The school bus runs for four children this year; the budget is built the same way, line by line, around the people who are actually here.”"
+    - paragraph
+      - text "The population figure sets the commune’s share of several intercommunal and departmental contributions, which is why the council follows it each autumn as closely as the weather."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "the council and the commune in figures"
+        - listitem [level=1]
+          - link "all the town hall’s services"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."

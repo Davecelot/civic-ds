@@ -1,0 +1,72 @@
+- banner
+  - paragraph
+    - text "Fictional demonstration built with Civic DS. This is not an official website of Saint-Oradoux-près-Crocq or of any public body."
+  - link "Saint-Oradoux Fictional commune, Creuse"
+  - navigation "Main"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News" [current=page]
+      - listitem [level=1]
+        - link "Council"
+      - listitem [level=1]
+        - link "Portal"
+      - listitem [level=1]
+        - link "Contact"
+- main
+  - navigation "Breadcrumb"
+    - list
+      - listitem [level=1]
+        - link "Home"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Have your say on the intercommunal plan" [disabled]
+  - text "Planning"
+  - time
+    - text "21 October 2026"
+  - heading "Have your say on the intercommunal plan" [level=1]
+  - paragraph
+    - text "The communauté de communes is drawing up a plan for housing, shops and building land across the area. Permanences are held at the town hall on the first Wednesday of each month."
+  - article
+    - heading "What the plan decides" [level=2]
+    - paragraph
+      - text "The communauté de communes is drawing up a plan local de l’urbanisme intercommunal (PLUI) for its communes: where housing may be built, where shops and workshops are welcome, and what stays agricultural or woodland."
+    - paragraph
+      - text "For a commune like ours, the plan matters more than anything else the intercommunality does. It decides whether a plot can be built on, whether a barn may become a house, and where the next ten years of building go."
+    - heading "Have your say" [level=2]
+    - paragraph
+      - text "A permanence is held at the town hall on the first Wednesday of each month, 9:00 to 12:00, where the plan’s team presents the maps and takes observations. You can also write to the town hall; every remark is recorded."
+    - paragraph
+      - text "The plan is expected to go to public inquiry next year. Nothing is decided until then — but the maps are drawn now, which is the moment to speak."
+    - region "Related information"
+      - heading "Related information" [level=2]
+      - list
+        - listitem [level=1]
+          - link "planning services at the town hall"
+        - listitem [level=1]
+          - link "who to contact about planning"
+- contentinfo
+  - text "Saint-Oradoux"
+  - paragraph
+    - text "Town hall (fictional)"
+    - text "2 Le Bourg, 23260 Saint-Oradoux-près-Crocq"
+    - text "Phone 05 55 67 43 67"
+    - text "mairie@saint-oradoux-pres-crocq.example"
+  - navigation "Footer"
+    - list
+      - listitem [level=1]
+        - link "Services"
+      - listitem [level=1]
+        - link "News"
+      - listitem [level=1]
+        - link "Council and meetings"
+      - listitem [level=1]
+        - link "Contact"
+      - listitem [level=1]
+        - link "Accessibility statement"
+  - paragraph
+    - text "About this site"
+  - paragraph
+    - text "A demonstration built with Civic DS. Every name, event, date and figure on this site is invented."
