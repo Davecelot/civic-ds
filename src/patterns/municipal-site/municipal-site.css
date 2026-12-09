@@ -148,10 +148,23 @@ civic-alert[layout='banner'] a:focus-visible,
   pointer-events: none;
 }
 
-/* Weather alert banner: the civic-alert banner supplies the surface and layout (solid destructive pair,
-   radius none); the pattern sizes the pictogram — the component's icon column is a 16px svg — and keeps
-   the action link's arrow aligned with the text. */
-.ms-alert-banner civic-illustration {
+/* Weather alert banner: the full-bleed band carries the destructive surface; the alert bleeds out of
+   the shared .ms-wrap by its own padding so its content lands on the wrap edges while the banner keeps
+   its own solid surface and layout (radius none). The pattern sizes the pictogram — the component's
+   icon column is a 16px svg — and keeps the action link's arrow aligned with the text. */
+.ms-alert-band {
+  background: var(--civic-color-destructive);
+}
+
+.ms-alert-band .ms-alert-banner {
+  /* The banner's horizontal padding is the loose stack step; bleed by the difference to the 24px
+     surface inset so its content lands on the .ms-wrap edges. The alignment test guards this pair. */
+  --_ms-alert-inset: calc(var(--civic-space-inset-surface) - var(--civic-space-stack-loose));
+  inline-size: calc(100% + 2 * var(--_ms-alert-inset));
+  margin-inline: calc(-1 * var(--_ms-alert-inset));
+}
+
+.ms-alert-band civic-illustration {
   inline-size: var(--civic-size-illustration-pictogram-small);
   block-size: var(--civic-size-illustration-pictogram-small);
 }

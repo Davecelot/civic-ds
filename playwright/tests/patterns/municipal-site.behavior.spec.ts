@@ -140,6 +140,21 @@ test.describe('Municipal site pattern', () => {
     await expect(banner.locator('a civic-illustration')).toHaveCount(0);
     await expect(banner.locator('civic-alert-action a')).toContainText('Read the details');
     await expect(banner.locator('civic-alert-action a')).toHaveAttribute('href', '#services');
+    // The banner content aligns with the shared .ms-wrap edges while the band stays full-bleed.
+    const viewport = await page.evaluate(() => document.documentElement.clientWidth);
+    expect(await page.locator('.ms-alert-band').evaluate((el) => el.getBoundingClientRect().width)).toBe(viewport);
+    const wrapEdges = await page.locator('.ms-header .ms-wrap').evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const padding = getComputedStyle(el);
+      return {
+        left: rect.left + parseFloat(padding.paddingLeft),
+        right: rect.right - parseFloat(padding.paddingRight),
+      };
+    });
+    const iconEdge = await banner.locator('civic-illustration[slot="icon"]').boundingBox();
+    const actionEdge = await banner.locator('civic-alert-action a').boundingBox();
+    expect(iconEdge!.x).toBeGreaterThanOrEqual(wrapEdges.left - 2);
+    expect(actionEdge!.x + actionEdge!.width).toBeLessThanOrEqual(wrapEdges.right + 2);
     // At 320px the banner wraps (the action may drop below) without forcing horizontal overflow.
     await page.setViewportSize({ width: 320, height: 700 });
     const overflow = await banner.evaluate((el) => el.scrollWidth - el.clientWidth);

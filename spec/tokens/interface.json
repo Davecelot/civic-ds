@@ -246,6 +246,7 @@
         "contract:switch",
         "contract:textarea",
         "contrast",
+        "patterns",
         "specs",
         "stories"
       ]

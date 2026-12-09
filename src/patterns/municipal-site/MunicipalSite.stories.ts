@@ -350,16 +350,18 @@ const hoursCard = (title = 'Town hall opening hours') => `
 
 /** The weather alert as the full-width danger banner, attached to the top of the hero band: pictogram
  *  (L1, outside the link), one short line read as title then description, and the way to the details.
- *  The component supplies the role (danger → alert), and like the demonstration notice it is never
- *  dismissible. */
+ *  The band supplies the full-bleed surface and the shared wrap alignment; the component supplies the
+ *  role (danger → alert), and like the demonstration notice it is never dismissible. */
 const alertBar = (c: Ctx) => `
+<div class="ms-alert-band"><div class="ms-wrap">
 <civic-alert class="ms-alert-banner" feedback="danger" layout="banner">
   <!-- No weather pictogram exists yet; pictogram/news is the deliberate temporary stand-in. -->
   <civic-illustration asset="pictogram/news" size="small" slot="icon" aria-hidden="true"></civic-illustration>
   <civic-alert-title>${weatherAlert.barTitle}</civic-alert-title>
   <civic-alert-description>${weatherAlert.barDetail}</civic-alert-description>
   <civic-alert-action><a href="${href(c, 'services')}">${weatherAlert.barLink}${arrowIcon}</a></civic-alert-action>
-</civic-alert>`;
+</civic-alert>
+</div></div>`;
 
 /** Link the landscape paragraph's street reference only when it is present; return the paragraph
  *  unchanged rather than silently rendering an empty paragraph. */
