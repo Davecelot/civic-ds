@@ -33,4 +33,4 @@ Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `/storybook/`, the 
 
 ## Status
 
-Unstable-source-snapshot documentation (`0.4.0-unstable.0`, the first public source release) for the coded outputs (library, Storybook, and this site). Content describes what exists today; APIs, tokens and components may change before 1.0, and npm publication is deferred. Figma realization is deferred (SB-0129).
+Beta documentation for the first public npm package (`0.4.0`, `@usesketchbook/civic-ds`) and the coded outputs (library, Storybook, and this site). Content describes what exists today; APIs, tokens and components may change before 1.0. Figma realization is deferred (SB-0129).

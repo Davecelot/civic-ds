@@ -18,6 +18,7 @@ import { showcasePages, showcaseCss } from './src/pages/showcase.mjs';
 import { componentsPage, patternsPage, patternPages } from './src/pages/generated.mjs';
 import { servicePatterns, servicePatternsCss } from './src/pages/service-patterns.mjs';
 import { motionPage, illustrationPage, imageryPage, notFoundPage, expressionCss } from './src/pages/expression.mjs';
+import changelogPage from './src/pages/changelog.mjs';
 import { loadPatterns } from './src/data.mjs';
 import {
   gettingStarted,
@@ -59,6 +60,7 @@ const pages = [
   ['localization', localization],
   ['theming', theming],
   ['releases', releases],
+  ['changelog', changelogPage],
   ['governance', governance],
 ];
 

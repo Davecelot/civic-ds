@@ -2,6 +2,26 @@
 
 All notable changes to Civic DS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] — 2026-12-09
+
+The first public npm package of Civic DS: `@usesketchbook/civic-ds@0.4.0`, published through the existing `@usesketchbook` scope with `latest` as the default installation channel. The release is **beta / pre-1.0**: component APIs, tokens and components may still change, and component registry statuses are unchanged. This supersedes the npm-publication deferral in SB-0141; Figma realization remains deferred (SB-0129).
+
+### Added
+
+- `@usesketchbook/civic-ds` as a separate public npm package with scoped naming, MIT code licensing, repository/homepage/bugs metadata, public access configuration and a `prepack` library build.
+- Packaged library exports for the main ESM entry, per-component entries, tokens and fonts CSS, the no-bundler browser bundle and TypeScript declarations.
+- A clean-consumer installation path: `npm install @usesketchbook/civic-ds`.
+
+### Changed
+
+- Current documentation now describes the release as **beta / pre-1.0** rather than an unstable source snapshot and uses scoped npm imports instead of source-only adoption instructions.
+- The public package boundary now excludes the unresolved local harness export and nonexistent generated-types entry.
+
+### Notes
+
+- Component registry statuses remain unchanged; do not read `latest` or `0.4.0` as a stable-API guarantee.
+- The hosted documentation and Storybook deployment remains part of the coded-outputs scope.
+
 ## [0.4.0-unstable.0] — 2026-12-09
 
 The **first public source snapshot** of Civic DS. The coded library, Storybook and this documentation are the public outputs; documentation and Storybook are hosted together (Storybook under `/storybook/`). **No npm publication yet:** the package is not on npm, and adopters use the library from source. The snapshot is unstable — component APIs, tokens and components may change before 1.0 — and the known limitations below (deferred Figma realization, `code-only` registry statuses, demo fonts loaded from Google Fonts) are preserved as-is.

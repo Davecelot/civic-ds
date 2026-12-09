@@ -80,13 +80,13 @@ export const gettingStarted = page(
   `
 ${head('Getting started', 'Getting started', 'Install the tokens, use a component, and see it live.')}
 
-<p class="notice"><strong>Unstable source snapshot (<code>${docsVersion}</code>).</strong> Civic DS is not published to npm yet. Use it from the source repository: the snippets below show the import paths the package will use once publication is available. APIs and token names may change before 1.0.</p>
+<p class="notice"><strong>Beta / pre-1.0 (<code>${docsVersion}</code>).</strong> Install the library from npm as <code>@usesketchbook/civic-ds</code>; clone the repository to develop or rebuild the system. APIs and token names may change before 1.0.</p>
 <p>Civic DS is a library of Lit-based web components plus a semantic CSS token layer. You can use the components directly in any framework or plain HTML.</p>
 <h2>Use the tokens</h2>
-<pre><code>import 'civic-ds/tokens.css';
-import 'civic-ds/fonts.css';</code></pre>
+<pre><code>import '@usesketchbook/civic-ds/tokens.css';
+import '@usesketchbook/civic-ds/fonts.css';</code></pre>
 <h2>Use a component</h2>
-<pre><code>import 'civic-ds/components/button';
+<pre><code>import '@usesketchbook/civic-ds/components/button';
 
 &lt;civic-button&gt;Continue&lt;/civic-button&gt;</code></pre>
 <h2>See it live</h2>
@@ -103,7 +103,7 @@ ${head('Foundations', 'Foundations', 'Colour, type, spacing, density, radius and
 
 <p class="notice"><strong>Generated from the live sources of truth:</strong> <code>brand.config.json</code>, <code>spec/tokens</code>, and the Foundations stories in the <a href="${storybookBase}">Storybook</a>. Nothing on the site is a published stable API until the release gate passes.</p>
 
-<p>Civic DS foundations are expressed as <strong>design tokens</strong>: small named values (a color, a size, a font stack) defined in <code>spec/tokens</code>, compiled into CSS custom properties prefixed <code>--civic-</code>, and shipped as <code>civic-ds/tokens.css</code>. Components reference tokens — never raw values — so changing a token changes the components that use it, with no fork of component code.</p>
+<p>Civic DS foundations are expressed as <strong>design tokens</strong>: small named values (a color, a size, a font stack) defined in <code>spec/tokens</code>, compiled into CSS custom properties prefixed <code>--civic-</code>, and shipped as <code>@usesketchbook/civic-ds/tokens.css</code>. Components reference tokens — never raw values — so changing a token changes the components that use it, with no fork of component code.</p>
 
 ${gallery}
 
@@ -163,7 +163,7 @@ ${gallery}
   <li>For hand-picked values that must survive regeneration, record them in <code>spec/tokens/overrides.json</code>. The generator preserves them.</li>
   <li>Multiple brands can live side by side: each <code>brands/&lt;name&gt;.brand.json</code> is compiled into <code>brands.css</code> scoped under <code>[data-brand="&lt;name&gt;"]</code>, so one deployment can serve several jurisdictions.</li>
 </ol>
-<p>See the <a href="/theming/">Theming</a> page for the adopter workflow, and <a href="/getting-started/">Getting started</a> for how to consume <code>civic-ds/tokens.css</code> and <code>civic-ds/fonts.css</code>.</p>
+<p>See the <a href="/theming/">Theming</a> page for the adopter workflow, and <a href="/getting-started/">Getting started</a> for how to consume <code>@usesketchbook/civic-ds/tokens.css</code> and <code>@usesketchbook/civic-ds/fonts.css</code>.</p>
 
 <h2>Read the sources</h2>
 <ul>
@@ -333,7 +333,7 @@ export const theming = page(
   `
 ${head('Guidance', 'Theming', 'How jurisdictions theme Civic DS through tokens, fonts, and icons.')}
 
-<p class="notice">Pre-release. Theming architecture is implemented through the token layer, but adopter packaging is not published yet.</p>
+<p class="notice">Beta / pre-1.0. Theming architecture is implemented through the token layer; adopters own their token and brand configuration rather than installing a bundled theme.</p>
 <p>A jurisdiction adopts Civic DS <strong>by changing tokens, fonts, icons and content, not by forking components</strong>.</p>
 <ul>
   <li><strong>Tokens:</strong> override the semantic token layer (color, radius, density, typography) in your own brand config.</li>
@@ -352,11 +352,11 @@ export const releases = page(
   `
 ${head('Project', 'Releases', 'Release status, versioning, and changelog.')}
 
-<p class="notice"><strong>Pre-release.</strong> The current milestone is the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
-<p>The repository is versioned at <code>${docsVersion}</code>: the first public <strong>source snapshot</strong>. It is unstable — APIs, tokens and components may change before 1.0 — and publication to npm is deferred; adopters use the library from source, not from an npm install. The public repository lives at <a href="${repoUrl}">github.com/Davecelot/civic-ds</a>, documentation and Storybook are hosted together (<a href="/storybook/"${NEW_TAB_ATTRS}>/storybook/${NEW_TAB}</a>), and the changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
+<p class="notice"><strong>Beta / pre-1.0.</strong> The current release is the npm package, the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
+<p>The package is published as <code>@usesketchbook/civic-ds@${docsVersion}</code>: a public, beta-phase pre-1.0 release through the existing Sketchbook scope. APIs, tokens and components may change before 1.0; adopters install from npm, while development continues from the repository. The public repository lives at <a href="${repoUrl}">github.com/Davecelot/civic-ds</a>, documentation and Storybook are hosted together (<a href="/storybook/"${NEW_TAB_ATTRS}>/storybook/${NEW_TAB}</a>), and the changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
 <ul>
-  <li><strong>Today:</strong> 43 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Municipal site and Report a problem patterns, the Error Summary, Date Input and File Upload form primitives, the Saint-Oradoux brand expression layer, Storybook, and this site.</li>
-  <li><strong>Before public release:</strong> complete output verification, independent accessibility and parity review for the beta components, CI, and release packaging.</li>
+  <li><strong>Today:</strong> 44 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Municipal site and Report a problem patterns, the Error Summary, Date Input and File Upload form primitives, the Saint-Oradoux brand expression layer, Storybook, this site, and the first public npm package.</li>
+  <li><strong>Before 1.0:</strong> release-level verification and review, component promotion through the Sketchbook stable gate, and any additional civic patterns the roadmap requires.</li>
 </ul>
 <p>Components are marked <code>code-only</code> unless they are ready for release-level review. Nothing should yet be treated as a published stable API.</p>
 `,
@@ -373,7 +373,7 @@ ${head('Project', 'Governance', 'How Civic DS is governed and how to contribute.
 <p>Civic DS is open source and jurisdiction-neutral. Contributions follow the repository's <code>CONTRIBUTING.md</code>; security reports follow <code>SECURITY.md</code>.</p>
 <ul>
   <li><strong>Decisions:</strong> component additions and API changes are recorded in <code>spec/decisions</code> with their rationale.</li>
-  <li><strong>Lifecycle:</strong> registry statuses are <code>code-only</code> or <code>beta</code> until release evidence supports a stronger status.</li>
+  <li><strong>Lifecycle:</strong> registry statuses are <code>code-only</code>, <code>draft</code> or <code>beta</code> until release evidence supports a stronger status.</li>
   <li><strong>Checks:</strong> registry statuses are validated against automated gates before merge.</li>
   <li><strong>Evidence:</strong> product evidence stays portable; process evidence is recorded separately.</li>
   <li><strong>License:</strong> the license and third-party notices are in <code>LICENSE</code> and <code>THIRD_PARTY_NOTICES.md</code>.</li>

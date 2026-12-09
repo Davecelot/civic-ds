@@ -46,7 +46,8 @@ evidence/assets/screenshots/          Reference captures
 
 ## Project decisions recorded so far
 
-- Working npm package name: `@civic-ds/core`.
+- Working npm package name: `@civic-ds/core` (historical candidate; superseded by SB-0142).
+- Public npm beta package: `@usesketchbook/civic-ds@0.4.0` under the existing Sketchbook scope (SB-0142).
 - Demonstration brand inspired by Saint-Oradoux-près-Crocq, Creuse, France; explicitly unofficial.
 - First public milestone must include components, templates, and one complete service journey.
 - Code licensed MIT; original documentation and Figma assets CC BY 4.0.

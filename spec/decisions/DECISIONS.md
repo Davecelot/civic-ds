@@ -4,7 +4,7 @@ Design-system decisions for this project, newest first (harness format). Accepte
 
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
-- Process and outputs: SB-0141, SB-0130, SB-0129
+- Process and outputs: SB-0142, SB-0141, SB-0130, SB-0129
 - Components: SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
@@ -19,7 +19,12 @@ Design-system decisions for this project, newest first (harness format). Accepte
 
 ---
 
-### SB-0141 · 2026-12-09 · Publish the first public source release through one hosted deployment
+### SB-0142 · 2026-12-09 · Publish Civic DS as the first public npm beta under @usesketchbook
+**Status:** accepted
+**Context:** SB-0141 published the first public source snapshot (`0.4.0-unstable.0`) as a repository plus one hosted deployment and explicitly deferred npm publication. The owner has now approved publishing the library as a package in the existing Sketchbook ecosystem while keeping the `unstable` suffix out of the package identity: the release is a beta-phase pre-1.0 version, not a stable API guarantee.
+**Decision:** Publish `@usesketchbook/civic-ds@0.4.0` to the public npm registry with `access: public` and the `latest` dist-tag, using the maintainer's existing `davecelot` account and the existing `usesketchbook` scope. The package is separate from `@usesketchbook/cli` and `@usesketchbook/opencode-plugin`; consumers install only Civic DS and its runtime dependencies, while Sketchbook remains the development harness. Document the release as **Beta / pre-1.0** and retain the warning that component APIs and tokens may evolve before 1.0. Component registry statuses are unchanged. This supersedes SB-0141's npm-publication deferral and SB-0129's remaining npm-deferral wording; Figma realization, the coded-outputs scope, no-GitHub-Actions posture, and the lack of new support commitments remain unchanged.
+**Why:** A public package is the natural adoption path for a design-system showcase, and the existing `@usesketchbook` scope ties the showcase to its builder without making the harness a consumer dependency.
+**Watch out:** `latest` is npm's default install channel, not an API-stability promise. Do not promote registry components to `stable` as part of packaging. Do not merge Civic DS into the CLI package or create a separate Civic account/scope without a new decision. Release evidence must record the tarball audit, clean-consumer install, and what actually ran locally; if publication has to be withdrawn later, do so through a new decision rather than silently rewriting history.
 **Status:** accepted
 **Context:** SB-0129 deferred npm publication and public-repository announcement for the first coded-outputs milestone. The owner has now authorized repository publication and public hosting of the documentation and Storybook, while explicitly deferring npm publication and excluding GitHub Actions usage: quality checks and release verification are maintained locally, and Vercel performs hosting builds only.
 **Decision:** Publish this repository as a public GitHub repository and deploy one combined static output (`site-dist/`) through one Vercel project connected to that repository: the documentation site at `/` and Storybook at `/storybook/`, with PR previews from the same commit. Mark the source snapshot `0.4.0-unstable.0` with a GitHub pre-release. Keep the root package `"private": true`; no npm publication, dist-tag, tarball publication or registry adoption path is part of this milestone. This supersedes the public-repository deferral in SB-0129. SB-0129's npm and Figma deferrals remain unchanged, and support commitments are not introduced by this decision.

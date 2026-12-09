@@ -12,6 +12,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-06 | [`2026-12-06.md`](2026-12-06.md) | Sketchbook 0.12.0 → 0.12.1 upgrade checkpoint: kit index fix, local customizations kept, upstream engine issues recorded, local sites verified |
 | 2026-12-07 | [`2026-12-07.md`](2026-12-07.md) | Service-pattern reference synthesis, Report-a-problem pattern slice, shared form contracts drafted, visual critique fixes; 0.2.0 local pre-release registration; expression-layer Phase 0 taste research (SB-0137 proposed); expression-layer commit series, stale-worktree cleanup and 0.3.0 local pre-release registration |
 | 2026-12-08 | [`2026-12-08.md`](2026-12-08.md) | Findings round and approvals: sub-element docs APIs, docs-site a11y/coverage, news-card crop, visual gaps, Alert narrow-inline, Input Group instant focus, C5 refresh and decision settlement |
+| 2026-12-09 | [`2026-12-09.md`](2026-12-09.md) | First public source release/hosted deployment, public npm beta validation, scoped package decision and pre-publication release evidence |
 
 ## Rules
 

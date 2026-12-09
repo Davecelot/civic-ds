@@ -48,6 +48,7 @@ export const NAV = [
     label: 'Project',
     items: [
       { href: '/releases/', label: 'Releases' },
+      { href: '/changelog/', label: 'Changelog' },
       { href: '/governance/', label: 'Governance' },
       { href: repoUrl, label: 'GitHub', newTab: true },
     ],
@@ -113,7 +114,7 @@ const sidebar = (active) => `
       ${menu(COMPONENT_NAV, active)}
     </civic-sidebar-group>
   </civic-sidebar-content>
-  <civic-sidebar-footer><span class="docs-version">${docsVersion} · unstable</span></civic-sidebar-footer>
+  <civic-sidebar-footer><span class="docs-version">${docsVersion} · beta</span></civic-sidebar-footer>
 </civic-sidebar>`;
 
 const footerNav = NAV.flatMap((g) => g.items)
@@ -140,7 +141,7 @@ export const feedbackWidget = `
     <civic-button variant="secondary" size="small" data-feedback-answer="yes">Yes</civic-button>
     <civic-button variant="secondary" size="small" data-feedback-answer="no">No</civic-button>
   </div>
-  <p class="docs-feedback__thanks" tabindex="-1" hidden>Thank you for telling us. Your answer stays in this browser: this pre-release site does not send feedback anywhere.</p>
+  <p class="docs-feedback__thanks" tabindex="-1" hidden>Thank you for telling us. Your answer stays in this browser: this beta site does not send feedback anywhere.</p>
 </section>`;
 
 // One page frame for every docs page (78ch, centred); only the welcome page is flush. Templates vary the content, never the frame.
@@ -182,13 +183,12 @@ ${feedback ? feedbackWidget : ''}
     <footer class="docs-footer">
       <div class="docs-frame">
       <nav aria-label="All sections"><ul>${footerNav}</ul></nav>
-      <p>Civic DS is open source and jurisdiction-neutral. This is the <code>${docsVersion}</code> unstable source snapshot: APIs, tokens and components may change before 1.0, and nothing is published to npm yet. Shown in the fictional Saint-Oradoux demonstration brand.</p>
+      <p>Civic DS is open source and jurisdiction-neutral. This is the <code>${docsVersion}</code> beta release: APIs, tokens and components may change before 1.0. Install the library from npm as <code>@usesketchbook/civic-ds</code>. Shown in the fictional Saint-Oradoux demonstration brand.</p>
       </div>
     </footer>
   </div>
 </civic-sidebar-provider>
-<civic-dialog id="docs-search">
-  <civic-dialog-content class="docs-search">
+<civic-dialog id="docs-search">  <civic-dialog-content class="docs-search">
     <civic-dialog-header>
       <civic-dialog-title>Search the documentation</civic-dialog-title>
       <civic-dialog-description>Type to filter pages and components. Use the arrow keys, then Enter to open.</civic-dialog-description>

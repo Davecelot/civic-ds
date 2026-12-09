@@ -2,11 +2,11 @@
 
 ## Supported state
 
-Civic DS is in early development. Security issues in the generated component library, tokens, build tooling, Storybook configuration, or documentation workflow are in scope.
+Civic DS is in beta / pre-1.0. Security issues in the generated component library, tokens, build tooling, Storybook configuration, or documentation workflow are in scope.
 
 ## Reporting
 
-Report suspected vulnerabilities privately to the maintainers through GitHub Security Advisories when the repository is public. Until then, contact the project maintainer directly and avoid public disclosure until a fix is coordinated.
+Report suspected vulnerabilities privately to the maintainers through GitHub Security Advisories; the repository is public. Avoid public disclosure until a fix is coordinated.
 
 ## Scope
 

@@ -6,8 +6,9 @@ import { markdownToHtml } from './markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Public release metadata (keep in sync with package.json and CHANGELOG.md). */
-export const docsVersion = '0.4.0-unstable.0';
+/** Public release metadata, derived from package.json so the docs cannot drift from the package. */
+const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+export const docsVersion = pkg.version;
 export const repoUrl = 'https://github.com/Davecelot/civic-ds';
 
 /**

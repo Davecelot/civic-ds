@@ -9,7 +9,7 @@ Reusable Web Components, semantic design tokens and civic patterns — a jurisdi
 
 <br />
 
-[![Status](https://img.shields.io/badge/Status-0.4.0--unstable.0-e07a3f?style=flat-square&labelColor=555)](./CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-0.4.0--beta-e07a3f?style=flat-square&labelColor=555)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/Code-MIT-6aa84f?style=flat-square&labelColor=555)](./LICENSE)
 [![Docs license](https://img.shields.io/badge/Docs%20%26%20art-CC%20BY%204.0-6aa84f?style=flat-square&labelColor=555)](./LICENSE-CC-BY-4.0)
 [![Docs](https://img.shields.io/badge/Docs-civic--ds.vercel.app-8e7cc3?style=flat-square&labelColor=555)](https://civic-ds.vercel.app/)
@@ -20,7 +20,7 @@ Reusable Web Components, semantic design tokens and civic patterns — a jurisdi
 
 <br />
 
-> **Unstable.** `0.4.0-unstable.0` is the first public source snapshot. Component APIs, tokens and components may change before 1.0. npm publication is deferred — use the library from source.
+> **Beta / pre-1.0.** Component APIs, tokens and components may change before 1.0. Install from npm with `npm install @usesketchbook/civic-ds`; clone the repository to develop or rebuild the system.
 
 ## What is Civic DS
 
@@ -48,7 +48,19 @@ Civic DS is a jurisdiction-neutral design system for government and municipal we
 
 ## Quick start
 
-Civic DS is not on npm yet. Run it from source:
+Install the package and load the foundations before using any component:
+
+```sh
+npm install @usesketchbook/civic-ds
+```
+
+```js
+import '@usesketchbook/civic-ds';
+import '@usesketchbook/civic-ds/tokens.css';
+import '@usesketchbook/civic-ds/fonts.css';
+```
+
+Develop or rebuild the system from source:
 
 ```sh
 git clone https://github.com/Davecelot/civic-ds.git
@@ -121,7 +133,7 @@ Sketchbook treats `spec/` as the source of truth. Contracts, approvals and porta
 
 ## Roadmap
 
-**Current: `0.4.0-unstable.0` (first public source snapshot)**
+**Current: `0.4.0` (beta / first public npm package)**
 
 - Foundations and the Saint-Oradoux demonstration brand.
 - P0 civic components for navigation, forms, feedback, content and handoffs.
@@ -152,8 +164,10 @@ The initial demonstration theme is inspired by **Saint-Oradoux-près-Crocq**, Fr
 ## Docs
 
 - [Public documentation](https://civic-ds.vercel.app/) — guides, tokens, components and patterns; Storybook lives under `/storybook/`.
-- [Repository documentation index](./docs/README.md) for harness and workflow guidance.
+- [Public changelog](https://civic-ds.vercel.app/changelog/) — rendered from `CHANGELOG.md`.
+- [Repository harness documentation](./docs/harness.md) for workflow guidance.
 - [Decisions](./spec/decisions/DECISIONS.md): why the system is the way it is.
+- [Release process](./docs/releases.md): how Civic DS verifies, documents and publishes a release.
 - [Changelog](./CHANGELOG.md), [security policy](./SECURITY.md), [support](./SUPPORT.md).
 
 ## Licensing

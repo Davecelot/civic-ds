@@ -303,7 +303,7 @@ export const notFoundPage = layout({
   <div class="nf__text">
     <h1>Page not found</h1>
     <p>If you typed the web address, check it is correct. If you pasted it, check you copied the whole address.</p>
-    <p>Pages sometimes move between pre-releases. You can search the documentation or start again from the overview.</p>
+    <p>Pages sometimes move between beta releases. You can search the documentation or start again from the overview.</p>
     <p class="link-row">
       <civic-button href="/">Go to the overview</civic-button>
       <civic-button variant="secondary" data-open-search>Search the docs</civic-button>

@@ -153,7 +153,7 @@ const index = layout({
     <ul class="home-next">
       ${sections.map(([href, title, text]) => `<li><a href="${href}">${title} ${icons.arrow}</a><span>${text}</span></li>`).join('')}
     </ul>
-    <p class="notice"><strong>Unstable source snapshot (<code>${docsVersion}</code>).</strong> This is the first public source release; APIs and token names may change before 1.0 and npm publication is deferred. The library, <a href="${storybookBase}">Storybook</a> and this site are the current outputs.</p>
+    <p class="notice"><strong>Beta release (<code>${docsVersion}</code>).</strong> This is the first public npm package; APIs and token names may change before 1.0. The library, <a href="${storybookBase}">Storybook</a> and this site are the current outputs.</p>
   </section>
 </div>
 `,

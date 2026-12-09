@@ -1,8 +1,8 @@
 /**
  * Minimal Markdown-to-HTML renderer for the docs site.
- * Zero-dependency, and only handles the constructs used by the pattern READMEs:
+ * Zero-dependency, and only handles the constructs used by the docs content:
  * headings, paragraphs, unordered lists, pipe tables, `inline code`, links,
- * <strong> and <em>.
+ * fenced code blocks, <strong> and <em>.
  * Escapes HTML in source text so pattern content cannot inject markup.
  */
 
@@ -31,6 +31,7 @@ export function markdownToHtml(markdown) {
   let list = null;
   let paragraph = [];
   let table = null;
+  let code = null;
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -58,6 +59,22 @@ export function markdownToHtml(markdown) {
 
   for (const rawLine of markdown.split('\n')) {
     const line = rawLine.trim();
+    if (code) {
+      if (line === '```') {
+        blocks.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+        code = null;
+      } else {
+        code.push(rawLine);
+      }
+      continue;
+    }
+    if (line.startsWith('```')) {
+      flushParagraph();
+      flushList();
+      flushTable();
+      code = [];
+      continue;
+    }
     if (line.startsWith('|')) {
       flushParagraph();
       flushList();
@@ -91,5 +108,6 @@ export function markdownToHtml(markdown) {
   flushParagraph();
   flushList();
   flushTable();
+  if (code?.length) blocks.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
   return blocks.join('\n');
 }
