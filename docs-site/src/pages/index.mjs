@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { layout, icons, NEW_TAB, NEW_TAB_ATTRS } from '../layout.mjs';
-import { loadRegistry, loadPatterns, storybookBase } from '../data.mjs';
+import { loadRegistry, loadPatterns, storybookBase, docsVersion, repoUrl } from '../data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const registry = await loadRegistry();
@@ -42,6 +42,7 @@ const sections = [
   ['/patterns/', 'Patterns', `${patterns.length} composed patterns: a whole municipal site, a permit journey, and the other civic journeys.`],
   ['/patterns/service-patterns/', 'Service patterns', 'The archetypes behind the patterns, and what each one covers.'],
   ['/accessibility/', 'Accessibility', 'The WCAG 2.2 AA target, keyboard behaviour and testing evidence.'],
+  [repoUrl, 'GitHub repository', 'The public source of the design system. Not published to npm yet: use it from source.'],
 ];
 
 const index = layout({
@@ -87,7 +88,7 @@ const index = layout({
 
   <section aria-labelledby="home-live-title">
     <h2 id="home-live-title">The components on this page are live</h2>
-    <p>They load from the same bundle you install. Tab through the form, flip the switch, open the dialog, or switch the theme in the top bar.</p>
+    <p>They load from the same component bundle the site itself is built on. Tab through the form, flip the switch, open the dialog, or switch the theme in the top bar.</p>
     <div class="home-sampler">
       <civic-card class="home-sampler__card">
         <civic-card-header>
@@ -152,7 +153,7 @@ const index = layout({
     <ul class="home-next">
       ${sections.map(([href, title, text]) => `<li><a href="${href}">${title} ${icons.arrow}</a><span>${text}</span></li>`).join('')}
     </ul>
-    <p class="notice"><strong>Pre-release.</strong> APIs and token names may change before the first public release. The library, <a href="${storybookBase}">Storybook</a> and this site are the current outputs.</p>
+    <p class="notice"><strong>Unstable source snapshot (<code>${docsVersion}</code>).</strong> This is the first public source release; APIs and token names may change before 1.0 and npm publication is deferred. The library, <a href="${storybookBase}">Storybook</a> and this site are the current outputs.</p>
   </section>
 </div>
 `,

@@ -1,6 +1,6 @@
 # Civic DS docs site
 
-Static documentation site for Civic DS. Separate from Storybook; links to it.
+Static documentation site for Civic DS. Hosted next to Storybook, which lives under `/storybook/` on the same deployment.
 
 ## Stack
 
@@ -17,7 +17,7 @@ Run from the repository root or from this folder:
 - `npm run docs:dev` / `npm run dev` — build and serve at `http://localhost:4173/`
 - `npm run docs:preview` / `npm run preview` — serve an existing build
 
-Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `http://localhost:6006/`).
+Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `/storybook/`, the hosted location; set `STORYBOOK_URL=http://localhost:6006/` for local development).
 
 ## Layout
 
@@ -33,4 +33,4 @@ Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `http://localhost:6
 
 ## Status
 
-Pre-release documentation for the coded outputs (library, Storybook, and this site). Content describes what exists today; nothing here is a published stable API. Figma realization is deferred (SB-0129).
+Unstable-source-snapshot documentation (`0.4.0-unstable.0`, the first public source release) for the coded outputs (library, Storybook, and this site). Content describes what exists today; APIs, tokens and components may change before 1.0, and npm publication is deferred. Figma realization is deferred (SB-0129).

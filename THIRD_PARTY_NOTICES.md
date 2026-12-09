@@ -1,5 +1,7 @@
 # Third-party notices
 
+Project-wide license designations: original documentation, content and artwork (including `brand/` and `generated/illustration/assets/`) is CC BY 4.0 — see `LICENSE-CC-BY-4.0`; code is MIT (see `LICENSE`). Code and third-party assets are not covered by that license.
+
 ## shadcn/ui
 The component list and naming in this project are derived from shadcn/ui (https://ui.shadcn.com), recreated as Web Components.
 
@@ -33,3 +35,26 @@ The agent skills `extract-taste`, `create-canvas`, `improve-ui`, `baseline-ui` a
 MIT License
 
 Copyright (c) 2026 Julien Thibeaut
+
+## IBM Plex Sans / IBM Plex Mono (fonts)
+Loaded via Google Fonts in `generated/css/fonts.css` (Google Fonts serves them with their namesake notice; the fonts themselves are also distributed from https://github.com/IBM/plex).
+
+SIL Open Font License, Version 1.1
+
+Copyright © 2018 IBM Corp., with Reserved Font Name "Plex".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+
+## Sketchbook CLI/harness (vendored, development tooling only)
+Agent-facing command and rule files vendored from `@usesketchbook/cli` 0.12.1 (npm package; https://www.npmjs.com/package/@usesketchbook/cli): `.agents/sketchbook/commands/`, `.agents/sketchbook/rules/` and `.opencode/commands/`. They are development tooling only and are not shipped in the library or the component bundle.
+
+MIT License
+
+Copyright (c) Sketchbook CLI authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -23,10 +23,12 @@ if [ -f scripts/build-harness.mjs ]; then
     fi
   done
 else
-  # Installed project: fast push gates; CI runs the browser suites and builds.
+  # Installed project: full local quality gate on push, including the combined public-site
+  # build (docs + Storybook under /storybook/). No GitHub Actions: this hook and
+  # `verify:release` are the release gate.
   out=$(mktemp) || exit 1
   trap 'rm -f "$out"' EXIT
-  for step in lint typecheck; do
+  for step in check lint typecheck test:component site:build; do
     if ! npm run "$step" > "$out" 2>&1; then
       cat "$out"
       echo "\nPush blocked: npm run $step failed. Fix it, then push again."

@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { docsVersion, repoUrl } from './data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const registry = JSON.parse(await readFile(path.join(root, 'spec', 'registry.json'), 'utf8')).components;
@@ -18,6 +19,7 @@ export const NAV = [
     items: [
       { href: '/', label: 'Overview' },
       { href: '/getting-started/', label: 'Getting started' },
+      { href: '/storybook/', label: 'Storybook', newTab: true },
       { href: '/showcase/', label: 'Showcase site', newTab: true },
     ],
   },
@@ -47,6 +49,7 @@ export const NAV = [
     items: [
       { href: '/releases/', label: 'Releases' },
       { href: '/governance/', label: 'Governance' },
+      { href: repoUrl, label: 'GitHub', newTab: true },
     ],
   },
 ];
@@ -110,7 +113,7 @@ const sidebar = (active) => `
       ${menu(COMPONENT_NAV, active)}
     </civic-sidebar-group>
   </civic-sidebar-content>
-  <civic-sidebar-footer><span class="docs-version">0.3.0 · pre-release</span></civic-sidebar-footer>
+  <civic-sidebar-footer><span class="docs-version">${docsVersion} · unstable</span></civic-sidebar-footer>
 </civic-sidebar>`;
 
 const footerNav = NAV.flatMap((g) => g.items)
@@ -179,7 +182,7 @@ ${feedback ? feedbackWidget : ''}
     <footer class="docs-footer">
       <div class="docs-frame">
       <nav aria-label="All sections"><ul>${footerNav}</ul></nav>
-      <p>Civic DS is open source and jurisdiction-neutral. Pre-release documentation: nothing here is a published stable API yet. Shown in the fictional Saint-Oradoux demonstration brand.</p>
+      <p>Civic DS is open source and jurisdiction-neutral. This is the <code>${docsVersion}</code> unstable source snapshot: APIs, tokens and components may change before 1.0, and nothing is published to npm yet. Shown in the fictional Saint-Oradoux demonstration brand.</p>
       </div>
     </footer>
   </div>

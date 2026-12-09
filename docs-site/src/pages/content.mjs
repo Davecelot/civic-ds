@@ -1,5 +1,5 @@
 import { layout, NEW_TAB, NEW_TAB_ATTRS } from '../layout.mjs';
-import { storybookBase } from '../data.mjs';
+import { storybookBase, docsVersion, repoUrl } from '../data.mjs';
 
 const page = (title, description, active, content) => layout({ title, description, active, content });
 
@@ -80,7 +80,7 @@ export const gettingStarted = page(
   `
 ${head('Getting started', 'Getting started', 'Install the tokens, use a component, and see it live.')}
 
-<p class="notice">Pre-release. The component APIs and token names may still change. The active outputs are the library, Storybook, and this documentation site (SB-0129).</p>
+<p class="notice"><strong>Unstable source snapshot (<code>${docsVersion}</code>).</strong> Civic DS is not published to npm yet. Use it from the source repository: the snippets below show the import paths the package will use once publication is available. APIs and token names may change before 1.0.</p>
 <p>Civic DS is a library of Lit-based web components plus a semantic CSS token layer. You can use the components directly in any framework or plain HTML.</p>
 <h2>Use the tokens</h2>
 <pre><code>import 'civic-ds/tokens.css';
@@ -90,7 +90,7 @@ import 'civic-ds/fonts.css';</code></pre>
 
 &lt;civic-button&gt;Continue&lt;/civic-button&gt;</code></pre>
 <h2>See it live</h2>
-<p>Run the local <a href="${storybookBase}">Storybook</a> (development default: <code>http://localhost:6006/</code>) to browse live examples, keyboard behavior, and accessibility notes for every component. See the <a href="/components/">component index</a> for the full list.</p>
+<p>The hosted Storybook lives at <a href="/storybook/"${NEW_TAB_ATTRS}>/storybook/${NEW_TAB}</a> next to this site. For local development, run <code>npm run storybook</code> and point the docs at it with <code>STORYBOOK_URL=http://localhost:6006/ npm run docs:dev</code>, or browse live examples, keyboard behavior, and accessibility notes for every component there. See the <a href="/components/">component index</a> for the full list.</p>
 `,
 );
 
@@ -353,7 +353,7 @@ export const releases = page(
 ${head('Project', 'Releases', 'Release status, versioning, and changelog.')}
 
 <p class="notice"><strong>Pre-release.</strong> The current milestone is the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
-<p>The repository is versioned at <code>0.3.0</code> as a private work in progress. The changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
+<p>The repository is versioned at <code>${docsVersion}</code>: the first public <strong>source snapshot</strong>. It is unstable — APIs, tokens and components may change before 1.0 — and publication to npm is deferred; adopters use the library from source, not from an npm install. The public repository lives at <a href="${repoUrl}">github.com/Davecelot/civic-ds</a>, documentation and Storybook are hosted together (<a href="/storybook/"${NEW_TAB_ATTRS}>/storybook/${NEW_TAB}</a>), and the changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
 <ul>
   <li><strong>Today:</strong> 43 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Municipal site and Report a problem patterns, the Error Summary, Date Input and File Upload form primitives, the Saint-Oradoux brand expression layer, Storybook, and this site.</li>
   <li><strong>Before public release:</strong> complete output verification, independent accessibility and parity review for the beta components, CI, and release packaging.</li>

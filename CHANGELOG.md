@@ -2,11 +2,13 @@
 
 All notable changes to Civic DS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.0-unstable.0] — 2026-12-09
+
+The **first public source snapshot** of Civic DS. The coded library, Storybook and this documentation are the public outputs; documentation and Storybook are hosted together (Storybook under `/storybook/`). **No npm publication yet:** the package is not on npm, and adopters use the library from source. The snapshot is unstable — component APIs, tokens and components may change before 1.0 — and the known limitations below (deferred Figma realization, `code-only` registry statuses, demo fonts loaded from Google Fonts) are preserved as-is.
 
 ### Added
 
-- Saint-Oradoux ground-truth content module in the municipal-site kit: real commune facts (450 inhabitants, Giat EPCI context, Limousin setting) distinguished from invented demo copy in one typed `content.ts` source.
+- Saint-Oradoux ground-truth content module in the municipal-site kit: real commune facts (109 inhabitants per the 2023 INSEE figure, the Communauté de communes Marche et Combraille en Aquitaine EPCI context, and the Nouvelle-Aquitaine setting) distinguished from invented demo copy in one typed `content.ts` source.
 - Six new municipal-site showcase pages: **Waste and recycling** (EPCI collection calendar, déchèterie directory, tips accordion), **Town hall and contacts** (hours, who-to-contact-for-what), **Official notices and documents** (arrêtés, document table, demonstration filter), **Civil registry** (état civil démarches with required documents), **E-services portal** (static sign-in demonstration with error-summary example) and **Associations directory** (eight village associations).
 - Home weather alert: a `civic-alert[feedback="danger"]` verglas demonstration banner on the showcase home.
 - Full 11-seat Saint-Oradoux municipal council with mayor, deputies and commissions.

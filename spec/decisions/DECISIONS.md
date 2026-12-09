@@ -4,7 +4,7 @@ Design-system decisions for this project, newest first (harness format). Accepte
 
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
-- Process and outputs: SB-0130, SB-0129
+- Process and outputs: SB-0141, SB-0130, SB-0129
 - Components: SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
@@ -16,6 +16,15 @@ Design-system decisions for this project, newest first (harness format). Accepte
 **Decision:** A pattern may set a component's private `--_*` custom property only when the component's contract documents that property as its extension point; the contract names the property, its default and who may set it. The alert contract documents `--_banner-indent` (default: icon size + banner inline gap; set from light DOM by a host whose icon is larger than the svg default). Component-private properties stay out of the public API vocabulary; a hook that generalizes graduates to a contract token or prop instead. The banner wrap itself keys off the banner's own width through a container query on the host, not a viewport media query.
 **Why:** Custom properties are the one sanctioned light-DOM-to-shadow styling channel; documenting the hook keeps the coupling visible and checked (the contract's coverage names it), while an undocumented reach-in would make every component rename a silent pattern break.
 **Watch out:** The hook is per-component and private by design: renaming `--_banner-indent` is a contract change that must update every documented consumer in the same commit. A container query needs a size container; the banner host sets `container-type: inline-size`, which a pattern must not override.
+
+---
+
+### SB-0141 · 2026-12-09 · Publish the first public source release through one hosted deployment
+**Status:** accepted
+**Context:** SB-0129 deferred npm publication and public-repository announcement for the first coded-outputs milestone. The owner has now authorized repository publication and public hosting of the documentation and Storybook, while explicitly deferring npm publication and excluding GitHub Actions usage: quality checks and release verification are maintained locally, and Vercel performs hosting builds only.
+**Decision:** Publish this repository as a public GitHub repository and deploy one combined static output (`site-dist/`) through one Vercel project connected to that repository: the documentation site at `/` and Storybook at `/storybook/`, with PR previews from the same commit. Mark the source snapshot `0.4.0-unstable.0` with a GitHub pre-release. Keep the root package `"private": true`; no npm publication, dist-tag, tarball publication or registry adoption path is part of this milestone. This supersedes the public-repository deferral in SB-0129. SB-0129's npm and Figma deferrals remain unchanged, and support commitments are not introduced by this decision.
+**Why:** The coded outputs are complete enough to be reviewed publicly without pretending to be a stable release, and one deployment keeps documentation and Storybook on the same reviewed commit instead of separate lanes.
+**Watch out:** This is an unstable source release, not an npm release: adopters clone the repository, not `npm install civic-ds`. There is no hosted CI safety net; the pre-push and `verify:release` gates are the release gate, and evidence must record what actually ran locally. Vercel build settings must stay version-controlled, and the combined output must keep Storybook assets resolvable under `/storybook/` when the domain changes.
 
 ### SB-0139 · 2026-12-07 · Card media
 **Status:** accepted

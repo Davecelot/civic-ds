@@ -6,7 +6,16 @@ import { markdownToHtml } from './markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-export const storybookBase = process.env.STORYBOOK_URL ?? 'http://localhost:6006/';
+/** Public release metadata (keep in sync with package.json and CHANGELOG.md). */
+export const docsVersion = '0.4.0-unstable.0';
+export const repoUrl = 'https://github.com/Davecelot/civic-ds';
+
+/**
+ * Storybook is hosted next to this site under /storybook/ (see vercel.json).
+ * For local development, point STORYBOOK_URL at the dev server, e.g.
+ * STORYBOOK_URL=http://localhost:6006/ npm run docs:dev
+ */
+export const storybookBase = process.env.STORYBOOK_URL ?? '/storybook/';
 
 /** Storybook id convention: "Components/Accordion" -> "components-accordion". */
 export function storybookDocUrl(kind, name) {

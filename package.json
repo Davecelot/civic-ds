@@ -1,6 +1,6 @@
 {
   "name": "civic-ds",
-  "version": "0.3.0",
+  "version": "0.4.0-unstable.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -63,7 +63,11 @@
     "test:harness": "sketchbook selftest",
     "docs:build": "node docs-site/build.mjs",
     "docs:dev": "node docs-site/build.mjs && node docs-site/serve.mjs",
-    "docs:preview": "node docs-site/serve.mjs"
+    "docs:preview": "node docs-site/serve.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "site:serve": "node scripts/serve-site.mjs",
+    "verify:release": "npm run check && npm run lint && npm run typecheck && npm run test:component && npm run site:build",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "@lit/context": "1.1.6",
