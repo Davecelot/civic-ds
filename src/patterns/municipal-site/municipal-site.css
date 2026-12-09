@@ -157,11 +157,11 @@ civic-alert[layout='banner'] a:focus-visible,
 }
 
 .ms-alert-band .ms-alert-banner {
-  /* The banner's horizontal padding is the loose stack step; bleed by the difference to the 24px
-     surface inset so its content lands on the .ms-wrap edges. The alignment test guards this pair. */
-  --_ms-alert-inset: calc(var(--civic-space-inset-surface) - var(--civic-space-stack-loose));
-  inline-size: calc(100% + 2 * var(--_ms-alert-inset));
-  margin-inline: calc(-1 * var(--_ms-alert-inset));
+  /* Bleed by the banner's own loose-stack padding so its content lands on the .ms-wrap edges; the
+     remaining surface inset stays as band background. The alignment test guards this pair. */
+  --_ms-alert-bleed: var(--civic-space-stack-loose);
+  inline-size: calc(100% + 2 * var(--_ms-alert-bleed));
+  margin-inline: calc(-1 * var(--_ms-alert-bleed));
 }
 
 .ms-alert-band civic-illustration {

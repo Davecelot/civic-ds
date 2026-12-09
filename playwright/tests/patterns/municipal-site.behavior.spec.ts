@@ -153,8 +153,8 @@ test.describe('Municipal site pattern', () => {
     });
     const iconEdge = await banner.locator('civic-illustration[slot="icon"]').boundingBox();
     const actionEdge = await banner.locator('civic-alert-action a').boundingBox();
-    expect(iconEdge!.x).toBeGreaterThanOrEqual(wrapEdges.left - 2);
-    expect(actionEdge!.x + actionEdge!.width).toBeLessThanOrEqual(wrapEdges.right + 2);
+    expect(iconEdge!.x).toBeCloseTo(wrapEdges.left, 0);
+    expect(actionEdge!.x + actionEdge!.width).toBeCloseTo(wrapEdges.right, 0);
     // At 320px the banner wraps (the action may drop below) without forcing horizontal overflow.
     await page.setViewportSize({ width: 320, height: 700 });
     const overflow = await banner.evaluate((el) => el.scrollWidth - el.clientWidth);
