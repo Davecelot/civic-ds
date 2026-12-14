@@ -24,7 +24,7 @@ Reusable Web Components, semantic design tokens and civic patterns — a jurisdi
 
 ## What is Civic DS
 
-Civic DS is a jurisdiction-neutral design system for government and municipal websites, built with the [Sketchbook](https://github.com/usesketchbook/sketchbook) contract-first workflow. Everything an adopter needs to reproduce the same quality gates — contracts, approvals and portable evidence — lives in the repository.
+Civic DS is a jurisdiction-neutral design system for government and municipal websites, built with the [Sketchbook](https://github.com/Davecelot/sketchbook) contract-first workflow. Everything an adopter needs to reproduce the same quality gates — contracts, approvals and portable evidence — lives in the repository.
 
 | Part | What it is |
 | --- | --- |
