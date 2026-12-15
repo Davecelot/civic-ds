@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Collapsible",
   "tag": "civic-collapsible",
-  "status": "code-only",
+  "status": "stable",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -240,18 +240,23 @@
       ],
       "spec": "playwright/tests/collapsible/collapsible.behavior.spec.ts",
       "coverage": [
-        "native button trigger named by forwarded aria-label",
-        "aria-expanded follows expanded; expanded reflects",
-        "content hidden until opened",
-        "Enter/Space toggle",
-        "civic-toggle event bubbles, composed, also for programmatic changes",
-        "disabled: native disabled, no toggle, dimmed",
-        "ariaControlsElements resolves to the content host",
-        "closed content out of the tab order",
-        "focus ring keyboard-only in token color",
-        "height transition from motion token; none under reduced motion",
-        "content added after the trigger is wired (aria-controls)",
-        "axe clean (closed, open, text trigger)"
+        "the trigger is a native button named by aria-label; aria-expanded follows expanded",
+        "the content is hidden until opened, then shown",
+        "expanded reflects and starts the content visible",
+        "Enter and Space toggle from the keyboard",
+        "civic-toggle bubbles and is composed, and fires for programmatic changes",
+        "disabled: no toggle, native disabled, dimmed",
+        "aria-controls resolves to the content host across the shadow root (element reflection)",
+        "closed content is out of the tab order",
+        "the focus ring shows for keyboard focus only, in the token color",
+        "height animates with the motion token, and not with reduced motion",
+        "an icon-only trigger is named by the forwarded aria-label",
+        "screen-reader view: space expands the content",
+        "has no axe violations, closed or open",
+        "content added after the trigger is wired: aria-controls follows",
+        "the trigger host reflects data-state",
+        "a slotted data-indicator turns with the open state in sync with the height; unmarked content does not",
+        "with reduced motion the indicator turns at once"
       ],
       "drift": [
         {
@@ -307,6 +312,7 @@
     "D-001",
     "D-011",
     "SB-0007",
-    "SB-0009"
+    "SB-0009",
+    "SB-0180"
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Direction",
   "tag": "civic-direction",
-  "status": "code-only",
+  "status": "stable",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -101,14 +101,15 @@
       ],
       "spec": "playwright/tests/direction/direction.behavior.spec.ts",
       "coverage": [
-        "dir reflects and sets subtree direction",
-        "live change",
-        "nested override",
-        "display: contents",
-        "civic-tabs roving focus reverses under rtl and flips back (also story starting in rtl)",
-        "tabs lay out from the right",
+        "dir reflects to the native attribute and sets the subtree direction",
+        "changing dir updates the subtree at once",
+        "an inner civic-direction overrides the outer one",
+        "adds no box of its own",
+        "roving focus in civic-tabs follows the direction: arrows reverse in rtl and flip back",
+        "story starting in rtl: ArrowLeft moves forward, ArrowRight backward",
+        "tabs lay out from the right in rtl",
         "pagination chevrons mirror only in rtl",
-        "axe clean (three stories)"
+        "has no axe violations"
       ],
       "drift": [
         {
@@ -143,6 +144,7 @@
   "decisions": [
     "D-001",
     "D-011",
-    "SB-0007"
+    "SB-0007",
+    "SB-0183"
   ]
 }

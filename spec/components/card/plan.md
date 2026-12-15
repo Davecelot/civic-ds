@@ -1,12 +1,17 @@
 ---
-stage: review
-next: Parity review of civic-card-media against contract.json (separate reviewer) and an a11y-checker pass; red (11 of 27 failing) and green (27 of 27) recorded by hand in the session log, since card has no evidence.json.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
-test-first: unverified (pre-record)
+test-first: unverified (pre-record, green)
 approved-by: Davecelot
 approved-on: 2026-12-08
-approved-contract: sha256:7a3f04a70063aa82daf6d963280800647bb35f11139dc2022baba37702ce3804
+approved-contract: sha256:8c3a7786f4d8108eeac4501aa7aede7cc074ce9f8bf9ba95fd490ecac4ae71cd
 approved-plan: sha256:aa56f1beefd557e7268034e928005a8dd14304c87c6c0f587be4a496f7301e11
+carried-by: triage
+carried-reason: Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.
+carried-on: 2026-12-15
+carried-diff: sha256:5d72558b2c3f6c5dd4f82722e50503bb8c77718aed175ab105c5d8b77cf8790a
+confirmed-by: Davecelot
 ---
 
 # Plan: Card (retrospective, pre-record)

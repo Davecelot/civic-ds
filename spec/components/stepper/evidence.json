@@ -1,35 +1,30 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:69e5ee1760cb41fd9abd053c885fcc0700c29ac2e2bf5aabecdc49de11cb8b7a",
-    "impl": {
-      "src/components/stepper/Stepper.scss": "sha256:318a74b782c97467bd27dcaa62a015ceee3d7099be6dd787918bdf006d9d0a38",
-      "src/components/stepper/Stepper.ts": "sha256:1ec6141702d49c294cb48b426eea6f837c1db47b2dbb38d99b00f0a09e2a684b",
-      "src/components/stepper/StepperStep.ts": "sha256:aca7967de12bb9f7e6f2eae0cfc30cb98425e7987bc0cd998d75aa47a73c58ef",
-      "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301"
-    },
-    "context": "sha256:39e312c28c2c7b48a6d842711d6835b1d83bcd11f6704d7d9ab8f01fd45ec21b",
-    "failed": 1,
-    "total": 11
-  },
-  "stub": {
-    "on": "2026-12-05",
-    "spec": "sha256:75772d280d3e4f4d6391a331d97c099c5162426cde8561e393d7e9fb7024a9e5",
-    "failed": 11,
-    "total": 11,
-    "passing": []
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:69e5ee1760cb41fd9abd053c885fcc0700c29ac2e2bf5aabecdc49de11cb8b7a",
     "impl": {
       "src/components/stepper/Stepper.scss": "sha256:318a74b782c97467bd27dcaa62a015ceee3d7099be6dd787918bdf006d9d0a38",
       "src/components/stepper/Stepper.ts": "sha256:1ec6141702d49c294cb48b426eea6f837c1db47b2dbb38d99b00f0a09e2a684b",
       "src/components/stepper/StepperStep.ts": "sha256:20f894a50890c78e7e3c27444b2d01d56598954360b96ec4774acf605a342092",
-      "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301"
+      "src/components/stepper/index.ts": "sha256:d2bbb491572247a6cb82c2a59f11311016d1b7e4a33576f2f2dc25c2170ec301",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:39e312c28c2c7b48a6d842711d6835b1d83bcd11f6704d7d9ab8f01fd45ec21b",
+    "context": "sha256:3a9610e7942744a0dddf4884e784563480b8f4390de8b35c104cd1a0dc7db016",
     "failed": 0,
-    "total": 11
+    "total": 11,
+    "passing": [
+      "registers every element of the family",
+      "is a list named by label, with steps as list items",
+      "the current step carries aria-current=step and the others carry none",
+      "state is not color alone: completed shows a check icon, current a filled number, upcoming an empty circle",
+      "the last step has no connector",
+      "the stepper is not a tab stop, and a slotted link keeps its own semantics",
+      "changing the current step announces \"Step N of M: label\" in a polite live region",
+      "vertical orientation lays the flow out top to bottom",
+      "compact sizes bind the small tokens",
+      "right-to-left mirrors the flow and long labels wrap without clipping",
+      "has no axe violations"
+    ],
+    "scope": "sha256:bc2a8475499d0c8edc6f72886773a7d62df8563754d9da763538ebc7d0e437a6"
   }
 }

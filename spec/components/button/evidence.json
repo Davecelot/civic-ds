@@ -1,0 +1,42 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:dcc27207ab7ebfedeaef2a2e8a89a15a6925345c270e4abfc7d60737f39480f2",
+    "impl": {
+      "src/components/button/Button.scss": "sha256:fbe0d64c06e2467432651f2109eef42e405b88b294c2a092b0f5822e12d7fea5",
+      "src/components/button/Button.ts": "sha256:62c3c351c6bc98a1f2f2d585f9341b73499eb81e851007a488c8bc9525c22d26",
+      "src/components/button/index.ts": "sha256:1a21ad2c3bcaad6b41146f642fa96741f9d732643c7a33c8d21b0d596e7bdbd9",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:459610c22dc4233fd27646cdafe3ae13b44ad342cd2c4cd719734576f33f7828",
+    "failed": 0,
+    "total": 24,
+    "passing": [
+      "href: javascript:, vbscript: and data: URLs are not rendered, other URLs are (SB-0115)",
+      "renders a native button named by its label",
+      "variant and size reflect, and colors come from component tokens",
+      "sizes match the contract heights; icon sizes are square",
+      "Enter and Space activate it; the focus ring shows for keyboard focus only",
+      "disabled: no clicks, out of the tab order, dimmed",
+      "loading: ignores clicks, stays focusable, announces busy, shows spinner and label",
+      "every variant shows the focus ring on keyboard focus",
+      "Enter in a native field submits through the first submit button, once, with its name and value",
+      "type=submit submits name and value; type=reset resets; default does not submit",
+      "href renders a link; disabled keeps it a link without href, marked disabled",
+      "host.click() is ignored while disabled or loading",
+      "disabled wins over loading: no spinner, not busy",
+      "as a link: disabled and loading are exposed and block navigation",
+      "icon size is named by the forwarded aria-label",
+      "warns once in the console when it has no accessible name",
+      "screen-reader view: a focused button is a named button, and loading is busy",
+      "has no axe violations across variants and sizes",
+      "pressing scales the button to 0.98 over the instant duration on the standard curve, and releasing restores it",
+      "no press scale: disabled",
+      "no press scale: loading",
+      "no press scale: as-link",
+      "when loading starts the spinner fades in over the transition duration",
+      "with reduced motion there is no press scale and the spinner appears at once"
+    ],
+    "scope": "sha256:d9721a1e17f58dded54618d7dcdf8133c3cbbcf012ffdfbdaebc35251d901f5a"
+  }
+}

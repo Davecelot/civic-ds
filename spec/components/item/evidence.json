@@ -1,0 +1,50 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:eb34952ec3fb1538ee3de3c4a6571087fd30b90c82d207136ef4afda9c56d50f",
+    "impl": {
+      "src/components/item/Item.scss": "sha256:0b7e2d7a6e5cc809710f33eb8cdf5941fc6597f20236b310bb146cecf165140b",
+      "src/components/item/Item.ts": "sha256:733de8e0d6f092ca1065c722082cc0d4c3c88cb73cf8aa69506e6b2ceac3a98b",
+      "src/components/item/ItemActions.ts": "sha256:7d624dda013e970cf90cf413e52ed968098855133c9348f2b70936ab137d588d",
+      "src/components/item/ItemContent.ts": "sha256:c2c0bde7df71821d11b56fda1ff08873bdfaa5520b568d6b375a736b8ffe199d",
+      "src/components/item/ItemDescription.ts": "sha256:d830975136a8ece6680b3c02fe06957b92717e01dd43ef546c14c3efbc2c3fb9",
+      "src/components/item/ItemFooter.ts": "sha256:3368732270133acb21c952e5706146b725f0a84422d20414b4bbb37e8ec0ee1c",
+      "src/components/item/ItemGroup.ts": "sha256:cdf776d0ca12226da2ac782940e93d4a16cfdc36bdbe621c7a6daadca5dc6926",
+      "src/components/item/ItemHeader.ts": "sha256:9f1073574050572307ff5e1844440f2810b4d9fb1a1946ef6c35f921c68849bb",
+      "src/components/item/ItemMedia.ts": "sha256:b9376cf5067d2b0eed92af9cea8985dfc2c8e86b244ccad8c6d656ef7a554491",
+      "src/components/item/ItemSeparator.ts": "sha256:834cf6264ae88b08e58ad319ead343c71ba3aace93a604a277f8a0d4970dd332",
+      "src/components/item/ItemTitle.ts": "sha256:adfdc651283fe30cd9ea0d9e275445972c80debc275b629ff409a0f8eb8f6eb3",
+      "src/components/item/index.ts": "sha256:4f2a05a2ac90709e7ff7a0893de46896aacbc51f09f3154b0c655b232d6358b1",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:7de5589b928473216ee4e4f28f9f09decc291c3d06561562bd6dcf454ecd591f",
+    "failed": 0,
+    "total": 23,
+    "passing": [
+      "href: javascript:, vbscript: and data: URLs are not rendered, other URLs are (SB-0115)",
+      "registers every element of the family",
+      "default is a wrapping flex row with token padding and gap and radius, a transparent border",
+      "variant and size reflect, and small tightens padding and gap",
+      "tertiary border and muted surface in light mode",
+      "tertiary border and muted surface in dark mode",
+      "without href the row is a plain container, not a link",
+      "an empty href is no link: no anchor without href",
+      "href renders a native link named by the row text, followed with Enter",
+      "a linked row shows a solid focus ring for keyboard focus only",
+      "a linked row tints on hover; a plain row does not",
+      "a group is a list whose only semantic children are items",
+      "a standalone item has no role, and roles are set before first render",
+      "moving an item into or out of a group updates its listitem role, an author role stays",
+      "the separator is a thin rule across the group",
+      "the separator stays visible in forced colors",
+      "media frames: icon tile, image crop, primary unframed",
+      "media moves to the top when a description exists, and back when it is removed",
+      "content grows; a second content block does not",
+      "title takes the label weight; description is muted, body size and not clamped",
+      "actions are a row with the actions gap; header and footer span the full row",
+      "links in the description are underlined",
+      "has no axe violations"
+    ],
+    "scope": "sha256:24aab6ee8974ff6a5cbf001c9d3a01244ea570f547bc928ce747d3df337f9125"
+  }
+}

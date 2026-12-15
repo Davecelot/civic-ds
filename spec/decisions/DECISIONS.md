@@ -5,10 +5,450 @@ Design-system decisions for this project, newest first (harness format). Accepte
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
 - Process and outputs: SB-0143, SB-0142, SB-0141, SB-0130, SB-0129
-- Components: SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
+- Components: SB-0209, SB-0208, SB-0207, SB-0206, SB-0205, SB-0204, SB-0203, SB-0202, SB-0201, SB-0200, SB-0199, SB-0198, SB-0197, SB-0196, SB-0195, SB-0194, SB-0193, SB-0192, SB-0191, SB-0190, SB-0189, SB-0188, SB-0187, SB-0186, SB-0185, SB-0184, SB-0183, SB-0182, SB-0181, SB-0180, SB-0179, SB-0178, SB-0177, SB-0176, SB-0175, SB-0174, SB-0173, SB-0172, SB-0171, SB-0170, SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
 ---
+
+### SB-0209 · 2026-12-15 · Migrate Summary List: a lifecycle decision for beta
+**Status:** accepted
+**Component:** Summary List
+**Target-status:** beta
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:a5987e0ee8854c4128b96cf22cfe2e961f90a96840e1c631c0bbf6b73b25f016
+**Context:** Summary List was beta before decisions governed statuses; the lifecycle migration recorded this decision for that status.
+**Decision:** Summary List stays beta, authorized by this decision once it is accepted (Status accepted, plus Approved-by for beta and stable).
+**Why:** The migration only records the decision; a person accepts it, and no approver is synthesized.
+**Watch out:** Before accepting, check the Target-status still matches the registry and contract.
+
+### SB-0208 · 2026-12-15 · Migrate Stepper: a lifecycle decision for beta
+**Status:** accepted
+**Component:** Stepper
+**Target-status:** beta
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:bc2a8475499d0c8edc6f72886773a7d62df8563754d9da763538ebc7d0e437a6
+**Context:** Stepper was beta before decisions governed statuses; the lifecycle migration recorded this decision for that status.
+**Decision:** Stepper stays beta, authorized by this decision once it is accepted (Status accepted, plus Approved-by for beta and stable).
+**Why:** The migration only records the decision; a person accepts it, and no approver is synthesized.
+**Watch out:** Before accepting, check the Target-status still matches the registry and contract.
+
+### SB-0207 · 2026-12-15 · Promote Input to stable
+**Status:** accepted
+**Component:** Input
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:0e100be4651b0d892f79b4d1d264ff3a3b5cb87c9a36f245120598f33cfdba47
+**Context:** The contract and its recorded evidence support moving Input to stable.
+**Decision:** Input moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0206 · 2026-12-15 · Promote Typography to stable
+**Status:** accepted
+**Component:** Typography
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:660c4a539acd01932a9283f49ae06cf8fbcf94e3b01f5ee4c286d9d4b6e4ce74
+**Context:** The contract and its recorded evidence support moving Typography to stable.
+**Decision:** Typography moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0205 · 2026-12-15 · Promote Toggle Group to stable
+**Status:** accepted
+**Component:** Toggle Group
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:0dbb2cc490bb32d05ae352e989fbb667868a2076747483b064d73ebf93785a25
+**Context:** The contract and its recorded evidence support moving Toggle Group to stable.
+**Decision:** Toggle Group moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0204 · 2026-12-15 · Promote Toggle to stable
+**Status:** accepted
+**Component:** Toggle
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:4776231f730bc63fd5e41cb8d696c68f822791be483152322b1ee48c33e60806
+**Context:** The contract and its recorded evidence support moving Toggle to stable.
+**Decision:** Toggle moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0203 · 2026-12-15 · Promote Textarea to stable
+**Status:** accepted
+**Component:** Textarea
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:a507a14514644f07af47554280437e096ab74b312b15a5e4009d2321506fcc04
+**Context:** The contract and its recorded evidence support moving Textarea to stable.
+**Decision:** Textarea moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0202 · 2026-12-15 · Promote Tabs to stable
+**Status:** accepted
+**Component:** Tabs
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:6731fefe3fb6dbdad0fad655366294bc2b1f0f12fa0796ac946afead37bdce20
+**Context:** The contract and its recorded evidence support moving Tabs to stable.
+**Decision:** Tabs moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0201 · 2026-12-15 · Promote Table to stable
+**Status:** accepted
+**Component:** Table
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:6568e613975c472e7255d7216351d394586236d8b831711b707c9d6837c16edc
+**Context:** The contract and its recorded evidence support moving Table to stable.
+**Decision:** Table moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0200 · 2026-12-15 · Promote Switch to stable
+**Status:** accepted
+**Component:** Switch
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:c7504a28e75384a13beeecdd2774ffe4cc75f5c3b38ad32c6a64dd82e9add88a
+**Context:** The contract and its recorded evidence support moving Switch to stable.
+**Decision:** Switch moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0199 · 2026-12-15 · Promote Spinner to stable
+**Status:** accepted
+**Component:** Spinner
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:45801f93505807ba9c8641eea8eebf63ba939910f8b6b8e84efa3a93fee416dd
+**Context:** The contract and its recorded evidence support moving Spinner to stable.
+**Decision:** Spinner moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0198 · 2026-12-15 · Promote Slider to stable
+**Status:** accepted
+**Component:** Slider
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:f490757f17a46251af8fba2dc87ed13f3bcf612146ef4bf14d821cb8b2d6c0dd
+**Context:** The contract and its recorded evidence support moving Slider to stable.
+**Decision:** Slider moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0197 · 2026-12-15 · Promote Skeleton to stable
+**Status:** accepted
+**Component:** Skeleton
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:3b91904ec2a513aa88e72f19d33dfa1f16b2af26226098d1878cb3fcbbc6ea27
+**Context:** The contract and its recorded evidence support moving Skeleton to stable.
+**Decision:** Skeleton moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0196 · 2026-12-15 · Promote Sidebar to stable
+**Status:** accepted
+**Component:** Sidebar
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:aacc1e2b1781c27518a7d5f097a33d8aae726a9972db7ea06d9413c65dbd9dbe
+**Context:** The contract and its recorded evidence support moving Sidebar to stable.
+**Decision:** Sidebar moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0195 · 2026-12-15 · Promote Separator to stable
+**Status:** accepted
+**Component:** Separator
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:ccf35670c2b8b7c8df091a6083aa7c2d4541186d8f46b86914b84bccc9ffd1f8
+**Context:** The contract and its recorded evidence support moving Separator to stable.
+**Decision:** Separator moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0194 · 2026-12-15 · Promote Scroll Area to stable
+**Status:** accepted
+**Component:** Scroll Area
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:5ca7fd59c340b52cdd1770ea42a4fa1eedc9f336e3fda4e351f621c84cad8a26
+**Context:** The contract and its recorded evidence support moving Scroll Area to stable.
+**Decision:** Scroll Area moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0193 · 2026-12-15 · Promote Radio Group to stable
+**Status:** accepted
+**Component:** Radio Group
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:4fbfab51b3661ab1d922bb7842ac24db0eb0e0f5d8c6d41979c49b27123d2c7b
+**Context:** The contract and its recorded evidence support moving Radio Group to stable.
+**Decision:** Radio Group moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0192 · 2026-12-15 · Promote Progress to stable
+**Status:** accepted
+**Component:** Progress
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:167d4d3b9291541421124f2b7d5cb38161bbd27a3757b24aa30097e1f748c0e0
+**Context:** The contract and its recorded evidence support moving Progress to stable.
+**Decision:** Progress moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0191 · 2026-12-15 · Promote Pagination to stable
+**Status:** accepted
+**Component:** Pagination
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:ded95ea07d3e18b8b9a63f81cab5adf9a4101fb856e6f4ec6916b0a39c4b46b3
+**Context:** The contract and its recorded evidence support moving Pagination to stable.
+**Decision:** Pagination moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0190 · 2026-12-15 · Promote Native Select to stable
+**Status:** accepted
+**Component:** Native Select
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:442474838dec5b5f91a97d43c703e374604bd59e5e120178e534774af7269f40
+**Context:** The contract and its recorded evidence support moving Native Select to stable.
+**Decision:** Native Select moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0189 · 2026-12-15 · Promote Label to stable
+**Status:** accepted
+**Component:** Label
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:6904d6b6478c8a8d622b7fa4d14200f359e4feb9e4cb13d71095918044714127
+**Context:** The contract and its recorded evidence support moving Label to stable.
+**Decision:** Label moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0188 · 2026-12-15 · Promote Kbd to stable
+**Status:** accepted
+**Component:** Kbd
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:06b013960cdc10ab17269f22fa93c948dca222315d5ba74343541d8ec1b2f41e
+**Context:** The contract and its recorded evidence support moving Kbd to stable.
+**Decision:** Kbd moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0187 · 2026-12-15 · Promote Item to stable
+**Status:** accepted
+**Component:** Item
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:24aab6ee8974ff6a5cbf001c9d3a01244ea570f547bc928ce747d3df337f9125
+**Context:** The contract and its recorded evidence support moving Item to stable.
+**Decision:** Item moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0186 · 2026-12-15 · Promote Input Group to stable
+**Status:** accepted
+**Component:** Input Group
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:d0d1e3ffc80a727fb7da17dfcb7af5de484185f0329ccd532ff9d3c75d6d280c
+**Context:** The contract and its recorded evidence support moving Input Group to stable.
+**Decision:** Input Group moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0185 · 2026-12-15 · Promote Field to stable
+**Status:** accepted
+**Component:** Field
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:02b29e5cfee4b4cd041550d11f1b79b81cf8ab10889787e7d0ffe9a543ae371b
+**Context:** The contract and its recorded evidence support moving Field to stable.
+**Decision:** Field moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0184 · 2026-12-15 · Promote Empty to stable
+**Status:** accepted
+**Component:** Empty
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:84bdad6506c1b2ba0eef3519ec5ea1639c5485203c4c4ceec9362b6a70f2e094
+**Context:** The contract and its recorded evidence support moving Empty to stable.
+**Decision:** Empty moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0183 · 2026-12-15 · Promote Direction to stable
+**Status:** accepted
+**Component:** Direction
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:548d3a5bd01e1462b0f9e59e604ab902d3ba4f6f0cab215765a77a861b1f3ffb
+**Context:** The contract and its recorded evidence support moving Direction to stable.
+**Decision:** Direction moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0182 · 2026-12-15 · Promote Dialog to stable
+**Status:** accepted
+**Component:** Dialog
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:53669752a6ccacac9eb622131b31414294811293d79204f3579a2523cf1318d5
+**Context:** The contract and its recorded evidence support moving Dialog to stable.
+**Decision:** Dialog moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0181 · 2026-12-15 · Promote Command to stable
+**Status:** accepted
+**Component:** Command
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:bdc4d0973f84281337a03668a33ee9ad4ffe2b20995f1170646d69fd5add8bc4
+**Context:** The contract and its recorded evidence support moving Command to stable.
+**Decision:** Command moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0180 · 2026-12-15 · Promote Collapsible to stable
+**Status:** accepted
+**Component:** Collapsible
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:55f816ece88f50a0b64876ccaf592a3063777266810d9fb14aa80175344e26cd
+**Context:** The contract and its recorded evidence support moving Collapsible to stable.
+**Decision:** Collapsible moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0179 · 2026-12-15 · Promote Checkbox to stable
+**Status:** accepted
+**Component:** Checkbox
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:9eba68ca14aaab3544d02bf1955d0e59e83c5fbb5ea29961971b219463e5319f
+**Context:** The contract and its recorded evidence support moving Checkbox to stable.
+**Decision:** Checkbox moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0178 · 2026-12-15 · Promote Card to stable
+**Status:** accepted
+**Component:** Card
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:03d470e6742ca6db082a7f6c255bf55d92a9f53159d108c6fe12dbd50753326b
+**Context:** The contract and its recorded evidence support moving Card to stable.
+**Decision:** Card moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0177 · 2026-12-15 · Promote Button Group to stable
+**Status:** accepted
+**Component:** Button Group
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:6e2ac5358d91f559960eb49582fa4f9d0640ae5b2cd3543c99925acb4eb93b68
+**Context:** The contract and its recorded evidence support moving Button Group to stable.
+**Decision:** Button Group moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0176 · 2026-12-15 · Promote Button to stable
+**Status:** accepted
+**Component:** Button
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:d9721a1e17f58dded54618d7dcdf8133c3cbbcf012ffdfbdaebc35251d901f5a
+**Context:** The contract and its recorded evidence support moving Button to stable.
+**Decision:** Button moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0175 · 2026-12-15 · Promote Breadcrumb to stable
+**Status:** accepted
+**Component:** Breadcrumb
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:86273a869541a7660699bb3d7e2efee152698140a30994434afe6554e5681c2f
+**Context:** The contract and its recorded evidence support moving Breadcrumb to stable.
+**Decision:** Breadcrumb moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0174 · 2026-12-15 · Promote Badge to stable
+**Status:** accepted
+**Component:** Badge
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:a33e0bb8463e019cd08aca533656726599a66f18a16129ee3b558fead51f61a7
+**Context:** The contract and its recorded evidence support moving Badge to stable.
+**Decision:** Badge moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0173 · 2026-12-15 · Promote Avatar to stable
+**Status:** accepted
+**Component:** Avatar
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:cb473b71d7d0b6003f062b7c2b4ebf0d198482d6673bb2996ac0c0a3ac045bba
+**Context:** The contract and its recorded evidence support moving Avatar to stable.
+**Decision:** Avatar moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0172 · 2026-12-15 · Promote Aspect Ratio to stable
+**Status:** accepted
+**Component:** Aspect Ratio
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:d96ac04d9e03ed97a77de2061445d0060974bd4547e37261269ae67aa713c46d
+**Context:** The contract and its recorded evidence support moving Aspect Ratio to stable.
+**Decision:** Aspect Ratio moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0171 · 2026-12-15 · Promote Accordion to stable
+**Status:** accepted
+**Component:** Accordion
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:a816c5e15167246452cd13eb2c24f0cb5f9c6a2803850343a3a5284781e58fa6
+**Context:** The contract and its recorded evidence support moving Accordion to stable.
+**Decision:** Accordion moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
+
+### SB-0170 · 2026-12-15 · Promote Alert to stable
+**Status:** accepted
+**Component:** Alert
+**Target-status:** stable
+**Approved-by:** Davecelot
+**Contract-digest:** sha256:6e60a17719149342228576279d2c3c42f9f24fea5a01a229906fc5e96885b4ed
+**Context:** The contract and its recorded evidence support moving Alert to stable.
+**Decision:** Alert moves to stable.
+**Why:** The coded realization, behavior spec and current green verification satisfy the gates R1 enforces.
+**Watch out:** Accepted decisions are read-only: change the status again with a new decision that supersedes this one.
 
 ### SB-0140 · 2026-12-08 · Patterns re-indent the banner action through the documented `--_banner-indent` hook
 **Status:** accepted

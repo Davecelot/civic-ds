@@ -1,21 +1,6 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:046f508b8ff00c51c931929950ed648a488f5ac43d255fe0905fa6dc083ec491",
-    "impl": {
-      "src/components/input-group/InputGroup.scss": "sha256:2ffddd43f658f25f4b3e8ab1fa0a63f632cfc513d47aaa390d0d3c1e9fec7daf",
-      "src/components/input-group/InputGroup.ts": "sha256:4e77f098cda71162e848ba251be9deccd209ee95e633949347f65c011f6166e1",
-      "src/components/input-group/InputGroupAddon.ts": "sha256:9877f2bee015cef1c8248126cbf2162cab228f154d894c968d0343c1acbd89c9",
-      "src/components/input-group/InputGroupButton.ts": "sha256:a7ac355f3b35404f10de59eb4ad45c067d35127104feb51c7eee01ebf8d2df5a",
-      "src/components/input-group/InputGroupText.ts": "sha256:d1f513c1e6bbc6b4cbf6d0abdcf301cd80c0d54904416bde570d17a72d1a3e76",
-      "src/components/input-group/index.ts": "sha256:ee589db1ea581d588e6347f9fba21653b25d2905985fd5bef659f54c85717042"
-    },
-    "context": "sha256:a212514ff2321d1c5aa321d8aebb6ac52e2fabd842663e9874db3d91af8cfb65",
-    "failed": 1,
-    "total": 26
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:046f508b8ff00c51c931929950ed648a488f5ac43d255fe0905fa6dc083ec491",
     "impl": {
       "src/components/input-group/InputGroup.scss": "sha256:825a9f3d804916f27d91a53f1f472ae8b63070d9bf8e29bd05d5e517a4570c20",
@@ -23,10 +8,40 @@
       "src/components/input-group/InputGroupAddon.ts": "sha256:9877f2bee015cef1c8248126cbf2162cab228f154d894c968d0343c1acbd89c9",
       "src/components/input-group/InputGroupButton.ts": "sha256:a7ac355f3b35404f10de59eb4ad45c067d35127104feb51c7eee01ebf8d2df5a",
       "src/components/input-group/InputGroupText.ts": "sha256:d1f513c1e6bbc6b4cbf6d0abdcf301cd80c0d54904416bde570d17a72d1a3e76",
-      "src/components/input-group/index.ts": "sha256:ee589db1ea581d588e6347f9fba21653b25d2905985fd5bef659f54c85717042"
+      "src/components/input-group/index.ts": "sha256:ee589db1ea581d588e6347f9fba21653b25d2905985fd5bef659f54c85717042",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:a212514ff2321d1c5aa321d8aebb6ac52e2fabd842663e9874db3d91af8cfb65",
+    "context": "sha256:ffc7347438992dccec2e4b4119cbaecd95a4d0b3d33d43889044586bc24419ec",
     "failed": 0,
-    "total": 26
+    "total": 26,
+    "passing": [
+      "shell is at least the control height and has a token border; the slotted civic-input draws none",
+      "a native input has no border of its own and the shell keeps the control height",
+      "addons are ordered by align",
+      "block addons stack the shell: start above, end below",
+      "focus in the control rings the shell once; an addon button does not",
+      "a slotted civic-input shows no second ring when focused",
+      "validation error marks a slotted civic-input and civic-textarea invalid, not only by color",
+      "a disabled native control is dimmed so it does not look editable",
+      "validation error colors the shell and marks a native control",
+      "clicking addon text focuses the control; clicking a button does not",
+      "role=group only when the host has an aria-label",
+      "icon-only button is named by aria-label and clicks reach the host",
+      "button variant, disabled and submit pass through to the inner civic-button",
+      "text in an addon uses the addon color token",
+      "a slotted civic-textarea gets the shell ring, no second ring, and addon clicks focus it",
+      "the inner button name follows the text when it is edited in place",
+      "axe clean: default",
+      "axe clean: invalid",
+      "axe clean: with-text",
+      "axe clean: with-button",
+      "axe clean: native-input",
+      "axe clean: textarea-footer",
+      "axe clean: civic-textarea-footer",
+      "axe clean: button-disabled",
+      "axe clean: block-start",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color"
+    ],
+    "scope": "sha256:d0d1e3ffc80a727fb7da17dfcb7af5de484185f0329ccd532ff9d3c75d6d280c"
   }
 }

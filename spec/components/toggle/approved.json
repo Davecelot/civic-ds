@@ -129,7 +129,8 @@
       "D-011",
       "SB-0005",
       "SB-0009",
-      "SB-0011"
+      "SB-0011",
+      "SB-0204"
     ],
     "dependsOn": [],
     "events": {
@@ -283,5 +284,34 @@
       }
     }
   },
-  "plan": "# Plan: Toggle (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-toggle` according to `spec/components/toggle/contract.json`: A pressable control that stays on or off until pressed again, for one setting such as bold (Web Component).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/toggle/contract.json` |\n| 2 | `src/components/toggle/Toggle.ts` |\n| 3 | `src/components/toggle/Toggle.scss` |\n| 4 | `src/components/toggle/Toggle.styles.ts` |\n| 5 | `src/components/toggle/Toggle.stories.ts` |\n| 6 | `src/components/toggle/index.ts` |\n| 7 | `playwright/tests/toggle/toggle.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/toggle/toggle.behavior.spec.ts`.\n\n- native button with aria-pressed, named by label\n- selected reflects to aria-pressed\n- click/Enter/Space flip and fire one composed change\n- property set fires no change\n- native click event\n- control heights, min-width\n- on, hover and tertiary colors from component tokens\n- keyboard-only focus ring\n- disabled: dimmed, no toggle\n- fieldset disabled\n- aria-label forwarded\n- one-time missing-name warning\n- axe clean (matrix, pressed, tertiary, icon-only, disabled)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: button.\n- Native approach: button.\n- Accessible name: Default slot text. Host aria-label is forwarded to the inner button. aria-labelledby and aria-describedby are not forwarded: ID references do not resolve across shadow roots (SB-0009)..\n- Keyboard `Enter`: toggle.\n- Keyboard `Space`: toggle.\n- Keyboard `Tab`: move focus in and out.\n- ARIA: aria-pressed=\"true\" or \"false\" on the native button (APG toggle button pattern); the label does not change with the state.\n- ARIA: disabled: native disabled.\n- ARIA: slotted icons are decorative; the label or aria-label names the control.\n- WCAG references: 1.4.3, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- focus ring: the visual reference uses ring/50 plus border-ring; changed for WCAG 1.4.11\n- hover colors: same as the visual reference; light muted is neutral-50 (SB-0004), so the hover fill is subtle\n- pressed indicator: the visual reference shows pressed with an accent fill only (about 1.1:1 against the page); a pressed item also gets a foreground border so the state reaches 3:1 without relying on the fill (WCAG 1.4.11, 1.4.1)\n\n## Open questions\n\n- Q1 (answered): Is Toggle form-associated? Answer/recommendation: Not a form field. formAssociated only for fieldset disabled..\n- Q2 (answered): Controlled or uncontrolled selected state? Answer/recommendation: selected property, flipped by the person, change event with detail.selected..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Toggle (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-toggle` according to `spec/components/toggle/contract.json`: A pressable control that stays on or off until pressed again, for one setting such as bold (Web Component).. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/toggle/contract.json` |\n| 2 | `src/components/toggle/Toggle.ts` |\n| 3 | `src/components/toggle/Toggle.scss` |\n| 4 | `src/components/toggle/Toggle.styles.ts` |\n| 5 | `src/components/toggle/Toggle.stories.ts` |\n| 6 | `src/components/toggle/index.ts` |\n| 7 | `playwright/tests/toggle/toggle.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/toggle/toggle.behavior.spec.ts`.\n\n- native button with aria-pressed, named by label\n- selected reflects to aria-pressed\n- click/Enter/Space flip and fire one composed change\n- property set fires no change\n- native click event\n- control heights, min-width\n- on, hover and tertiary colors from component tokens\n- keyboard-only focus ring\n- disabled: dimmed, no toggle\n- fieldset disabled\n- aria-label forwarded\n- one-time missing-name warning\n- axe clean (matrix, pressed, tertiary, icon-only, disabled)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: button.\n- Native approach: button.\n- Accessible name: Default slot text. Host aria-label is forwarded to the inner button. aria-labelledby and aria-describedby are not forwarded: ID references do not resolve across shadow roots (SB-0009)..\n- Keyboard `Enter`: toggle.\n- Keyboard `Space`: toggle.\n- Keyboard `Tab`: move focus in and out.\n- ARIA: aria-pressed=\"true\" or \"false\" on the native button (APG toggle button pattern); the label does not change with the state.\n- ARIA: disabled: native disabled.\n- ARIA: slotted icons are decorative; the label or aria-label names the control.\n- WCAG references: 1.4.3, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- focus ring: the visual reference uses ring/50 plus border-ring; changed for WCAG 1.4.11\n- hover colors: same as the visual reference; light muted is neutral-50 (SB-0004), so the hover fill is subtle\n- pressed indicator: the visual reference shows pressed with an accent fill only (about 1.1:1 against the page); a pressed item also gets a foreground border so the state reaches 3:1 without relying on the fill (WCAG 1.4.11, 1.4.1)\n\n## Open questions\n\n- Q1 (answered): Is Toggle form-associated? Answer/recommendation: Not a form field. formAssociated only for fieldset disabled..\n- Q2 (answered): Controlled or uncontrolled selected state? Answer/recommendation: selected property, flipped by the person, change event with detail.selected..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-003",
+            "D-011",
+            "SB-0005",
+            "SB-0009",
+            "SB-0011"
+          ],
+          "after": [
+            "D-001",
+            "D-003",
+            "D-011",
+            "SB-0005",
+            "SB-0009",
+            "SB-0011",
+            "SB-0204"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

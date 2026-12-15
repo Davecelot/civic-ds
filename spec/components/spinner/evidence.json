@@ -1,0 +1,26 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:a1222ddfbc9a07d5b13f8b3638260bee4e3db3c8a4f5a8845afb2cf1fd11b13f",
+    "impl": {
+      "src/components/spinner/Spinner.scss": "sha256:ca6b8bff3be688fd481bb01a5a5ad454321526478c167b2f4060af5899a483e3",
+      "src/components/spinner/Spinner.ts": "sha256:5ed457f10d248248290a44ebb092754b21f9c7e1696f94de7dc0757713126626",
+      "src/components/spinner/index.ts": "sha256:a21c624000065c68760ae1707a0c1507b7315c8bd53e6dbcbcaa81c51c4286c6",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:e31f2c1415f853735b374ce1a3c15dde9c179f8f58d5497483506fb74e29bcaf",
+    "failed": 0,
+    "total": 8,
+    "passing": [
+      "announces \"Loading\" as a status by default",
+      "label changes the accessible name",
+      "decorative hides it from assistive technology",
+      "takes the spinner size token by default and follows --civic-spinner-size",
+      "spins, and stops with reduced motion (SB-0137)",
+      "takes its color from the surrounding text",
+      "the status carries its label as text, and decorative never exposes a status",
+      "has no axe violations"
+    ],
+    "scope": "sha256:45801f93505807ba9c8641eea8eebf63ba939910f8b6b8e84efa3a93fee416dd"
+  }
+}

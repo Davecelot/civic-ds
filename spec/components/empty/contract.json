@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "Empty",
   "tag": "civic-empty",
-  "status": "code-only",
+  "status": "stable",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -109,16 +109,24 @@
       ],
       "spec": "playwright/tests/empty/empty.behavior.spec.ts",
       "coverage": [
-        "all six elements registered",
-        "centered column, gap, padding 24px / 48px from 768px, radius",
-        "balanced text",
-        "header and content max 48ch, centered, gaps",
-        "icon media: 40px muted rounded square, 24px svg",
-        "primary media has no box; variant reflects and updates",
-        "title and description typography and colors in light and dark",
-        "description links underlined, primary on hover",
-        "no roles or ARIA",
-        "axe clean (all stories)"
+        "registers every element of the family",
+        "is a centered column with the large padding from 768px wide and the regular padding below",
+        "balances text wrapping",
+        "header and content are at most 48ch wide and centered",
+        "icon media is a muted rounded square with the media size and an svg at the icon size",
+        "primary media has no box and variant reflects",
+        "title and description typography and color in light mode",
+        "title and description typography and color in dark mode",
+        "links in the description are underlined and turn primary on hover",
+        "adds no roles or ARIA to any element",
+        "has no axe violations",
+        "first-use: spot/first-use is decorative, drawn at its size in the primary media",
+        "no-results: spot/no-results is decorative, drawn at its size in the primary media",
+        "success: spot/success is decorative, drawn at its size in the primary media",
+        "offline: spot/error-offline is decorative, drawn at its size in the primary media",
+        "service-panel: pictogram/permit is decorative, drawn at its size in the primary media",
+        "offline sits beside an Alert that carries the message",
+        "has no axe violations with illustrations, in light and dark"
       ],
       "drift": [
         {
@@ -169,7 +177,8 @@
   ],
   "decisions": [
     "SB-0007",
-    "SB-0011"
+    "SB-0011",
+    "SB-0184"
   ],
   "elements": [
     {

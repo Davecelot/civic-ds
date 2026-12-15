@@ -1,0 +1,37 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:5866a66e911150f1fbc6a981e8fdb1649da2ace2e10c5d9bddce2cdd86b0f199",
+    "impl": {
+      "src/components/badge/Badge.scss": "sha256:47b1691c4cf926b895437bc8fd030e7a7f6b5285be5e7f5d895bdcd57f06ea1b",
+      "src/components/badge/Badge.ts": "sha256:f18328fe177b418b0df33908e733a3e71653110b4d185e833129b7e29384786c",
+      "src/components/badge/index.ts": "sha256:36c7e1d9da83aff588013b021eeeec499b7f0eb988422daf9bad56ac4f1b4e22",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:810d0cb21bb4627ea6bdc7500c61fc3c64b1c35cf9940a2690bfcf420b6c851f",
+    "failed": 0,
+    "total": 19,
+    "passing": [
+      "href: javascript:, vbscript: and data: URLs are not rendered, other URLs are (SB-0115)",
+      "is a span by default with the text as content",
+      "href renders a native link named by its text, and swaps back without it",
+      "primary is filled from its tokens",
+      "secondary is filled from its tokens",
+      "destructive is filled from its tokens",
+      "tertiary has a border color and no fill",
+      "ghost and link have no fill; link text is primary",
+      "is a pill with the token size, padding, gap and icon size",
+      "every variant is the same size",
+      "a link badge reacts to hover; a plain badge does not",
+      "a link badge is at least the minimum target height, a plain one is not enlarged",
+      "keyboard: Tab focuses a link badge with a ring, Enter follows it",
+      "host focus() reaches the link, and a plain badge is not focusable",
+      "has no axe violations (default)",
+      "has no axe violations (variants)",
+      "has no axe violations (as-link)",
+      "has no axe violations (with-icon)",
+      "has no axe violations (count)"
+    ],
+    "scope": "sha256:a33e0bb8463e019cd08aca533656726599a66f18a16129ee3b558fead51f61a7"
+  }
+}

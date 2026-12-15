@@ -1,0 +1,41 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:d4300fa7b60ba87815ab99b310180f33a7a1b13bc91c43432f98aca1f66b0b12",
+    "impl": {
+      "src/components/empty/Empty.scss": "sha256:9f75552472e5dc1293fb00497fdc3f2a65cdaf0ac043b13e8f96bb4d6f4526f3",
+      "src/components/empty/Empty.ts": "sha256:c934780ec99de2251be9dd63efcb0234c7346eac829ee80462d282c0f3fb5cac",
+      "src/components/empty/EmptyContent.ts": "sha256:760cf6f8f11bdc02c24b08c32571937bcfe1b117029e073a5c4efe47d51b6f1d",
+      "src/components/empty/EmptyDescription.ts": "sha256:3143f08451edd961aa470e5b70fcd41f04cfb7bb3b1e7d314ed380ada2eacae3",
+      "src/components/empty/EmptyHeader.ts": "sha256:61180c35697cdd806bc75ab663f28e56da933641a44c65f3ad1c214d17353acc",
+      "src/components/empty/EmptyMedia.ts": "sha256:288894becff3ff03caadcc41c0daab2dfbd852e3ac0c7bd5800815a34a074db9",
+      "src/components/empty/EmptyTitle.ts": "sha256:322d058a38f8ecef5ca72db150f32d175ec663e85007aa1afa785e36cb4b747a",
+      "src/components/empty/index.ts": "sha256:97c8f20352efd114453f4fd88cbe5ea0027e4ea8c97056e3abe7d45e63b77efc",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:4a7774e2519f88c1bd55763bd81057077ae161ada916307e5fe893681a660a8a",
+    "failed": 0,
+    "total": 18,
+    "passing": [
+      "registers every element of the family",
+      "is a centered column with the large padding from 768px wide and the regular padding below",
+      "balances text wrapping",
+      "header and content are at most 48ch wide and centered",
+      "icon media is a muted rounded square with the media size and an svg at the icon size",
+      "primary media has no box and variant reflects",
+      "title and description typography and color in light mode",
+      "title and description typography and color in dark mode",
+      "links in the description are underlined and turn primary on hover",
+      "adds no roles or ARIA to any element",
+      "has no axe violations",
+      "first-use: spot/first-use is decorative, drawn at its size in the primary media",
+      "no-results: spot/no-results is decorative, drawn at its size in the primary media",
+      "success: spot/success is decorative, drawn at its size in the primary media",
+      "offline: spot/error-offline is decorative, drawn at its size in the primary media",
+      "service-panel: pictogram/permit is decorative, drawn at its size in the primary media",
+      "offline sits beside an Alert that carries the message",
+      "has no axe violations with illustrations, in light and dark"
+    ],
+    "scope": "sha256:84bdad6506c1b2ba0eef3519ec5ea1639c5485203c4c4ceec9362b6a70f2e094"
+  }
+}

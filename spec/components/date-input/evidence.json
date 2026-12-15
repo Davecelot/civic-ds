@@ -1,26 +1,30 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:e5e5a6dfdf7091ee481c7fb3a214efdeca04b5e0e724920e35d20e1494e0a729",
-    "impl": {
-      "src/components/date-input/DateInput.scss": "sha256:2c83c6b5d132643b759e62a1d398dc5946bc711ba75eae4286fc7c1b26777661",
-      "src/components/date-input/DateInput.ts": "sha256:7ba8c781a718f19c27afed4809100c2a57ab339d5141b1668e1d7afaa6027a97",
-      "src/components/date-input/index.ts": "sha256:d162a4b314107ec034ac86e63c3cada3f540dee974f3edb8f84475e4a76bee13"
-    },
-    "context": "sha256:44c7c1c3e6789eb8f7d2a86ea19d09512697192bdb5226da6ac28552ca411f7a",
-    "failed": 3,
-    "total": 12
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:e5e5a6dfdf7091ee481c7fb3a214efdeca04b5e0e724920e35d20e1494e0a729",
     "impl": {
       "src/components/date-input/DateInput.scss": "sha256:2c83c6b5d132643b759e62a1d398dc5946bc711ba75eae4286fc7c1b26777661",
       "src/components/date-input/DateInput.ts": "sha256:6e8add5cdb789dfc54728ae3f350747142ab1d495272fffbc57b93759fcc6314",
-      "src/components/date-input/index.ts": "sha256:d162a4b314107ec034ac86e63c3cada3f540dee974f3edb8f84475e4a76bee13"
+      "src/components/date-input/index.ts": "sha256:d162a4b314107ec034ac86e63c3cada3f540dee974f3edb8f84475e4a76bee13",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:44c7c1c3e6789eb8f7d2a86ea19d09512697192bdb5226da6ac28552ca411f7a",
+    "context": "sha256:83250e724e19b370d5e6576f0156cd725e1ed3e714795bbe92d2a348d9cdf429",
     "failed": 0,
-    "total": 12
+    "total": 12,
+    "passing": [
+      "the label names a group of three named sub-fields in display order",
+      "locale decides the field order; the order never changes after first render",
+      "typing the parts composes an ISO value; a missing part leaves it empty; value populates the parts",
+      "sub-fields are numeric text boxes with per-part maxlength",
+      "typing the maxlength auto-advances; Backspace on an empty part moves back (proposal, Q2)",
+      "input fires composed on every edit; change fires on commit, from the host",
+      "form participation: ISO under name, reset, fieldset disabled, required and errorMessage block submission",
+      "min and max reject a complete out-of-range date with a message that says the range",
+      "invalid styling waits for blur or a submit attempt, never the first keystroke",
+      "states and tokens: height, focus-within ring and group border, disabled opacity",
+      "dir=rtl mirrors the row while DOM order is unchanged",
+      "has no axe violations"
+    ],
+    "scope": "sha256:bcc53b3dbc6b96e30cd7d4ab2d6200c250dbb1c04f0ccc26722216dd54ad00a3"
   }
 }

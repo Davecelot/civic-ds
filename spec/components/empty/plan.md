@@ -1,12 +1,17 @@
 ---
-stage: review
-next: Review the illustration stories (copy, dark mode, RTL) and confirm the editorial amendment; red (7 new tests failing before the stories) and green (18 of 18) recorded by hand.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
-test-first: unverified (pre-record)
+test-first: unverified (pre-record, green)
 approved-by: Davecelot
 approved-on: 2026-12-07
-approved-contract: sha256:019b0373b35f21031e6c33ac0194c5005fd3ab661b5d4a333b2fb1f123fcc0f7
+approved-contract: sha256:90e4b01a505015aed99923faf7772817f7b89f37706195ef23ee406e025786e9
 approved-plan: sha256:975ad8f848477c9ac96c70436fcc07e6feaf962e11b1eeee803b4c191c7fd066
+carried-by: triage
+carried-reason: Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.
+carried-on: 2026-12-15
+carried-diff: sha256:3825d7a27ca9185269b46ccca0219482158ae3bce78c389b4601feb91b9a0f86
+confirmed-by: Davecelot
 ---
 
 # Plan: Empty (retrospective, pre-record)

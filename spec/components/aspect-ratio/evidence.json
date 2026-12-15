@@ -1,0 +1,30 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:ef36a1f7d68bd05e5363f938e5b2f33d05f97e435e91c663f36b306edba5d3dd",
+    "impl": {
+      "src/components/aspect-ratio/AspectRatio.scss": "sha256:fdf6f2d2beefd1d1dbe3202494570e474dbbd76ffd9a4acc8f3d4f2a077c6402",
+      "src/components/aspect-ratio/AspectRatio.ts": "sha256:c932d1baf21483908906f761fe71747174b806b5dbe03442088a9344610bd50f",
+      "src/components/aspect-ratio/index.ts": "sha256:4402c050863e9c25c7372f08285ed5c97adc801cb564d55d9c844022a307f0af",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:467b63c7a3d8666c91e42cf02f9219005bb9d691d52c3808a11344132109ddd0",
+    "failed": 0,
+    "total": 12,
+    "passing": [
+      "is square by default",
+      "a numeric ratio sets the height from the width",
+      "a fraction ratio works",
+      "changing ratio updates the box",
+      "invalid ratios fall back to 1",
+      "the slotted child fills the box exactly",
+      "tall content does not stretch the box",
+      "adds no role and no focus stop; the child keeps its name",
+      "has no axe violations (default)",
+      "has no axe violations (square)",
+      "has no axe violations (fraction)",
+      "has no axe violations (tall-content)"
+    ],
+    "scope": "sha256:d96ac04d9e03ed97a77de2061445d0060974bd4547e37261269ae67aa713c46d"
+  }
+}

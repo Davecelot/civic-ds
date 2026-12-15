@@ -1,0 +1,32 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:9c23e39415541ad375f80aa6742fc4b5851da559ccea5802b23e11f6bd1e2474",
+    "impl": {
+      "src/components/separator/Separator.scss": "sha256:c2678bc3ab1cf85b2a831a7c1fda1aeedd425cc1be70943d529213eb9a298d6f",
+      "src/components/separator/Separator.ts": "sha256:c165073e20cf762c940264a1d298117363370f550d2a4a8e2efde87786a42f70",
+      "src/components/separator/index.ts": "sha256:dd83a998ab6abc4d4a62c4a37684193a74ee5714a1efdbb0cabdaed3d644fa34",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:d81a513d4703cb92573be679524d60864a3bf26da9e9bd3958569080273d5ff6",
+    "failed": 0,
+    "total": 14,
+    "passing": [
+      "is decorative by default: role none, not in the accessibility tree",
+      "decorative=\"false\" exposes a horizontal separator without aria-orientation",
+      "a semantic vertical separator sets aria-orientation",
+      "a decorative vertical separator has no role or orientation semantics",
+      "the role is right from the first render and follows the property",
+      "horizontal is one thickness high and fills its container",
+      "vertical is one thickness wide and as high as its flex row",
+      "color and thickness come from tokens",
+      "stays visible in forced colors",
+      "is not focusable",
+      "has no axe violations (default)",
+      "has no axe violations (vertical)",
+      "has no axe violations (semantic)",
+      "has no axe violations (semantic-vertical)"
+    ],
+    "scope": "sha256:ccf35670c2b8b7c8df091a6083aa7c2d4541186d8f46b86914b84bccc9ffd1f8"
+  }
+}

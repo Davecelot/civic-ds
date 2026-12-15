@@ -1,0 +1,40 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:007f65166195f1b4ca6c8970fd48a01cced940f4f37e5db5a614c584e1cc6c14",
+    "impl": {
+      "src/components/breadcrumb/Breadcrumb.scss": "sha256:54e74916a15a81886d8b1064db5b2b97c9de6324d473243076132c974afee227",
+      "src/components/breadcrumb/Breadcrumb.ts": "sha256:22712dc217a8becfaaf7ab49eaa870d63b68432a761ba17d6c237e66ebbb9775",
+      "src/components/breadcrumb/BreadcrumbEllipsis.ts": "sha256:d93c12e4642737a0c6f6e8fa8ecb5838a842b5a48c8cc25f7f2d07c69189f372",
+      "src/components/breadcrumb/BreadcrumbItem.ts": "sha256:e54bf67442af51bc742023a12b0ebedc0571ac4469f27b677f02180a3753d981",
+      "src/components/breadcrumb/BreadcrumbLink.ts": "sha256:59c70c4ceea6ec46b3368ce5bd22c97b5d55b277ca76fec8149e34330e301e0c",
+      "src/components/breadcrumb/BreadcrumbList.ts": "sha256:7fab304ab8e87ed8dca5554a3a27440a8a9f180eb512a688a4c66f9bb2d3614e",
+      "src/components/breadcrumb/BreadcrumbPage.ts": "sha256:fec0407a43cd89f7f11910aab7db084542bbd7a5932bbfbd97e944e714d7633e",
+      "src/components/breadcrumb/BreadcrumbSeparator.ts": "sha256:28257b713be45bc4fc00f365ebaa7cba47ab92eb4d7d241da0b13bd93ac739dc",
+      "src/components/breadcrumb/index.ts": "sha256:17521ad2cbc3514221af790b7d8f37c63e468405f7330a1ecc6fbda2eda31843",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:16b5516ad34797937e0036f9ca80d96fa0fc4eb9a21b015c59aae904c7378d7a",
+    "failed": 0,
+    "total": 16,
+    "passing": [
+      "href: javascript:, vbscript: and data: URLs are not rendered, other URLs are (SB-0115)",
+      "registers every element of the family",
+      "is a navigation landmark named by label",
+      "the accessibility tree has one list whose children are exactly the steps",
+      "the default chevron separator mirrors in right-to-left",
+      "separators are hidden from assistive technology",
+      "item and list roles are set before first render",
+      "the current page is an unfocusable, disabled link node marked aria-current=page",
+      "links are links with their href, in tab order",
+      "shows a solid focus ring for keyboard focus only",
+      "link, page and hover colors in light mode",
+      "link, page and hover colors in dark mode",
+      "the ellipsis is read by its label, with the dots hidden",
+      "separator shows a chevron at the separator size by default and accepts replacement content",
+      "the list wraps with the gap token, and the wide gap from 640px wide",
+      "has no axe violations"
+    ],
+    "scope": "sha256:86273a869541a7660699bb3d7e2efee152698140a30994434afe6554e5681c2f"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:d843f48f5d6f1f5b326474304d533c8162de31ff162903b0c95bc1be450d40d4",
+    "impl": {
+      "src/components/textarea/Textarea.scss": "sha256:748b0f3ecfbeefd979cb1e72a1f94911080ef31042ac451cc408c92e56271372",
+      "src/components/textarea/Textarea.ts": "sha256:fd29642017c6a4b9c988696b7988212d0e7888c40795ec4c8bbee2a88ecb2aa6",
+      "src/components/textarea/index.ts": "sha256:3a82f5bd2f742c0e128c1dc3d0c0b48890ca47298a4604294f78aa653dead394",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:076fb558d870dc5a33ae4121c426eaab2516ac1c3829a430ad4e339c26c0e7b6",
+    "failed": 0,
+    "total": 18,
+    "passing": [
+      "the label names the field, clicking it focuses the textarea, min height follows the token",
+      "hide-label keeps the accessible name but hides the text",
+      "description and error are the accessible description; error marks it invalid",
+      "native validity shows after blur, not while typing the first time",
+      "a submit attempt reveals the native error; programmatic values and reset update it",
+      "required: native required, asterisk hidden from assistive tech",
+      "input fires on every edit and change on commit, both reaching the host",
+      "Enter inserts a newline and does not submit the form",
+      "shows a focus ring on keyboard focus",
+      "takes part in forms: value, validity, reset and disabled",
+      "minlength makes a short value invalid",
+      "a disabled fieldset disables it and re-enabling restores it",
+      "aria-invalid on the host marks the inner textarea invalid",
+      "the errorMessage prop makes the field invalid for the form",
+      "a label for= activates the host and focuses the textarea",
+      "screen-reader view: typing a value, then the error is described and invalid",
+      "has no axe violations",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color"
+    ],
+    "scope": "sha256:a507a14514644f07af47554280437e096ab74b312b15a5e4009d2321506fcc04"
+  }
+}

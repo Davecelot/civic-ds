@@ -1,0 +1,28 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:ecc520e9e98c4d2577bf5601d71118883cbaf53ed35a06e1c583f27b5fe178e5",
+    "impl": {
+      "src/components/skeleton/Skeleton.scss": "sha256:7a1a026375f31a0accc1581d42a0aadc4c72db8f6b3dfcca90929a4f4f74a646",
+      "src/components/skeleton/Skeleton.ts": "sha256:10c8413e6fa399202d7d536f8080c6dafed85eb15e83462b7300aa3966ff4742",
+      "src/components/skeleton/index.ts": "sha256:a634338190d8728efc1cd33cc10f6dfb2915f2038a7feeddf59c00ca6521744d",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:c1173c373e0abebd86e748c6c9a42d8c2976260d0fdfaf42d1a454d3c073758e",
+    "failed": 0,
+    "total": 10,
+    "passing": [
+      "is hidden from assistive technology",
+      "aria-hidden is present from the first render",
+      "takes the size the author gives it",
+      "fill and radius come from tokens, and the radius can be overridden",
+      "pulses at twice the loop duration",
+      "does not animate with reduced motion",
+      "stays visible in forced colors",
+      "is not focusable",
+      "has no axe violations (default)",
+      "has no axe violations (card-placeholder)"
+    ],
+    "scope": "sha256:3b91904ec2a513aa88e72f19d33dfa1f16b2af26226098d1878cb3fcbbc6ea27"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:0edd783c49d740a4140506dba8e0ce0fd2c8a8a60137bc2476c96c85be033640",
+    "impl": {
+      "src/components/slider/Slider.scss": "sha256:7575c6178264f3ac992380fe882c2ad2e2d61ff93bfabd3b7578762ca2c480ba",
+      "src/components/slider/Slider.ts": "sha256:69efaf6bc52b1b2e2a5125068b2552b26bf113393713780b11219a284e11b1c3",
+      "src/components/slider/index.ts": "sha256:0cb5c203dad3b98de5e00353ffe242aa9336e0918e8f7101bcd6544f434b7cb8",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:071fb09365c784bec8ee1c2d1a49632124a8ac69bedc9c3b909dadd4f13701bc",
+    "failed": 0,
+    "total": 26,
+    "passing": [
+      "one value is one slider, named by the label; clicking the label focuses it",
+      "a range is two sliders with distinct names",
+      "arrow keys change by step; Home and End jump to the ends",
+      "min, max and step bound the value",
+      "a thumb cannot cross the other",
+      "pressing the track of a range moves the nearest thumb",
+      "pressing a single slider track moves its thumb",
+      "the filled range follows the value; a range fills between the thumbs",
+      "RTL fills from the inline start, on the right",
+      "the unfilled track uses the 3:1 form-field color",
+      "in forced colors the track and the filled range stay visible and distinct",
+      "vertical: ArrowUp increases, aria-orientation is set, the track is tall",
+      "horizontal sliders have no aria-orientation override",
+      "shows a focus ring on keyboard focus of a thumb",
+      "hide-label keeps the accessible name",
+      "description and error are the accessible description; error marks it invalid",
+      "input and change reach the host",
+      "disabled thumbs cannot be focused or changed",
+      "takes part in forms: one entry per thumb, reset, disabled",
+      "a disabled fieldset disables it and re-enabling restores it",
+      "the errorMessage prop makes the field invalid for the form",
+      "a label for= activates the host and focuses the first thumb",
+      "Enter on the control submits its form (implicit submission)",
+      "Enter on a disabled control does not submit its form",
+      "screen-reader view: arrows and End change the announced value",
+      "has no axe violations"
+    ],
+    "scope": "sha256:f490757f17a46251af8fba2dc87ed13f3bcf612146ef4bf14d821cb8b2d6c0dd"
+  }
+}

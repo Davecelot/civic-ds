@@ -1,0 +1,39 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:7583d183b5ae4768fa9622a9c4ded2d2ce15c3eb020ff2671a67c0df55934b28",
+    "impl": {
+      "src/components/toggle/Toggle.scss": "sha256:32423daab33d35283d98bd53a30520561dcc91fabc17956fa2193c40e5d3bb78",
+      "src/components/toggle/Toggle.ts": "sha256:e48d312a9a7bfd8d5121964f5bd66a8dff88487b2cb25b82b0b7c5cb82f438d6",
+      "src/components/toggle/index.ts": "sha256:c69429348ba9b2349c417a7f5b3b2dfe9c28672a8345a6adc75add01ec90c22a",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:9bb3eb60576fa4385e85e35e522bfce2215367c895d375991c679ed43e4d9a0e",
+    "failed": 0,
+    "total": 21,
+    "passing": [
+      "renders a native button with aria-pressed, named by its label",
+      "selected reflects to aria-pressed",
+      "click, Enter and Space flip it and fire one composed change each",
+      "setting selected from code fires no change",
+      "click event is native: bubbles and is composed",
+      "sizes match the control heights and are at least as wide as high",
+      "pressed has a 3:1 border on both variants, not only a fill",
+      "on state, hover and tertiary colors come from component tokens",
+      "the focus ring shows for keyboard focus only",
+      "the tertiary variant shows the focus ring too",
+      "in forced colors the pressed toggle is filled with a system highlight",
+      "disabled: no toggle, out of the tab order, dimmed",
+      "a <fieldset disabled> disables it without touching the attribute",
+      "icon-only toggle is named by the forwarded aria-label",
+      "warns once when it has no accessible name",
+      "screen-reader view: space presses the toggle",
+      "axe clean: variants",
+      "axe clean: pressed",
+      "axe clean: outline",
+      "axe clean: icon-only",
+      "axe clean: disabled"
+    ],
+    "scope": "sha256:4776231f730bc63fd5e41cb8d696c68f822791be483152322b1ee48c33e60806"
+  }
+}

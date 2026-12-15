@@ -1,0 +1,50 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:816fe29e2ca1e469f04897e2269bf723fdf8bb6d71f16ddf38688b16e5cc7ecd",
+    "impl": {
+      "src/components/field/Field.scss": "sha256:948aa6bdc8001e34b206a64c8e949dca005f48178596fdf047c2a54006434ce3",
+      "src/components/field/Field.ts": "sha256:639b2255c056ea2eb393d18d5aeb746560a0c9e05089549a477ca335dbc3dc40",
+      "src/components/field/FieldContent.ts": "sha256:1325b42deb38e36aa365b97192a6a0fd87177907c53541fbbe51fd3ba130fcb2",
+      "src/components/field/FieldDescription.ts": "sha256:17961e0544c9322c31b2937ca87052d0e0ab4ed386ccf7a72b356466c0afff69",
+      "src/components/field/FieldError.ts": "sha256:01c4dd58c60276be4e0b882dea93e2ef17a48a61f1135ce2cb020b03a937c269",
+      "src/components/field/FieldGroup.ts": "sha256:4d8353f884adcb775b8587edb427fe457718fb4472553aec64244a538c89e9db",
+      "src/components/field/FieldLabel.ts": "sha256:6fb0da3057f49d35278a2e2a624b9084af316ee480e52591dba043497f8ee68c",
+      "src/components/field/FieldSeparator.ts": "sha256:4edea5a104ddb4c53dfee32b908648cae5b93083d41872b27596735bb348f889",
+      "src/components/field/FieldSet.ts": "sha256:2bc28ed9f4afc116b96ea6ee38e378b89b8059dd4c7ce016daa841b865e55e3e",
+      "src/components/field/FieldTitle.ts": "sha256:824dc7470a1573145cb4cf85c4f57612de0f7b5fdf5800206ac3fcbb74ddba1a",
+      "src/components/field/index.ts": "sha256:4ff10d27a916182c1738635e702b68af8d0aa480cb8668f82097964dd60adc6c",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:44612f64718eec56e4988e39f65a444986a24e9d3a6feca4b55f12aade5e69ec",
+    "failed": 0,
+    "total": 24,
+    "passing": [
+      "field set is a native group named by its legend",
+      "a native input is named by the label and described by description",
+      "error text joins the description only while it has text",
+      "validation error sets aria-invalid, the label color, and shows the error",
+      "wiring follows later DOM changes",
+      "clicking the label focuses the input, or toggles a checkbox",
+      "error is a live region and hidden while empty",
+      "separator keeps its text readable and hides its lines",
+      "separator lines stay visible in forced colors",
+      "separator without text shows a single line and no text box",
+      "vertical field stacks with the token gap; horizontal puts the control beside its text",
+      "group stacks fields with the group gap",
+      "description and title use their token colors",
+      "DS controls keep their own names inside a group",
+      "keeps the author ARIA on the control and merges only its own ids",
+      "a description directly in a field set describes the group",
+      "warns once when a field set has no legend, and not when it has one",
+      "axe clean: default",
+      "axe clean: invalid",
+      "axe clean: horizontal",
+      "axe clean: field-set",
+      "axe clean: with-separator",
+      "axe clean: choice-title",
+      "axe clean: with-ds-controls"
+    ],
+    "scope": "sha256:02b29e5cfee4b4cd041550d11f1b79b81cf8ab10889787e7d0ffe9a543ae371b"
+  }
+}

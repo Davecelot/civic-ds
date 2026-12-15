@@ -1,15 +1,17 @@
 ---
 stage: ready
 next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
+basis: SB-0011
+test-first: unverified (pre-record, green)
 approved-by: die
 approved-on: 2026-12-05
-approved-contract: sha256:17f4f0b5404ce21535f527c901e2ffb0154ae8f1f3955472b6151e35c8636d18
+approved-contract: sha256:7475de7590e4101c91f816fdc3b5de58ca566ebb587eb2c5f65c7ef3eeb49c20
 approved-plan: sha256:42212006045c3b8239a1ac4fefe5a849952077517422caa48259ea0b27081b72
 carried-by: triage
-carried-reason: Pin the unanswered fallback wording and beta realizations without changing scope
-carried-on: 2026-12-05
-carried-diff: sha256:fdf52bfe469f718ad98c630a3964c0c72a7bd9c9e1467dfc468b95ca4c26de67
-confirmed-by: die
+carried-reason: Lifecycle decision SB-0209 cited by migrate; no API, tokens, anatomy or behavior change.
+carried-on: 2026-12-15
+carried-diff: sha256:98e878e80dcc7895d6d242b012c39a6e57db3632d51004385768aebd2cd8d7bb
+confirmed-by: Davecelot
 ---
 
 # Plan: Summary List (planning gate)

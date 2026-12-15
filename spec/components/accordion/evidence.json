@@ -1,0 +1,44 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:ed305a10b5c16b624ac4e19a8c01d04106130afbae96da8e84a218d7bd1d7026",
+    "impl": {
+      "src/components/accordion/Accordion.scss": "sha256:bf6b77460500f003cb7cd1f135533d464ff2a8e8a2c01596e26f479de9d60df5",
+      "src/components/accordion/Accordion.ts": "sha256:ff6900630eca18bc636d7fad69e3a9b494461e4fe59ea7388d8bec5ae39ca2d1",
+      "src/components/accordion/AccordionContent.ts": "sha256:80a5a81bc5f1246d0be478540824d882bdfbca7ccf2fb87e89e02b74325ece0f",
+      "src/components/accordion/AccordionItem.ts": "sha256:95ac07ba1b76dccc5e72fd9138265a3f9285c1084e4e322d8991b055ef21a83d",
+      "src/components/accordion/AccordionTrigger.ts": "sha256:9cce4819831a994eda9be11675c3930ecaba480301d4466441c2ee490650b800",
+      "src/components/accordion/context.ts": "sha256:42a852523102cc3dc511d075223912dc0b12483444809ca9f7ca236962840d5c",
+      "src/components/accordion/index.ts": "sha256:5ae431f76cae09a91d253433215626b118adfbf8811a29d43138d1bf2f139315",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:1e9cc7f59cbf62dd7c3bac3544724f9d4950fed99d5086600f2b342bf2393a5a",
+    "failed": 0,
+    "total": 22,
+    "passing": [
+      "each item is a heading around a native button named by its text",
+      "without element references, the copied region name follows trigger text changes",
+      "level sets the heading level",
+      "single: opening one closes the others and collapsible closes the open one",
+      "single without collapsible: the open item stays open and its trigger is aria-disabled",
+      "multiple: several items open and value lists them",
+      "change carries the open values, bubbles, is composed, and skips programmatic changes",
+      "a slotted checkbox's native change reaches the host with another target and no detail",
+      "Arrow keys, Home and End move between triggers; every trigger stays in the tab order",
+      "Enter and Space toggle the focused item",
+      "disabled items are skipped by the arrows and out of the tab order",
+      "disabled accordion disables every trigger and dims them",
+      "aria-controls reaches the panel and the panel is a region named by its trigger",
+      "the chevron turns when open",
+      "the focus ring shows for keyboard focus only, in the token color",
+      "height animates with the motion token, and not with reduced motion",
+      "screen-reader view: enter opens an item, arrow and enter move to the next and swap the open panel",
+      "has no axe violations in the main stories",
+      "content or a trigger added later is wired: aria-controls and the region name follow",
+      "level is clamped to 2-6 for the heading",
+      "warns once when an item value contains whitespace",
+      "forced colors: the chevron takes the button text system color"
+    ],
+    "scope": "sha256:a816c5e15167246452cd13eb2c24f0cb5f9c6a2803850343a3a5284781e58fa6"
+  }
+}

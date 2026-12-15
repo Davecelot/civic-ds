@@ -1,0 +1,38 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:0a0629d2b190ee508a69451b8100c4a12995843d1b51acef4a0d5821c6b158ee",
+    "impl": {
+      "src/components/native-select/NativeSelect.scss": "sha256:4405395ba9aa4aeb2549abd082279a415cdb52efb546037ceddc969976aa9812",
+      "src/components/native-select/NativeSelect.ts": "sha256:6c8b4f366a624fc7c88f8d5543f532ceb4975ebc0db7e4fe9bf4ca748e07641e",
+      "src/components/native-select/index.ts": "sha256:dafc51f382ef061a8113c978d3d58d66c98382e5942a64711c71a4ec9661fe64",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:89134327cfcef3c8a0eeedd1eb09633a0c344ebbe812a124b959ac075a6f4f84",
+    "failed": 0,
+    "total": 20,
+    "passing": [
+      "the label names the select and clicking it focuses the select",
+      "size sm takes the small control height",
+      "light-DOM options are mirrored, including groups, disabled options and later changes",
+      "selecting an option updates value and fires input and change on the host once",
+      "typing from the keyboard selects the matching option",
+      "the value prop selects an option; the default is the first one",
+      "shows a focus ring on keyboard focus",
+      "hide-label keeps the accessible name",
+      "the chevron is hidden from assistive tech and ignores the pointer",
+      "description and error are the accessible description; error marks it invalid",
+      "required: native required, asterisk hidden; empty choice shows the native message after blur",
+      "a submit attempt reveals the native error; programmatic values and reset update it",
+      "disabled cannot be changed",
+      "takes part in forms: value, validity, reset and disabled",
+      "a disabled fieldset disables it and re-enabling restores it",
+      "the errorMessage prop makes the field invalid for the form",
+      "a label for= activates the host and focuses the select",
+      "screen-reader view: typing selects the option the select announces",
+      "has no axe violations",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color"
+    ],
+    "scope": "sha256:442474838dec5b5f91a97d43c703e374604bd59e5e120178e534774af7269f40"
+  }
+}

@@ -203,7 +203,18 @@
       "status": "not-started",
       "files": [],
       "spec": "playwright/tests/error-summary/error-summary.behavior.spec.ts",
-      "coverage": [],
+      "coverage": [
+        "registers the element",
+        "is a focusable alert region: role=alert before first render, an authored role wins, tabindex=-1 and not in the tab order",
+        "host.focus() focuses the host and draws the focus-visible ring tokens",
+        "the accessible name comes from heading; description joins it only when set",
+        "the shadow list has role=list; slotted items read in DOM order with their own link semantics",
+        "renders empty with the role intact and warns once about the missing items; adding items announces them",
+        "heading and description update from props; the component renders exactly the slotted items",
+        "colors resolve through the component tokens, with no literal colors",
+        "right-to-left mirrors the flow and long item text wraps without clipping",
+        "has no axe violations"
+      ],
       "drift": []
     },
     "design": {

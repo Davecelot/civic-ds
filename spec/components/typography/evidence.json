@@ -1,0 +1,42 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:ee6ae7b02105386eb2d711091ef9cc445404a0d40e15f486449ac4c587bdf0a4",
+    "impl": {
+      "src/components/typography/Typography.scss": "sha256:bfcb4f8a4668869fdfe39591dfa1cb8904d650ef9f4dc2fd4eef3f23d37e8846",
+      "src/components/typography/Typography.ts": "sha256:ba0070b6c87f942d590e2b622b71b36755f3f495db5cb78089412b02bb24989c",
+      "src/components/typography/index.ts": "sha256:1004765ed611a2862d322c76552accd4fc862ede97b8bb08ca7798b6ada69d55",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:b6cf3a8b646ef39a84f98893be74075193dcf8c9b193b580198ddec99eed179a",
+    "failed": 0,
+    "total": 24,
+    "passing": [
+      "renders the native element for each kind",
+      "h1-h4 are real headings with their levels",
+      "defaults to p and reflects kind",
+      "changing kind swaps the native element",
+      "h1 takes size, line height and weight from its tokens",
+      "h2 takes size, line height and weight from its tokens",
+      "h3 takes size, line height and weight from its tokens",
+      "h4 takes size, line height and weight from its tokens",
+      "p takes its size and line height from its tokens",
+      "lead takes its size and line height from its tokens",
+      "large takes its size and line height from its tokens",
+      "small takes its size and line height from its tokens",
+      "muted takes its size and line height from its tokens",
+      "inline-code takes its size and line height from its tokens",
+      "inline-code and small are inline, the rest are blocks",
+      "inline-code sits inside a sentence on the same line",
+      "inline-code is mono on the muted background",
+      "lead and muted use the muted foreground",
+      "top margin applies only when not the first child",
+      "h2 has a bottom rule and blockquote a left bar, italic",
+      "list items stay list items and show disc markers",
+      "is not focusable",
+      "has no axe violations (components-typography--variants)",
+      "has no axe violations (components-typography--article)"
+    ],
+    "scope": "sha256:660c4a539acd01932a9283f49ae06cf8fbcf94e3b01f5ee4c286d9d4b6e4ce74"
+  }
+}

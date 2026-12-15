@@ -1,0 +1,42 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:2f6bf8152d962a088d6cf2d07ec3f264edfa165dafbce07fecaaca8b537a3add",
+    "impl": {
+      "src/components/pagination/Pagination.scss": "sha256:b20510cdba420ecc54c0f16101c2e3f6d4092838ff8ca6003d6f01415addbb78",
+      "src/components/pagination/Pagination.ts": "sha256:30c52bb198ac2fd043a30febae8153b1488ff4dfbf047fb22deacf2d7b306802",
+      "src/components/pagination/PaginationContent.ts": "sha256:40c7b27f48fd002feaba79d56976e97f4cceb655117df49ba8e77f2305e481a6",
+      "src/components/pagination/PaginationEllipsis.ts": "sha256:1024a16611aa327c021491714e67183ba29aa2a9d5a4ac4ad06957a629c3629a",
+      "src/components/pagination/PaginationItem.ts": "sha256:5775572c2fa326749ad9373f529f96e0c555392279650579d752ad73384d1a04",
+      "src/components/pagination/PaginationLink.ts": "sha256:0ec764846952c5660225b0fcdc30edab6aff8aff738aa540c6b21616598f151b",
+      "src/components/pagination/PaginationNext.ts": "sha256:cab00935a1086f1a0bfbf9b478e07c7b92a9401310534c0d66ad8627d8c936d8",
+      "src/components/pagination/PaginationPrevious.ts": "sha256:b1d52a4b6e91c8d81d751d45acfc76e0628c62f69fc072a6a287a4bccca3cbf8",
+      "src/components/pagination/index.ts": "sha256:393ce6151781df4f73b1268165b57dd96de002b4701964a0593243080289f88a",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:7fce1a2e95b2b6caa352c9f2efb522ef25d8dd36ea5899b150b6473d8b85a74d",
+    "failed": 0,
+    "total": 18,
+    "passing": [
+      "href: javascript:, vbscript: and data: URLs are not rendered, other URLs are (SB-0115)",
+      "is a navigation landmark with a list of items",
+      "label renames the landmark",
+      "page links are native links with their href",
+      "the active link is the current page and looks outlined",
+      "in forced colors the current page is filled with the system highlight",
+      "previous and next are named by their label and show their text",
+      "without a label, previous and next are named by their slotted text (label in name)",
+      "an author role on the content or an item is kept",
+      "the item holding only the ellipsis is hidden, so the list has no empty item",
+      "warns once when a link has no href",
+      "the ellipsis is hidden from assistive technology and keeps its text",
+      "sizes: number links are square at the link size, previous and next as high",
+      "hover uses the accent tokens",
+      "Tab visits the links in order and Enter follows one; the ring is keyboard-only",
+      "aria-label on a link host names the inner link",
+      "chevrons mirror in right-to-left",
+      "has no axe violations"
+    ],
+    "scope": "sha256:ded95ea07d3e18b8b9a63f81cab5adf9a4101fb856e6f4ec6916b0a39c4b46b3"
+  }
+}

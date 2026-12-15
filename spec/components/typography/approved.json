@@ -118,7 +118,8 @@
       "D-005",
       "D-011",
       "SB-0007",
-      "SB-0011"
+      "SB-0011",
+      "SB-0206"
     ],
     "dependsOn": [],
     "events": {},
@@ -251,5 +252,32 @@
       }
     }
   },
-  "plan": "# Plan: Typography (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-typography` according to `spec/components/typography/contract.json`: Styled text for headings, paragraphs, quotes, lists and inline emphasis, as one element with a kind that picks the native tag.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/typography/contract.json` |\n| 2 | `src/components/typography/Typography.ts` |\n| 3 | `src/components/typography/Typography.scss` |\n| 4 | `src/components/typography/Typography.styles.ts` |\n| 5 | `src/components/typography/Typography.stories.ts` |\n| 6 | `src/components/typography/index.ts` |\n| 7 | `playwright/tests/typography/typography.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/typography/typography.behavior.spec.ts`.\n\n- native element per kind; h1-h4 are headings with levels\n- default p, kind reflects and swaps the element\n- size, line height and weight from component tokens per kind\n- inline-code and small inline, others block; inline-code in a sentence\n- inline-code mono on muted background; lead and muted foreground\n- top margin only when not the first child\n- h2 rule, blockquote bar and italic\n- slotted li stay list items with disc markers\n- not focusable; axe clean (kinds, article)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: Native role of the chosen element: heading (level 1-4) for h1-h4, paragraph for p, lead and muted, blockquote, list with listitem for list, code for inline-code, generic for large and small.\n- Native approach: h1, h2, h3, h4, p, blockquote, ul, code, div, small.\n- Accessible name: Content. Text elements are not named by an attribute..\n- ARIA: kind picks real semantics: h1-h4 render native headings, so the document outline is kept.\n- ARIA: list: slotted li elements stay list items of the inner ul (flattened tree).\n- ARIA: the host adds no role; nothing is announced beyond the native element.\n- WCAG references: 1.3.1, 1.4.3, 1.4.4, 1.4.12, 2.4.6.\n\n## Risks and known drift\n\n- inline-code: the reference implementation rounded (4px), padding 3.2px / 4.8px\n- docs version: current the reference implementation docs describe the new Typeset system, not reproduced\n\n## Open questions\n\n- Q1 (answered): One element with a variant prop, or a family of elements (civic-typography-h1 ...)? Answer/recommendation: One element, civic-typography, with variant (12 values)..\n- Q2 (answered): Heading level separate from look (a level prop)? Answer/recommendation: No level prop; h1-h4 render h1-h4..\n- Q3 (answered): Which reference scale do the variants follow, given the visual reference's docs now describe a newer prose system? Answer/recommendation: Follow the classic scale; the newer Typeset system is not reproduced..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Typography (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-typography` according to `spec/components/typography/contract.json`: Styled text for headings, paragraphs, quotes, lists and inline emphasis, as one element with a kind that picks the native tag.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/typography/contract.json` |\n| 2 | `src/components/typography/Typography.ts` |\n| 3 | `src/components/typography/Typography.scss` |\n| 4 | `src/components/typography/Typography.styles.ts` |\n| 5 | `src/components/typography/Typography.stories.ts` |\n| 6 | `src/components/typography/index.ts` |\n| 7 | `playwright/tests/typography/typography.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/typography/typography.behavior.spec.ts`.\n\n- native element per kind; h1-h4 are headings with levels\n- default p, kind reflects and swaps the element\n- size, line height and weight from component tokens per kind\n- inline-code and small inline, others block; inline-code in a sentence\n- inline-code mono on muted background; lead and muted foreground\n- top margin only when not the first child\n- h2 rule, blockquote bar and italic\n- slotted li stay list items with disc markers\n- not focusable; axe clean (kinds, article)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: Native role of the chosen element: heading (level 1-4) for h1-h4, paragraph for p, lead and muted, blockquote, list with listitem for list, code for inline-code, generic for large and small.\n- Native approach: h1, h2, h3, h4, p, blockquote, ul, code, div, small.\n- Accessible name: Content. Text elements are not named by an attribute..\n- ARIA: kind picks real semantics: h1-h4 render native headings, so the document outline is kept.\n- ARIA: list: slotted li elements stay list items of the inner ul (flattened tree).\n- ARIA: the host adds no role; nothing is announced beyond the native element.\n- WCAG references: 1.3.1, 1.4.3, 1.4.4, 1.4.12, 2.4.6.\n\n## Risks and known drift\n\n- inline-code: the reference implementation rounded (4px), padding 3.2px / 4.8px\n- docs version: current the reference implementation docs describe the new Typeset system, not reproduced\n\n## Open questions\n\n- Q1 (answered): One element with a variant prop, or a family of elements (civic-typography-h1 ...)? Answer/recommendation: One element, civic-typography, with variant (12 values)..\n- Q2 (answered): Heading level separate from look (a level prop)? Answer/recommendation: No level prop; h1-h4 render h1-h4..\n- Q3 (answered): Which reference scale do the variants follow, given the visual reference's docs now describe a newer prose system? Answer/recommendation: Follow the classic scale; the newer Typeset system is not reproduced..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011"
+          ],
+          "after": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011",
+            "SB-0206"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

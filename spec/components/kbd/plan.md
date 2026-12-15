@@ -1,11 +1,17 @@
 ---
-stage: review
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
-test-first: unverified (pre-record)
+test-first: unverified (pre-record, green)
 approved-by: die
 approved-on: 2026-12-05
-approved-contract: sha256:ddcc5040f4a8ba315bfdfd2bf415abba14dddebb978a30c35e0abb74b539602b
+approved-contract: sha256:1e2e23fa72cc32244d21818063630131f9bd72aece3270184c646b05663bd900
 approved-plan: sha256:df5222fa96f88368d500babc3cc2f5eacec35d936b07ef59c6b313858019ef21
+carried-by: triage
+carried-reason: Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.
+carried-on: 2026-12-15
+carried-diff: sha256:23e8a84110530da2aa1c3aeac9ce0a824fa48cecaf303c8fd36b322e25b53e4a
+confirmed-by: Davecelot
 ---
 
 # Plan: Kbd (retrospective, pre-record)

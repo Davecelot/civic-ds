@@ -144,7 +144,8 @@
       "D-011",
       "SB-0007",
       "SB-0011",
-      "SB-0115"
+      "SB-0115",
+      "SB-0174"
     ],
     "dependsOn": [],
     "events": {},
@@ -270,5 +271,34 @@
       }
     }
   },
-  "plan": "# Plan: Badge (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-badge` according to `spec/components/badge/contract.json`: A small pill that labels or counts something, optionally a link.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/badge/contract.json` |\n| 2 | `src/components/badge/Badge.ts` |\n| 3 | `src/components/badge/Badge.scss` |\n| 4 | `src/components/badge/Badge.styles.ts` |\n| 5 | `src/components/badge/Badge.stories.ts` |\n| 6 | `src/components/badge/index.ts` |\n| 7 | `playwright/tests/badge/badge.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/badge/badge.behavior.spec.ts`.\n\n- span by default, native link with href, swaps with href; name from text\n- primary, secondary, destructive fill from tokens; tertiary border; ghost and link unfilled\n- pill shape, size, padding, gap, 12px icon; all variants the same size\n- link badge: hover, keyboard focus ring, 24px minimum height, Enter navigates, host focus delegates\n- plain badge: no hover change, not focusable\n- axe clean (default, variants, links, icon, count)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none for a plain badge (text); link for a badge with href.\n- Native approach: span, or a when href is set.\n- Accessible name: Its text content..\n- Keyboard `Tab`: focuses a link badge.\n- Keyboard `Enter`: follows the link.\n- ARIA: a plain badge has no role and is not focusable.\n- ARIA: with href the inner element is a native link and keeps link semantics.\n- ARIA: meaning must be in the text: color alone (destructive, secondary) is not the only signal.\n- ARIA: a badge that shows a changing count does not announce changes; use a status region for that.\n- WCAG references: 1.3.1, 1.4.1, 1.4.3, 1.4.11, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- dark destructive background: the visual reference dims it to 60% in dark mode; that would break contrast with white text\n- link badge height: the visual reference is about 22px high\n- focus ring: the visual reference uses ring at 50% plus a border color (below 3:1)\n- invalid style: the visual reference styles aria-invalid on a badge, which has no meaning here\n\n## Open questions\n\n- Q1 (answered): Include ghost and link variants? Answer/recommendation: Six variants: primary, secondary, destructive, tertiary, ghost, link..\n- Q2 (answered): href option? Answer/recommendation: href renders a native link; link badge min height 24px..\n- Q3 (answered): Dark-mode destructive background? Answer/recommendation: Not reproduced; logged as drift..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Badge (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-badge` according to `spec/components/badge/contract.json`: A small pill that labels or counts something, optionally a link.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/badge/contract.json` |\n| 2 | `src/components/badge/Badge.ts` |\n| 3 | `src/components/badge/Badge.scss` |\n| 4 | `src/components/badge/Badge.styles.ts` |\n| 5 | `src/components/badge/Badge.stories.ts` |\n| 6 | `src/components/badge/index.ts` |\n| 7 | `playwright/tests/badge/badge.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/badge/badge.behavior.spec.ts`.\n\n- span by default, native link with href, swaps with href; name from text\n- primary, secondary, destructive fill from tokens; tertiary border; ghost and link unfilled\n- pill shape, size, padding, gap, 12px icon; all variants the same size\n- link badge: hover, keyboard focus ring, 24px minimum height, Enter navigates, host focus delegates\n- plain badge: no hover change, not focusable\n- axe clean (default, variants, links, icon, count)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: none for a plain badge (text); link for a badge with href.\n- Native approach: span, or a when href is set.\n- Accessible name: Its text content..\n- Keyboard `Tab`: focuses a link badge.\n- Keyboard `Enter`: follows the link.\n- ARIA: a plain badge has no role and is not focusable.\n- ARIA: with href the inner element is a native link and keeps link semantics.\n- ARIA: meaning must be in the text: color alone (destructive, secondary) is not the only signal.\n- ARIA: a badge that shows a changing count does not announce changes; use a status region for that.\n- WCAG references: 1.3.1, 1.4.1, 1.4.3, 1.4.11, 2.4.7, 2.5.8, 4.1.2.\n\n## Risks and known drift\n\n- dark destructive background: the visual reference dims it to 60% in dark mode; that would break contrast with white text\n- link badge height: the visual reference is about 22px high\n- focus ring: the visual reference uses ring at 50% plus a border color (below 3:1)\n- invalid style: the visual reference styles aria-invalid on a badge, which has no meaning here\n\n## Open questions\n\n- Q1 (answered): Include ghost and link variants? Answer/recommendation: Six variants: primary, secondary, destructive, tertiary, ghost, link..\n- Q2 (answered): href option? Answer/recommendation: href renders a native link; link badge min height 24px..\n- Q3 (answered): Dark-mode destructive background? Answer/recommendation: Not reproduced; logged as drift..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011",
+            "SB-0115"
+          ],
+          "after": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011",
+            "SB-0115",
+            "SB-0174"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

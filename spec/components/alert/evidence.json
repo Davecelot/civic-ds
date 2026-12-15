@@ -1,21 +1,6 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:f0d54c714474d6f60cfbf276dc6ff99a30dfe047d052a24169254e62e10dc185",
-    "impl": {
-      "src/components/alert/Alert.scss": "sha256:be5a53225f001a74b75a1340673b47603159ab6075164e64b1d72aad376e704b",
-      "src/components/alert/Alert.ts": "sha256:4cb9bd0bd13ceaf1003d1dc87de8b37de95728a405c3b7e9f64806b9162fc3c8",
-      "src/components/alert/AlertAction.ts": "sha256:7eba1d64299f90072d0455ce1aa61c10837487527c0762d82ae461071218ae5b",
-      "src/components/alert/AlertDescription.ts": "sha256:05cd12ba31031bb014ceec1e36a26606254c5816099d639a1d7ecdce259bc331",
-      "src/components/alert/AlertTitle.ts": "sha256:0d88034c06c7a16ab8a032ed45da313a98006d6ee67ca432f6b39f22584ee238",
-      "src/components/alert/index.ts": "sha256:52cc35ea0d55324a9212c434838ac3f6c0a677b81010451adf28a484d6c1e964"
-    },
-    "context": "sha256:467d36ed708796a88ce896ac118f86e2d3a2a26d6279f26ea969b1c1b495d088",
-    "failed": 1,
-    "total": 32
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:f0d54c714474d6f60cfbf276dc6ff99a30dfe047d052a24169254e62e10dc185",
     "impl": {
       "src/components/alert/Alert.scss": "sha256:be5a53225f001a74b75a1340673b47603159ab6075164e64b1d72aad376e704b",
@@ -23,10 +8,46 @@
       "src/components/alert/AlertAction.ts": "sha256:7eba1d64299f90072d0455ce1aa61c10837487527c0762d82ae461071218ae5b",
       "src/components/alert/AlertDescription.ts": "sha256:05cd12ba31031bb014ceec1e36a26606254c5816099d639a1d7ecdce259bc331",
       "src/components/alert/AlertTitle.ts": "sha256:0d88034c06c7a16ab8a032ed45da313a98006d6ee67ca432f6b39f22584ee238",
-      "src/components/alert/index.ts": "sha256:52cc35ea0d55324a9212c434838ac3f6c0a677b81010451adf28a484d6c1e964"
+      "src/components/alert/index.ts": "sha256:52cc35ea0d55324a9212c434838ac3f6c0a677b81010451adf28a484d6c1e964",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:467d36ed708796a88ce896ac118f86e2d3a2a26d6279f26ea969b1c1b495d088",
+    "context": "sha256:dd05f2a786269c47c5d08bf34df940306aa011b1074312968ba91787b8132df2",
     "failed": 0,
-    "total": 32
+    "total": 32,
+    "passing": [
+      "registers every element of the family",
+      "neutral feedback is a polite status, danger an assertive alert",
+      "the live region exists before its content: an empty alert already has its role",
+      "role is set before the first render and never flickers",
+      "the role follows feedback changes, and an authored role is kept",
+      "is a bordered callout with token radius and padding",
+      "with an icon the text starts after the icon and the column gap, aligned with the title",
+      "without an icon the text starts at the padding edge",
+      "an action sits at the end of the alert, spanning title and description",
+      "an action without an icon leaves no empty icon column: the title still starts at the padding edge",
+      "in a narrow container the action drops below the text, flush to the text edge",
+      "data-has-icon and data-has-action follow slotted content",
+      "uses feedback colors in light mode",
+      "uses feedback colors in dark mode",
+      "the title is medium weight and is never truncated",
+      "has no axe violations",
+      "layout reflects, defaults to inline, and switching it never changes the role",
+      "banner danger is still an assertive alert, banner neutral a polite status",
+      "a banner is a single row: icon, title and description inline, action at the end",
+      "below 40em the action drops below, and the banner wraps safely at 320px",
+      "the neutral banner drops the action the same way when the row runs out",
+      "near the breakpoint both banners stay inside the row without overflow",
+      "a banner without an icon puts the title at the padding edge",
+      "banner surfaces follow feedback: solid pair, no border, radius none, description not muted",
+      "banner contrast pairs hold in light mode",
+      "banner contrast pairs hold in dark mode",
+      "a banner in a narrow column on a wide viewport wraps by its own width, not the viewport",
+      "has no axe violations on the banner stories",
+      "an alert present when the story loads does not animate",
+      "an alert inserted later plays one enter over the enter duration, with its role from the start",
+      "moving an alert that has appeared does not replay the enter",
+      "with reduced motion an inserted alert appears at once"
+    ],
+    "scope": "sha256:6e60a17719149342228576279d2c3c42f9f24fea5a01a229906fc5e96885b4ed"
   }
 }

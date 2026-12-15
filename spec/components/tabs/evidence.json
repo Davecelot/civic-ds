@@ -1,0 +1,46 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:5d25f382b97b97f0b5a3db458aaa6d895b197f1da2b3e01e51ba7bca08a533ba",
+    "impl": {
+      "src/components/tabs/Tabs.scss": "sha256:389867488b11b086fa43866e09d2de9bdd8a27b91995c1b1d17d9b41a384a156",
+      "src/components/tabs/Tabs.ts": "sha256:754b308a347675f49aa9b4ccb1b5bd198af0197bff44b2a4522fb7d5edc4bdb1",
+      "src/components/tabs/TabsContent.ts": "sha256:da2c23906a707d19e24ff28855d7e614cb99aa2f93c02f9f4ccf31aef6ac2b93",
+      "src/components/tabs/TabsList.ts": "sha256:fe1a2dd57f2e329ff0e2ab5610b35e4438857383e388f2969c9185563273bc7d",
+      "src/components/tabs/TabsTrigger.ts": "sha256:4c2c87895ee0d6ae3510552351bba668bb6d977732a3aad59562effd39e30376",
+      "src/components/tabs/context.ts": "sha256:05eeea7202eb40e22b54d8836c5d6603934b56d75b55f00fc2f400b53ca7368a",
+      "src/components/tabs/index.ts": "sha256:edec052d6f4e11eb127b70b3633746372c446b90fdf668938b4917341f7356ea",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:c861dfd08bcf2f9055ae412d81db49c742253de050ac0a38429e87a17e8ac423",
+    "failed": 0,
+    "total": 24,
+    "passing": [
+      "without element references, the copied panel name follows tab text changes",
+      "exposes a tablist of tabs, and shows only the selected panel",
+      "a value selects its tab; with no value the first enabled tab is selected",
+      "clicking a tab selects it and shows its panel",
+      "change carries the value, bubbles, is composed, and skips programmatic changes",
+      "a slotted checkbox's native change reaches the host with another target and no detail",
+      "one tab stop: Tab enters on the selected tab, then goes to the panel",
+      "arrows move and select, wrap, skip disabled tabs; Home and End jump",
+      "disabled tab: not focusable, not selectable, dimmed",
+      "manual activation: arrows move focus only; Enter and Space select",
+      "vertical: aria-orientation, Arrow Up and Down move, Arrow Right does not",
+      "right-to-left reverses the arrows",
+      "aria-controls reaches the panel; the panel is named by its tab",
+      "an author role on the list is kept; without one the list is a tablist",
+      "a value that matches no enabled tab falls back to the first enabled tab",
+      "a panel or tab added later is wired: aria-controls and the panel name follow",
+      "the list variant sets the track and the indicator from tokens",
+      "the focus ring shows for keyboard focus only, in the token color",
+      "screen-reader view: arrows move between tabs and select the panel, manual activation waits for enter",
+      "has no axe violations in the main stories",
+      "the selected tab has a 3:1 border in the default variant; the line variant keeps its indicator",
+      "forced colors: the selected tab and the line indicator use system colors and stay visible",
+      "line variant: the selected indicator fades in over the fast duration; the previous one leaves at once",
+      "with reduced motion the indicator changes at once"
+    ],
+    "scope": "sha256:6731fefe3fb6dbdad0fad655366294bc2b1f0f12fa0796ac946afead37bdce20"
+  }
+}

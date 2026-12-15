@@ -387,7 +387,22 @@
       "status": "not-started",
       "files": [],
       "spec": "playwright/tests/file-upload/file-upload.behavior.spec.ts",
-      "coverage": [],
+      "coverage": [
+        "structure: group named by the label, native input as the tab stop, dropzone forwards clicks",
+        "multiple: picker accepts several files and drops append; single replaces",
+        "drop path: dragover state, drop sets files, dragleave clears the state",
+        "file list: listitem rows, named remove actions, removal updates list and value; hidden while empty",
+        "trigger slot: activating the slotted control opens the picker and keeps its own name",
+        "change is composed from the host with detail File[] on picker, drop and remove",
+        "form participation: one FormData entry per file, reset, required and errorMessage block submission",
+        "fieldset disabled: picker, drop and removes disabled",
+        "validation timing: no error on first interaction; error after blur or a failed submit, announced once",
+        "announcements: status reports the selection count and removals",
+        "states and tokens: focus ring on the dropzone, disabled opacity, dragover border token",
+        "keyboard focus on an invalid control shows a solid ring in the invalid color",
+        "has no axe violations",
+        "rtl mirrors the flow"
+      ],
       "drift": []
     },
     "design": {
@@ -406,7 +421,7 @@
     {
       "id": "Q2",
       "question": "Is there a drawn browse action, and can it be hidden when a trigger slot is used?",
-      "recommendation": "Drawn action with browseLabel (translatable), always present by default; hiding it in favor of the trigger slot is deferred — keep the API minimal this slice.",
+      "recommendation": "Drawn action with browseLabel (translatable), always present by default; hiding it in favor of the trigger slot is deferred \u2014 keep the API minimal this slice.",
       "status": "open"
     },
     {

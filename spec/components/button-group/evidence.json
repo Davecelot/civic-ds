@@ -1,0 +1,37 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:a0253edf7d1016f0177e626c6a68593bb32889c09ec7bc3957edf361bd21a708",
+    "impl": {
+      "src/components/button-group/ButtonGroup.scss": "sha256:4652656e4752accf27d9a2e2de70b78bcdad281375238ced25fa6490502dc9a1",
+      "src/components/button-group/ButtonGroup.ts": "sha256:1b4465af29ce77d8e41f19f708bb4cb4d8e80a3dfa3627cd5a529270dd53f934",
+      "src/components/button-group/ButtonGroupSeparator.ts": "sha256:b41d612c94bab2686418d0b15c13ee7f259eb1b39e2bdf766b5446bc90cec356",
+      "src/components/button-group/ButtonGroupText.ts": "sha256:1a99a8814450e157407343a0fa27929b2a1a82dcb459636030a78cd0fa7eabfc",
+      "src/components/button-group/index.ts": "sha256:322bb11b902b9b5e38f46de3f70eb59f8c4f79bc1c0affed8356edbffc7adc04",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:fe4ef23c30017bca6426575f7d9a2003b2fe061bdbcaf01037ab88e2677fb833",
+    "failed": 0,
+    "total": 17,
+    "passing": [
+      "role=group named by aria-label, with its buttons reachable",
+      "writes data-position and data-orientation, and keeps them current",
+      "horizontal: only the outer corners are rounded",
+      "vertical: top corners on the first, bottom corners on the last",
+      "RTL puts the rounded corners on the other physical sides",
+      "a lone child keeps all its corners",
+      "tertiary buttons share one border line",
+      "separator is decorative, one border wide, token colored; no overlap after it",
+      "separator stays visible in forced colors",
+      "separator turns horizontal in a vertical group",
+      "text cell shows its content with token colors and is not a control",
+      "Tab visits each button and the focused one is raised",
+      "axe clean: default",
+      "axe clean: vertical",
+      "axe clean: with-separator",
+      "axe clean: with-text",
+      "warns once when the group has no accessible name, and not when aria-label is set"
+    ],
+    "scope": "sha256:6e2ac5358d91f559960eb49582fa4f9d0640ae5b2cd3543c99925acb4eb93b68"
+  }
+}

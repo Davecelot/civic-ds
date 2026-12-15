@@ -135,13 +135,16 @@
       ],
       "spec": "playwright/tests/summary-list/summary-list.behavior.spec.ts",
       "coverage": [
-        "list/listitem semantics with no table or grid roles",
-        "question text followed by answer content in the accessibility tree",
-        "answer slot with automatic explicit fallback when no answer is supplied",
-        "change action slot keeps its own label and follows the question-prefix recipe",
-        "group label exposes heading level 3 through ElementInternals",
-        "RTL, long question and answer strings, and tokenized styling",
-        "axe clean on default, grouped, unanswered, no-action and long-string stories"
+        "registers every element of the family",
+        "is a list named by label, with rows as list items reading question then answer",
+        "a change action is named \"Change <question>\" unless it carries its own label",
+        "an unanswered row shows an explicit fallback, not an empty region",
+        "rows with answers and no action render none",
+        "a group draws its heading and keeps its rows in the same list",
+        "only the change actions are focusable, and a link follows its href",
+        "right-to-left reorders question and answer, and long strings wrap",
+        "rows read their colors from the component tokens",
+        "has no axe violations"
       ],
       "drift": [
         {
@@ -197,7 +200,8 @@
     }
   ],
   "decisions": [
-    "SB-0128"
+    "SB-0128",
+    "SB-0209"
   ],
   "elements": [
     {

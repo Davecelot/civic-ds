@@ -69,7 +69,8 @@
       "D-005",
       "D-011",
       "SB-0007",
-      "SB-0011"
+      "SB-0011",
+      "SB-0195"
     ],
     "dependsOn": [],
     "events": {},
@@ -121,5 +122,32 @@
       "separator.thickness": "{border-width.default}"
     }
   },
-  "plan": "# Plan: Separator (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-separator` according to `spec/components/separator/contract.json`: A thin line that separates content, horizontal or vertical, decorative or announced as a separator.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/separator/contract.json` |\n| 2 | `src/components/separator/Separator.ts` |\n| 3 | `src/components/separator/Separator.scss` |\n| 4 | `src/components/separator/Separator.styles.ts` |\n| 5 | `src/components/separator/Separator.stories.ts` |\n| 6 | `src/components/separator/index.ts` |\n| 7 | `playwright/tests/separator/separator.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/separator/separator.behavior.spec.ts`.\n\n- decorative by default: role none, absent from the accessibility tree\n- decorative=\"false\": role separator; aria-orientation only when vertical\n- role correct from first render and follows the property\n- horizontal 1px high full width; vertical 1px wide stretching a flex row\n- color and thickness from tokens; not focusable; axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: separator when decorative is false; none when decorative.\n- Accessible name: None: a separator is not named..\n- ARIA: decorative (default): role=\"none\" on the host, nothing exposed.\n- ARIA: not decorative: role=\"separator\" on the host; aria-orientation=\"vertical\" only when vertical (horizontal is the implicit value).\n- ARIA: semantics are set on the host before the first render (willUpdate).\n- WCAG references: 1.3.1, 4.1.2.\n\n## Risks and known drift\n\n- decorative default: HTML attributes cannot default to true, so the string \"false\" is the off value (custom converter)\n\n## Open questions\n\n- Q1 (answered): Decorative by default? Answer/recommendation: Yes, default true; decorative=\"false\" exposes the separator..\n- Q2 (answered): No contrast pair for the line? Answer/recommendation: No contrast pair; documented..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Separator (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-separator` according to `spec/components/separator/contract.json`: A thin line that separates content, horizontal or vertical, decorative or announced as a separator.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/separator/contract.json` |\n| 2 | `src/components/separator/Separator.ts` |\n| 3 | `src/components/separator/Separator.scss` |\n| 4 | `src/components/separator/Separator.styles.ts` |\n| 5 | `src/components/separator/Separator.stories.ts` |\n| 6 | `src/components/separator/index.ts` |\n| 7 | `playwright/tests/separator/separator.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/separator/separator.behavior.spec.ts`.\n\n- decorative by default: role none, absent from the accessibility tree\n- decorative=\"false\": role separator; aria-orientation only when vertical\n- role correct from first render and follows the property\n- horizontal 1px high full width; vertical 1px wide stretching a flex row\n- color and thickness from tokens; not focusable; axe clean\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: separator when decorative is false; none when decorative.\n- Accessible name: None: a separator is not named..\n- ARIA: decorative (default): role=\"none\" on the host, nothing exposed.\n- ARIA: not decorative: role=\"separator\" on the host; aria-orientation=\"vertical\" only when vertical (horizontal is the implicit value).\n- ARIA: semantics are set on the host before the first render (willUpdate).\n- WCAG references: 1.3.1, 4.1.2.\n\n## Risks and known drift\n\n- decorative default: HTML attributes cannot default to true, so the string \"false\" is the off value (custom converter)\n\n## Open questions\n\n- Q1 (answered): Decorative by default? Answer/recommendation: Yes, default true; decorative=\"false\" exposes the separator..\n- Q2 (answered): No contrast pair for the line? Answer/recommendation: No contrast pair; documented..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011"
+          ],
+          "after": [
+            "D-001",
+            "D-005",
+            "D-011",
+            "SB-0007",
+            "SB-0011",
+            "SB-0195"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

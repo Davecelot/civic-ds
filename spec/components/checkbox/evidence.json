@@ -1,0 +1,42 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:a375ab22cd8f914fade140e8cbca9fb8839ab22be6f37a82a2c125b44aa0f07a",
+    "impl": {
+      "src/components/checkbox/Checkbox.scss": "sha256:66f4b9c714090e7f92dc0f240d0dd4889e14510d327f3cc990aedf2053bdf4dc",
+      "src/components/checkbox/Checkbox.ts": "sha256:00f74c5c8c3b1268e858d5e40b3025641b3bfcb5efdd7649234fd0c4d8be64ed",
+      "src/components/checkbox/index.ts": "sha256:3c6f39c5e3fb569afef1f3f6e42edb6a933be8c54c53275e9e49abe2fd5cc47d",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:d4f575baf5ab9c26d805f2d4241ed5ce648afbd03842d177857322a25d19cee6",
+    "failed": 0,
+    "total": 24,
+    "passing": [
+      "the label names the checkbox, and clicking it toggles",
+      "the box is the token size with the label beside it",
+      "Space toggles it from the keyboard",
+      "shows a focus ring on keyboard focus",
+      "indeterminate is mixed and the first toggle clears it",
+      "checked and indeterminate boxes paint differently from unchecked",
+      "description and error are the accessible description; error marks it invalid",
+      "required: native required, asterisk hidden; unchecked shows the native message after blur",
+      "hide-label keeps the accessible name",
+      "input and change reach the host once per toggle",
+      "disabled cannot be toggled",
+      "takes part in forms: value only while checked, custom value, reset, validity",
+      "a disabled fieldset disables it and re-enabling restores it",
+      "the errorMessage prop makes the field invalid for the form",
+      "a label for= activates the host",
+      "Enter on the control submits its form (implicit submission)",
+      "Enter on a disabled control does not submit its form",
+      "screen-reader view: Space checks and unchecks it",
+      "has no axe violations",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color",
+      "the check mark fades and scales in over the instant duration on the standard curve",
+      "unchecking removes the mark at once",
+      "indeterminate shows the dash with the same enter and hides the check",
+      "with reduced motion the mark appears at once"
+    ],
+    "scope": "sha256:9eba68ca14aaab3544d02bf1955d0e59e83c5fbb5ea29961971b219463e5319f"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:2023783fa0c19f3ab89abd1064acd0e313aa5762c4346064e6e22198a9d29b47",
+    "impl": {
+      "src/components/radio-group/RadioGroup.scss": "sha256:0bca95054ca81d6224423b3aa8d5d86ee6ade778fb47bb8b87b540690d7b818e",
+      "src/components/radio-group/RadioGroup.ts": "sha256:edf91e9e3bf714257d034808d283eff03ffa21beaa1147aa4a14b46339496c37",
+      "src/components/radio-group/RadioGroupItem.ts": "sha256:2ac181be2a7cfcf22b8e39126e3755b448c11bd38f4e4470cd4602799f06bad6",
+      "src/components/radio-group/context.ts": "sha256:41e4958c0806d7f95cbfb1c72544991e3e3ce35b6c763b97e527fdc15346191e",
+      "src/components/radio-group/index.ts": "sha256:965cd8ee2804c8db885fbaa9757e00dbeb622623add120ae40f93378675ac7e7",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:196d979bffc7c65b3c45afcf196bcd5a493a3094c36f9c047bcb5f17c27bff7c",
+    "failed": 0,
+    "total": 32,
+    "passing": [
+      "accessibility tree: a named radiogroup of labelled radios with set positions",
+      "click and label click select one at a time and fire one composed change",
+      "value property selects without a change event; an unknown value selects nothing",
+      "Tab enters on the first item, Space selects it",
+      "Tab enters on the selected item and leaves the group on the next Tab",
+      "arrows select as they move, wrap, and all four directions work; Home and End jump",
+      "RTL reverses ArrowLeft and ArrowRight",
+      "a disabled item is skipped and cannot be selected",
+      "a disabled group disables every radio",
+      "horizontal orientation lays items out in a row",
+      "control size, border and dot come from component tokens",
+      "in forced colors the checked dot stays visible against the control",
+      "the focus ring shows for keyboard focus only",
+      "form: submits name and value, nothing when none selected, reset restores the initial value",
+      "a change listener on the form reads the new value synchronously",
+      "<fieldset disabled> disables the group, is not submitted, and re-enabling restores it",
+      "required: valueMissing with a message until one is selected; reportValidity focuses the first radio",
+      "<label for> pointing at the group focuses its tab stop",
+      "warns once when an item has no label",
+      "Enter on an item submits the form (implicit submission)",
+      "Enter on a disabled control does not submit its form",
+      "screen-reader view: arrows move focus and check the next radio",
+      "axe clean: default",
+      "axe clean: preselected",
+      "axe clean: horizontal",
+      "axe clean: disabled",
+      "axe clean: disabled-item",
+      "axe clean: in-form",
+      "warns once when the group has no accessible name, and not when aria-label is set",
+      "the selected dot scales in over the instant duration on the standard curve",
+      "the dot of the item losing selection disappears at once",
+      "with reduced motion the dot appears at once"
+    ],
+    "scope": "sha256:4fbfab51b3661ab1d922bb7842ac24db0eb0e0f5d8c6d41979c49b27123d2c7b"
+  }
+}

@@ -1,26 +1,28 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
-    "impl": {
-      "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
-      "src/components/error-summary/ErrorSummary.ts": "sha256:0f078106ea0b21b4110a530400bfeb796075922f9d89290961b3e5a8f060e702",
-      "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
-    },
-    "context": "sha256:12b4883cd80adbd05a4de4d5c79728fa4439ec77112b63283147f0a91b1f25bc",
-    "failed": 1,
-    "total": 10
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:7cad834015458603b6224333f11ff56efa45e92399143cc449ba34c506d90c13",
     "impl": {
       "src/components/error-summary/ErrorSummary.scss": "sha256:774d52517e310cf5da7a335143bae229ca17130781a88881346e15c5170f52ae",
       "src/components/error-summary/ErrorSummary.ts": "sha256:afb875dce9c32e6fae42e43736697fb0522f137d546317b304746a6c75845ee4",
-      "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568"
+      "src/components/error-summary/index.ts": "sha256:5706e82d89e46b8de8cf45ab1287a03726f07fd235ce8e3a649efcf32f0d6568",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:12b4883cd80adbd05a4de4d5c79728fa4439ec77112b63283147f0a91b1f25bc",
+    "context": "sha256:b826b0c0ef8d11c716fec2b946d6abd003372f69256aa712a0833ab8114f4b45",
     "failed": 0,
-    "total": 10
+    "total": 10,
+    "passing": [
+      "registers the element",
+      "is a focusable alert region: role=alert before first render, an authored role wins, tabindex=-1 and not in the tab order",
+      "host.focus() focuses the host and draws the focus-visible ring tokens",
+      "the accessible name comes from heading; description joins it only when set",
+      "the shadow list has role=list; slotted items read in DOM order with their own link semantics",
+      "renders empty with the role intact and warns once about the missing items; adding items announces them",
+      "heading and description update from props; the component renders exactly the slotted items",
+      "colors resolve through the component tokens, with no literal colors",
+      "right-to-left mirrors the flow and long item text wraps without clipping",
+      "has no axe violations"
+    ],
+    "scope": "sha256:702bada730242428b540ecf63b40aa05d3d4ac68401a49d74d7c63be00206318"
   }
 }

@@ -376,7 +376,20 @@
       "status": "not-started",
       "files": [],
       "spec": "playwright/tests/date-input/date-input.behavior.spec.ts",
-      "coverage": [],
+      "coverage": [
+        "the label names a group of three named sub-fields in display order",
+        "locale decides the field order; the order never changes after first render",
+        "typing the parts composes an ISO value; a missing part leaves it empty; value populates the parts",
+        "sub-fields are numeric text boxes with per-part maxlength",
+        "typing the maxlength auto-advances; Backspace on an empty part moves back (proposal, Q2)",
+        "input fires composed on every edit; change fires on commit, from the host",
+        "form participation: ISO under name, reset, fieldset disabled, required and errorMessage block submission",
+        "min and max reject a complete out-of-range date with a message that says the range",
+        "invalid styling waits for blur or a submit attempt, never the first keystroke",
+        "states and tokens: height, focus-within ring and group border, disabled opacity",
+        "dir=rtl mirrors the row while DOM order is unchanged",
+        "has no axe violations"
+      ],
       "drift": []
     },
     "design": {

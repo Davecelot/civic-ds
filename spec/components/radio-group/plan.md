@@ -1,12 +1,17 @@
 ---
-stage: review
-next: Approval of the SB-0137 amendment, then test-first.
+stage: ready
+next: Done. A person moves the registry status on (beta, then stable with the audits R1 asks for).
 basis: SB-0011
-test-first: unverified (pre-record)
+test-first: unverified (pre-record, green)
 approved-by: Davecelot
 approved-on: 2026-12-07
-approved-contract: sha256:5a17e563785b05690e671aaf0a7edbb9104038f1f305b50531f7093ebfbd7de3
+approved-contract: sha256:4f3889ba63752364527d1ddaed1327e1a36fdbc20f4480e2e91e83a2fd61ec36
 approved-plan: sha256:743ad9fdb634f7fa7239adf6ffaf9b2d65e0ae4d43b87bb4c75f262c54cb04e6
+carried-by: triage
+carried-reason: Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.
+carried-on: 2026-12-15
+carried-diff: sha256:f10ced92486693bc06159c6e78aad37a08e7bf4483099a302304a1a4510c215f
+confirmed-by: Davecelot
 ---
 
 # Plan: RadioGroup (retrospective, pre-record)

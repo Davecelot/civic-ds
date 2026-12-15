@@ -1,0 +1,30 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:7740075fe7913aafbcdfe34407ed352428b88cf6fa14c6ea3d80a899655f4463",
+    "impl": {
+      "src/components/scroll-area/ScrollArea.scss": "sha256:34d3519b9ad1fc2c7067b8ad68040fd4543991bd7cc40b895064e6e668309551",
+      "src/components/scroll-area/ScrollArea.ts": "sha256:780fb769f645d2f097a165a0cbd8f018670479a6625485c10db9fd0ce12a6d13",
+      "src/components/scroll-area/ScrollBar.ts": "sha256:1832921fafccc748c8827368ee68842d8bb33881ef17fe82224ba5e011160f1f",
+      "src/components/scroll-area/index.ts": "sha256:a3cd2f01d235d82495fba8fc51bbd56f93d01059fe56a5b06616f431e5482e5f",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:cd4e6047888548497dc7fd991a563ae8e4111487297d758c232b3e0312a938e9",
+    "failed": 0,
+    "total": 11,
+    "passing": [
+      "the viewport scrolls natively on the vertical axis by default",
+      "civic-scroll-bar chooses the axes",
+      "while scrollable the viewport is a focus stop and a region named by label",
+      "with nothing to scroll it is neither focusable nor a region",
+      "overflow is re-checked when content grows or shrinks",
+      "overflow is still detected after the element is moved in the DOM",
+      "Tab focuses the viewport and the arrow keys scroll it; the ring is keyboard-only",
+      "scrollbars are thin and take the thumb color from the token",
+      "warns once when a scrollable area has no label",
+      "screen-reader view: the scrollable viewport is a named, focused region",
+      "has no axe violations"
+    ],
+    "scope": "sha256:5ca7fd59c340b52cdd1770ea42a4fa1eedc9f336e3fda4e351f621c84cad8a26"
+  }
+}

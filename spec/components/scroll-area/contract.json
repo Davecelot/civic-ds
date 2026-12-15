@@ -2,7 +2,7 @@
   "$schema": "../../schemas/contract.schema.json",
   "component": "ScrollArea",
   "tag": "civic-scroll-area",
-  "status": "code-only",
+  "status": "stable",
   "version": "0.1.0",
   "platforms": [
     "web",
@@ -180,16 +180,17 @@
       ],
       "spec": "playwright/tests/scroll-area/scroll-area.behavior.spec.ts",
       "coverage": [
-        "native vertical scrolling by default",
-        "civic-scroll-bar chooses axes, updates when removed",
-        "scrollable: focus stop and region named by label",
-        "nothing to scroll: no tabindex, no region",
-        "overflow re-checked on content growth and shrink",
-        "overflow still detected after the element is moved in the DOM",
-        "Tab focus, arrow/Page/End scrolling, keyboard-only ring",
-        "thin scrollbar and thumb color from token",
-        "one-time missing-label warning",
-        "axe clean (four stories)"
+        "the viewport scrolls natively on the vertical axis by default",
+        "civic-scroll-bar chooses the axes",
+        "while scrollable the viewport is a focus stop and a region named by label",
+        "with nothing to scroll it is neither focusable nor a region",
+        "overflow is re-checked when content grows or shrinks",
+        "overflow is still detected after the element is moved in the DOM",
+        "Tab focuses the viewport and the arrow keys scroll it; the ring is keyboard-only",
+        "scrollbars are thin and take the thumb color from the token",
+        "warns once when a scrollable area has no label",
+        "screen-reader view: the scrollable viewport is a named, focused region",
+        "has no axe violations"
       ],
       "drift": [
         {
@@ -247,6 +248,7 @@
     "D-001",
     "D-011",
     "SB-0007",
-    "SB-0009"
+    "SB-0009",
+    "SB-0194"
   ]
 }

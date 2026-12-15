@@ -1,0 +1,33 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:6c5a2f57c5bf57e1689ee96a9577e151b958c2a768bf16ea9b252df9f325c413",
+    "impl": {
+      "src/components/input/Input.scss": "sha256:d20a4ea48d36e27391751665ca30d219542add766b39369fd874e75038977c01",
+      "src/components/input/Input.ts": "sha256:f6d7b2c9ce6db059a6eb19556a8049cb5fdf86177150ed2253e69cb6fde7e91e",
+      "src/components/input/index.ts": "sha256:b8f3934a052b4cb749dac02a566e5525e88b48435d8822d74379c6ce280a7c1b",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:643b10764d0735111de593bd852e6515e1062f75991726dbd086d35c9bd3fd18",
+    "failed": 0,
+    "total": 15,
+    "passing": [
+      "the label names the field and clicking it focuses the input",
+      "hide-label keeps the accessible name but hides the text",
+      "description and error are the accessible description; error marks it invalid",
+      "native validity shows after blur, not while typing the first time",
+      "a submit attempt reveals the native error; programmatic values and reset update it",
+      "required: native required on the input, asterisk hidden from assistive tech",
+      "input fires on every edit and change on commit, both reaching the host",
+      "shows a focus ring on keyboard focus",
+      "takes part in forms: value, validity, reset and disabled",
+      "Enter in the field submits its form (implicit submission)",
+      "aria-invalid on the host marks the inner input invalid",
+      "the errorMessage prop makes the field invalid for the form",
+      "screen-reader view: typing a value, then the error is described and invalid",
+      "has no axe violations",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color"
+    ],
+    "scope": "sha256:0e100be4651b0d892f79b4d1d264ff3a3b5cb87c9a36f245120598f33cfdba47"
+  }
+}

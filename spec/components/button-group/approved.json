@@ -94,7 +94,8 @@
       "D-011",
       "SB-0007",
       "SB-0009",
-      "SB-0011"
+      "SB-0011",
+      "SB-0177"
     ],
     "dependsOn": [
       "Button"
@@ -200,5 +201,34 @@
       "button-group.text.shadow": "{elevation.xs}"
     }
   },
-  "plan": "# Plan: ButtonGroup (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-button-group` according to `spec/components/button-group/contract.json`: Joins related buttons, with optional dividers and text labels, into one connected strip.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/button-group/contract.json` |\n| 2 | `src/components/button-group/ButtonGroup.ts` |\n| 3 | `src/components/button-group/ButtonGroupSeparator.ts` |\n| 4 | `src/components/button-group/ButtonGroupText.ts` |\n| 5 | `src/components/button-group/ButtonGroup.scss` |\n| 6 | `src/components/button-group/ButtonGroup.styles.ts` |\n| 7 | `src/components/button-group/ButtonGroup.stories.ts` |\n| 8 | `src/components/button-group/index.ts` |\n| 9 | `playwright/tests/button-group/button-group.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/button-group/button-group.behavior.spec.ts`.\n\n- role=group named by aria-label\n- data-position, data-orientation kept current\n- corner radii horizontal, vertical, RTL, single\n- shared border overlap\n- separator decorative, size, color, no overlap after it, vertical\n- text cell content and tokens\n- Tab order and raised focused child\n- missing-name warning on the group, once\n- axe clean (default, vertical, separator, text)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: group.\n- Native approach: div.\n- Accessible name: Host aria-label is forwarded to the group. Name it when the buttons together express one control (for example a split button) and the surrounding text does not..\n- Keyboard `Tab`: each button is its own tab stop; the group adds none.\n- ARIA: group: role=\"group\" with the forwarded aria-label.\n- ARIA: separators are decorative (aria-hidden).\n- ARIA: text children are read in order as plain text.\n- WCAG references: 1.3.1, 1.4.3, 2.4.7, 4.1.2.\n\n## Risks and known drift\n\n- joined corners: the visual reference removes radii with child selectors; here the group sets the button's own radius token because the border lives in the button's shadow root\n- text cell border contrast: below 3:1 on the background; the cell is not a control, so WCAG 1.4.11 does not apply\n\n## Open questions\n\n- Q1 (answered): How can the group change the corners of civic-button, whose border is inside its shadow root? Answer/recommendation: Slotted rules set --civic-button-radius per child..\n- Q2 (answered): How are shared borders drawn? Answer/recommendation: Negative margin of one border width on bordered children..\n- Q3 (answered): Does the group manage focus or selection? Answer/recommendation: No..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: ButtonGroup (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-button-group` according to `spec/components/button-group/contract.json`: Joins related buttons, with optional dividers and text labels, into one connected strip.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/button-group/contract.json` |\n| 2 | `src/components/button-group/ButtonGroup.ts` |\n| 3 | `src/components/button-group/ButtonGroupSeparator.ts` |\n| 4 | `src/components/button-group/ButtonGroupText.ts` |\n| 5 | `src/components/button-group/ButtonGroup.scss` |\n| 6 | `src/components/button-group/ButtonGroup.styles.ts` |\n| 7 | `src/components/button-group/ButtonGroup.stories.ts` |\n| 8 | `src/components/button-group/index.ts` |\n| 9 | `playwright/tests/button-group/button-group.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/button-group/button-group.behavior.spec.ts`.\n\n- role=group named by aria-label\n- data-position, data-orientation kept current\n- corner radii horizontal, vertical, RTL, single\n- shared border overlap\n- separator decorative, size, color, no overlap after it, vertical\n- text cell content and tokens\n- Tab order and raised focused child\n- missing-name warning on the group, once\n- axe clean (default, vertical, separator, text)\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: group.\n- Native approach: div.\n- Accessible name: Host aria-label is forwarded to the group. Name it when the buttons together express one control (for example a split button) and the surrounding text does not..\n- Keyboard `Tab`: each button is its own tab stop; the group adds none.\n- ARIA: group: role=\"group\" with the forwarded aria-label.\n- ARIA: separators are decorative (aria-hidden).\n- ARIA: text children are read in order as plain text.\n- WCAG references: 1.3.1, 1.4.3, 2.4.7, 4.1.2.\n\n## Risks and known drift\n\n- joined corners: the visual reference removes radii with child selectors; here the group sets the button's own radius token because the border lives in the button's shadow root\n- text cell border contrast: below 3:1 on the background; the cell is not a control, so WCAG 1.4.11 does not apply\n\n## Open questions\n\n- Q1 (answered): How can the group change the corners of civic-button, whose border is inside its shadow root? Answer/recommendation: Slotted rules set --civic-button-radius per child..\n- Q2 (answered): How are shared borders drawn? Answer/recommendation: Negative margin of one border width on bordered children..\n- Q3 (answered): Does the group manage focus or selection? Answer/recommendation: No..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-003",
+            "D-011",
+            "SB-0007",
+            "SB-0009",
+            "SB-0011"
+          ],
+          "after": [
+            "D-001",
+            "D-003",
+            "D-011",
+            "SB-0007",
+            "SB-0009",
+            "SB-0011",
+            "SB-0177"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

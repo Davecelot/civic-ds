@@ -172,13 +172,17 @@
       ],
       "spec": "playwright/tests/stepper/stepper.behavior.spec.ts",
       "coverage": [
-        "role=list with role=listitem steps; the current step carries aria-current=step",
-        "completed, current and upcoming states with tokenized indicator, label and connector styling",
-        "orientation and size variants read from component tokens",
-        "RTL, logical properties, and long labels without clipping",
-        "polite step-position announcement lives in the current step",
-        "the stepper is not a tab stop; slotted links keep native semantics",
-        "axe clean on default, orientation, size, current-state and long-label stories"
+        "registers every element of the family",
+        "is a list named by label, with steps as list items",
+        "the current step carries aria-current=step and the others carry none",
+        "state is not color alone: completed shows a check icon, current a filled number, upcoming an empty circle",
+        "the last step has no connector",
+        "the stepper is not a tab stop, and a slotted link keeps its own semantics",
+        "changing the current step announces \"Step N of M: label\" in a polite live region",
+        "vertical orientation lays the flow out top to bottom",
+        "compact sizes bind the small tokens",
+        "right-to-left mirrors the flow and long labels wrap without clipping",
+        "has no axe violations"
       ],
       "drift": [
         {
@@ -228,7 +232,8 @@
     }
   ],
   "decisions": [
-    "SB-0127"
+    "SB-0127",
+    "SB-0208"
   ],
   "elements": [
     {

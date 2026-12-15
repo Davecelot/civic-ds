@@ -1,0 +1,39 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:0466483a8dbc3166878527a4447b38a1d8f7a1a926d19dc1e23c024fab2aaff1",
+    "impl": {
+      "src/components/table/Table.scss": "sha256:c052106fbee7487d68883218e4bb20ff2b48b6bc2de4f715b25ba97867b30cd4",
+      "src/components/table/Table.ts": "sha256:62e2e0611329e68fdf3e468169b37eed84678d15fe1921e88c18ee4e038b97fb",
+      "src/components/table/TableBody.ts": "sha256:eb89b00c65340b759a238fb891b0a26e8563726ca2394dff68761286d265a168",
+      "src/components/table/TableCaption.ts": "sha256:94e640be4260879c206d00569a5f9f1653554647dc0c8b0a4486f6dc28676747",
+      "src/components/table/TableCell.ts": "sha256:667090ccb571e9e217517d062dda3ca5bdf99074f63d6ff7d77e8ae6fb9481e8",
+      "src/components/table/TableFooter.ts": "sha256:4df8d3040af717fe70f3f54b5f9201158dbc62711b384d0fd2ab5cde72c12f6f",
+      "src/components/table/TableHead.ts": "sha256:3b6219ca13a39262889b90adeb332e3ae2b06bfa49931f3244137613a5302203",
+      "src/components/table/TableHeader.ts": "sha256:e7cef72d76a2f6c787d6cddc4430c7627c2b3e1bc65ee1f432a4d699eb13fc8f",
+      "src/components/table/TableRow.ts": "sha256:23ef66c157e246750266cbaab2c843ec9cb0d963978d4340798736c1011f35de",
+      "src/components/table/index.ts": "sha256:63d442facdfea1c86c66b2e38160dea8c8cd0cc5cbbb566014ff4883731a18f8",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:81a372477206ac6f47f83137f6732d1278e2c230d0e3c19ef670406539734696",
+    "failed": 0,
+    "total": 14,
+    "passing": [
+      "exposes table, rowgroup, row, columnheader and cell roles",
+      "an author role on civic-table is kept; a head or cell role can be overridden",
+      "the caption names the table; an aria-label does too",
+      "without element references, the copied caption name follows caption changes",
+      "a wide table in a labelled scroll area is a keyboard-reachable, named region",
+      "hosts use CSS table display and columns line up",
+      "head height and cell padding come from tokens",
+      "rows have a bottom border except the last body row; the footer has a top border and fill",
+      "hover fills a body row",
+      "selected rows are filled and aria-selected",
+      "the selected row has a 3:1 outline, not only a fill",
+      "in forced colors the selected row is outlined in the system highlight",
+      "the caption draws below the table in the muted color",
+      "has no axe violations"
+    ],
+    "scope": "sha256:6568e613975c472e7255d7216351d394586236d8b831711b707c9d6837c16edc"
+  }
+}

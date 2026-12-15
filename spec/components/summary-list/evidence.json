@@ -1,37 +1,30 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
-    "impl": {
-      "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
-      "src/components/summary-list/SummaryList.ts": "sha256:06dba1b85b9f13a72273ca7b15a5e7bbbeeb05b7b276d66ffcec828b974acd80",
-      "src/components/summary-list/SummaryListGroup.ts": "sha256:ab06cd02ba64b2fb580a670f758df29109195cab4a2fa523e20c4a25b2751908",
-      "src/components/summary-list/SummaryListRow.ts": "sha256:1bb03bfc5766e6c3b0fd0db3127b0d587a1f2651eb5cfa729b4654f4f4428bc4",
-      "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
-    },
-    "context": "sha256:5bcb2c07190e3bc99ef9ddf580e052121f6f9b41f80baa4d959a1edc1a60fb99",
-    "failed": 2,
-    "total": 10
-  },
-  "stub": {
-    "on": "2026-12-05",
-    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
-    "failed": 10,
-    "total": 10,
-    "passing": []
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
     "impl": {
       "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
       "src/components/summary-list/SummaryList.ts": "sha256:06dba1b85b9f13a72273ca7b15a5e7bbbeeb05b7b276d66ffcec828b974acd80",
       "src/components/summary-list/SummaryListGroup.ts": "sha256:ab06cd02ba64b2fb580a670f758df29109195cab4a2fa523e20c4a25b2751908",
       "src/components/summary-list/SummaryListRow.ts": "sha256:573106b9d5fed0ec5bedb5b25e7cd91fa63b385997f027e770f349dd095f469e",
-      "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af"
+      "src/components/summary-list/index.ts": "sha256:7a72ff17769072176b34b9863f11e1a25a93fab802c03b236cf3c471479a59af",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:5bcb2c07190e3bc99ef9ddf580e052121f6f9b41f80baa4d959a1edc1a60fb99",
+    "context": "sha256:74b60b03d53e4cc784461ec2265d2422c4455d255f79f6a4c7a8d67994e4e9fc",
     "failed": 0,
-    "total": 10
+    "total": 10,
+    "passing": [
+      "registers every element of the family",
+      "is a list named by label, with rows as list items reading question then answer",
+      "a change action is named \"Change <question>\" unless it carries its own label",
+      "an unanswered row shows an explicit fallback, not an empty region",
+      "rows with answers and no action render none",
+      "a group draws its heading and keeps its rows in the same list",
+      "only the change actions are focusable, and a link follows its href",
+      "right-to-left reorders question and answer, and long strings wrap",
+      "rows read their colors from the component tokens",
+      "has no axe violations"
+    ],
+    "scope": "sha256:a5987e0ee8854c4128b96cf22cfe2e961f90a96840e1c631c0bbf6b73b25f016"
   }
 }

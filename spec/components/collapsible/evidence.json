@@ -1,0 +1,38 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:2faf7dc9408d70dd2af4f86b387553827c4f4883a8e112c98b041a903f922727",
+    "impl": {
+      "src/components/collapsible/Collapsible.scss": "sha256:459cb54b5f85cea06cd3e5bb0a4554952f81aa945253e6818a94707e7b79cfc7",
+      "src/components/collapsible/Collapsible.ts": "sha256:ebbd10edf889b94f1334d9d9b61a24c630f9ef4d96b032aa292a6668451234e9",
+      "src/components/collapsible/CollapsibleContent.ts": "sha256:de3c2d14ad716f4611cbf8708041f3f226c73faf4cbcacfa904b4206c1471aac",
+      "src/components/collapsible/CollapsibleTrigger.ts": "sha256:5d2513a81cb5e4ddf37c8b9e4ccd2c23be61caae3b033dd1573a6b684b563ca8",
+      "src/components/collapsible/context.ts": "sha256:e50ab3492bfa84360ea28961dedb288bf361c92a149a3743596b3152e8d731e4",
+      "src/components/collapsible/index.ts": "sha256:a38a70b8f5bd307fb7ec30fa44eb5f2bcfbb6861fe0e25f81708b36a0e5c9e99",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:883a4c46b9bde99c011fe2fee3dac353a16d9982f7d4f92e94e1ec34998b3089",
+    "failed": 0,
+    "total": 17,
+    "passing": [
+      "the trigger is a native button named by aria-label; aria-expanded follows expanded",
+      "the content is hidden until opened, then shown",
+      "expanded reflects and starts the content visible",
+      "Enter and Space toggle from the keyboard",
+      "civic-toggle bubbles and is composed, and fires for programmatic changes",
+      "disabled: no toggle, native disabled, dimmed",
+      "aria-controls resolves to the content host across the shadow root (element reflection)",
+      "closed content is out of the tab order",
+      "the focus ring shows for keyboard focus only, in the token color",
+      "height animates with the motion token, and not with reduced motion",
+      "an icon-only trigger is named by the forwarded aria-label",
+      "screen-reader view: space expands the content",
+      "has no axe violations, closed or open",
+      "content added after the trigger is wired: aria-controls follows",
+      "the trigger host reflects data-state",
+      "a slotted data-indicator turns with the open state in sync with the height; unmarked content does not",
+      "with reduced motion the indicator turns at once"
+    ],
+    "scope": "sha256:55f816ece88f50a0b64876ccaf592a3063777266810d9fb14aa80175344e26cd"
+  }
+}

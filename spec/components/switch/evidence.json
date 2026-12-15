@@ -1,0 +1,41 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:978c2eaa6e8894294fb0fb958920bc315c43af66a47c0283a6479ef34128227d",
+    "impl": {
+      "src/components/switch/Switch.scss": "sha256:e6b23366306bc374562626f5af38f801b9a3b3fe7d265db685268566ac52b86f",
+      "src/components/switch/Switch.ts": "sha256:252571a941cbfb87e6cce19bb7f1edf9a133e6157637ba9e64ab0ce3202ee102",
+      "src/components/switch/index.ts": "sha256:df46601cb34ccf35b90845b591eaeeed72d810d8d0c22683f22cbc45b4be7c44",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:e20eb61bff16a71ea0f27ea45fe1bd093bc9f39366ddd5c4649b1edfe0023eac",
+    "failed": 0,
+    "total": 23,
+    "passing": [
+      "is a switch named by its label, and clicking the label toggles it",
+      "wraps a native checkbox with role=switch and no aria-checked",
+      "Space toggles it and the thumb moves to the end",
+      "default and sm take their track and thumb size tokens",
+      "on uses the primary track",
+      "in forced colors the thumb stays visible and on differs from off",
+      "shows a focus ring on keyboard focus",
+      "description and error are the accessible description; error marks it invalid",
+      "required: native required, asterisk hidden; off shows the native message after blur",
+      "hide-label keeps the accessible name",
+      "input and change reach the host once per toggle",
+      "disabled cannot be toggled",
+      "takes part in forms: value only while on, custom value, reset, validity",
+      "a disabled fieldset disables it and re-enabling restores it",
+      "the errorMessage prop makes the field invalid for the form",
+      "a label for= activates the host",
+      "Enter on the control submits its form (implicit submission)",
+      "Enter on a disabled control does not submit its form",
+      "screen-reader view: Space turns it on and off",
+      "has no axe violations",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color",
+      "the thumb slides with transform over the fast duration on the standard curve",
+      "with reduced motion the thumb jumps at once"
+    ],
+    "scope": "sha256:c7504a28e75384a13beeecdd2774ffe4cc75f5c3b38ad32c6a64dd82e9add88a"
+  }
+}

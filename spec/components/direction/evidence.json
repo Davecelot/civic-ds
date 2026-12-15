@@ -1,0 +1,27 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:3b86e2af0c903a4cd45e5585d8ecda7930bccb9c84acdc27dc41bd2037b53e52",
+    "impl": {
+      "src/components/direction/Direction.scss": "sha256:8b99e167ec2c974cc2a99fdbe53597e1eadaaf306362f0acfce6cb6c7586420c",
+      "src/components/direction/Direction.ts": "sha256:55801cc80ff3f8842d14a48cc0d915cbecad3295f7b51d211d5b050e7f446ad7",
+      "src/components/direction/index.ts": "sha256:75f8f89d2292a82841671d32cea46d45a926835908803934cc4c5ca5b6abf50d",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:138bbcba65dc5e3b8ea9d339c532dad2fce0a23317121d93d2ae3894af9a43dd",
+    "failed": 0,
+    "total": 9,
+    "passing": [
+      "dir reflects to the native attribute and sets the subtree direction",
+      "changing dir updates the subtree at once",
+      "an inner civic-direction overrides the outer one",
+      "adds no box of its own",
+      "roving focus in civic-tabs follows the direction: arrows reverse in rtl and flip back",
+      "story starting in rtl: ArrowLeft moves forward, ArrowRight backward",
+      "tabs lay out from the right in rtl",
+      "pagination chevrons mirror only in rtl",
+      "has no axe violations"
+    ],
+    "scope": "sha256:548d3a5bd01e1462b0f9e59e604ab902d3ba4f6f0cab215765a77a861b1f3ffb"
+  }
+}

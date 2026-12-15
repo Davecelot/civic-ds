@@ -1,26 +1,43 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:30854af59e3c0e8c04cc4455f917628002fee2c8c7276653204efadff80751e9",
-    "impl": {
-      "src/components/illustration/Illustration.scss": "sha256:5080e1abb6762ac15156a56dc8109e6eac9dc42a10f32e83302bf43fe1218b9e",
-      "src/components/illustration/Illustration.ts": "sha256:ba599e832ccc8ed0f329d2a57a1e568c5c794aa7fdc854657bf8381524d9e424",
-      "src/components/illustration/index.ts": "sha256:6349ff322e4ef53638dbde9ec6322f317ff410ead5c6fe6bce3e699c2e335b1f"
-    },
-    "context": "sha256:5bd61d9ef7018bf4a5f362ecfd5176d7a10b2ae2ff9fa4f2102f8a92c6e77317",
-    "failed": 2,
-    "total": 25
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:30854af59e3c0e8c04cc4455f917628002fee2c8c7276653204efadff80751e9",
     "impl": {
       "src/components/illustration/Illustration.scss": "sha256:5080e1abb6762ac15156a56dc8109e6eac9dc42a10f32e83302bf43fe1218b9e",
       "src/components/illustration/Illustration.ts": "sha256:61f9227716db48de346cc78a195e0ccfa6ec9a59aef5b11cb41dcf0cad563813",
-      "src/components/illustration/index.ts": "sha256:6349ff322e4ef53638dbde9ec6322f317ff410ead5c6fe6bce3e699c2e335b1f"
+      "src/components/illustration/index.ts": "sha256:6349ff322e4ef53638dbde9ec6322f317ff410ead5c6fe6bce3e699c2e335b1f",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:5bd61d9ef7018bf4a5f362ecfd5176d7a10b2ae2ff9fa4f2102f8a92c6e77317",
+    "context": "sha256:97ef57b06233ba054c5cc0af0b2a26f7332e9aca7380fc92c7f031870a41fdb5",
     "failed": 0,
-    "total": 25
+    "total": 25,
+    "passing": [
+      "inlines the pictogram svg with its source viewBox",
+      "inlines a spot the same way",
+      "changing asset swaps the art",
+      "small, medium and large follow the box tokens per kind, height from the viewBox",
+      "medium is the default size",
+      "fluid follows the container width and stops at large",
+      "a spot's ink resolves to the illustration ink token in light mode",
+      "a spot's ink resolves to the illustration ink token in dark mode",
+      "honours an override of --civic-illustration-art-ink on the host",
+      "paints no ground of its own",
+      "decorative by default: hidden from the accessibility tree",
+      "with label: role img named by the label",
+      "removing the label makes it decorative again",
+      "the inner svg is hidden and never focusable (default)",
+      "the inner svg is hidden and never focusable (labelled)",
+      "mirrors only art marked data-flip-rtl",
+      "renders an empty box of the requested size and warns once",
+      "the box has its final size before the asset resolves",
+      "has no axe violations: default",
+      "has no axe violations: spot",
+      "has no axe violations: labelled",
+      "has no axe violations: sizes",
+      "has no axe violations: fluid",
+      "has no axe violations: right-to-left",
+      "has no axe violations in dark mode"
+    ],
+    "scope": "sha256:da5013aa7d38b7c14522ddf744d546164019620a052b9b2a50b45ca1e4e3fa23"
   }
 }

@@ -187,7 +187,8 @@
       "D-016",
       "D-024",
       "D-025",
-      "D-027"
+      "D-027",
+      "SB-0203"
     ],
     "dependsOn": [],
     "events": {
@@ -373,5 +374,38 @@
       "textarea.transition-easing": "{motion.easing.standard}"
     }
   },
-  "plan": "# Plan: Textarea (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-textarea` according to `spec/components/textarea/contract.json`: A multi-line text field with label, description and error built in, taking part in forms.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/textarea/contract.json` |\n| 2 | `src/components/textarea/Textarea.ts` |\n| 3 | `src/components/textarea/Textarea.scss` |\n| 4 | `src/components/textarea/Textarea.styles.ts` |\n| 5 | `src/components/textarea/Textarea.stories.ts` |\n| 6 | `src/components/textarea/index.ts` |\n| 7 | `playwright/tests/textarea/textarea.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/textarea/textarea.behavior.spec.ts`.\n\n- label is the name; label click focuses; min height 64px; vertical resize\n- hide-label keeps the name\n- description and error in the accessible description; aria-invalid\n- native validity after blur, not on first typing\n- required: native required, aria-hidden asterisk\n- input on edit, change on commit, both composed\n- Enter inserts a newline, never submits\n- keyboard focus ring\n- form value, validity, minlength, reset, disabled, disabled fieldset, errorMessage customError, label for\n- axe clean on all stories\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: textbox (multi-line).\n- Native approach: textarea.\n- Accessible name: The label prop, through a native <label for> in the same shadow root..\n- Keyboard `Tab`: move focus in and out.\n- Keyboard `typing`: native multi-line text editing.\n- Keyboard `Enter`: inserts a newline; it never submits the owning form (native textarea behavior).\n- ARIA: aria-describedby -> description and error ids (same root).\n- ARIA: aria-invalid=\"true\" when invalid.\n- ARIA: required: native required on the input; the asterisk is aria-hidden.\n- ARIA: errorMessage: sets a customError validity, so the form blocks submission.\n- ARIA: aria-invalid=\"true\" on the host marks the inner textarea invalid too (as errorMessage does), so a wrapper such as civic-input-group can mark it.\n- WCAG references: 1.3.1, 1.3.5, 1.4.3, 1.4.11, 2.4.6, 2.4.7, 3.3.1, 3.3.2, 4.1.2, 4.1.3.\n\n## Risks and known drift\n\n- API shape: the reference implementation composes Field parts around Textarea; shadow DOM requires them inside\n- border color: the reference implementation default border-input is neutral-200; changed for WCAG 1.4.11\n- focus ring: the reference implementation uses ring/50, below 3:1 (WCAG 1.4.11)\n- auto-grow: the reference implementation uses field-sizing-content (auto-grow); brief asks for vertical resize\n\n## Open questions\n\n- Q0 (answered): Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)? Answer/recommendation: Yes: modeled on Input; native textarea semantics..\n- Q1 (answered): Does Enter submit the form? Answer/recommendation: No. Native textarea inserts a newline; no implicit submission..\n- Q2 (answered): Auto-grow? Answer/recommendation: No. Min height 64px with vertical resize..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05."
+  "plan": "# Plan: Textarea (retrospective, pre-record)\n\nStatus: **Approved under SB-0011 (owner, 2026-11-08); reconstructed on 2026-12-05.**\nRecord note: this component predates Sketchbook's recorded plan/evidence system. The original test-first order was not recorded, so Sketchbook's backfill record will state `test-first: unverified (pre-record)`. This is current governance documentation, not a claim that this file was written before implementation.\n\n## Scope\n\nImplement and maintain `civic-textarea` according to `spec/components/textarea/contract.json`: A multi-line text field with label, description and error built in, taking part in forms.. This retrospective plan records the approved planning scope for the already-implemented component.\n\n## Files (in build order)\n\n| Step | File |\n| --- | --- |\n| 1 | `spec/components/textarea/contract.json` |\n| 2 | `src/components/textarea/Textarea.ts` |\n| 3 | `src/components/textarea/Textarea.scss` |\n| 4 | `src/components/textarea/Textarea.styles.ts` |\n| 5 | `src/components/textarea/Textarea.stories.ts` |\n| 6 | `src/components/textarea/index.ts` |\n| 7 | `playwright/tests/textarea/textarea.behavior.spec.ts` |\n\n## Test plan (current verification)\n\nBehavior spec: `playwright/tests/textarea/textarea.behavior.spec.ts`.\n\n- label is the name; label click focuses; min height 64px; vertical resize\n- hide-label keeps the name\n- description and error in the accessible description; aria-invalid\n- native validity after blur, not on first typing\n- required: native required, aria-hidden asterisk\n- input on edit, change on commit, both composed\n- Enter inserts a newline, never submits\n- keyboard focus ring\n- form value, validity, minlength, reset, disabled, disabled fieldset, errorMessage customError, label for\n- axe clean on all stories\n\nNo original red record is claimed. For any future substantive change, the normal planning and test-first workflow applies.\n\n## Accessibility approach\n\n- Role/semantics: textbox (multi-line).\n- Native approach: textarea.\n- Accessible name: The label prop, through a native <label for> in the same shadow root..\n- Keyboard `Tab`: move focus in and out.\n- Keyboard `typing`: native multi-line text editing.\n- Keyboard `Enter`: inserts a newline; it never submits the owning form (native textarea behavior).\n- ARIA: aria-describedby -> description and error ids (same root).\n- ARIA: aria-invalid=\"true\" when invalid.\n- ARIA: required: native required on the input; the asterisk is aria-hidden.\n- ARIA: errorMessage: sets a customError validity, so the form blocks submission.\n- ARIA: aria-invalid=\"true\" on the host marks the inner textarea invalid too (as errorMessage does), so a wrapper such as civic-input-group can mark it.\n- WCAG references: 1.3.1, 1.3.5, 1.4.3, 1.4.11, 2.4.6, 2.4.7, 3.3.1, 3.3.2, 4.1.2, 4.1.3.\n\n## Risks and known drift\n\n- API shape: the reference implementation composes Field parts around Textarea; shadow DOM requires them inside\n- border color: the reference implementation default border-input is neutral-200; changed for WCAG 1.4.11\n- focus ring: the reference implementation uses ring/50, below 3:1 (WCAG 1.4.11)\n- auto-grow: the reference implementation uses field-sizing-content (auto-grow); brief asks for vertical resize\n\n## Open questions\n\n- Q0 (answered): Contract content drafted with the contract-author skill (visual reference, WAI-ARIA APG)? Answer/recommendation: Yes: modeled on Input; native textarea semantics..\n- Q1 (answered): Does Enter submit the form? Answer/recommendation: No. Native textarea inserts a newline; no implicit submission..\n- Q2 (answered): Auto-grow? Answer/recommendation: No. Min height 64px with vertical resize..\n\n## Basis\n\n- Original approval: SB-0011 (owner pre-approval for all waves).\n- Registry recovery: SB-0129 (Figma deferred; coded outputs first).\n- Reconstructed retrospectively on 2026-12-05.",
+  "carries": [
+    {
+      "reason": "Coverage aligned to recorded passing test titles and the lifecycle decision cited by promote; no API, tokens, anatomy or behavior change.",
+      "on": "2026-12-15",
+      "contract": [
+        {
+          "key": "decisions",
+          "before": [
+            "D-001",
+            "D-003",
+            "D-005",
+            "D-011",
+            "D-016",
+            "D-024",
+            "D-025",
+            "D-027"
+          ],
+          "after": [
+            "D-001",
+            "D-003",
+            "D-005",
+            "D-011",
+            "D-016",
+            "D-024",
+            "D-025",
+            "D-027",
+            "SB-0203"
+          ]
+        }
+      ],
+      "plan": []
+    }
+  ]
 }

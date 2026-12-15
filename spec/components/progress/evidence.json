@@ -1,0 +1,30 @@
+{
+  "green": {
+    "on": "2026-12-15",
+    "spec": "sha256:fd3054f12b317ff3305a5c3cbb953a4d41bb8b765dc447d403e9e6f86b707b24",
+    "impl": {
+      "src/components/progress/Progress.scss": "sha256:b7ba6277edbc01fdcf24f76bc90d5eafd72b6a933df485a6be0e6e34e169af9c",
+      "src/components/progress/Progress.ts": "sha256:3d4e069623f60995ad10dba98cf6e3a037b4e006affbdea8410475cbfaad8b3e",
+      "src/components/progress/index.ts": "sha256:46b8ec7859c9c59094a81d842479700723feb6bc025ba170dd9c38fbcb79d6c6",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
+    },
+    "context": "sha256:235f2894817f296e96691beaff15a46e91772536b350dea60fcf5704cfb9e4ae",
+    "failed": 0,
+    "total": 12,
+    "passing": [
+      "is a progressbar named by label, with value, min and max",
+      "max sets the scale and the fill follows value over max",
+      "changing value updates the fill and aria-valuenow",
+      "values outside the range are clamped",
+      "indeterminate: no aria-valuenow, animated, and still under reduced motion",
+      "a page aria-label or aria-labelledby names the bar",
+      "clearing label removes the aria-label it set but keeps an author aria-label",
+      "an empty value attribute is indeterminate, not zero",
+      "warns once when the bar has no accessible name",
+      "size, radius and colors come from tokens",
+      "has no axe violations",
+      "forced colors: the fill is a system highlight and the track is outlined, so the bar stays visible"
+    ],
+    "scope": "sha256:167d4d3b9291541421124f2b7d5cb38161bbd27a3757b24aa30097e1f748c0e0"
+  }
+}

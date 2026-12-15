@@ -1,26 +1,32 @@
 {
-  "red": {
-    "on": "2026-12-08",
-    "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
-    "impl": {
-      "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
-      "src/components/file-upload/FileUpload.ts": "sha256:a70ccf8dc8c42841bc7dec20b26bd8e5dc63081d3a12211bd864826fc23213a6",
-      "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
-    },
-    "context": "sha256:be0e03dcae0cfe612f9370bc29e85764d758c92967a363b9188f67d78d56b79c",
-    "failed": 1,
-    "total": 14
-  },
   "green": {
-    "on": "2026-12-08",
+    "on": "2026-12-15",
     "spec": "sha256:1e9e75daf46973c1d465e00328ca660a01a36d393d748cb3c268d5b1cf29323d",
     "impl": {
       "src/components/file-upload/FileUpload.scss": "sha256:aabe9b2dfe856a60cfedad800cc6e254f9a223dcef374a854ccaabc36ce1a362",
       "src/components/file-upload/FileUpload.ts": "sha256:101c752615b2e8738c4df785aba8699d99e28ac060fe604952894662f085b2aa",
-      "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c"
+      "src/components/file-upload/index.ts": "sha256:8810ec4f5c4b8d1fc94ca3e889e95d4b11321a5bb8a211104614fe59da68509c",
+      "src/styles/_a11y.scss": "sha256:601bc9d44a2a0318c16637de70e288033942c44be265224cdabe558788b892a7"
     },
-    "context": "sha256:be0e03dcae0cfe612f9370bc29e85764d758c92967a363b9188f67d78d56b79c",
+    "context": "sha256:e297dc8bd1f27e3ab86c2cb52f775f75bb93ecb0e54858d0c1349903458a085f",
     "failed": 0,
-    "total": 14
+    "total": 14,
+    "passing": [
+      "structure: group named by the label, native input as the tab stop, dropzone forwards clicks",
+      "multiple: picker accepts several files and drops append; single replaces",
+      "drop path: dragover state, drop sets files, dragleave clears the state",
+      "file list: listitem rows, named remove actions, removal updates list and value; hidden while empty",
+      "trigger slot: activating the slotted control opens the picker and keeps its own name",
+      "change is composed from the host with detail File[] on picker, drop and remove",
+      "form participation: one FormData entry per file, reset, required and errorMessage block submission",
+      "fieldset disabled: picker, drop and removes disabled",
+      "validation timing: no error on first interaction; error after blur or a failed submit, announced once",
+      "announcements: status reports the selection count and removals",
+      "states and tokens: focus ring on the dropzone, disabled opacity, dragover border token",
+      "keyboard focus on an invalid control shows a solid ring in the invalid color",
+      "has no axe violations",
+      "rtl mirrors the flow"
+    ],
+    "scope": "sha256:eda4aaec236499b8722f0c21ae66dd2f533a7b39e7f9c03914d599072d93aee8"
   }
 }
