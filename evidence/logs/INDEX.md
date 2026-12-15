@@ -14,6 +14,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-08 | [`2026-12-08.md`](2026-12-08.md) | Findings round and approvals: sub-element docs APIs, docs-site a11y/coverage, news-card crop, visual gaps, Alert narrow-inline, Input Group instant focus, C5 refresh and decision settlement |
 | 2026-12-09 | [`2026-12-09.md`](2026-12-09.md) | First public source release/hosted deployment, public npm beta validation, scoped package decision and pre-publication release evidence |
 | 2026-12-09 | [`2026-12-09-sb0143-stable-promotion.md`](2026-12-09-sb0143-stable-promotion.md) | SB-0143 accepted (stable by code evidence only); Alert trial promotion blocked by the engine's design-realization gate (R1) in 0.12.1 and 0.12.2; reverted, registry unchanged |
+| 2026-12-15 | [`2026-12-15-cli-0141-upgrade-promotion.md`](2026-12-15-cli-0141-upgrade-promotion.md) | CLI 0.12.1 -> 0.14.1 (SB-0127 lifecycle gate removes the design-realization blocker), Storybook 11, deps current except peer-blocked TS 7; 38 components promoted to stable via promote (SB-0170…SB-0207), beta lifecycle SB-0208/0209, all checks/tests green |
 
 ## Rules
 
