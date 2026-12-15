@@ -13,7 +13,6 @@
     "anatomy",
     "accessibility",
     "tokens",
-    "realizations",
     "openQuestions"
   ],
   "additionalProperties": false,
@@ -136,6 +135,7 @@
     },
     "realizations": {
       "type": "object",
+      "description": "Optional. Realization metadata is descriptive, not authoritative: omit it for a contract-only draft/wip component, and absence of a design realization simply means no design output is materialized.",
       "additionalProperties": false,
       "properties": {
         "web": {
@@ -164,7 +164,7 @@
     },
     "elements": {
       "type": "array",
-      "description": "Sub-elements of a component family (shadcn parts as custom elements, e.g. civic-card-header). Each is checked by C3 against its own API.",
+      "description": "Sub-elements of a component family (shadcn parts as custom elements, e.g. sb-card-header). Each is checked by C3 against its own API.",
       "items": {
         "$ref": "#/$defs/element"
       }
@@ -532,10 +532,12 @@
       "additionalProperties": false,
       "properties": {
         "status": {
+          "description": "Descriptive only; lifecycle status is decided by accepted decisions and check R1. \"out-of-scope\" is deprecated: omit the design realization instead (kept for backward-compatible parsing).",
           "enum": [
             "not-started",
             "partial",
-            "complete"
+            "complete",
+            "out-of-scope"
           ]
         },
         "files": {

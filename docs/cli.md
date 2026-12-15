@@ -11,7 +11,7 @@ Use the Sketchbook CLI to set up your project, change its sources, and verify th
 - `--details` shows full human-readable output where a terminal view is abbreviated.
 - `--json` prints one envelope: `{ ok, command, changed[], warnings[], errors[{file, msg, fix}], next, data? }`. Workspace requires an interactive terminal; use `sketchbook status --json` or `sketchbook check --json` for scripts.
 - Exit codes: 0 ok, 1 failed, 2 ok with flags (for example overrides kept in spec/tokens/overrides.json).
-- Use `--dry-run` on commands marked as supporting it to review the paths and values that would change.
+- Use `--dry-run` on commands marked as supporting it to review the paths and values that would change. In a project, `changed[]` is measured: a real run lists the files whose content changed, and a dry run lists the files the same command changes in a trial run on a temporary copy of the project, rebuilt outputs included.
 - Conventions (one registry, introspect before mutate, JSON envelope) are adapted from CLI-Anything (HKUDS, Apache-2.0, https://github.com/HKUDS/CLI-Anything); no code is used.
 
 | Global option | Meaning |
@@ -25,7 +25,7 @@ Use the Sketchbook CLI to set up your project, change its sources, and verify th
 
 ### init
 
-Set up a design system from a starter, or update the setup in an existing project. Choose --agent to add guidance for your coding tools.
+Set up a design system from a starter, or update the setup in an existing project. Choose `--agent` to add guidance for your coding tools.
 
 ```
 sketchbook init [--name <value>] [--primary <value>] [--font <value>] [--radius <value>] [--density <value>] [--danger <value>] [--design <value>] [--file <value>] [--prefix <value>] [--start <starter>] [--components <a,b>] [--from <file>] [--yes] [--dir <folder>] [--adopt] [--engine <spec>] [--no-install] [--agent <profiles>] [--with <groups>] [--detach-catalog] [--dry-run] [--json]
@@ -149,7 +149,7 @@ Examples:
 
 ### upgrade
 
-Update harness-owned files from the installed engine or a newer Sketchbook source. Preview the files with --dry-run. For a folder or Git URL, use --from. Updating from that source requires --yes when files would change.
+Update harness-owned files from the installed engine or a newer Sketchbook source. Preview the files with `--dry-run`. For a folder or Git URL, use `--from`. Updating from that source requires `--yes` when files would change.
 
 ```
 sketchbook upgrade [--from <path|git-url>] [--yes] [--dry-run] [--json]
@@ -168,9 +168,37 @@ Examples:
 - `sketchbook upgrade --from ../sketchbook --yes`
 - `sketchbook upgrade --from https://example.com/sketchbook.git --dry-run`
 
+### migrate
+
+Move an existing project onto the decision-backed lifecycle: propose lifecycle decisions for statuses that have none, report missing or stale verification, and (with `--enable`) require decisions from then on.
+
+```
+sketchbook migrate <topic> [--enable] [--dry-run] [--json]
+```
+
+Changes files; supports `--dry-run`.
+
+| Argument | Meaning |
+| --- | --- |
+| `topic` | lifecycle-decisions |
+
+| Option | Meaning |
+| --- | --- |
+| `--enable` | After a clean migration, set lifecycle.requireDecisions in harness.config.json so a missing decision is an error instead of a warning |
+
+| Subcommand | What it does |
+| --- | --- |
+| `sketchbook migrate lifecycle-decisions` | Propose lifecycle decisions for beta/stable/code-only (and deprecated) components without one, cite them, and report missing or stale verification. Idempotent. |
+
+Examples:
+
+- `sketchbook migrate lifecycle-decisions`
+- `sketchbook migrate lifecycle-decisions --enable`
+- `sketchbook migrate lifecycle-decisions --dry-run`
+
 ### propagate
 
-Rebuild outputs after a source change and record the build. Use --maintainer to include Storybook and the Docs site. Run the generated design scripts to carry the change into Figma.
+Rebuild outputs after a source change and record the build. Use `--maintainer` to include Storybook and the Docs site. Run the generated design scripts to carry the change into Figma.
 
 ```
 sketchbook propagate [--maintainer] [--json]
@@ -233,8 +261,8 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `output` | What to swap: tokens | design |
-| `adapter` | tokens: style-dictionary | plain; design: figma | none |
+| `output` | What to swap: tokens \| design |
+| `adapter` | tokens: style-dictionary \| plain; design: figma \| none |
 
 | Option | Meaning |
 | --- | --- |
@@ -247,9 +275,37 @@ Examples:
 
 ## Components
 
+### promote
+
+Register the accepted lifecycle decision a status change needs and move the contract and registry statuses together. Preflight checks the same gates R1 enforces before writing; `--propose` only records a proposal and cites it.
+
+```
+sketchbook promote <Component Name...> [--to <status>] [--by <name>] [--propose] [--dry-run] [--json]
+```
+
+Changes files; supports `--dry-run`.
+
+| Argument | Meaning |
+| --- | --- |
+| `Component Name` | Components to promote in one batch (one decision each; nothing is written if a preflight fails) |
+
+| Option | Meaning |
+| --- | --- |
+| `--to` | Target status: beta, stable or deprecated. A lower status demotes; the decision-only transitions (planned, draft, wip) are not promote’s job |
+| `--by` | The person approving the decision (required for beta and stable; never fabricated) |
+| `--propose` | Register a proposed decision and cite it, without accepting anything or moving a status |
+
+Examples:
+
+- `sketchbook promote button --to beta --by "Ana Diaz"`
+- `sketchbook promote button switch --to stable --by "Ana Diaz"`
+- `sketchbook promote alert --to deprecated`
+- `sketchbook promote card --to beta --propose`
+- `sketchbook promote switch --to stable --by "Ana Diaz" --dry-run`
+
 ### add
 
-Install a catalog component with its dependencies, or start a new contract with --blank.
+Install a catalog component with its dependencies, or start a new contract with `--blank`.
 
 ```
 sketchbook add <Component Name...> [--blank] [--dry-run] [--json]
@@ -283,7 +339,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `Component Name` (optional) | Component with spec/components/<name>/contract.json and plan.md (not with --review or --backfill) |
+| `Component Name` (optional) | Component with spec/components/&lt;name&gt;/contract.json and plan.md (not with --review or --backfill) |
 
 | Option | Meaning |
 | --- | --- |
@@ -361,7 +417,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `action` (optional) | list (default) | add | remove |
+| `action` (optional) | list (default) \| add \| remove |
 | `kit` (optional) | Kit id(s), e.g. sign-in settings |
 
 | Option | Meaning |
@@ -427,7 +483,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `subcommand` | rebuild | set | preset | presets | diff | impact | add | remove | rename | rename-plan | import | scratch | overrides |
+| `subcommand` | rebuild \| set \| preset \| presets \| diff \| impact \| add \| remove \| rename \| rename-plan \| import \| scratch \| overrides |
 | `args` (optional) | The subcommand's arguments (see below) |
 
 | Option | Meaning |
@@ -456,17 +512,17 @@ Changes files; supports `--dry-run`.
 | --- | --- |
 | `sketchbook tokens rebuild` | Rebuild foundations and linked tokens from the current brand, preserving recorded and hand-edited foundation overrides. Review the dry run first. |
 | `sketchbook tokens set <key> <value>` | Set one value in brand.config.json by dot path (validated against the schema and the catalog); a .preset key replaces its sibling fine overrides. |
-| `sketchbook tokens preset <foundation> <id>` | Switch a foundation to a catalog preset. <foundation> is a family (typeScale), its config key (typography.scale) or an area (typography, color, z-index). |
+| `sketchbook tokens preset <foundation> <id>` | Switch a foundation to a catalog preset. &lt;foundation&gt; is a family (typeScale), its config key (typography.scale) or an area (typography, color, z-index). |
 | `sketchbook tokens presets [foundation]` | List the standards catalog (same as sketchbook presets); an area lists each of its families. Read-only. |
 | `sketchbook tokens diff [--against <ref>]` | CSS custom properties added, removed and changed per mode: generated/css/tokens.css now vs a git ref (default HEAD). Read-only. |
 | `sketchbook tokens impact <token-path \| --css-var>` | What depends on a token: semantic aliases, brand links, contracts (component tokens, contrast pairs), and stories, specs, .storybook and patterns using its CSS variable. Read-only. |
-| `sketchbook tokens add <semantic.path> (--value v \| --light v --dark v) [--type t] [--pair fg:bg --kind text\|large-text\|ui]` | Add a semantic token: one mode-less value (--value) or one per mode (--light, --dark; modes by role); optionally a contrast pair. |
+| `sketchbook tokens add <semantic.path> (--value v \| --light v --dark v) [--type t] [--pair fg:bg --kind text\|large-text\|ui]` | Add a semantic token: one mode-less value (`--value`) or one per mode (`--light`, `--dark`; modes by role); optionally a contrast pair. |
 | `sketchbook tokens remove <semantic.path>` | Remove a semantic token from every semantic file; refused (with the impact) while anything depends on it. |
-| `sketchbook tokens rename [<old> <new> \| --map <file>] [--dry-run] [--details]` | Rename one semantic token or group, or use --map to rename several tokens together. Updates references and checks the whole change before writing. |
+| `sketchbook tokens rename [<old> <new> \| --map <file>] [--dry-run] [--details]` | Rename one semantic token or group, or use `--map` to rename several tokens together. Updates references and checks the whole change before writing. |
 | `sketchbook tokens rename-plan [--preset <id> --out <file>] [--dry-run]` | List naming presets, or write an editable JSON rename list. Does not change tokens or overwrite a file. |
-| `sketchbook tokens import <file\|folder> --from dtcg\|css [--name n] \| import apply <proposal> [--only semantic\|foundation\|mapped] [--min-confidence 0.6]` | Parse existing tokens (DTCG / Tokens Studio, one file or a folder of sets, CSS custom properties) into generated/import/<name>.proposal.json with a proposed mapping; "import apply" writes a reviewed proposal into brand.config and the semantic files. |
+| `sketchbook tokens import <file\|folder> --from dtcg\|css [--name n] \| import apply <name\|proposal file> [--only semantic\|foundation\|mapped] [--min-confidence 0.6]` | Parse existing tokens (DTCG / Tokens Studio, one file or a folder of sets, CSS custom properties) into generated/import/&lt;name&gt;.proposal.json with a proposed mapping; "import apply" writes a reviewed proposal into brand.config and the semantic files. |
 | `sketchbook tokens scratch [--answers file.json]` | Restart the foundations: a minimal brand.config.json from answers (a JSON file, or questions when interactive; defaults otherwise). The semantic interface is kept. |
-| `sketchbook tokens overrides list \| reset <path> \| reset --all [--yes]` | Hand edits kept in spec/tokens/overrides.json: list them, reset one to the generated value (a hand-added token is removed), or reset all (asks unless --yes). |
+| `sketchbook tokens overrides list \| reset <path> \| reset --all [--yes]` | Hand edits kept in spec/tokens/overrides.json: list them, reset one to the generated value (a hand-added token is removed), or reset all (asks unless `--yes`). |
 
 Examples:
 
@@ -497,7 +553,8 @@ Examples:
 - `sketchbook tokens rename color.muted color.subtle --dry-run`
 - `sketchbook tokens import tokens.json --from dtcg`
 - `sketchbook tokens import theme.css --from css --name brand`
-- `sketchbook tokens import apply generated/import/brand.proposal.json --dry-run`
+- `sketchbook tokens import apply brand --dry-run`
+- `sketchbook tokens import apply generated/import/brand.proposal.json`
 - `sketchbook tokens scratch --dry-run`
 - `sketchbook tokens scratch --answers answers.json`
 - `sketchbook tokens overrides list`
@@ -535,7 +592,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `action` (optional) | list (default) | add | use | build |
+| `action` (optional) | list (default) \| add \| use \| build |
 | `name` (optional) | Brand name (lowercase), for add and use |
 
 | Option | Meaning |
@@ -590,7 +647,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `action` (optional) | list (default) | add | remove |
+| `action` (optional) | list (default) \| add \| remove |
 | `names` (optional) | Lucide icon names, e.g. chevron-down check |
 
 | Option | Meaning |
@@ -600,7 +657,7 @@ Changes files; supports `--dry-run`.
 | Subcommand | What it does |
 | --- | --- |
 | `sketchbook icons list` | List the icons selected in your project. Read-only. |
-| `sketchbook icons add <name...>` | Add icons from Lucide. |
+| `sketchbook icons add <name...>` | Add icons from Lucide. Needs the lucide-static package in the project: npm install `--save-dev` lucide-static. |
 | `sketchbook icons remove <name...>` | Remove icons from the selected set. |
 
 Examples:
@@ -622,7 +679,7 @@ Changes files; supports `--dry-run`.
 | Argument | Meaning |
 | --- | --- |
 | `what` (optional) | a target: tokens, pages, brand, guide, foundations, icons, library, describe, verify-library, layout, theme-matrix, components, patterns; or a phase: verify, stamp, progress, realize, compare |
-| `names` (optional) | After "stamp": tokens|foundations|components, or library|doc|checked|note|clear, then component names (clear takes names only, and removes the note and its fix flag without changing the stage); after "library" or "describe": the components (describe defaults to every drawn one); after "components": one batch id of spec/design-docs.json; after "realize" or "verify-library --ingest": the components (default every drawn one) |
+| `names` (optional) | After "stamp": tokens\|foundations\|components, or library\|doc\|checked\|note\|clear, then component names (clear takes names only, and removes the note and its fix flag without changing the stage); after "library" or "describe": the components (describe defaults to every drawn one); after "components": one batch id of spec/design-docs.json; after "realize" or "verify-library --ingest": the components (default every drawn one) |
 
 | Option | Meaning |
 | --- | --- |
@@ -630,7 +687,7 @@ Changes files; supports `--dry-run`.
 | `--full` | With tokens: write every variable, not only what changed since the last stamp |
 | `--detail` | With verify: also return that combination's values (e.g. "Dark \| Round \| Compact") so --ingest names each differing variable. With library: the variant (e.g. "Variant=Primary, Size=Medium, State=Rest, Disabled=False") whose node-by-node bindings its verify script lists when they differ |
 | `--url` | With compare: the running Storybook to render the pattern states from (default http://localhost:6006) |
-| `--ingest` | With compare: the folder holding what each compare-<id>.js returned (<id>.fg.json); writes docs/design-docs/parity.md. With verify: compare the JSON that verify.js returned with the spec per theme combination and write generated/design/verify.json (read by check D1). With verify-library: record what verify-all.js returned per set in generated/design/library-verify.json (read by sync realize and check D4) |
+| `--ingest` | With compare: the folder holding what each compare-&lt;id&gt;.js returned (&lt;id&gt;.fg.json); writes docs/design-docs/parity.md. With verify: compare the JSON that verify.js returned with the spec per theme combination and write generated/design/verify.json (read by check D1). With verify-library: record what verify-all.js returned per set in generated/design/library-verify.json (read by sync realize and check D4) |
 
 | Subcommand | What it does |
 | --- | --- |
@@ -651,7 +708,7 @@ Changes files; supports `--dry-run`.
 | `sketchbook sync stamp tokens\|foundations\|components <names> \| library\|doc\|checked\|note\|clear <names>` | Record what the agent pushed to the Figma file, or component stages, checks, and fix notes. |
 | `sketchbook sync progress` | Write the parity progress view from the recorded sync stages. |
 | `sketchbook sync realize [components...]` | Write design realizations from the library verify read-back (check D4 reads the result). |
-| `sketchbook sync compare [patterns] [--url <storybook>] \| --ingest <dir>` | Render pattern states from Storybook and compare digests; with --ingest, write docs/design-docs/parity.md. |
+| `sketchbook sync compare [patterns] [--url <storybook>] \| --ingest <dir>` | Render pattern states from Storybook and compare digests; with `--ingest`, write docs/design-docs/parity.md. |
 
 Examples:
 
@@ -680,7 +737,7 @@ Examples:
 
 ### docs
 
-Read a component or kit’s variants, tokens, and accessibility guidance. Use --json for the design blueprint.
+Read a component or kit’s variants, tokens, and accessibility guidance. Use `--json` for the design blueprint.
 
 ```
 sketchbook docs <name> [--json]
@@ -754,7 +811,7 @@ Changes files; supports `--dry-run`.
 
 | Argument | Meaning |
 | --- | --- |
-| `step` | red | green | stub | ready |
+| `step` | red \| green \| stub \| ready |
 | `Component Name` | Component whose contract names realizations.web.spec |
 
 | Subcommand | What it does |
@@ -826,6 +883,7 @@ Read-only.
 Examples:
 
 - `sketchbook explain color.primary`
+- `sketchbook explain --sb-color-primary`
 - `sketchbook explain button`
 - `sketchbook explain SB-0024`
 
