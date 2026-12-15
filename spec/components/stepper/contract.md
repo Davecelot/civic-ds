@@ -71,7 +71,7 @@ One step per journey stage; keep labels to two or three words and put detail in 
 ### Web
 Complete. Files: `src/components/stepper/Stepper.ts`, `StepperStep.ts`, `Stepper.scss`, `Stepper.styles.ts` (generated), `Stepper.stories.ts`, `index.ts`. Parts: `root`, `indicator`, `label`, `connector`. Slots: default, `description`. Spec: `playwright/tests/stepper/stepper.behavior.spec.ts`. The polite live region lives in the current step's shadow root, recorded as web drift.
 ### Figma
-Historical partial realization: 8 variants (Orientation × Size) were drawn and read back. Active Figma realization is deferred (SB-0129); this record is not a current output claim.
+Historical partial realization: 8 variants (Orientation × Size) were drawn and read back. Design-file realization is out of scope (SB-0143); this record is not a current output claim.
 
 ## Open questions
 Q1 announcement (resolved), Q2 interactive steps, Q3 indicator content (resolved: number when current, check when completed, empty when upcoming), Q4 relation to civic-progress — see contract.json.

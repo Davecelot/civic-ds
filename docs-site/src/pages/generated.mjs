@@ -35,7 +35,7 @@ ${pagehead({
 <p class="meta-row">${Object.entries(counts)
       .map(([status, n]) => `${statusBadge(status)}<span>${n}</span>`)
       .join('')}</p>
-<p class="notice">This index is generated from <code>spec/registry.json</code>, the source of truth for names and lifecycle status. A <code>code-only</code> component is implemented and specified but not yet released as a stable API.</p>
+<p class="notice">This index is generated from <code>spec/registry.json</code>, the source of truth for names and lifecycle status. A <code>stable</code> component passed the lifecycle gate; the package is pre-1.0, so this is not yet a 1.0 compatibility guarantee.</p>
 <div class="table-scroll"><table>
   <caption>All ${entries.length} registered components</caption>
   <thead>

@@ -1,6 +1,6 @@
 ---
 component: Alert
-status: code-only
+status: stable
 version: 0.2.2
 platforms: [web, design]
 dependsOn: []

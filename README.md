@@ -34,7 +34,7 @@ Civic DS is a jurisdiction-neutral design system for government and municipal we
 | **Civic patterns** | Site shell, permit journey and report-issue templates in `src/patterns/`, growing incrementally. |
 | **Storybook** | Component development and verification surface, hosted with the docs under `/storybook/`. |
 | **Documentation site** | `docs-site/`, generated from component and pattern metadata, at [civic-ds.vercel.app](https://civic-ds.vercel.app/). |
-| **Evidence** | Process evidence in `evidence/`, including historical design work. Figma realization is deferred (SB-0129). |
+| **Evidence** | Process evidence in `evidence/`, including historical design work. Design-file realization is out of scope (SB-0143). |
 
 ### Principles
 
@@ -139,7 +139,7 @@ Sketchbook treats `spec/` as the source of truth. Contracts, approvals and porta
 - P0 civic components for navigation, forms, feedback, content and handoffs.
 - P0 templates: site shell, home, service directory/detail, eligibility, application form, review, confirmation, search, alerts, failure pages, cookies/accessibility.
 - One complete synthetic permit journey.
-- Storybook and the documentation website, hosted together. Figma realization is deferred (SB-0129).
+- Storybook and the documentation website, hosted together. Design-file realization is out of scope (SB-0143).
 
 **Later**
 

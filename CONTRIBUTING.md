@@ -22,8 +22,8 @@ Civic DS uses Sketchbook’s contract-first workflow.
    ```
 4. **Test-first.** Write the Playwright behavior spec and stories, record the red state, implement, record green, and prove the tests are not vacuous with the stub flow. For historical plans created before this record system, use the explicit pre-record path rather than presenting recreated runs as original history.
 5. **Evidence.** Run the Sketchbook checks and component tests, then record process evidence with the `civic-evidence` workflow.
-6. **Docs and current outputs.** Update Storybook docs, public guidance, and behavior evidence as required. Design-file work only when design realization is in scope (currently deferred by SB-0129).
-7. **Registry.** Keep `spec/registry.json` lifecycle status accurate. A `code-only` status means implemented and tested; it does not mean released as a stable API.
+6. **Docs and current outputs.** Update Storybook docs, public guidance, and behavior evidence as required. Design-file realization is out of scope (SB-0143); it returns only through a new decision.
+7. **Registry.** Keep `spec/registry.json` lifecycle status accurate, and change it only through `sketchbook promote`, which records the lifecycle decision. `stable` means the API and evidence are settled; before 1.0 it is not a package compatibility guarantee.
 8. **Review.** Use the pull-request checklist, and request independent accessibility, parity or security review when the change warrants it.
 
 ## Commands

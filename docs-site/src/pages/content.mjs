@@ -101,7 +101,7 @@ export const foundations = page(
   `
 ${head('Foundations', 'Foundations', 'Colour, type, spacing, density, radius and elevation, rendered live from the tokens.')}
 
-<p class="notice"><strong>Generated from the live sources of truth:</strong> <code>brand.config.json</code>, <code>spec/tokens</code>, and the Foundations stories in the <a href="${storybookBase}">Storybook</a>. Nothing on the site is a published stable API until the release gate passes.</p>
+<p class="notice"><strong>Generated from the live sources of truth:</strong> <code>brand.config.json</code>, <code>spec/tokens</code>, and the Foundations stories in the <a href="${storybookBase}">Storybook</a>. Component lifecycle statuses come from <code>spec/registry.json</code>; the package is pre-1.0, so <code>stable</code> is not yet a 1.0 compatibility guarantee.</p>
 
 <p>Civic DS foundations are expressed as <strong>design tokens</strong>: small named values (a color, a size, a font stack) defined in <code>spec/tokens</code>, compiled into CSS custom properties prefixed <code>--civic-</code>, and shipped as <code>@usesketchbook/civic-ds/tokens.css</code>. Components reference tokens — never raw values — so changing a token changes the components that use it, with no fork of component code.</p>
 
@@ -352,13 +352,13 @@ export const releases = page(
   `
 ${head('Project', 'Releases', 'Release status, versioning, and changelog.')}
 
-<p class="notice"><strong>Beta / pre-1.0.</strong> The current release is the npm package, the coded library, Storybook, and this documentation site. Figma realization is deferred (SB-0129).</p>
+<p class="notice"><strong>Beta / pre-1.0.</strong> The current release is the npm package, the coded library, Storybook, and this documentation site. Design-file realization is out of scope (SB-0143).</p>
 <p>The package is published as <code>@usesketchbook/civic-ds@${docsVersion}</code>: a public, beta-phase pre-1.0 release through the existing Sketchbook scope. APIs, tokens and components may change before 1.0; adopters install from npm, while development continues from the repository. The public repository lives at <a href="${repoUrl}">github.com/Davecelot/civic-ds</a>, documentation and Storybook are hosted together (<a href="/storybook/"${NEW_TAB_ATTRS}>/storybook/${NEW_TAB}</a>), and the changelog is maintained in <code>CHANGELOG.md</code> in the repository.</p>
 <ul>
   <li><strong>Today:</strong> 44 registry entries, contract-first specs, behavior and accessibility tests, Saint-Oradoux foundations, the Permit Journey, Municipal site and Report a problem patterns, the Error Summary, Date Input and File Upload form primitives, the Saint-Oradoux brand expression layer, Storybook, this site, and the first public npm package.</li>
-  <li><strong>Before 1.0:</strong> release-level verification and review, component promotion through the Sketchbook stable gate, and any additional civic patterns the roadmap requires.</li>
+  <li><strong>Before 1.0:</strong> release-level verification and review, promotion of the remaining beta and draft components through the Sketchbook stable gate, and any additional civic patterns the roadmap requires.</li>
 </ul>
-<p>Components are marked <code>code-only</code> unless they are ready for release-level review. Nothing should yet be treated as a published stable API.</p>
+<p>38 components are <code>stable</code>: each passed the Sketchbook stable gate on code evidence, audits and a human-approved contract (SB-0143). Stepper and Summary List are <code>beta</code>; Date Input, Error Summary, File Upload and Illustration are <code>draft</code>. A <code>stable</code> status means the component's API and evidence are settled, not that the pre-1.0 package carries a 1.0 compatibility guarantee.</p>
 `,
 );
 
@@ -373,7 +373,7 @@ ${head('Project', 'Governance', 'How Civic DS is governed and how to contribute.
 <p>Civic DS is open source and jurisdiction-neutral. Contributions follow the repository's <code>CONTRIBUTING.md</code>; security reports follow <code>SECURITY.md</code>.</p>
 <ul>
   <li><strong>Decisions:</strong> component additions and API changes are recorded in <code>spec/decisions</code> with their rationale.</li>
-  <li><strong>Lifecycle:</strong> registry statuses are <code>code-only</code>, <code>draft</code> or <code>beta</code> until release evidence supports a stronger status.</li>
+  <li><strong>Lifecycle:</strong> components move through <code>draft</code>, <code>beta</code> and <code>stable</code>; each change goes through the Sketchbook lifecycle gate with an accepted decision and recorded evidence.</li>
   <li><strong>Checks:</strong> registry statuses are validated against automated gates before merge.</li>
   <li><strong>Evidence:</strong> product evidence stays portable; process evidence is recorded separately.</li>
   <li><strong>License:</strong> the license and third-party notices are in <code>LICENSE</code> and <code>THIRD_PARTY_NOTICES.md</code>.</li>

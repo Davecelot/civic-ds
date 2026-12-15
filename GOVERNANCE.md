@@ -24,12 +24,13 @@ Civic DS is maintained as a neutral, open, reproducible design system for public
 
 - `planned`: intended but not implemented.
 - `draft`: contract under development.
-- `candidate`: contract approved and tests passing.
-- `code-only`: implemented with contract, stories, and behavior tests, but not claimed as a released stable API and not tied to design-file realization.
-- `stable`: released with docs, tests, and accessibility evidence.
+- `wip`: being built against an approved contract.
+- `beta`: implemented and tested, with an accepted lifecycle decision; audits may still be outstanding.
+- `stable`: human-approved contract and plan, test-first evidence, code matching the contract, docs, stories and behavior tests, and current accessibility and parity audit evidence (SB-0143). Before 1.0 this is not a package compatibility guarantee (SB-0142).
+- `code-only`: legacy status from SB-0129, no longer used; the engine treats it like `beta`.
 - `deprecated`: still documented with migration guidance and removal timeline.
 
-The Sketchbook registry enforces this lifecycle. A component must not become stable without a human-approved contract, test-first evidence, documentation, and design-file parity when that output is in scope. Under SB-0129, design-file realization is deferred and the formerly unsupported stable entries are recorded as `code-only`.
+The Sketchbook registry enforces this lifecycle. A status changes only through `sketchbook promote`, which checks the gate and records an accepted decision; editing statuses by hand is not allowed. Design-file realization is out of scope for the project (SB-0143), so stability rests on code evidence only.
 
 ## Decision log
 

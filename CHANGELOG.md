@@ -2,6 +2,15 @@
 
 All notable changes to Civic DS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- 38 components moved from `code-only` to `stable` through the Sketchbook lifecycle gate, each with an accepted decision and recorded evidence (SB-0143). This reverses the 0.2.0 move to `code-only`. Stepper and Summary List stay `beta`; Date Input, Error Summary, File Upload and Illustration stay `draft`. The package is still pre-1.0, so `stable` is not a 1.0 compatibility guarantee.
+- Design-file realization is now out of scope for the project (SB-0143), replacing the SB-0129 deferral.
+- Sketchbook CLI updated to 0.14.1 and Storybook to 11.
+- Contract documents, Storybook docs pages and the documentation site now show the promoted statuses instead of `code-only`.
+
 ## [0.4.0] — 2026-12-09
 
 The first public npm package of Civic DS: `@usesketchbook/civic-ds@0.4.0`, published through the existing `@usesketchbook` scope with `latest` as the default installation channel. The release is **beta / pre-1.0**: component APIs, tokens and components may still change, and component registry statuses are unchanged. This supersedes the npm-publication deferral in SB-0141; Figma realization remains deferred (SB-0129).
