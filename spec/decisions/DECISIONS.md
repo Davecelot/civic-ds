@@ -4,7 +4,7 @@ Design-system decisions for this project, newest first (harness format). Accepte
 
 ## Index
 - Brand and outputs: SB-0137, SB-0133, SB-0132, SB-0131
-- Process and outputs: SB-0142, SB-0141, SB-0130, SB-0129
+- Process and outputs: SB-0143, SB-0142, SB-0141, SB-0130, SB-0129
 - Components: SB-0140, SB-0139, SB-0138, SB-0136, SB-0135, SB-0134, SB-0128, SB-0127
 - Inherited from Sketchbook: SB-0005, SB-0006, SB-0007, SB-0009, SB-0011, SB-0101, SB-0102, SB-0103, SB-0109, SB-0110, SB-0115, SB-0121
 
@@ -16,6 +16,16 @@ Design-system decisions for this project, newest first (harness format). Accepte
 **Decision:** A pattern may set a component's private `--_*` custom property only when the component's contract documents that property as its extension point; the contract names the property, its default and who may set it. The alert contract documents `--_banner-indent` (default: icon size + banner inline gap; set from light DOM by a host whose icon is larger than the svg default). Component-private properties stay out of the public API vocabulary; a hook that generalizes graduates to a contract token or prop instead. The banner wrap itself keys off the banner's own width through a container query on the host, not a viewport media query.
 **Why:** Custom properties are the one sanctioned light-DOM-to-shadow styling channel; documenting the hook keeps the coupling visible and checked (the contract's coverage names it), while an undocumented reach-in would make every component rename a silent pattern break.
 **Watch out:** The hook is per-component and private by design: renaming `--_banner-indent` is a contract change that must update every documented consumer in the same commit. A container query needs a size container; the banner host sets `container-type: inline-size`, which a pattern must not override.
+
+---
+
+### SB-0143 · 2026-12-09 · Remove design realization from scope; stable is defined by code evidence only
+**Status:** accepted
+**Context:** SB-0129 deferred Figma integration and kept the 38 customized components at `code-only` because Sketchbook's stable definition was tied to design-file realization. The owner has now confirmed that design realization is not merely deferred but **out of scope for the life of the project**: Civic DS is a code-only UI library, with no Figma reference, no design kit, and no design-file outputs. Under SB-0129's wording, this would leave the library permanently in `code-only`, which misstates reality — every one of the 38 components already carries an approved contract, stories, Playwright behavior specs, screen-reader views, and (since 2026-11-15) a11y and parity audits; SB-0142 published the package publicly as a beta.
+**Decision:** Design-file realization is permanently out of scope. Design parity is removed from the stable gate for this project: a component is `stable` when it has (1) a human-approved contract and plan, (2) test-first evidence (red → stub → green, or recorded retro-approval with basis under SB-0011), (3) code matching the contract, (4) documentation, stories and behavior tests, and (5) current a11y and parity audit evidence plus screen-reader views. Design realization may only return through a new decision.
+On that basis, the 38 `code-only` components are promoted to `stable` through the engine's stable gate (C1–C5, A1, R1, S1), not by manual relabeling. Stepper and Summary List remain `beta` until their missing a11y and parity audits are produced. Date Input, Error Summary, File Upload and Illustration remain `draft` until their audits exist and a person moves them to `beta`. This supersedes SB-0129's `code-only` classification and its design-parity condition; its test-first reconstruction rules, SB-0142's pre-1.0 npm warning, and the append-only decision rules remain unchanged.
+**Why:** The registry must match what the project is and can prove: a code library whose stability claim rests entirely on code evidence, audits and human-approved contracts. Keeping `code-only` as a de-facto terminal state would both understate maturity and strand the `stable` value in the schema as permanently unused.
+**Watch out:** `stable` here means the component API and evidence are settled — it is **not** a 1.0 npm stability guarantee (SB-0142's pre-1.0 warning stands; `latest` remains beta). Promotion must run through the engine's gate, per component, with evidence — a batch status edit in `spec/registry.json` is prohibited (SB-0129 Watch out). Any component found failing a gate check at promotion time stays at its current status with the gap recorded, not waved through.
 
 ---
 
