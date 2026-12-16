@@ -38,7 +38,7 @@
       - MenuListPopup
         - option "January 2027" [selected]
         - option "February 2027"
-        - option "March 2027 2027"
+        - option "March 2027"
     - paragraph [live=polite]
     - text "Describe the work"
     - textbox "Describe the work" desc "One or two sentences is enough."

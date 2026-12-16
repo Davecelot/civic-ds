@@ -739,7 +739,7 @@ export const ApplicationForm: Story = {
         <civic-field-set legend=${copy.applicationTitle}>
           <civic-field-group>
             <civic-native-select label=${copy.startLabel} name="start-month">
-              ${['January', 'February', 'March 2027'].map((m) => html`<option value=${m}>${m} 2027</option>`)}
+              ${['January', 'February', 'March'].map((m) => html`<option value=${m}>${m} 2027</option>`)}
             </civic-native-select>
             <civic-textarea
               label="Describe the work"

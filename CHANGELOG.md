@@ -11,6 +11,10 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 - Sketchbook CLI updated to 0.14.1 and Storybook to 11.
 - Contract documents, Storybook docs pages and the documentation site now show the promoted statuses instead of `code-only`.
 
+### Fixed
+
+- The permit application form no longer repeats the year in its March start-month option.
+
 ## [0.4.0] — 2026-12-09
 
 The first public npm package of Civic DS: `@usesketchbook/civic-ds@0.4.0`, published through the existing `@usesketchbook` scope with `latest` as the default installation channel. The release is **beta / pre-1.0**: component APIs, tokens and components may still change, and component registry statuses are unchanged. This supersedes the npm-publication deferral in SB-0141; Figma realization remains deferred (SB-0129).
