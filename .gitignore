@@ -29,6 +29,7 @@ test-results/
 .env
 .env.*
 .npmrc
+!/.npmrc
 *.pem
 *.key
 npm-debug.log*
