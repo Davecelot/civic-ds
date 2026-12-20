@@ -9,6 +9,7 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 - 38 components moved from `code-only` to `stable` through the Sketchbook lifecycle gate, each with an accepted decision and recorded evidence (SB-0143). This reverses the 0.2.0 move to `code-only`. Stepper and Summary List stay `beta`; Date Input, Error Summary, File Upload and Illustration stay `draft`. The package is still pre-1.0, so `stable` is not a 1.0 compatibility guarantee.
 - Design-file realization is now out of scope for the project (SB-0143), replacing the SB-0129 deferral.
 - Sketchbook CLI updated to 0.14.1 and Storybook to 11.
+- Sketchbook CLI updated to 0.15.0.
 - Contract documents, Storybook docs pages and the documentation site now show the promoted statuses instead of `code-only`.
 
 ### Fixed

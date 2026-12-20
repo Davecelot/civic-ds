@@ -152,6 +152,8 @@ Validation?                                   → aria-invalid + described error
 Interactive?                                  → native element possible? yes: use it (Pattern 2)
                                                 no: role + tabindex + keys + aria states (2.1.1, 4.1.2)
 Clickable <div>/<span>?                       → <button> (2.1.1)
+tabindex above 0?                             → remove it; DOM order is the focus order (2.4.3)
+Submit disabled until the form is valid?      → say in visible text what is still missing (3.3.2)
 Opens a popup or dialog?                      → aria-expanded + aria-haspopup (4.1.2)
 Host reflects aria-* into a shadow control?   → forward them (Pattern 5)
 CSS removes :focus outline?                   → visible :focus-visible style (2.4.7)
@@ -166,68 +168,16 @@ Moving to stable?                             → launch agents/a11y-auditor.md 
 
 ---
 
-## POUR reference
+## What Sketchbook adds to WCAG
 
-### P — Perceivable
-
-**1.1 Text alternatives (1.1.1, A).** Meaningful images get `alt`;
-decorative ones `alt=""`; icon-only controls are a labeled `<button>` with
-the icon `aria-hidden="true"`.
-
-**1.3 Info and relationships (1.3.1, A).** Headings are real headings in
-sequence; every input has an associated label.
-
-**1.4 Distinguishable (1.4.3, 1.4.11, AA).**
-
-| Element                                       | Ratio   |
-| --------------------------------------------- | ------- |
-| Normal text (< 18pt or < 14pt bold)           | ≥ 4.5:1 |
-| Large text (≥ 18pt or ≥ 14pt bold)            | ≥ 3:1   |
-| UI components & graphical objects (SC 1.4.11) | ≥ 3:1   |
-
-Component CSS uses its component tokens only; the semantic pairs behind
-them are verified by check T6 (`spec/tokens/contrast.json`) in light and
-dark. Nothing may rely on color alone; handle `prefers-reduced-motion`
-and `forced-colors`.
-
-### O — Operable
-
-**2.1 Keyboard (2.1.1, 2.1.2, A).** Everything works by keyboard as the
-APG pattern says; a non-native widget handles Enter and Space itself.
-Dialogs trap focus while open and return it to the trigger on close.
-
-**2.4 Focus visible (2.4.7, AA).** Never `outline: none` without a
-`:focus-visible` replacement on the real inner control (Sketchbook
-components sync `:state(focus-visible)` through `NativeControl`).
-
-**2.5 Target size (2.5.8, AA).** At least 24×24 CSS px; the contract may
-ask for more.
-
-### U — Understandable
-
-**3.2 Predictable (3.2.1, 3.2.2, A).** No navigation or context change on
-focus or on `change`; act on an explicit user action.
-
-**3.3 Input assistance (3.3.1, 3.3.2, AA).** Errors are identified in
-text, exposed (`aria-invalid` + description), and say how to fix them.
-
-### R — Robust
-
-**4.1 Name, role, value (4.1.2, A).** Roles, states and properties stay in
-sync from JS whenever the component's state changes.
-
-| Widget          | Role                           | Key attributes                                    |
-| --------------- | ------------------------------ | ------------------------------------------------- |
-| Dropdown/Select | `combobox` + `listbox`         | `aria-expanded`, `aria-haspopup`, `aria-selected` |
-| Modal/Dialog    | `dialog`                       | `aria-modal`, `aria-labelledby`                   |
-| Tabs            | `tablist` + `tab` + `tabpanel` | `aria-selected`, `aria-controls`                  |
-| Accordion       | `button` (header)              | `aria-expanded`, `aria-controls`                  |
-| Tooltip         | `tooltip`                      | `aria-describedby` on trigger                     |
-| Alert/Toast     | `alert` or `status`            | `aria-live="assertive"` or `"polite"`             |
-| Progress        | `progressbar`                  | `aria-valuenow`, `aria-valuemin`, `aria-valuemax` |
-
-Verify in Chromium's accessibility tree, across shadow roots
-(`ariaSnapshot()`, or `axNodes()` in `playwright/helpers/a11y.ts`).
+- Contrast lives in tokens: check T6 verifies the semantic pairs in `spec/tokens/contrast.json` in light and dark, so fix contrast there, never in component CSS.
+- Nothing may rely on color alone. Handle `prefers-reduced-motion` (check F1 warns on unguarded transitions) and `forced-colors` (no check: verify it by hand).
+- A positive `tabindex` reorders focus away from reading order (2.4.3): fix the DOM order instead.
+- A dialog traps focus while open and returns it to its trigger on close.
+- A submit that stays disabled until the form is valid needs visible text naming what is still missing (3.3.2); a dimmed button explains nothing.
+- Focus or `change` alone never navigates or changes context (WCAG 3.2.1, 3.2.2): act on an explicit user action.
+- A control wrapping a native input keeps its focus ring on the inner control: `NativeControl` syncs `:state(focus-visible)`; never `outline: none` without that replacement.
+- Roles and states live on the inner control, not the host: verify them in Chromium's accessibility tree across shadow roots (`ariaSnapshot()`, or `axNodes()` in `playwright/helpers/a11y.ts`), not by reading the template.
 
 ---
 
@@ -285,7 +235,7 @@ npm run check                                      # T6 contrast, R1 audit verdi
 ## Resources
 
 - [`agents/a11y-auditor.md`](agents/a11y-auditor.md): fresh-context audit before stable.
-- [`references/wcag-checklist.md`](references/wcag-checklist.md): full Level A + AA checklist.
+- [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) and the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/): the standard and the pattern library; read there, don't restate here.
 - [`references/self-validation-checklist.md`](references/self-validation-checklist.md):
   area-organized self-check; §4 is the mandatory keyboard pass.
 - `playwright/helpers/a11y.ts`: `axeViolations`, `axNodes`, `expectScreenReaderView`.
