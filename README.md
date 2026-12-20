@@ -9,7 +9,7 @@ Reusable Web Components, semantic design tokens and civic patterns — a jurisdi
 
 <br />
 
-[![Status](https://img.shields.io/badge/Status-0.4.0--beta-e07a3f?style=flat-square&labelColor=555)](./CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-0.5.0--beta-e07a3f?style=flat-square&labelColor=555)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/Code-MIT-6aa84f?style=flat-square&labelColor=555)](./LICENSE)
 [![Docs license](https://img.shields.io/badge/Docs%20%26%20art-CC%20BY%204.0-6aa84f?style=flat-square&labelColor=555)](./LICENSE-CC-BY-4.0)
 [![Docs](https://img.shields.io/badge/Docs-civic--ds.vercel.app-8e7cc3?style=flat-square&labelColor=555)](https://civic-ds.vercel.app/)
@@ -133,7 +133,7 @@ Sketchbook treats `spec/` as the source of truth. Contracts, approvals and porta
 
 ## Roadmap
 
-**Current: `0.4.0` (beta / first public npm package)**
+**Current: `0.5.0` (beta / public npm package)**
 
 - Foundations and the Saint-Oradoux demonstration brand.
 - P0 civic components for navigation, forms, feedback, content and handoffs.

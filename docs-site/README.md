@@ -33,4 +33,4 @@ Environment: `PORT` (default 4173), `STORYBOOK_URL` (default `/storybook/`, the 
 
 ## Status
 
-Beta documentation for the first public npm package (`0.4.0`, `@usesketchbook/civic-ds`) and the coded outputs (library, Storybook, and this site). Content describes what exists today; APIs, tokens and components may change before 1.0. Figma realization is deferred (SB-0129).
+Beta documentation for the public npm package (`0.5.0`, `@usesketchbook/civic-ds`) and the coded outputs (library, Storybook, and this site). Content describes what exists today; APIs, tokens and components may change before 1.0. Design-file realization is out of scope (SB-0143).
