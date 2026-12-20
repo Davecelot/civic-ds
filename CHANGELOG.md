@@ -4,17 +4,27 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-20
+
+The second public npm package of Civic DS: `@usesketchbook/civic-ds@0.5.0`. The release remains **beta / pre-1.0**: component APIs, tokens and components may still change. Packaging does not promote components; registry statuses change only through the Sketchbook lifecycle gate.
+
 ### Changed
 
 - 38 components moved from `code-only` to `stable` through the Sketchbook lifecycle gate, each with an accepted decision and recorded evidence (SB-0143). This reverses the 0.2.0 move to `code-only`. Stepper and Summary List stay `beta`; Date Input, Error Summary, File Upload and Illustration stay `draft`. The package is still pre-1.0, so `stable` is not a 1.0 compatibility guarantee.
 - Design-file realization is now out of scope for the project (SB-0143), replacing the SB-0129 deferral.
-- Sketchbook CLI updated to 0.14.1 and Storybook to 11.
-- Sketchbook CLI updated to 0.15.0.
+- Sketchbook CLI updated to 0.14.1 and then to 0.15.0; Storybook updated to 11.
 - Contract documents, Storybook docs pages and the documentation site now show the promoted statuses instead of `code-only`.
+- Current adoption documentation describes `0.5.0` as the supported beta package.
 
 ### Fixed
 
 - The permit application form no longer repeats the year in its March start-month option.
+- The municipal-site weather-alert banner now aligns with the shared container edge.
+
+### Notes
+
+- Component registry statuses in this release are 38 `stable`, 2 `beta` and 4 `draft`. Do not read `latest` or `0.5.0` as a 1.0 compatibility guarantee.
+- The hosted documentation and Storybook deployment remains part of the coded-outputs scope. Design-file realization stays out of scope (SB-0143).
 
 ## [0.4.0] — 2026-12-09
 

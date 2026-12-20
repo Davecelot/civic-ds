@@ -10,7 +10,7 @@ For security-sensitive reports, follow `SECURITY.md`. For contribution and gover
 
 ## Current support state
 
-- The supported beta package is `@usesketchbook/civic-ds@0.4.0`.
+- The supported beta package is `@usesketchbook/civic-ds@0.5.0`.
 - There is no response-time commitment or formal support service.
 - Fixes are released as needed through the normal Civic DS release process.
 
