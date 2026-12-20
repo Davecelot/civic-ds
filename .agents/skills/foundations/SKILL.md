@@ -79,6 +79,7 @@ Pick the mode. Ask only if it is unclear; otherwise infer and say which mode you
 | `preset` | Pick standards fast | "use an 8px grid", "perfect-fourth scale", a preset id |
 | `expert` | Direct values | hex codes, px lists, cubic-beziers |
 | `import` | Tokens that already exist | a DTCG / Tokens Studio / CSS file |
+| `reference` | Start from a site they admire | a URL, "make it feel like …", "use this as a starting point" |
 | `scratch` | Start the foundations from zero | "start over", "blank", "redo from scratch" |
 | `roast` | Challenge the current setup | "roast", "review", "critique", "is this good?" |
 
@@ -137,6 +138,20 @@ Bring tokens that already exist: DTCG JSON (a file or a folder of sets) or Token
 4. After they agree, reflect the reviewed choices in the original `.proposal.json`; set `"apply": false` for unresolved entries. The CLI does not read `.mapping.json`. Run `sketchbook tokens import apply generated/import/<name>.proposal.json --dry-run`, show the preview and get approval before applying for real.
 5. If they also want their vocabulary in the interface, use the separate [rename workflow](references/semantic-naming.md). Importing a value does not rename a token.
 
+### reference
+
+Start from one to three live sites the person trusts. Take what makes them work (scales, rhythm, density, type sizes, radius, elevation, motion character); never their logo, images, names or brand colors as they are.
+
+1. `sketchbook measure <url> --width 1440 --theme light --propose --dry-run`, then without `--dry-run`. It renders the page and writes `generated/import/reference.proposal.json` (same shape as the `audit-css` proposal), weighted by how much of the page each value covers. Nothing else changes.
+2. Read the proposal with the person, one area at a time:
+   - `spacing.base` and `fit`: match the nearest spacing preset.
+   - `fontSizes`: the type scale and the body size (`proposedFoundations.typography.baseSize`).
+   - `radii`, `shadows`: radius and elevation presets.
+   - `colors.clusters`: starting hues only. The brand decides its primary; offer the reference's palette as a mood, not a copy.
+   - `provenance.fonts`: a font the reference names but does not render is not part of its look.
+3. Apply each chosen value through `preset` or `expert` with `--dry-run` first, then `sketchbook tokens diff` and `sketchbook check`.
+4. In the session's decision record, name the references as inspiration and say which values came from them.
+
 ### scratch
 
 Start the foundations from zero while keeping every component working.
@@ -179,27 +194,7 @@ The roast questions in each reference are the prompts; ask them as questions, no
 
 ## Commands
 
-```bash
-sketchbook status                                  # what is installed, presets in use
-sketchbook tokens overrides list                   # hand edits the generator kept
-sketchbook tokens presets <area>                   # catalog ids, labels, sources
-sketchbook tokens preset <area> <id> --dry-run     # apply a preset (drop --dry-run for real)
-sketchbook tokens set <key> <value>                # one value, e.g. color.primary "#0F766E"
-sketchbook tokens add|remove                       # semantic tokens
-sketchbook tokens rename <old> <new>               # the only way to rename an interface token
-sketchbook tokens import <file> --from dtcg|css
-sketchbook tokens import apply generated/import/<name>.proposal.json --dry-run
-sketchbook tokens scratch --dry-run                # reset every foundation decision
-sketchbook tokens overrides reset <path>           # or --all (asks first)
-sketchbook tokens diff                             # CSS change per mode
-sketchbook tokens impact <token>                   # who uses a semantic token
-sketchbook check                                   # T1-T7, F1, G1; exit 2 = pass with overrides
-sketchbook explain <token | --css-var>             # trace a value to its source
-sketchbook sync foundations                        # foundations boards (planned)
-sketchbook help <cmd>                              # confirm options
-npm run tokens                                     # rebuild after editing brand.config.json
-npm run storybook                                  # Foundations/<Page>
-```
+The full `sketchbook tokens` subcommand list is in `sketchbook help tokens` (and `docs/cli.md`); every mutating command accepts `--dry-run`. The modes above name the commands each step needs; do not run a command you have not previewed. A live reference becomes candidate foundations with `sketchbook measure <url> --propose --dry-run`.
 
 ---
 
