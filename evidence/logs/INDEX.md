@@ -18,6 +18,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-15 | [`2026-12-15-post-promotion-status-sync.md`](2026-12-15-post-promotion-status-sync.md) | Post-promotion sync: 38 contract.md frontmatters to `stable`, docs-site lifecycle copy, changelog `[Unreleased]` entry, propagate; checks green |
 | 2026-12-15 | [`2026-12-15-post-promotion-deploy-verification.md`](2026-12-15-post-promotion-deploy-verification.md) | Hosted site verified after the status sync: build-metadata commit `4f05409`, governance copy and Storybook contract docs show stable, no stale `code-only` text |
 | 2026-12-20 | [`2026-12-20-cli-0150-upgrade.md`](2026-12-20-cli-0150-upgrade.md) | CLI 0.14.1 → 0.15.0; harness files and known earlier catalog copies refreshed; design adapter remains none; local gates green |
+| 2026-12-20 | [`2026-12-20-release-050-prep.md`](2026-12-20-release-050-prep.md) | 0.5.0 release-candidate prep: version, changelog, adoption docs, local gates, tarball audit and clean-consumer install; publish/tag/GitHub Release left pending |
 
 ## Rules
 
