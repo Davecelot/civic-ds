@@ -17,6 +17,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-15 | [`2026-12-15-cli-0141-upgrade-promotion.md`](2026-12-15-cli-0141-upgrade-promotion.md) | CLI 0.12.1 -> 0.14.1 (SB-0127 lifecycle gate removes the design-realization blocker), Storybook 11, deps current except peer-blocked TS 7; 38 components promoted to stable via promote (SB-0170…SB-0207), beta lifecycle SB-0208/0209, all checks/tests green |
 | 2026-12-15 | [`2026-12-15-post-promotion-status-sync.md`](2026-12-15-post-promotion-status-sync.md) | Post-promotion sync: 38 contract.md frontmatters to `stable`, docs-site lifecycle copy, changelog `[Unreleased]` entry, propagate; checks green |
 | 2026-12-15 | [`2026-12-15-post-promotion-deploy-verification.md`](2026-12-15-post-promotion-deploy-verification.md) | Hosted site verified after the status sync: build-metadata commit `4f05409`, governance copy and Storybook contract docs show stable, no stale `code-only` text |
+| 2026-12-20 | [`2026-12-20-cli-0150-upgrade.md`](2026-12-20-cli-0150-upgrade.md) | CLI 0.14.1 → 0.15.0; harness files and known earlier catalog copies refreshed; design adapter remains none; local gates green |
 
 ## Rules
 
