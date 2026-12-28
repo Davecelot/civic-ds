@@ -89,6 +89,7 @@
     "docs:preview": "node docs-site/serve.mjs",
     "site:build": "node scripts/build-site.mjs",
     "site:serve": "node scripts/serve-site.mjs",
+    "studio": "sketchbook studio",
     "verify:release": "npm run check && npm run lint && npm run typecheck && npm run test:component && npm run site:build",
     "prepare": "node scripts/install-hooks.mjs"
   },
@@ -108,34 +109,34 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
-    "@playwright/test": "1.66.0",
-    "@storybook/addon-a11y": "11.0.5",
-    "@storybook/addon-docs": "11.0.5",
-    "@storybook/web-components-vite": "11.0.5",
-    "@usesketchbook/cli": "^0.15.0",
+    "@playwright/test": "1.66.1",
+    "@storybook/addon-a11y": "11.1.2",
+    "@storybook/addon-docs": "11.1.2",
+    "@storybook/web-components-vite": "11.1.2",
+    "@usesketchbook/cli": "^0.16.2",
+    "@usesketchbook/studio": "^0.1.2",
     "axe-core": "4.14.1",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-lit": "2.4.0",
     "eslint-plugin-lit-a11y": "5.1.3",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "http-server": "14.1.1",
-    "json-schema-to-typescript": "^16.0.0",
-    "lucide-static": "^1.91.0",
-    "markdown-it": "15.1.0",
-    "minisearch": "7.2.0",
+    "json-schema-to-typescript": "^17.0.2",
+    "lucide-static": "^1.96.0",
+    "markdown-it": "15.2.2",
+    "minisearch": "7.3.0",
     "prettier": "3.10.3",
-    "storybook": "11.0.5",
+    "storybook": "11.1.2",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
-    "vite": "8.4.3"
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6"
   },
   "overrides": {
     "html-encoding-sniffer": "^7.0.0",
     "glob": "^15.0.0",
     "minimatch": "^11.0.10",
-    "cross-spawn": "^8.0.0",
-    "ws": "^8.23.1"
+    "cross-spawn": "^8.0.0"
   }
 }
