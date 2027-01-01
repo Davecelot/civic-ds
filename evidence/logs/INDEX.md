@@ -20,6 +20,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-20 | [`2026-12-20-cli-0150-upgrade.md`](2026-12-20-cli-0150-upgrade.md) | CLI 0.14.1 → 0.15.0; harness files and known earlier catalog copies refreshed; design adapter remains none; local gates green |
 | 2026-12-20 | [`2026-12-20-release-050-prep.md`](2026-12-20-release-050-prep.md) | 0.5.0 release-candidate prep: version, changelog, adoption docs, local gates, tarball audit and clean-consumer install; publish/tag/GitHub Release left pending |
 | 2026-12-28 | [`2026-12-28-cli-0162-upgrade.md`](2026-12-28-cli-0162-upgrade.md) | CLI 0.15.0 → 0.16.2, Studio 0.1.2, npm dependency refresh; design adapter remains none; Studio smoke test against civic-ds |
+| 2027-01-01 | [`2027-01-01-cli-0180-upgrade.md`](2027-01-01-cli-0180-upgrade.md) | CLI 0.16.2 → 0.18.0, Studio 0.1.2 → 0.2.0; stale catalog skill copies refreshed; design adapter remains none |
 
 ## Rules
 
