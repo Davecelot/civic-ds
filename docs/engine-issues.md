@@ -12,6 +12,14 @@ These are upstream Sketchbook issues observed while building Civic DS. They do n
 - Impact: repository checks, lint, typecheck, behavior tests and builds still pass. CI therefore omits the engine self-test until an engine fix or upgrade is available.
 - Last observed: 2026-12-08 (upgraded from 0.12.0 to 0.12.1).
 
+## Sketchbook 0.18.0 self-test packaging failures
+
+- Command: `npm run test:harness` (`sketchbook selftest`).
+- Observed: 3 failures in an installed project (512 tests, 390 pass, 3 fail, 119 skipped).
+- Cause: `harness/test/examples.test.mjs` reads catalog contracts from the installed package (`spec/components/button/contract.json`, `accordion`, `table`). The published `@usesketchbook/cli@0.18.0` tarball ships `spec/schemas` and omits `spec/components`.
+- Impact: repository checks, lint, typecheck, behavior tests and builds still pass. The engine self-test cannot go green in this installed project until the package ships those fixtures or the tests skip outside the source repo.
+- Last observed: 2027-01-01 (upgraded from 0.16.2 to 0.18.0).
+
 ## Sketchbook 0.12.1 maintainer propagate expects the upstream docs layout
 
 - Command: `npx sketchbook propagate --maintainer`.
