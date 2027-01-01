@@ -493,6 +493,26 @@ Examples:
 - `sketchbook api figma button`
 - `sketchbook api practices density`
 
+### examples
+
+Write default preview examples into component contracts that do not already declare them. Existing examples are kept.
+
+```
+sketchbook examples [component...] [--dry-run] [--json]
+```
+
+Changes files; supports `--dry-run`.
+
+| Argument | Meaning |
+| --- | --- |
+| `component` (optional) | Optional component folder names, for example button or date-input |
+
+Examples:
+
+- `sketchbook examples --dry-run`
+- `sketchbook examples button`
+- `sketchbook examples`
+
 ## Tokens
 
 ### tokens
@@ -959,6 +979,22 @@ Examples:
 
 - `sketchbook help`
 - `sketchbook help init`
+
+### version
+
+Print the installed Sketchbook CLI version.
+
+```
+sketchbook version [--json]
+```
+
+Read-only.
+
+Examples:
+
+- `sketchbook --version`
+- `sketchbook -v`
+- `sketchbook version`
 
 ### capabilities
 
