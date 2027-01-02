@@ -81,6 +81,7 @@ test.beforeAll(async ({ request }) => {
 for (const kind of ['components', 'patterns'] as const) {
   for (const name of folders(`src/${kind}`)) {
     test(`${name}: every story's screen-reader view matches its stored view`, async ({ page }) => {
+      if (name === 'municipal-site') test.setTimeout(90_000);
       const own = stories.filter((s) => s.importPath.startsWith(`./src/${kind}/${name}/`));
       expect(own.length, `no stories found for src/${kind}/${name}`).toBeGreaterThan(0);
       for (const story of own) {

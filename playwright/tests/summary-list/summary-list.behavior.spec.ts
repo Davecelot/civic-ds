@@ -76,7 +76,7 @@ test.describe('SummaryList', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Change Contact preference' })).toBeFocused();
     await page.keyboard.press('Enter');
-    expect(page.url()).toContain('#change-contact');
+    await expect(page).toHaveURL(/#change-contact/);
   });
 
   test('right-to-left reorders question and answer, and long strings wrap', async ({ page }) => {

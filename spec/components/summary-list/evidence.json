@@ -1,7 +1,7 @@
 {
   "green": {
-    "on": "2026-12-15",
-    "spec": "sha256:ec019554400287097d2cfceca32493cdc6c90cb805840da26684582a6e8beeb8",
+    "on": "2027-01-01",
+    "spec": "sha256:798a7dd05c71f2babd8f929fc3b93568462aee53baead88538ef9917380b0b04",
     "impl": {
       "src/components/summary-list/SummaryList.scss": "sha256:395a04e80ef7fa52a11a5a2cfa2a5fb09409cf3c575917b0335192e4351d494e",
       "src/components/summary-list/SummaryList.ts": "sha256:06dba1b85b9f13a72273ca7b15a5e7bbbeeb05b7b276d66ffcec828b974acd80",

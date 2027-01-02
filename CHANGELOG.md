@@ -4,6 +4,29 @@ All notable changes to Civic DS are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.5.1] — 2027-01-01
+
+The third public npm package of Civic DS: `@usesketchbook/civic-ds@0.5.1`. The release remains **beta / pre-1.0**: component APIs, tokens and components may still change. Packaging does not promote components; registry statuses change only through the Sketchbook lifecycle gate.
+
+The published library files match `0.5.0` except for package metadata, the changelog, and third-party notices. Component JavaScript, TypeScript declarations, tokens, fonts and brand assets are unchanged.
+
+### Changed
+
+- Sketchbook CLI updated from 0.15.0 to 0.16.2 and then to 0.18.0. Studio updated to 0.2.0. Storybook updated to 11.1.2.
+- Development dependency overrides now pin `glob` 15.0.14 and `minimatch` 11.0.25.
+- Third-party notices now name the vendored Sketchbook CLI 0.18.0 harness files.
+- Current adoption documentation describes `0.5.1` as the supported beta package.
+
+### Fixed
+
+- The Summary List change-link test waits for the URL hash instead of reading the address once.
+- The municipal-site screen-reader story test uses a 90 second timeout so a full suite run can finish.
+
+### Notes
+
+- Component registry statuses in this release stay 38 `stable`, 2 `beta` and 4 `draft`. Do not read `latest` or `0.5.1` as a 1.0 compatibility guarantee.
+- The hosted documentation and Storybook deployment remains part of the coded-outputs scope. Design-file realization stays out of scope (SB-0143).
+
 ## [0.5.0] — 2026-12-20
 
 The second public npm package of Civic DS: `@usesketchbook/civic-ds@0.5.0`. The release remains **beta / pre-1.0**: component APIs, tokens and components may still change. Packaging does not promote components; registry statuses change only through the Sketchbook lifecycle gate.
