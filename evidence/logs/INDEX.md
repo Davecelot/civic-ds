@@ -21,6 +21,7 @@ Evidence root: `evidence/` in this repository (SB-0130)
 | 2026-12-20 | [`2026-12-20-release-050-prep.md`](2026-12-20-release-050-prep.md) | 0.5.0 release-candidate prep: version, changelog, adoption docs, local gates, tarball audit and clean-consumer install; publish/tag/GitHub Release left pending |
 | 2026-12-28 | [`2026-12-28-cli-0162-upgrade.md`](2026-12-28-cli-0162-upgrade.md) | CLI 0.15.0 → 0.16.2, Studio 0.1.2, npm dependency refresh; design adapter remains none; Studio smoke test against civic-ds |
 | 2027-01-01 | [`2027-01-01-cli-0180-upgrade.md`](2027-01-01-cli-0180-upgrade.md) | CLI 0.16.2 → 0.18.0, Studio 0.1.2 → 0.2.0; stale catalog skill copies refreshed; design adapter remains none |
+| 2027-01-01 | [`2027-01-01-release-051-prep.md`](2027-01-01-release-051-prep.md) | 0.5.1 release-candidate prep: patch version from pack diff vs published 0.5.0, changelog, adoption docs, local gates, tarball audit and clean-consumer import; publish/tag/GitHub Release left pending |
 
 ## Rules
 

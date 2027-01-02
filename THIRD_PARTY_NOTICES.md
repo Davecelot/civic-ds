@@ -47,7 +47,7 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is available with a FAQ at: https://openfontlicense.org
 
 ## Sketchbook CLI/harness (vendored, development tooling only)
-Agent-facing command and rule files vendored from `@usesketchbook/cli` 0.12.1 (npm package; https://www.npmjs.com/package/@usesketchbook/cli): `.agents/sketchbook/commands/`, `.agents/sketchbook/rules/` and `.opencode/commands/`. They are development tooling only and are not shipped in the library or the component bundle.
+Agent-facing command and rule files vendored from `@usesketchbook/cli` 0.18.0 (npm package; https://www.npmjs.com/package/@usesketchbook/cli): `.agents/sketchbook/commands/`, `.agents/sketchbook/rules/` and `.opencode/commands/`. They are development tooling only and are not shipped in the library or the component bundle.
 
 MIT License
 
